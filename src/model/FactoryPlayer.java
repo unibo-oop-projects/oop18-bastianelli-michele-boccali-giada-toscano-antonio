@@ -23,8 +23,8 @@ public final class FactoryPlayer implements FactoryEntity {
 		switch (character) {
 		case BIRD:
 			return new Bird(position);
-		default:
-			break;
+		case TUX:
+			return new Tux(position);
 		}
 		return null;
 	}
@@ -38,6 +38,21 @@ public final class FactoryPlayer implements FactoryEntity {
 					.size(defaultPlayerDimension)
 					.build());
 			this.setImageName("bird.png");
+		}
+		
+	}
+	
+	private class Tux extends EntityModel {
+
+		public Tux(Point2D position) {
+			super(EntityType.PLAYER, defaultPlayerDimension, 
+					BodyBuilderImpl.getInstance()
+					.position(position)
+					.size(defaultPlayerDimension)
+					.friction(0.5f)
+					.build());
+			this.setImageName("tux.png");
+			this.setGravityScale(0.9);
 		}
 		
 	}
