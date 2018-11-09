@@ -7,7 +7,6 @@ import javafx.geometry.Point2D;
 import model.EntityModel;
 import model.FactoryPlayer;
 import model.GameModel;
-import view.Camera;
 import view.GameView;
 
 public class GameController {
