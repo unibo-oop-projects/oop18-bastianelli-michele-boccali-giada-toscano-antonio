@@ -1,19 +1,11 @@
 package common;
 
 /**
- * Singleton class to write in the "standard" output stream.
+ * Class to write in the "standard" output stream.
  */
 public class Log {
-	
-	private static final Log SINGLETON = new Log();
-	
-	private Log(){};
-	
-	public static Log getLog(){
-		return SINGLETON;
-	}
-	
-	public void add(String s){
+
+	public static void add(String s){
 		 System.out.println(s);
 	}
 }
