@@ -11,13 +11,13 @@ import model.physics.BodyBuilderImpl;
  */
 public class SimplePlatformModel extends EntityModel {
 	
-	private final static Dimension2D defaulPlatformDimension = new Dimension2D(70, 20);
+	private final static Dimension2D defaultPlatformDimension = new Dimension2D(70, 20);
 	private final static float restitution = 1;
 	
 	public SimplePlatformModel(Point2D position) {
-		super(EntityType.PLATFORM, defaulPlatformDimension, 
+		super(EntityType.PLATFORM, defaultPlatformDimension, 
 				BodyBuilderImpl.getInstance()
-				.size(defaulPlatformDimension)
+				.size(defaultPlatformDimension)
 				.position(position)
 				.allowedToSleep(true)
 				.moveable(false)
