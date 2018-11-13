@@ -1,32 +1,28 @@
 package model;
 
-import org.jbox2d.dynamics.Body;
-
 import enumerators.EntityType;
 import javafx.geometry.Dimension2D;
-import model.physics.PhysicEntityImpl;
+import javafx.geometry.Point2D;
+import model.components.IComponent;
+import model.physics.PhysicEntity;
 
-public abstract class EntityModel extends PhysicEntityImpl {
+public interface EntityModel {
 	
-	private EntityType entityType;
-	private String imageName;
+	public EntityType getEntityType();
 	
-	public EntityModel(EntityType entityType, Dimension2D dimension, Body body) {
-		super(body, dimension);
-		this.entityType = entityType;
-		this.imageName = "";
-	}
+	public void setImageName(String imageName);
 
-	public void setImageName(String imageName) {
-		this.imageName = imageName;
-	}
+	public String getImageName();
+	
+	public PhysicEntity getPhysicEntity();
 
-	public String getImageName() {
-		return imageName;
-	}
+	public void add(IComponent component);
 	
-	public EntityType getEntityType() {
-		return this.entityType;
-	}
+	public <C extends IComponent> C getComponent(Class<C> component);
 	
+	public void update();
+
+	public Point2D getPosition();
+	
+	public Dimension2D getDimension();
 }

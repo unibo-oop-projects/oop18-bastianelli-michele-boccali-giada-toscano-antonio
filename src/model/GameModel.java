@@ -1,9 +1,13 @@
 package model;
 
+import java.util.HashSet;
+
 import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.World;
 
 import com.google.common.eventbus.EventBus;
+
+import controller.Platform;
 
 public class GameModel {
 	
@@ -45,6 +49,11 @@ public class GameModel {
 	 */
 	public static EventBus getEventBus() {
 		return eventBus;
+	}
+
+	public static HashSet<Platform> getPlatformSet() {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

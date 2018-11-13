@@ -18,32 +18,27 @@ public interface PhysicEntity {
 	Body getBody();
 	
     /**
-     * 
      * @return The position
      */
     Point2D getPosition();
 
     /**
-     * 
      * @return The size of the body. Entity bodies are all approximated as rectangles.
      */
     Dimension2D getDimension();
 
     /**
-     * 
      * @param velocity
      *            The velocity vector
      */
     void setLinearVelocity(Point2D velocity);
 
     /**
-     * 
      * @return The velocity vector
      */
     Point2D getLinearVelocity();
 
     /**
-     * 
      * @param impulse
      *            The impulse vector
      */
@@ -56,10 +51,8 @@ public interface PhysicEntity {
     void applyForce(Vec2 force, Vec2 point);
 
     /**
-     * The gravity scale will be multiplied by the gravity to decide how much it should influence this body.
-     * 
      * @param scale
-     *            The factor.
+     *            The scale factor
      */
     void setGravityScale(double scale);
 
@@ -79,5 +72,8 @@ public interface PhysicEntity {
      */
     boolean isSleeping();
 
+    /**	Remove the body from the physic world
+     * @param world
+     */
     void removeBodyFromWorld(World world);
 }
