@@ -11,11 +11,11 @@ public class SceneEvent implements Event {
 		this.scene = scene;
 	}
 	
-	public SceneType getScene() {
+	public SceneType getSceneType() {
 		return scene;
 	}
 
-	public void setScene(SceneType scene) {
+	public void setSceneType(SceneType scene) {
 		this.scene = scene;
 	}
 

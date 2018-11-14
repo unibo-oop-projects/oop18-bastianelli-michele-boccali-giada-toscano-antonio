@@ -1,21 +1,30 @@
 package controller;
 
-import common.SceneEvent;
+import com.google.common.eventbus.EventBus;
+
+import common.MsgEvent;
 import javafx.scene.Scene;
 import view.LoginView;
 
-public class LoginController implements Controller {
+public class LoginController extends EventBusConnection implements Controller {
 
 	private LoginView view;
 	
-	public LoginController() {
-		super();
-		this.view = new LoginView();
+	public LoginController(EventBus bus) {
+		super(bus);
+		this.view = new LoginView(bus);
 	}
 
 	@Override
-	public void handelSceneEvent(SceneEvent scene) {
-		// TODO Auto-generated method stub
+	public void handelSceneEvent(MsgEvent event) {
+		if(event.getSource().equals(view.getClass().getName())) {
+			String msg = event.getMsg();
+			
+			switch (msg) {
+				case "":
+					break;
+			}
+		}
 	}
 
 	@Override

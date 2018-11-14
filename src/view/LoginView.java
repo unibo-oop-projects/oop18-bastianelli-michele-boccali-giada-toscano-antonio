@@ -1,5 +1,9 @@
 package view;
 
+import com.google.common.eventbus.EventBus;
+
+import common.MsgEvent;
+import controller.EventBusConnection;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -11,7 +15,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 
-public class LoginView  implements View {
+public class LoginView extends EventBusConnection implements View {
 	
 	private BorderPane borderPane = new BorderPane();
 	private Scene scene;
@@ -21,7 +25,8 @@ public class LoginView  implements View {
 	private PasswordField passwordField;
 	private Label error;
 	
-	public LoginView() {
+	public LoginView(EventBus bus) {
+		super(bus);
 		anchorPane = new AnchorPane();
 		scene = new Scene(anchorPane);
 		anchorPane.getChildren().add(borderPane);
@@ -47,7 +52,7 @@ public class LoginView  implements View {
 		
 		Button loginBtn = new Button("Login");
 		//TODO generare evento
-		loginBtn.setOnAction(e -> {});
+		loginBtn.setOnAction(e -> getBus().post(new MsgEvent("", this.getClass().getName())));
 		Button newProfileBtn = new Button("New Profile");
 		//TODO generare evento
 		newProfileBtn.setOnAction(e -> {});
