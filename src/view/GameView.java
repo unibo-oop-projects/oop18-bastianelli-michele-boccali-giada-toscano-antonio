@@ -18,7 +18,7 @@ public class GameView {
 	};
 	
 	/**
-	 * Empty constructor by singleton reference.
+	 * Private constructor by singleton reference.
 	 */
 	private GameView() {
 		root = new Group();
@@ -33,14 +33,14 @@ public class GameView {
 		if (instance == null) {
 			instance = new GameView();
 		}
-		return new GameView();
+		return instance;
 	}
 	
-	public Group getRoot() {
+	public static Group getRoot() {
 		return root;
 	}
 	
-	public Camera getCamera() {
+	public static Camera getCamera() {
 		return camera;
 	}
 	

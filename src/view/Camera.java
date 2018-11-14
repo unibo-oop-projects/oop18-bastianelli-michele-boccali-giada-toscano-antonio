@@ -9,6 +9,10 @@ public class Camera {
 	private Rectangle2D screenSize;
 	private Point2D cameraPosition;
 	
+	public Point2D getCameraPosition() {
+		return cameraPosition;
+	}
+
 	public Camera() {
 		//screenSize = MainView.getScreenSize();
 	}
@@ -41,4 +45,7 @@ public class Camera {
 		GameController.getInstance();
 		return GameController.getPlayer().getPosition();
 	}
+	
+	
 }
+
