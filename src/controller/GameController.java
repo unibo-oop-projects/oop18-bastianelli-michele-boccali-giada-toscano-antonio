@@ -5,8 +5,8 @@ import org.jbox2d.dynamics.World;
 import enumerators.PlayerCharacter;
 import javafx.geometry.Point2D;
 import model.EntityModel;
-import model.FactoryPlayer;
 import model.GameModel;
+import model.factories.AbstractFactory;
 import view.GameView;
 
 public class GameController {
@@ -27,8 +27,7 @@ public class GameController {
 		GameView.getInstance();
 		
 		//generate a player
-		player = FactoryPlayer.getInstance().createPlayer(PlayerCharacter.BIRD, new Point2D(0, 0));
-		
+		player = AbstractFactory.createPlayer(PlayerCharacter.BIRD, new Point2D(0, 0));
 	}
 	
 	/**

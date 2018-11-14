@@ -23,12 +23,12 @@ public class Camera {
 		return 0.0;
 	}
 	
-	public Point2D physicsPointToCamera() {
+	public Point2D physicsPointToCamera(Point2D physicPoint) {
 		//TODO: implementation
 		return null;
 	}
 	
-	public Point2D cameraPointToPhysics() {
+	public Point2D cameraPointToPhysics(Point2D physicPoint) {
 		//TODO: implementation
 		return null;
 	}
@@ -38,7 +38,6 @@ public class Camera {
 	}
 	
 	private Point2D getPlayerPosition() {
-		GameController.getInstance();
 		return GameController.getPlayer().getPosition();
 	}
 }

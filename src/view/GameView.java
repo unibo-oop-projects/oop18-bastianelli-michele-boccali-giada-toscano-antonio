@@ -3,12 +3,17 @@ package view;
 import controller.GameController;
 import javafx.animation.AnimationTimer;
 import javafx.scene.Group;
+import javafx.scene.Scene;
 
 public class GameView {
 	private static GameView instance = null;
 	
+	private static final int WIDTH = 500;
+	private static final int HEIGHT = 500;
+	
 	private static Group root;
 	private static Camera camera;
+	private static Scene scene;
 	private static AnimationTimer animationTimer = new AnimationTimer() {
 		
 		@Override
@@ -22,6 +27,7 @@ public class GameView {
 	 */
 	private GameView() {
 		root = new Group();
+		scene = new Scene(root, WIDTH, HEIGHT);
 		camera = new Camera();
 	}
 

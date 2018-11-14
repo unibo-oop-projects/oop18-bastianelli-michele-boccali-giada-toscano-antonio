@@ -6,7 +6,8 @@ import common.UpdateEvent;
 import enumerators.MovementDirection;
 import enumerators.PlayerCharacter;
 import javafx.geometry.Point2D;
-import model.FactoryPlayer;
+import model.components.PlayerMovement;
+import model.factories.AbstractFactory;
 import view.EntityViewImpl;
 
 public class Player extends AbstractComandableEntity {
@@ -14,8 +15,9 @@ public class Player extends AbstractComandableEntity {
 	public Player(PlayerCharacter character, Point2D position) {
 		super();
 		
-		model = FactoryPlayer.getInstance().createPlayer(character, position);
+		model = AbstractFactory.createPlayer(character, position);
 		view = new EntityViewImpl(model);
+		view.fitViewToDimension(true);
 	}
 	
 	void handleUpdateEvent(UpdateEvent event) {
@@ -24,18 +26,14 @@ public class Player extends AbstractComandableEntity {
 	
 	@Override
 	void handleCollisionEvent(CollisionEvent event) {
-		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
 	void handleInputEvent(InputEvent event) {
-		if(event.getDirection() == MovementDirection.LEFT) {
-			model.applyImpulse(new Point2D(-1, 0));
-		}
-		else if(event.getDirection() == MovementDirection.RIGHT) {
-			model.applyImpulse(new Point2D(1, 0));
-		}
+		model.getComponent(PlayerMovement.class).move(MovementDirection.LEFT);
 	}
+
+
 
 }
