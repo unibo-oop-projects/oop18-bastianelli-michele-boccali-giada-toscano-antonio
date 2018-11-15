@@ -1,8 +1,6 @@
 package test;
 
-import com.google.common.eventbus.EventBus;
-
-import controller.LoginController;
+import controller.MainControllerImpl;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
@@ -14,12 +12,8 @@ public class JumpManiaApp extends Application {
 
 	@Override
 	public void start(Stage primaryStage) throws Exception {
-
-		EventBus e = new EventBus();
-		LoginController c = new LoginController(e);
-		
-		primaryStage.setScene(c.getScene());
-		primaryStage.show();
+		MainControllerImpl startController = new MainControllerImpl(primaryStage);
+		startController.start();
 	}
 	
 }

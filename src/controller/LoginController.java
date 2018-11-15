@@ -2,11 +2,17 @@ package controller;
 
 import com.google.common.eventbus.EventBus;
 
+import common.Log;
 import common.MsgEvent;
+import common.MsgStrings;
+import common.SceneEvent;
+import enumerators.SceneType;
 import javafx.scene.Scene;
+import model.User;
+import model.UserProfile;
 import view.LoginView;
 
-public class LoginController extends EventBusConnection implements Controller {
+public class LoginController extends EventBusConnection implements ViewController {
 
 	private LoginView view;
 	
@@ -16,12 +22,19 @@ public class LoginController extends EventBusConnection implements Controller {
 	}
 
 	@Override
-	public void handelSceneEvent(MsgEvent event) {
+	public void handelMsgEvent(MsgEvent event) {
 		if(event.getSource().equals(view.getClass().getName())) {
 			String msg = event.getMsg();
 			
 			switch (msg) {
-				case "":
+				case MsgStrings.LOGIN:
+					//TODO
+					User.getUser().setUser(new UserProfile("ciccio", "pasticcio"), new model.UserData());
+					getBus().post(new SceneEvent(SceneType.MENU));
+					Log.add("sdfgh");
+					break;
+				case MsgStrings.REGISTER:
+					//TODO
 					break;
 			}
 		}
