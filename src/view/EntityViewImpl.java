@@ -35,12 +35,12 @@ public class EntityViewImpl implements EntityView {
 	
 	public void hide() {
 		//test
-		MyGameView.getInstance().getRoot().getChildren().remove(image);
+		GameView.getInstance().getRoot().getChildren().remove(image);
 	}
 	
 	public void show() {
 		//test
-		MyGameView.getInstance().getRoot().getChildren().add(image);
+		GameView.getInstance().getRoot().getChildren().add(image);
 	}
 
 	@Override

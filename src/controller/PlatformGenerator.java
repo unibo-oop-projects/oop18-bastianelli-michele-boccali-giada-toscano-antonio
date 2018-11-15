@@ -1,14 +1,12 @@
 package controller;
 
-import java.util.Random;
 import java.util.concurrent.ConcurrentLinkedQueue;
-import java.util.logging.Logger;
 
 import enumerators.Level;
-import enumerators.PlatformSize;
+import enumerators.PlatformType;
 import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
-import model.SimplePlatformModel;
+import model.PlatformModel;
+import model.factories.AbstractFactory;
 import view.GameView;
 
 /**
@@ -16,13 +14,8 @@ import view.GameView;
  */
 public class PlatformGenerator {
 	
-	private static ConcurrentLinkedQueue<SimplePlatformModel> platformQueue;
-	private static SimplePlatformModel topPlatform;
-	
+	private static ConcurrentLinkedQueue<PlatformModel> platformQueue;
 	private static final double GENERATION_THRESHOLD = 200.0;
-	private static final double PLATFORM_SPACING = 20.0;
-	private static final double MAX_JUMP = 50.0;
-	private static final Random random = new Random();
 	private static Dimension2D screenDimension;
 	private int step = 0;
 	
@@ -34,8 +27,6 @@ public class PlatformGenerator {
 		platformQueue = new ConcurrentLinkedQueue<>();
 		GameView.getInstance();
 		screenDimension = new Dimension2D(GameView.getRoot().getScene().getWidth(), GameView.getRoot().getScene().getHeight());
-		
-		
 	}
 	
 	public void tick() {
@@ -48,27 +39,13 @@ public class PlatformGenerator {
 			double threshold = 0.0;
 			/*generate platform until the threshold is reached.*/
 			while (threshold < GENERATION_THRESHOLD) {
-	 			/*platform spacing is multiplied by 1,step.*/
-				double spacing = PLATFORM_SPACING * (1 + ((double) step / 10));
-				
-				/*jumping should not be impossible, max spacing is set to maximum jump height - maximum platform height*/
-				double maxPlatformSize = PlatformSize.BIG.getSize().getHeight();
-				if (spacing > MAX_JUMP - maxPlatformSize) {
-					spacing = MAX_JUMP - maxPlatformSize;
-				}
-				
-				/*get random y*/
-				double platformX = random.nextGaussian() * (screenDimension.getWidth() - PlatformSize.BIG.getSize().getWidth());
-				double platformY = topPlatform.getPosition().getY() + spacing;
-				
-				Point2D platformPosition = new Point2D(platformX, platformY);
-				
-				topPlatform = new SimplePlatformModel(platformPosition, PlatformSize.BIG);
+				PlatformModel topPlatform = AbstractFactory.createPlatform(PlatformType.SMALL, platformQueue, screenDimension, step);
 				platformQueue.add(topPlatform);
 				
+				/*
+				 * problema con spacing
+				 */
 				threshold += spacing;
-				
-				
 			}
 			step++;
 		}
@@ -79,7 +56,7 @@ public class PlatformGenerator {
 		
 	}
 	
-	public static ConcurrentLinkedQueue<SimplePlatformModel> getPlatformQueue(){
+	public static ConcurrentLinkedQueue<PlatformModel> getPlatformQueue(){
 		return platformQueue;
 	}
 }
