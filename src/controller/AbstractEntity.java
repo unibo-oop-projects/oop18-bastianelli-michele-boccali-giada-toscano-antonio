@@ -5,10 +5,11 @@ import com.google.common.eventbus.Subscribe;
 
 import common.CollisionEvent;
 import common.UpdateEvent;
+import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import model.EntityModel;
 import model.GameModel;
-import view.EntityViewImpl;
+import view.EntityView;
 
 /**
  * This Entity can handle {@link UpdateEvent} and {@link CollisionEvent}
@@ -17,12 +18,11 @@ public abstract class AbstractEntity implements Entity {
 	
 	protected EventBus eventBus;
 	protected EntityModel model;
-	protected EntityViewImpl view;
+	protected EntityView view;
 	
 	public AbstractEntity() {
 		eventBus = GameModel.getEventBus();
 	}
-	
 	
 	/**
 	 * @param updateEvent is received when the physic world gets updated.
@@ -42,5 +42,9 @@ public abstract class AbstractEntity implements Entity {
 	
 	public Point2D getViewPosition() {
 		return view.getViewPosition();
+	}
+	
+	public Dimension2D getDimension() {
+		return model.getDimension();
 	}
 }

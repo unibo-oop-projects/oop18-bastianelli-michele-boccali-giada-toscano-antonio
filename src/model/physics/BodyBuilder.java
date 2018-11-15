@@ -1,12 +1,10 @@
 package model.physics;
 
-import org.jbox2d.dynamics.Body;
-
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 
 /**
- * Builder for {@link PhysicEntity}.
+ * Builder for {@link IPhysicEntity}.
  */
 public interface BodyBuilder {
     /**
@@ -63,27 +61,34 @@ public interface BodyBuilder {
     
     /**
      * @param density
-     * 			The body density to be applied.
+     * 			the body density to be applied
      * @return The {@link BodyBuilder} instance.
      */
     BodyBuilder density(double density);
     
     /**
      * @param restitution
+     * 			the restitution value
      * @return The {@link BodyBuilder} instance.
      */
     BodyBuilder restitution(double restitution);
     
+    /**
+     * @param gravity
+     * 			the gravity scale to apply to the body
+     * @return The {@link BodyBuilder} instance.
+     */
+    BodyBuilder gravity(float gravity);
     
     /**
      * @param allowedToSleep
-     * 			Define if the physic entity is allowed to sleep.
-     * @return
+     * 			define if the physic entity is allowed to sleep
+     * @return The {@link BodyBuilder} instance.
      */
     BodyBuilder allowedToSleep(boolean allowedToSleep);
 
     /**
-     * @return The built {@link PhysicEntity} instance.
+     * @return The built {@link IPhysicEntity} instance.
      */
-    Body build();
+    PhysicEntity build();
 }

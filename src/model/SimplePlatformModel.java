@@ -3,21 +3,19 @@ package model;
 
 import enumerators.EntityType;
 import enumerators.PlatformSize;
-import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import model.physics.BodyBuilderImpl;
 
 /**
  *
  */
-public class SimplePlatformModel extends EntityModel {
+public class SimplePlatformModel extends AbstractEntityModel {
 	
 	private static PlatformSize platformSize;
 	private final static float restitution = 1;
 	
 	public SimplePlatformModel(Point2D position, PlatformSize platformSize) {	
-		super(EntityType.PLATFORM, platformSize.getSize(), 
-				BodyBuilderImpl.getInstance()
+		super(EntityType.PLATFORM, BodyBuilderImpl.getInstance()
 				.size(platformSize.getSize())
 				.position(position)
 				.allowedToSleep(true)
