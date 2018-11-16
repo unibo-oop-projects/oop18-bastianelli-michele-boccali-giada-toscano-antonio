@@ -7,4 +7,6 @@ public interface MainController {
 
 	@Subscribe
 	public void handelSceneEvent(SceneEvent event);
+
+	public void start();
 }

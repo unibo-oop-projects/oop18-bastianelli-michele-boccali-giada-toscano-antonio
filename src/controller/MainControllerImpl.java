@@ -44,6 +44,7 @@ public class MainControllerImpl implements MainController {
 		}
 	}
 	
+	@Override
 	public void start() {
 		bus.post(new SceneEvent(SceneType.LOGIN));
 		stage.show();

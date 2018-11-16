@@ -54,7 +54,7 @@ public class LoginView extends EventBusConnection implements View {
 		loginBtn.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.LOGIN, this.getClass().getName())));
 		Button newProfileBtn = new Button("New Profile");
 		//TODO generare evento
-		newProfileBtn.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.LOGIN, this.getClass().getName())));
+		newProfileBtn.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.REGISTER, this.getClass().getName())));
 		
 		buttonBox.getChildren().addAll(loginBtn, newProfileBtn);
 		borderPane.setBottom(buttonBox);
