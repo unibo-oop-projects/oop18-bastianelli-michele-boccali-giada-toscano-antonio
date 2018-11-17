@@ -2,7 +2,7 @@ package model.components;
 
 import model.physics.Speed;
 
-public abstract class AbstractMovement extends AbstractComponent implements Movement{
+public abstract class AbstractMovement extends AbstractComponent implements Movement {
 
 	private Speed speed;
 	

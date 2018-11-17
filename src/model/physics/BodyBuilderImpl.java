@@ -11,7 +11,7 @@ import org.jbox2d.dynamics.World;
 
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
-import model.MyGameModel;
+import model.GameModel;
 
 public class BodyBuilderImpl implements BodyBuilder {
 
@@ -27,10 +27,7 @@ public class BodyBuilderImpl implements BodyBuilder {
     private boolean isAllowedToSleep = true;
     private World world;
     
-    
-    // test
-    private final static BodyBuilder BUILDER = new BodyBuilderImpl(MyGameModel.getWorld());
-    //private final static BodyBuilder BUILDER = new BodyBuilderImpl(GameModel.getWorld());
+    private final static BodyBuilder BUILDER = new BodyBuilderImpl(GameModel.getWorld());
     
     private BodyBuilderImpl(World world) {
 		this.world = world;
@@ -71,20 +68,20 @@ public class BodyBuilderImpl implements BodyBuilder {
 	}
 
 	@Override
-	public BodyBuilder friction(double friction) {
-		this.friction = (float) friction;
+	public BodyBuilder friction(float friction) {
+		this.friction = friction;
 		return this;
 	}
 
 	@Override
-	public BodyBuilder restitution(double restitution) {
-		this.restitution = (float) restitution;
+	public BodyBuilder restitution(float restitution) {
+		this.restitution = restitution;
 		return this;
 	}
 	
 	@Override
-	public BodyBuilder density(double density) {
-		this.density = (float) density;
+	public BodyBuilder density(float density) {
+		this.density = density;
 		return this;
 	}
 		

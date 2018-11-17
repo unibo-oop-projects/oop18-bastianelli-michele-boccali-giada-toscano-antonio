@@ -1,73 +1,74 @@
 package model.components;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
-public class ComponentSet<T> implements IComponentSet<T> {
+/**
+ * A collection of entity components
+ * @param <T>
+ */
+public interface ComponentSet<T> {
 
-	private final Map<Class<?>, T> componentSet = new LinkedHashMap<>();
+	/**
+	 * Add a component into the collection
+	 * @param component
+	 * 			the component to be added
+	 */
+	public void add(T component);
+
+	/**
+	 * Remove the component according to its Class type
+	 * @param type
+	 * 			the component Class
+	 */
+	public <C extends T> void remove(Class<C> type);
 	
-	public ComponentSet() {}
+	/**
+	 * Remove the component according to its implemented interface
+	 * @param component
+	 * 			the implemented interface
+	 */
+	public <C extends T>void remove(C component);
 	
-	@Override
-	public <C extends T> void remove(Class<C> type) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void remove(T component) {
-		componentSet.values().remove(component);
-	}
-
-	@Override
-	public void add(T component) {
-		if(componentSet.containsValue(component)) {
-			// componenent già presente, genera errore
-		} else {
-			componentSet.put(component.getClass(), component);
-		}
-	}
-
-	@Override
-	public void clear() {
-		componentSet.clear();
-	}
+	/**
+	 * Remove all components from the component set
+	 */
+	public void clear();
 	
-	@Override
-    public Stream<T> stream() {
-        return componentSet.values().stream();
-    }
+	/**
+	 * Get the component by looking for for its Class type
+	 * @param type
+	 * 			the the component Class
+	 * @return the component
+	 */
+	public <C extends T> C getComponent(Class<C> type);
 	
-	@Override
-	public <C extends T> C getComponent(Class<C> type) {
-		if(componentSet.containsKey(type)) {
-			return type.cast(componentSet.get(type));
-		} else {
-			//throw exception
-		}
-		return null;
-	}
+	/**
+	 * Get the component by looking for its Class type
+	 * @param type
+	 * 			the component Class
+	 * @return
+	 */
+	public <C extends T> boolean isPresent(Class<C> type);
+	
+	/**
+	 * Get all the components
+	 * @return	all the components from the collection
+	 */
+	public <C extends T> Set<Class<C>> getAllComponents();
+	
+	/**
+	 * @return the stream of components
+	 */
+	public Stream <T> stream();
 
-	@Override
-	public <C extends T> boolean isPresent(Class<C> type) {
-		return componentSet.containsKey(type);
-	}
-
-	@Override
-	public <C extends T> Set<Class<C>> getAllComponents() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public void forEach(Consumer<T> action) {
-		stream().forEach(action);
-	}
+	/**
+	 * Execute a function on each components 
+	 * @param action
+	 * 			the function to execute
+	 */
+	public void forEach(Consumer<T> action);
 	
 	
-
 }

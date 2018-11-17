@@ -6,7 +6,7 @@ import common.UpdateEvent;
 import enumerators.MovementDirection;
 import enumerators.PlayerCharacter;
 import javafx.geometry.Point2D;
-import model.components.PlayerMovement;
+import model.components.ComandableMovement;
 import model.factories.AbstractFactory;
 import view.EntityViewImpl;
 
@@ -31,7 +31,7 @@ public class Player extends AbstractComandableEntity {
 
 	@Override
 	void handleInputEvent(InputEvent event) {
-		model.getComponent(PlayerMovement.class).move(MovementDirection.LEFT);
+		model.getComponent(ComandableMovement.class).move(MovementDirection.LEFT);
 	}
 
 

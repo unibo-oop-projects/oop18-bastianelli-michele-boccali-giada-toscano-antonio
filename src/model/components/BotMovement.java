@@ -3,9 +3,9 @@ package model.components;
 import enumerators.MovementDirection;
 import model.physics.Speed;
 
-public class WalkingBot extends AbstractMovement {
+public class BotMovement extends AbstractMovement implements UpdableComponent {
 
-	public WalkingBot(Speed speed) {
+	public BotMovement(Speed speed) {
 		super(speed);
 	}
 	

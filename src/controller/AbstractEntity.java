@@ -37,7 +37,7 @@ public abstract class AbstractEntity implements Entity {
 	abstract void handleCollisionEvent(CollisionEvent collisionEvent);
 	
 	public Point2D getPhysicPosition() {
-		return model.getPosition();
+		return model.getPhysicPosition();
 	}
 	
 	public Point2D getViewPosition() {

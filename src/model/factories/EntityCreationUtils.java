@@ -5,7 +5,7 @@ import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 
 /**
- *	Utility class used to help the creation of a entity
+ *	Utility class used to help the creation of an entity
  */
 public class EntityCreationUtils {
 	

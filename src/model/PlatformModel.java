@@ -9,7 +9,6 @@ public class PlatformModel extends AbstractEntityModel {
 	
 	public PlatformModel(PhysicEntity iPhysicEntity) {
 		super(TYPE, iPhysicEntity);
-		this.setImageName("brick.png");
 	}
 
 }

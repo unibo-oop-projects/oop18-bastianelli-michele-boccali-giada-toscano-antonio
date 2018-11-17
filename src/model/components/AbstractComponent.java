@@ -2,7 +2,7 @@ package model.components;
 
 import model.EntityModel;
 
-public abstract class AbstractComponent implements IComponent {
+public abstract class AbstractComponent implements Component {
 
 	private EntityModel owner;
 	
@@ -20,7 +20,5 @@ public abstract class AbstractComponent implements IComponent {
 	public EntityModel getOwner() {
 		return this.owner;
 	}
-
-	public abstract void update();
 
 }

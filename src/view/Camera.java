@@ -38,6 +38,6 @@ public class Camera {
 	}
 	
 	private Point2D getPlayerPosition() {
-		return GameController.getPlayer().getPosition();
+		return GameController.getPlayer().getPhysicPosition();
 	}
 }

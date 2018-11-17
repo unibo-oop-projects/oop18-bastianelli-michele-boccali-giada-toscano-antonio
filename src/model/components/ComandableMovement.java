@@ -3,15 +3,10 @@ package model.components;
 import enumerators.MovementDirection;
 import model.physics.Speed;
 
-public class PlayerMovement extends AbstractMovement {
+public class ComandableMovement extends AbstractMovement {
 
-	public PlayerMovement(Speed speed) {
+	public ComandableMovement(Speed speed) {
 		super(speed);
-	}
-	
-	@Override
-	public void update() {
-		//
 	}
 	
 	public void move(MovementDirection direction) {

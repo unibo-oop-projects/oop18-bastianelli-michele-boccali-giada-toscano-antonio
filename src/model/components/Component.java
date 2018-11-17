@@ -6,7 +6,7 @@ import model.EntityModel;
  *	Represents a component that can be contained in one entity.
  *	Components can have many different behaviours.
  */
-public interface IComponent {
+public interface Component {
 
 	/**
 	 * Set the component's owner. A component can have only ONE owner.
@@ -25,9 +25,4 @@ public interface IComponent {
 	 * 			the owner
 	 */
 	public EntityModel getOwner();
-	
-	/**
-	 * Update the component according to its behaviour
-	 */
-	public void update();
 }

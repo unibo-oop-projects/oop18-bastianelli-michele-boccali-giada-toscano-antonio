@@ -57,21 +57,21 @@ public interface BodyBuilder {
      *            The friction applied during contact with other bodies.
      * @return The {@link BodyBuilder} instance.
      */
-    BodyBuilder friction(double friction);
+    BodyBuilder friction(float friction);
     
     /**
      * @param density
      * 			the body density to be applied
      * @return The {@link BodyBuilder} instance.
      */
-    BodyBuilder density(double density);
+    BodyBuilder density(float density);
     
     /**
      * @param restitution
      * 			the restitution value
      * @return The {@link BodyBuilder} instance.
      */
-    BodyBuilder restitution(double restitution);
+    BodyBuilder restitution(float restitution);
     
     /**
      * @param gravity

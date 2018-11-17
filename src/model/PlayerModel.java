@@ -1,7 +1,7 @@
 package model;
 
 import enumerators.EntityType;
-import model.components.PlayerMovement;
+import model.components.ComandableMovement;
 import model.physics.PhysicEntity;
 import model.physics.Speed;
 
@@ -11,7 +11,7 @@ public class PlayerModel extends AbstractEntityModel {
 	
 	public PlayerModel(Speed speed, PhysicEntity iPhysicEntity) {
 		super(TYPE, iPhysicEntity);
-		this.add(new PlayerMovement(speed));
+		this.add(new ComandableMovement(speed));
 	}
 
 }
