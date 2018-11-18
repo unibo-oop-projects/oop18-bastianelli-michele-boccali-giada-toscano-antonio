@@ -1,10 +1,11 @@
 package controller;
 
-import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.Iterator;
 
 import enumerators.Level;
 import enumerators.PlatformType;
 import javafx.geometry.Dimension2D;
+import model.GameModel;
 import model.PlatformModel;
 import model.factories.AbstractFactory;
 import view.GameView;
@@ -14,49 +15,50 @@ import view.GameView;
  */
 public class PlatformGenerator {
 	
-	private static ConcurrentLinkedQueue<PlatformModel> platformQueue;
 	private static final double GENERATION_THRESHOLD = 200.0;
 	private static Dimension2D screenDimension;
 	private int step = 0;
+	
+	private static Platform topPlatform;
 	
 	/**
 	 * Generates platforms based on level
 	 * @param level to generate
 	 */
 	public PlatformGenerator(Level level) {
-		platformQueue = new ConcurrentLinkedQueue<>();
 		GameView.getInstance();
 		screenDimension = new Dimension2D(GameView.getRoot().getScene().getWidth(), GameView.getRoot().getScene().getHeight());
+		GameModel.getInstance();
+		
 	}
 	
 	public void tick() {
 		GameController.getInstance();
-		if (GameController.getPlayer().getPosition().getY() > 50) {
+		if (GameController.getPlayer().getPhysicPosition().getY() > 50) {
 			//---
 		}
+		GameView.getInstance();
 		/*check if the threshold has been passed*/
-		if (((int) GameView.getInstance().getCamera().getCameraPosition().getY() / (int) GENERATION_THRESHOLD ) > step) {
+		if (((int) GameView.getCamera().getCameraPosition().getY() / (int) GENERATION_THRESHOLD ) > GameController.getStep()) {
 			double threshold = 0.0;
 			/*generate platform until the threshold is reached.*/
 			while (threshold < GENERATION_THRESHOLD) {
-				PlatformModel topPlatform = AbstractFactory.createPlatform(PlatformType.SMALL, platformQueue, screenDimension, step);
-				platformQueue.add(topPlatform);
-				
-				/*
-				 * problema con spacing
-				 */
-				threshold += spacing;
+				topPlatform = new Platform(PlatformType.SMALL);
+				threshold += 50.0; //temp
 			}
-			step++;
 		}
 		/*remove platforms out of the screen*/
-		if (platformQueue.peek().getPosition().getY() < GameController.getPlayer().getPosition().getY()) {
-			
+		Iterator<Platform> iterator = GameModel.getPlatformSet().iterator();
+		while (iterator.hasNext()) {
+			Platform platform  = iterator.next();
+			if (platform.getModel().getPosition().getY() < GameController.getPlayer().getPhysicPosition().getY()) {
+				
+			}
 		}
 		
 	}
 	
-	public static ConcurrentLinkedQueue<PlatformModel> getPlatformQueue(){
-		return platformQueue;
+	public Platform getTopPlatform() {
+		return topPlatform;
 	}
 }

@@ -1,7 +1,7 @@
 package model.factories;
 
-import java.util.concurrent.ConcurrentLinkedQueue;
-
+import java.util.HashSet;
+import controller.Platform;
 import enumerators.EnemyCharacter;
 import enumerators.PlatformType;
 import enumerators.PlayerCharacter;
@@ -25,9 +25,9 @@ public class AbstractFactory {
 		return fEnemy.createEnemy(enemyCharacter);
 	}
 	
-	public static PlatformModel createPlatform(PlatformType platformType, ConcurrentLinkedQueue<PlatformModel> platformQueue, Dimension2D screenDimension, int step) {
+	public static PlatformModel createPlatform(PlatformType platformType, HashSet<Platform> platformSet, Dimension2D screenDimension, int step) {
 		FactoryPlatform fPlatform = new FactoryPlatform();
-		return fPlatform.createPlatform(platformType, platformQueue, screenDimension, step);
+		return fPlatform.createPlatform(platformType, platformSet, screenDimension, step);
 	}
 	
 }

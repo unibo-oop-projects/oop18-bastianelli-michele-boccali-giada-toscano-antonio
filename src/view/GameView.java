@@ -2,18 +2,20 @@ package view;
 
 import controller.GameController;
 import javafx.animation.AnimationTimer;
-import javafx.scene.Group;
+import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.shape.Circle;
 
 public class GameView {
 	private static GameView instance = null;
 	
-	private static final int WIDTH = 500;
-	private static final int HEIGHT = 500;
+	private static final Dimension2D screenDimension = new Dimension2D(500, 500);
 	
-	private static Group root;
+	private static AnchorPane root;
 	private static Camera camera;
 	private static Scene scene;
+	private static GameController gameController;
 	private static AnimationTimer animationTimer = new AnimationTimer() {
 		
 		@Override
@@ -26,8 +28,8 @@ public class GameView {
 	 * Private constructor by singleton reference.
 	 */
 	private GameView() {
-		root = new Group();
-		scene = new Scene(root, WIDTH, HEIGHT);
+		root = new AnchorPane();
+		scene = new Scene(root, screenDimension.getHeight(), screenDimension.getWidth());
 		camera = new Camera();
 	}
 
@@ -42,7 +44,7 @@ public class GameView {
 		return instance;
 	}
 	
-	public static Group getRoot() {
+	public static AnchorPane getRoot() {
 		return root;
 	}
 	
@@ -50,4 +52,15 @@ public class GameView {
 		return camera;
 	}
 	
+	public static Scene getScene() {
+		return scene;
+	}
+	
+	public static Dimension2D getScreenDimension() {
+		return screenDimension;
+	}
+	
+	public static void start() {
+		animationTimer.start();
+	}
 }

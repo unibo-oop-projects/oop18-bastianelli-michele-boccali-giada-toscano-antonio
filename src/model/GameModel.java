@@ -16,6 +16,8 @@ public class GameModel {
 	private static World world;
 	private static EventBus eventBus;
 	
+	private static HashSet<Platform> platformSet;
+	
 	private static final Vec2 gravity = new Vec2(0, 9.8f);
 
 	/**
@@ -24,7 +26,7 @@ public class GameModel {
 	private GameModel() {
 		world = new World(gravity);
 		eventBus = new EventBus();
-		
+		platformSet = new HashSet<>();
 		
 	}
 	
@@ -52,8 +54,7 @@ public class GameModel {
 	}
 
 	public static HashSet<Platform> getPlatformSet() {
-		// TODO Auto-generated method stub
-		return null;
+		return platformSet;
 	}
 
 }

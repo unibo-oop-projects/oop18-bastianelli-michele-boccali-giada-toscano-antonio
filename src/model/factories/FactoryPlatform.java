@@ -1,8 +1,8 @@
 package model.factories;
 
+import java.util.HashSet;
 import java.util.Random;
-import java.util.concurrent.ConcurrentLinkedQueue;
-
+import controller.Platform;
 import enumerators.PlatformSize;
 import enumerators.PlatformType;
 import javafx.geometry.Dimension2D;
@@ -22,7 +22,7 @@ public class FactoryPlatform {
 	
 	public FactoryPlatform() {}
 	
-	public PlatformModel createPlatform(PlatformType type, ConcurrentLinkedQueue<PlatformModel> platformQueue , Dimension2D screenDimension, int step) {
+	public PlatformModel createPlatform(PlatformType type, HashSet<Platform> platformQueue , Dimension2D screenDimension, int step) {
 		final Point2D position = calculatePlatformPosition(platformQueue, screenDimension, step);
 		switch (type) {
 		case SMALL:
@@ -37,7 +37,7 @@ public class FactoryPlatform {
 	}
 	
 	
-	private Point2D calculatePlatformPosition(ConcurrentLinkedQueue<PlatformModel> platformQueue, Dimension2D screenDimension, int step) {
+	private Point2D calculatePlatformPosition(HashSet<Platform> platformSet, Dimension2D screenDimension, int step) {
 		/*platform spacing is multiplied by 1,step.*/
 		double spacing = PLATFORM_SPACING * (1 + ((double) step / 10));
 		
@@ -48,9 +48,12 @@ public class FactoryPlatform {
 		}
 		
 		/*get random y*/
-		double platformX = random.nextGaussian() * (screenDimension.getWidth() - PlatformSize.BIG.getSize().getWidth());
-		double platformY = topPlatform.getPosition().getY() + spacing;
+		double rnd = random.nextDouble();
+		double platformX = rnd * (screenDimension.getWidth() - PlatformSize.BIG.getSize().getWidth());
 		
+		double platformY = topPlatform == null ? spacing : topPlatform.getPosition().getY() + spacing;
+		
+		System.out.println(platformX + " " + platformY);
 		return new Point2D(platformX, platformY);
 	}
 	

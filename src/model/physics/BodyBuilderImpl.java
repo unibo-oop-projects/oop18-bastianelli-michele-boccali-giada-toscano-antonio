@@ -29,7 +29,7 @@ public class BodyBuilderImpl implements BodyBuilder {
     
     
     // test
-    private final static BodyBuilder BUILDER = new BodyBuilderImpl(GameModel.getWorld());
+    private final static BodyBuilder BUILDER = new BodyBuilderImpl(GameModel.getInstance().getWorld());
     //private final static BodyBuilder BUILDER = new BodyBuilderImpl(GameModel.getWorld());
     
     private BodyBuilderImpl(World world) {
