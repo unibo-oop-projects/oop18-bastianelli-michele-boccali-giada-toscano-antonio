@@ -17,8 +17,8 @@ public class EntityViewImpl implements EntityView {
 		this.entityModel = entityModel;
 		this.dimension = entityModel.getDimension();
 		this.image = new ImageView(new Image("images/" + entityModel.getImageName()));
-		updateView();
-		show();
+		this.updateView();
+		this.show();
 	}
 
 	public ImageView getImage() {
