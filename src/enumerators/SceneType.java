@@ -2,5 +2,5 @@ package enumerators;
 
 public enum SceneType {
 	
-	LOGIN, MENU, GAME, GAME_MENU;
+	LOGIN, MENU, GAME, GAME_MENU, STATISTICS;
 }

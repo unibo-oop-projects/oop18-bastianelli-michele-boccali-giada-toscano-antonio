@@ -6,5 +6,9 @@ public class MsgStrings {
 	public static final String PAUSE = "Pause";
 	public static final String LEVEL = "Level";
 	public static final String REGISTER = "Register";
+	public static final String VOLUME_ON = "Volume : on";
+	public static final String VOLUME_OFF = "Volume : off";
+	public static final String STATISTICS = "Statistics";
+	public static final String BACK = "Back";
 	
 }

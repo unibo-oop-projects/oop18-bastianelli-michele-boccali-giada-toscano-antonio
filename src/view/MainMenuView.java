@@ -12,6 +12,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import model.User;
 
@@ -33,9 +34,28 @@ public class MainMenuView implements View {
 		int levels = User.getUser().getUserData().getLevel();
 		List<Button> levelBtns = createLevelButtons(levels);
 		TilePane levelBox = new TilePane();
+		
+		HBox other = new HBox();
+		
+		Button statisticBtn = new Button(MsgStrings.STATISTICS.toString());
+		statisticBtn.setOnAction(ev -> bus.post(new MsgEvent(MsgStrings.STATISTICS, this.getClass().getName())));
+		
+		Button volumeBtn = new Button("Volume");
+		volumeBtn.setOnAction(ev -> {
+			if (Settings.getInstance().isVolumeOn()) {
+				bus.post(new MsgEvent(MsgStrings.VOLUME_OFF, this.getClass().getName()));
+			}
+			else {
+				bus.post(new MsgEvent(MsgStrings.VOLUME_ON, this.getClass().getName()));
+			}
+		});
+		
+		other.getChildren().addAll(statisticBtn, volumeBtn);
+		
 		levelBox.getChildren().addAll(levelBtns);
 		
 		borderPane.setCenter(levelBox);
+		borderPane.setBottom(other);
 	}
 
 	private List<Button> createLevelButtons(int number) {
@@ -43,8 +63,9 @@ public class MainMenuView implements View {
 		IntStream.range(0, number).forEach(e -> {
 			Button b = new Button(MsgStrings.LEVEL + (e + 1));
 			buttons.add(b);
-			b.setOnAction(ev -> {bus.post(new MsgEvent(MsgStrings.LEVEL, this.getClass().getName()));
-			this.level = e + 1;
+			b.setOnAction(ev -> {
+				this.level = e + 1;
+				bus.post(new MsgEvent(MsgStrings.LEVEL, this.getClass().getName()));
 			});
 		});
 		return buttons;

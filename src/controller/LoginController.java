@@ -19,7 +19,7 @@ import model.UserData;
 import common.CommonStrings;
 import view.LoginView;
 
-public class LoginController extends EventBusConnection implements ViewController {
+public class LoginController extends EventBusConnection implements MsgEventHandler, Controller {
 
 	private LoginView view;
 	
@@ -29,7 +29,7 @@ public class LoginController extends EventBusConnection implements ViewControlle
 	}
 
 	@Override
-	public void handelMsgEvent(MsgEvent event) {
+	public void handleMsgEvent(MsgEvent event) {
 		if(event.getSource().equals(view.getClass().getName())) {
 			String msg = event.getMsg();
 			

@@ -2,13 +2,14 @@ package controller;
 
 import com.google.common.eventbus.EventBus;
 
-import common.Log;
 import common.MsgEvent;
 import common.MsgStrings;
+import common.SceneEvent;
+import enumerators.SceneType;
 import javafx.scene.Scene;
 import view.MainMenuView;
 
-public class MainMenuController extends EventBusConnection implements ViewController {
+public class MainMenuController extends EventBusConnection implements MsgEventHandler, Controller {
 
 	private MainMenuView view;
 	
@@ -16,24 +17,31 @@ public class MainMenuController extends EventBusConnection implements ViewContro
 		super(bus);
 		this.view = new MainMenuView(bus);
 	}
-
+	
 	@Override
 	public Scene getScene() {
 		return view.getScene();
 	}
 
 	@Override
-	public void handelMsgEvent(MsgEvent event) {
+	public void handleMsgEvent(MsgEvent event) {
 		if(event.getSource().equals(view.getClass().getName())) {
 			String msg = event.getMsg();
 			
-			
 			switch (msg) {
 				case MsgStrings.LEVEL:
-					view.getLevel();
-					Log.add(String.valueOf(view.getLevel()));
+					//GameController.getInstance().setLevel(view.getLevel());
+					
+					getBus().post(new SceneEvent(SceneType.GAME));		
 					break;
-				case MsgStrings.REGISTER:
+				case MsgStrings.VOLUME_ON:
+					//TODO
+					break;
+				case MsgStrings.VOLUME_OFF:
+					//TODO
+					break;
+				case MsgStrings.STATISTICS:
+					getBus().post(new SceneEvent(SceneType.STATISTICS));
 					break;
 			}
 		}

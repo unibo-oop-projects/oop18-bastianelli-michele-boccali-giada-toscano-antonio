@@ -3,8 +3,8 @@ package controller;
 import com.google.common.eventbus.Subscribe;
 import common.MsgEvent;
 
-public interface ViewController extends Controller {
+public interface MsgEventHandler {
 
 	@Subscribe
-	public void handelMsgEvent(MsgEvent event);
+	public void handleMsgEvent(MsgEvent event);
 }

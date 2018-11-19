@@ -2,12 +2,12 @@ package controller;
 
 import com.google.common.eventbus.EventBus;
 
-import common.Log;
+import common.CommonStrings;
 import common.SceneEvent;
 import enumerators.SceneType;
 import javafx.stage.Stage;
 
-public class MainControllerImpl implements MainController {
+public class MainControllerImpl implements SceneEventHandler, MainController {
 
 	private Stage stage;
 	private EventBus bus;
@@ -20,7 +20,7 @@ public class MainControllerImpl implements MainController {
 	}
 
 	@Override
-	public void handelSceneEvent(SceneEvent event) {
+	public void handleSceneEvent(SceneEvent event) {
 		switch(event.getSceneType()) {
 			case LOGIN:
 				LoginController log = new LoginController(bus);
@@ -29,14 +29,16 @@ public class MainControllerImpl implements MainController {
 			case MENU:
 				MainMenuController menu = new MainMenuController(bus);
 				stage.setScene(menu.getScene());
-
-				Log.add("fghj");
 				break;
 			case GAME:
-				
+				//stage.setScene(GameController.getInstance().getScene());
 				break;
 			case GAME_MENU:
 				
+				break;
+			case STATISTICS:
+				StatisticsController stat = new StatisticsController(bus);
+				stage.setScene(stat.getScene());
 				break;
 			default:
 				break;
@@ -47,6 +49,8 @@ public class MainControllerImpl implements MainController {
 	@Override
 	public void start() {
 		bus.post(new SceneEvent(SceneType.LOGIN));
+		stage.setWidth(CommonStrings.WINDOW_WIDTH);
+		stage.setHeight(CommonStrings.WINDOW_HEIGHT);
 		stage.show();
 	}
 	
