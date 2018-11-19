@@ -1,5 +1,6 @@
 package model.factories;
 
+import controller.Entity;
 import controller.Platform;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
@@ -21,6 +22,10 @@ public class EntityCreationUtils {
 		double eWidth = entityDimension.getWidth() / 2;
 		double eHeight = entityDimension.getHeight();
 		return platform.getPhysicPosition().add((pWidth - eWidth), -eHeight);
+	}
+	
+	public static Point2D getPlatformPositionUnderEntity(Entity entity, Dimension2D platformDimension) {
+		return null;
 	}
 	
 	/*

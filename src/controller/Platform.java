@@ -2,7 +2,6 @@ package controller;
 
 import common.CollisionEvent;
 import common.UpdateEvent;
-import enumerators.PlatformSize;
 import enumerators.PlatformType;
 import model.GameModel;
 import model.PlatformModel;
@@ -25,11 +24,11 @@ public class Platform extends AbstractEntity {
 		entityView = new EntityViewImpl(platformModel);
 		entityView.fitViewToDimension(true);
 	}
-
+	
 	@Override
 	void handleUpdateEvent(UpdateEvent updateEvent) {
 		// TODO Auto-generated method stub
-
+		
 	}
 
 	@Override
@@ -45,5 +44,4 @@ public class Platform extends AbstractEntity {
 	public EntityView getView() {
 		return entityView;
 	}
-
 }

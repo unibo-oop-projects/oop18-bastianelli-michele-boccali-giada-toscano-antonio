@@ -9,7 +9,7 @@ import com.google.common.eventbus.EventBus;
 
 import controller.Platform;
 
-public class GameModel {
+public final class GameModel {
 	
 	private static GameModel instance = null;
 	
@@ -18,13 +18,13 @@ public class GameModel {
 	
 	private static HashSet<Platform> platformSet;
 	
-	private static final Vec2 gravity = new Vec2(0, 9.8f);
+	private static final Vec2 GRAVITY = new Vec2(0, 9.8f);
 
 	/**
 	 * Empty constructor by singleton reference.
 	 */
 	private GameModel() {
-		world = new World(gravity);
+		world = new World(GRAVITY);
 		eventBus = new EventBus();
 		platformSet = new HashSet<>();
 		

@@ -19,11 +19,11 @@ public abstract class AbstractEntityModel implements EntityModel {
 	private PhysicEntity physicEntity;
 	private ComponentSetImpl<Component> myComponents;
 	
-	public AbstractEntityModel(EntityType entityType, PhysicEntity PhysicEntity) {
-		this.physicEntity = PhysicEntity;
+	public AbstractEntityModel(EntityType entityType, PhysicEntity physicEntity) {
+		this.physicEntity = physicEntity;
 		this.entityType = entityType;
 		this.imageName = "";
-		myComponents = new ComponentSetImpl<>();
+		this.myComponents = new ComponentSetImpl<>();
 	}
 
 	public void setImageName(String imageName) {

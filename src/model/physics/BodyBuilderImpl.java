@@ -13,7 +13,7 @@ import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import model.GameModel;
 
-public class BodyBuilderImpl implements BodyBuilder {
+public final class BodyBuilderImpl implements BodyBuilder {
 
 	private Optional<Point2D> pos;
 	private Optional<Dimension2D> dimension;
@@ -136,9 +136,6 @@ public class BodyBuilderImpl implements BodyBuilder {
     }
 	
 	private void checkDataValidity() {
-//		if(makeType() == BodyType.DYNAMIC && density == 0) {
-//			throw new IllegalArgumentException("Cant' use zero density with dynamic body!");
-//		}
 		assertPresent(pos, "Position");
         assertPresent(dimension, "Size");
     }

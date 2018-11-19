@@ -1,6 +1,5 @@
 package controller;
 
-import com.google.common.eventbus.EventBus;
 import com.google.common.eventbus.Subscribe;
 
 import common.CollisionEvent;
@@ -12,20 +11,20 @@ import model.GameModel;
 import view.EntityView;
 
 /**
- * This Entity can handle {@link UpdateEvent} and {@link CollisionEvent}
+ * This Entity can handle {@link UpdateEvent} and {@link CollisionEvent}.
+ * This entity is registered on the {@link UpdateEvent}.
  */
 public abstract class AbstractEntity implements Entity {
 	
-	protected EventBus eventBus;
 	protected EntityModel model;
 	protected EntityView view;
 	
 	public AbstractEntity() {
-		eventBus = GameModel.getEventBus();
+		GameModel.getEventBus().register(this);
 	}
 	
 	/**
-	 * @param updateEvent is received when the physic world gets updated.
+	 * @param updateEvent is received when an update occurs
 	 */
 	@Subscribe
 	abstract void handleUpdateEvent(UpdateEvent updateEvent);

@@ -5,22 +5,20 @@ import javafx.animation.AnimationTimer;
 import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.shape.Circle;
 
-public class GameView {
+public final class GameView {
 	private static GameView instance = null;
 	
-	private static final Dimension2D screenDimension = new Dimension2D(500, 500);
+	private static final Dimension2D SCREEN_DIMENSION = new Dimension2D(500, 500);
 	
 	private static AnchorPane root;
 	private static Camera camera;
 	private static Scene scene;
-	private static GameController gameController;
 	private static AnimationTimer animationTimer = new AnimationTimer() {
 		
 		@Override
 		public void handle(long time) {
-			GameController.tick();			
+			GameController.tick();	
 		}
 	};
 	
@@ -29,7 +27,7 @@ public class GameView {
 	 */
 	private GameView() {
 		root = new AnchorPane();
-		scene = new Scene(root, screenDimension.getHeight(), screenDimension.getWidth());
+		scene = new Scene(root, SCREEN_DIMENSION.getHeight(), SCREEN_DIMENSION.getWidth());
 		camera = new Camera();
 	}
 
@@ -57,7 +55,7 @@ public class GameView {
 	}
 	
 	public static Dimension2D getScreenDimension() {
-		return screenDimension;
+		return SCREEN_DIMENSION;
 	}
 	
 	public static void start() {

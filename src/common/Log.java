@@ -3,7 +3,7 @@ package common;
 /**
  * Singleton class to write in the "standard" output stream.
  */
-public class Log {
+public final class Log {
 	
 	private static final Log SINGLETON = new Log();
 	

@@ -1,6 +1,7 @@
 package model.factories;
 
 import java.util.HashSet;
+
 import controller.Platform;
 import enumerators.EnemyCharacter;
 import enumerators.PlatformType;
@@ -11,7 +12,7 @@ import model.EnemyModel;
 import model.PlatformModel;
 import model.PlayerModel;
 
-public class AbstractFactory {
+public final class AbstractFactory {
 	
 	private AbstractFactory() {}
 	

@@ -14,10 +14,9 @@ import view.GameView;
 public class PlatformGenerator {
 	
 	private static final double GENERATION_THRESHOLD = 200.0;
-	private static Dimension2D screenDimension;
-	private int step = 0;
+	private Dimension2D screenDimension;
 	
-	private static Platform topPlatform;
+	private Platform topPlatform;
 	
 	/**
 	 * Generates platforms based on level
@@ -32,7 +31,7 @@ public class PlatformGenerator {
 	
 	public void tick() {
 		GameController.getInstance();
-		if (GameController.getPlayer().getPhysicPosition().getY() > 50) {
+		if (GameController.getPlayer().getPhysicPosition().getY() > (screenDimension.getHeight() / 2)) {
 			//---
 		}
 		GameView.getInstance();
@@ -54,6 +53,10 @@ public class PlatformGenerator {
 			}
 		}
 		
+	}
+	
+	public void init() {
+		//generate the initial platforms
 	}
 	
 	public Platform getTopPlatform() {

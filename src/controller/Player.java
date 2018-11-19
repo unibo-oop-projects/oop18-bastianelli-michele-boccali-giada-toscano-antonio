@@ -14,16 +14,16 @@ public class Player extends AbstractComandableEntity {
 	
 	public Player(PlayerCharacter character, Point2D position) {
 		super();
-		
 		model = AbstractFactory.createPlayer(character, position);
 		view = new EntityViewImpl(model);
 		view.fitViewToDimension(true);
 	}
-	
-	void handleUpdateEvent(UpdateEvent event) {
+
+	@Override
+	void handleUpdateEvent(UpdateEvent updateEvent) {
 		view.updateView();
 	}
-	
+
 	@Override
 	void handleCollisionEvent(CollisionEvent event) {
 		
@@ -33,7 +33,5 @@ public class Player extends AbstractComandableEntity {
 	void handleInputEvent(InputEvent event) {
 		model.getComponent(ComandableMovement.class).move(MovementDirection.LEFT);
 	}
-
-
 
 }

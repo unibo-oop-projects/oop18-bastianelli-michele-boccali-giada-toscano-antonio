@@ -13,12 +13,12 @@ import model.physics.BodyBuilderImpl;
 
 public class FactoryPlatform {
 	
-	private final static Dimension2D defaultPlatformDimension = new Dimension2D(70, 20);
-	private final static float restitution = 1;
+	private final static Dimension2D DEFAULT_PLATFORM_DIMENSION = new Dimension2D(70, 20);
+	private final static float DEFAULT_RESTITUTION = 1;
 	
 	private static final double PLATFORM_SPACING = 20.0;
 	private static final double MAX_JUMP = 50.0;
-	private static final Random random = new Random();
+	private static final Random RANDOM = new Random();
 	private static PlatformModel topPlatform;
 	
 	public FactoryPlatform() {}
@@ -49,7 +49,7 @@ public class FactoryPlatform {
 		}
 		
 		/*get random y*/
-		double rnd = random.nextDouble();
+		double rnd = RANDOM.nextDouble();
 		double platformX = rnd * (screenDimension.getWidth() - PlatformSize.BIG.getSize().getWidth());
 		
 		double platformY = topPlatform == null ? spacing : topPlatform.getPhysicPosition().getY() + spacing;
@@ -62,11 +62,11 @@ public class FactoryPlatform {
 
 		public SmallPlatform(Point2D position) {
 			super(BodyBuilderImpl.getInstance()
-					.size(defaultPlatformDimension)
+					.size(DEFAULT_PLATFORM_DIMENSION)
 					.position(position)
 					.allowedToSleep(true)
 					.moveable(false)
-					.restitution(restitution)
+					.restitution(DEFAULT_RESTITUTION)
 					.build());
 		}
 	}
@@ -75,11 +75,11 @@ public class FactoryPlatform {
 
 		public NormalPlatform(Point2D position) {
 			super(BodyBuilderImpl.getInstance()
-					.size(defaultPlatformDimension)
+					.size(DEFAULT_PLATFORM_DIMENSION)
 					.position(position)
 					.allowedToSleep(true)
 					.moveable(false)
-					.restitution(restitution)
+					.restitution(DEFAULT_RESTITUTION)
 					.build());
 		}
 	}
@@ -88,11 +88,11 @@ public class FactoryPlatform {
 
 		public BigPlatform(Point2D position) {
 			super(BodyBuilderImpl.getInstance()
-					.size(defaultPlatformDimension)
+					.size(DEFAULT_PLATFORM_DIMENSION)
 					.position(position)
 					.allowedToSleep(true)
 					.moveable(false)
-					.restitution(restitution)
+					.restitution(DEFAULT_RESTITUTION)
 					.build());
 		}
 	}
