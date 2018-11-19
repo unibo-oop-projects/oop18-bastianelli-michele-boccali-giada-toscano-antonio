@@ -1,9 +1,14 @@
 package model.factories;
 
+import java.util.HashSet;
+import controller.Platform;
 import enumerators.EnemyCharacter;
+import enumerators.PlatformType;
 import enumerators.PlayerCharacter;
+import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import model.EnemyModel;
+import model.PlatformModel;
 import model.PlayerModel;
 
 public class AbstractFactory {
@@ -18,6 +23,11 @@ public class AbstractFactory {
 	public static EnemyModel createEnemy(EnemyCharacter enemyCharacter) {
 		FactoryEnemy fEnemy = new FactoryEnemy();
 		return fEnemy.createEnemy(enemyCharacter);
+	}
+	
+	public static PlatformModel createPlatform(PlatformType platformType, HashSet<Platform> platformSet, Dimension2D screenDimension, int step) {
+		FactoryPlatform fPlatform = new FactoryPlatform();
+		return fPlatform.createPlatform(platformType, platformSet, screenDimension, step);
 	}
 	
 }
