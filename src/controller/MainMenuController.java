@@ -7,6 +7,7 @@ import common.MsgStrings;
 import common.SceneEvent;
 import enumerators.SceneType;
 import javafx.scene.Scene;
+import model.User;
 import view.MainMenuView;
 
 public class MainMenuController extends EventBusConnection implements MsgEventHandler, Controller {
@@ -16,6 +17,9 @@ public class MainMenuController extends EventBusConnection implements MsgEventHa
 	public MainMenuController(EventBus bus) {
 		super(bus);
 		this.view = new MainMenuView(bus);
+		this.view.setTitle(User.getInstance().getUserProfile().getUsername());
+		this.view.setCoin(String.valueOf(User.getInstance().getUserData().getCoin()));
+		this.view.setScore(String.valueOf(User.getInstance().getUserData().getScore()));
 	}
 	
 	@Override

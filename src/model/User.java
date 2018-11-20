@@ -12,7 +12,7 @@ public class User implements Serializable {
 	
 	private User() {}
 
-	public static User getUser() {
+	public static User getInstance() {
 		return instance;
 	}
 	

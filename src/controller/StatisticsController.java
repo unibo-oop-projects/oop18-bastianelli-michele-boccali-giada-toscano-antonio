@@ -7,6 +7,7 @@ import common.MsgStrings;
 import common.SceneEvent;
 import enumerators.SceneType;
 import javafx.scene.Scene;
+import view.StatisticsView;
 
 public class StatisticsController extends EventBusConnection implements Controller, MsgEventHandler {
 

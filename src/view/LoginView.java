@@ -24,11 +24,16 @@ public class LoginView extends EventBusConnection implements View {
 	private PasswordField passwordField;
 	private Label error;
 	
+	
 	public LoginView(EventBus bus) {
 		super(bus);
 		anchorPane = new AnchorPane();
 		this.scene = new Scene(anchorPane);
 		anchorPane.getChildren().add(borderPane);
+		
+		//title
+		Label title = new Label("Jump Mania");
+		borderPane.setTop(title);
 		
 		//central
 		VBox textBox = new VBox();

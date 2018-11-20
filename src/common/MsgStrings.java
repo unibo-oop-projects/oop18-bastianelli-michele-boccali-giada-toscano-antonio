@@ -10,5 +10,7 @@ public class MsgStrings {
 	public static final String VOLUME_OFF = "Volume : off";
 	public static final String STATISTICS = "Statistics";
 	public static final String BACK = "Back";
+	public static final String MENU = "Menu";
+	public static final String RESUME = "Resume";
 	
 }

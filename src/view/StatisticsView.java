@@ -1,14 +1,14 @@
-package controller;
+package view;
 
 import com.google.common.eventbus.EventBus;
 
 import common.MsgEvent;
 import common.MsgStrings;
+import controller.EventBusConnection;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
-import view.View;
 
 public class StatisticsView extends EventBusConnection implements View {
 
@@ -24,7 +24,7 @@ public class StatisticsView extends EventBusConnection implements View {
 		VBox box = new VBox();
 		//creare button con msg associato nel set on action. passato nel costruttore
 		Button back = new Button(MsgStrings.BACK.toString());
-		back.setOnAction(e -> bus.post(new MsgEvent(MsgStrings.BACK, this.getClass().getName())));
+		back.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.BACK, this.getClass().getName())));
 		
 		box.getChildren().addAll(back);
 		anchor.getChildren().add(box);

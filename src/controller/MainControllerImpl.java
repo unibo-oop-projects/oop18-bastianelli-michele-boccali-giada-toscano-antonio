@@ -32,9 +32,11 @@ public class MainControllerImpl implements SceneEventHandler, MainController {
 				break;
 			case GAME:
 				//stage.setScene(GameController.getInstance().getScene());
+				//GameController.getInstance().start();
 				break;
 			case GAME_MENU:
-				
+				GameMenuController gameMenu = new GameMenuController(bus);
+				//GameController.getInstance().stop()
 				break;
 			case STATISTICS:
 				StatisticsController stat = new StatisticsController(bus);

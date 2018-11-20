@@ -71,8 +71,8 @@ public class LoginController extends EventBusConnection implements MsgEventHandl
 						}
 						
 						if(insert) {
-							User.getUser().setUser(profile, new UserData());				
-							s.add(User.getUser());
+							User.getInstance().setUser(profile, new UserData());				
+							s.add(User.getInstance());
 							fm.save(CommonStrings.LOGIN_FILE, s);
 						}
 						getBus().post(new SceneEvent(SceneType.MENU));
@@ -114,7 +114,7 @@ public class LoginController extends EventBusConnection implements MsgEventHandl
 		for (User user : set) {
 			if(user.getUserProfile().getUsername().equals(profile.getUsername())) {
 				if(user.getUserProfile().getPassword().equals(profile.getPassword())) {
-					User.getUser().setUser(user.getUserProfile(), user.getUserData());
+					User.getInstance().setUser(user.getUserProfile(), user.getUserData());
 					return true;
 				}
 			}
