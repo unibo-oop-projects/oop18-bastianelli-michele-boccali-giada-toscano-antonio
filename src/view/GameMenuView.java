@@ -1,7 +1,5 @@
 package view;
 
-import com.google.common.eventbus.EventBus;
-
 import common.MsgEvent;
 import common.MsgStrings;
 import controller.EventBusConnection;
@@ -15,8 +13,8 @@ public class GameMenuView extends EventBusConnection implements View {
 	private Scene scene;
 	private AnchorPane anchor;
 	
-	public GameMenuView(EventBus bus) {
-		super(bus);
+	public GameMenuView() {
+		super();
 		
 		anchor = new AnchorPane();
 		scene = new Scene(anchor);
@@ -27,10 +25,10 @@ public class GameMenuView extends EventBusConnection implements View {
 		Button volumeBtn = new Button(volumeText);
 		volumeBtn.setOnAction(ev -> {
 			if (Settings.getInstance().isVolumeOn()) {
-				bus.post(new MsgEvent(MsgStrings.VOLUME_OFF, this.getClass().getName()));
+				getBus().post(new MsgEvent(MsgStrings.VOLUME_OFF, this.getClass().getName()));
 			}
 			else {
-				bus.post(new MsgEvent(MsgStrings.VOLUME_ON, this.getClass().getName()));
+				getBus().post(new MsgEvent(MsgStrings.VOLUME_ON, this.getClass().getName()));
 			}
 		});
 		

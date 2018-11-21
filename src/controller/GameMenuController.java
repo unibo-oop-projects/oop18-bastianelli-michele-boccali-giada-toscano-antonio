@@ -1,7 +1,5 @@
 package controller;
 
-import com.google.common.eventbus.EventBus;
-
 import common.MsgEvent;
 import common.MsgStrings;
 import common.SceneEvent;
@@ -13,9 +11,9 @@ public class GameMenuController extends EventBusConnection implements Controller
 
 	private GameMenuView view;
 	
-	public GameMenuController(EventBus bus) {
-		super(bus);
-		view = new GameMenuView(bus);
+	public GameMenuController() {
+		super();
+		view = new GameMenuView();
 	}
 
 	@Override

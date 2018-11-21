@@ -1,7 +1,5 @@
 package controller;
 
-import com.google.common.eventbus.EventBus;
-
 import common.MsgEvent;
 import common.MsgStrings;
 import common.SceneEvent;
@@ -14,9 +12,9 @@ public class MainMenuController extends EventBusConnection implements MsgEventHa
 
 	private MainMenuView view;
 	
-	public MainMenuController(EventBus bus) {
-		super(bus);
-		this.view = new MainMenuView(bus);
+	public MainMenuController() {
+		super();
+		this.view = new MainMenuView();
 		this.view.setTitle(User.getInstance().getUserProfile().getUsername());
 		this.view.setCoin(String.valueOf(User.getInstance().getUserData().getCoin()));
 		this.view.setScore(String.valueOf(User.getInstance().getUserData().getScore()));

@@ -4,8 +4,6 @@ import java.util.Set;
 
 import javax.crypto.Cipher;
 
-import com.google.common.eventbus.EventBus;
-
 import common.MsgEvent;
 import common.MsgStrings;
 import common.SceneEvent;
@@ -23,9 +21,9 @@ public class LoginController extends EventBusConnection implements MsgEventHandl
 
 	private LoginView view;
 	
-	public LoginController(EventBus bus) {
-		super(bus);
-		this.view = new LoginView(bus);
+	public LoginController() {
+		super();
+		this.view = new LoginView();
 	}
 
 	@Override
@@ -57,25 +55,26 @@ public class LoginController extends EventBusConnection implements MsgEventHandl
 					break;
 				case MsgStrings.REGISTER:
 					if(isInputPresent()) {
-						boolean insert = true;
+						boolean autenticate = true;
 						
 						UserProfile profile = getInputFromView();
 						FileManagerImpl<User> fm = new FileManagerImpl<User>();
 						Set<User> s = fm.load(CommonStrings.LOGIN_FILE);
 						
-						if(!s.isEmpty()) {
-							if(searchUsername(s, profile.getUsername())) {
-								view.setErrorMsg("Profile already exist!");
-								insert = false;
-							}
-						}
-						
-						if(insert) {
+						if(s.isEmpty()) {
 							User.getInstance().setUser(profile, new UserData());				
 							s.add(User.getInstance());
 							fm.save(CommonStrings.LOGIN_FILE, s);
 						}
-						getBus().post(new SceneEvent(SceneType.MENU));
+						else {
+							if(searchUsername(s, profile.getUsername())) {
+								view.setErrorMsg("Profile already exist!");
+								autenticate = false;
+							}
+						}
+						if(autenticate) {
+							getBus().post(new SceneEvent(SceneType.MENU));
+						}
 					}
 					else {
 						view.setErrorMsg("Username and Password can't be empty");

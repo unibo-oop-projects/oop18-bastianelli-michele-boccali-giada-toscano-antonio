@@ -4,10 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
 
-import com.google.common.eventbus.EventBus;
-
 import common.MsgEvent;
 import common.MsgStrings;
+import controller.EventBusConnection;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -18,7 +17,7 @@ import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import model.User;
 
-public class MainMenuView implements View {
+public class MainMenuView extends EventBusConnection implements View {
 
 	private static final String WELCOME = "Welcome ";
 	private static final String SCORE = "Score: ";
@@ -27,14 +26,12 @@ public class MainMenuView implements View {
 	private AnchorPane anchorPane;
 	private BorderPane borderPane = new BorderPane();
 	private Scene scene;
-	private EventBus bus;
 	private int level = 0;
 	private Label title;
 	private Label score;
 	private Label coin;
 	
-	public MainMenuView(EventBus bus) {
-		this.bus = bus;
+	public MainMenuView() {
 		anchorPane = new AnchorPane();
 		scene = new Scene(anchorPane);
 		anchorPane.getChildren().add(borderPane);
@@ -56,16 +53,16 @@ public class MainMenuView implements View {
 		HBox other = new HBox();
 		
 		Button statisticBtn = new Button(MsgStrings.STATISTICS.toString());
-		statisticBtn.setOnAction(ev -> bus.post(new MsgEvent(MsgStrings.STATISTICS, this.getClass().getName())));
+		statisticBtn.setOnAction(ev -> getBus().post(new MsgEvent(MsgStrings.STATISTICS, this.getClass().getName())));
 		
 		String volumeText = (Settings.getInstance().isVolumeOn() ? MsgStrings.VOLUME_ON : MsgStrings.VOLUME_OFF);
 		Button volumeBtn = new Button(volumeText);
 		volumeBtn.setOnAction(ev -> {
 			if (Settings.getInstance().isVolumeOn()) {
-				bus.post(new MsgEvent(MsgStrings.VOLUME_OFF, this.getClass().getName()));
+				getBus().post(new MsgEvent(MsgStrings.VOLUME_OFF, this.getClass().getName()));
 			}
 			else {
-				bus.post(new MsgEvent(MsgStrings.VOLUME_ON, this.getClass().getName()));
+				getBus().post(new MsgEvent(MsgStrings.VOLUME_ON, this.getClass().getName()));
 			}
 		});
 		
@@ -84,7 +81,7 @@ public class MainMenuView implements View {
 			buttons.add(b);
 			b.setOnAction(ev -> {
 				this.level = e + 1;
-				bus.post(new MsgEvent(MsgStrings.LEVEL, this.getClass().getName()));
+				getBus().post(new MsgEvent(MsgStrings.LEVEL, this.getClass().getName()));
 			});
 		});
 		return buttons;

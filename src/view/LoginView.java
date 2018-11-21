@@ -1,7 +1,5 @@
 package view;
 
-import com.google.common.eventbus.EventBus;
-
 import common.MsgEvent;
 import common.MsgStrings;
 import controller.EventBusConnection;
@@ -25,8 +23,8 @@ public class LoginView extends EventBusConnection implements View {
 	private Label error;
 	
 	
-	public LoginView(EventBus bus) {
-		super(bus);
+	public LoginView() {
+		super();
 		anchorPane = new AnchorPane();
 		this.scene = new Scene(anchorPane);
 		anchorPane.getChildren().add(borderPane);

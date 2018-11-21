@@ -1,7 +1,5 @@
 package controller;
 
-import com.google.common.eventbus.EventBus;
-
 import common.CommonStrings;
 import common.SceneEvent;
 import enumerators.SceneType;
@@ -9,27 +7,24 @@ import javafx.stage.Stage;
 import model.GameModel;
 import view.GameView;
 
-public class MainControllerImpl implements SceneEventHandler, MainController {
+public class MainControllerImpl extends EventBusConnection implements SceneEventHandler, MainController {
 
 	private Stage stage;
-	private EventBus bus;
 	
 	public MainControllerImpl(Stage stage) {
 		super();
 		this.stage = stage;
-		bus = new EventBus();
-		bus.register(this);
 	}
 
 	@Override
 	public void handleSceneEvent(SceneEvent event) {
 		switch(event.getSceneType()) {
 			case LOGIN:
-				LoginController log = new LoginController(bus);
+				LoginController log = new LoginController();
 				stage.setScene(log.getScene());
 				break;
 			case MENU:
-				MainMenuController menu = new MainMenuController(bus);
+				MainMenuController menu = new MainMenuController();
 				stage.setScene(menu.getScene());
 				break;
 			case GAME:
@@ -44,7 +39,7 @@ public class MainControllerImpl implements SceneEventHandler, MainController {
 				//GameController.getInstance().start();
 				break;
 			case GAME_MENU:
-				GameMenuController gameMenu = new GameMenuController(bus);
+				GameMenuController gameMenu = new GameMenuController();
 				//GameController.getInstance().stop();
 				stage.setScene(gameMenu.getScene());
 				//da modificare come sopra
@@ -53,7 +48,7 @@ public class MainControllerImpl implements SceneEventHandler, MainController {
 				
 				break;
 			case STATISTICS:
-				StatisticsController stat = new StatisticsController(bus);
+				StatisticsController stat = new StatisticsController();
 				stage.setScene(stat.getScene());
 				break;
 			default:
@@ -64,7 +59,7 @@ public class MainControllerImpl implements SceneEventHandler, MainController {
 	
 	@Override
 	public void start() {
-		bus.post(new SceneEvent(SceneType.LOGIN));
+		getBus().post(new SceneEvent(SceneType.LOGIN));
 		stage.setWidth(CommonStrings.WINDOW_WIDTH);
 		stage.setHeight(CommonStrings.WINDOW_HEIGHT);
 		stage.show();

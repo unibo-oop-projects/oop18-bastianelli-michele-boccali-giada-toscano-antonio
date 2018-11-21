@@ -1,7 +1,5 @@
 package view;
 
-import com.google.common.eventbus.EventBus;
-
 import common.MsgEvent;
 import common.MsgStrings;
 import controller.EventBusConnection;
@@ -15,8 +13,8 @@ public class StatisticsView extends EventBusConnection implements View {
 	private Scene scene;
 	private AnchorPane anchor;
 	
-	public StatisticsView(EventBus bus) {
-		super(bus);
+	public StatisticsView() {
+		super();
 
 		anchor = new AnchorPane();
 		scene = new Scene(anchor);

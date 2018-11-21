@@ -1,7 +1,5 @@
 package controller;
 
-import com.google.common.eventbus.EventBus;
-
 import common.MsgEvent;
 import common.MsgStrings;
 import common.SceneEvent;
@@ -13,9 +11,9 @@ public class StatisticsController extends EventBusConnection implements Controll
 
 	private StatisticsView view;
 	
-	public StatisticsController(EventBus bus) {
-		super(bus);
-		this.view = new StatisticsView(bus);
+	public StatisticsController() {
+		super();
+		this.view = new StatisticsView();
 	}
 
 	@Override
