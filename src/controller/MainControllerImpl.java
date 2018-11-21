@@ -6,6 +6,8 @@ import common.CommonStrings;
 import common.SceneEvent;
 import enumerators.SceneType;
 import javafx.stage.Stage;
+import model.GameModel;
+import view.GameView;
 
 public class MainControllerImpl implements SceneEventHandler, MainController {
 
@@ -31,12 +33,23 @@ public class MainControllerImpl implements SceneEventHandler, MainController {
 				stage.setScene(menu.getScene());
 				break;
 			case GAME:
+				//Da modificare assolutamente!!
+				GameView.getInstance();
+				GameController.getInstance();
+				GameModel.getInstance();
+				stage.setScene(GameView.getScene());				
+				GameView.start();
+				
 				//stage.setScene(GameController.getInstance().getScene());
+				//GameController.getInstance().start();
 				break;
 			case GAME_MENU:
-//				//da gestire diversamente
 				GameMenuController gameMenu = new GameMenuController(bus);
-								
+				//GameController.getInstance().stop();
+				stage.setScene(gameMenu.getScene());
+				//da modificare come sopra
+				GameView.getInstance();
+				//GameView.stop();				
 				
 				break;
 			case STATISTICS:
