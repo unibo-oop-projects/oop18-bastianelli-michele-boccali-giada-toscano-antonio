@@ -2,10 +2,10 @@ package controller;
 
 import java.util.Iterator;
 
+import common.Log;
 import enumerators.Level;
 import enumerators.PlatformType;
 import javafx.geometry.Dimension2D;
-import model.GameModel;
 import view.GameView;
 
 /**
@@ -23,39 +23,35 @@ public class PlatformGenerator {
 	 * @param level to generate
 	 */
 	public PlatformGenerator(Level level) {
-		GameView.getInstance();
-		screenDimension = new Dimension2D(GameView.getRoot().getScene().getWidth(), GameView.getRoot().getScene().getHeight());
-		GameModel.getInstance();
+		screenDimension = new Dimension2D(GameView.getInstance().getRoot().getScene().getWidth(), GameView.getInstance().getRoot().getScene().getHeight());
 		
 	}
 	
 	public void tick() {
-		GameController.getInstance();
-		if (GameController.getPlayer().getPhysicPosition().getY() > (screenDimension.getHeight() / 2)) {
-			//---
-		}
-		GameView.getInstance();
+		Log.add("a");
 		/*check if the threshold has been passed*/
-		if (((int) GameView.getCamera().getCameraPosition().getY() / (int) GENERATION_THRESHOLD ) > GameController.getStep()) {
+		if (((int) GameView.getInstance().getCamera().getCameraPosition().getY() / (int) GENERATION_THRESHOLD ) > GameController.getInstance().getStep()) {
 			double threshold = 0.0;
 			/*generate platform until the threshold is reached.*/
+			
 			while (threshold < GENERATION_THRESHOLD) {
-				topPlatform = new Platform(PlatformType.SMALL);
+				
+				topPlatform = new Platform(PlatformType.NORMAL);
 				threshold += 50.0; //temp
 			}
 		}
 		/*remove platforms out of the screen*/
-		Iterator<Platform> iterator = GameModel.getPlatformSet().iterator();
+		Iterator<Platform> iterator = GameController.getInstance().getLevelEntities().getPlatformSet().iterator();
 		while (iterator.hasNext()) {
 			Platform platform  = iterator.next();
-			if (platform.getModel().getPhysicPosition().getY() < GameController.getPlayer().getPhysicPosition().getY()) {
-				
+			if (platform.getModel().getPhysicPosition().getY() < GameController.getInstance().getLevelEntities().getPlayer().getPhysicPosition().getY()) {
+				//remove
 			}
 		}
 		
 	}
 	
-	public void init() {
+	public void initLevel() {
 		//generate the initial platforms
 	}
 	

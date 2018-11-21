@@ -9,9 +9,9 @@ import org.jbox2d.dynamics.BodyType;
 import org.jbox2d.dynamics.FixtureDef;
 import org.jbox2d.dynamics.World;
 
+import controller.GameController;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
-import model.GameModel;
 
 public final class BodyBuilderImpl implements BodyBuilder {
 
@@ -27,7 +27,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
     private boolean isAllowedToSleep = true;
     private World world;
     
-    private final static BodyBuilder BUILDER = new BodyBuilderImpl(GameModel.getWorld());
+    private final static BodyBuilder BUILDER = new BodyBuilderImpl(GameController.getInstance().getLevelEntities().getWorld());
     
     private BodyBuilderImpl(World world) {
 		this.world = world;

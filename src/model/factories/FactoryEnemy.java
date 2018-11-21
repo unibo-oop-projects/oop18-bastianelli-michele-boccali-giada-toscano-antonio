@@ -2,12 +2,12 @@ package model.factories;
 
 import java.util.HashSet;
 
+import controller.GameController;
 import controller.Platform;
 import enumerators.EnemyCharacter;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import model.EnemyModel;
-import model.GameModel;
 import model.physics.BodyBuilderImpl;
 
 public final class FactoryEnemy {
@@ -20,7 +20,7 @@ public final class FactoryEnemy {
 	
 	public EnemyModel createEnemy(EnemyCharacter character) {
 		int rand = (int) Math.random();
-		Platform platform = getNthElement(GameModel.getPlatformSet(), 0);
+		Platform platform = getNthElement(GameController.getInstance().getLevelEntities().getPlatformSet(), 0);
 		Point2D position = EntityCreationUtils.getPositionOnPlatform(platform, DEFAULT_ENEMY_DIMENSION);
 		switch (character) {
 		case GOOMBA:

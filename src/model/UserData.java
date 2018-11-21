@@ -13,6 +13,7 @@ public class UserData implements Serializable{
 	private double score;
 	private double coin;
 	private HashSet<PlayerCharacter> characters;
+	private PlayerCharacter currentCharacter;
 	
 	public UserData() {
 		this.level = 1;
@@ -20,6 +21,7 @@ public class UserData implements Serializable{
 		this.coin = 0;
 		this.characters = new HashSet<PlayerCharacter>();
 		characters.add(PlayerCharacter.BIRD);
+		currentCharacter = PlayerCharacter.BIRD;
 	}
 
 	public int getLevel() {
@@ -38,8 +40,16 @@ public class UserData implements Serializable{
 		this.score = score;
 	}
 
-	public HashSet<PlayerCharacter> getSCharacters() {
+	public HashSet<PlayerCharacter> getCharacters() {
 		return characters;
+	}
+
+	public PlayerCharacter getCurrentCharacter() {
+		return currentCharacter;
+	}
+
+	public void setCurrentCharacter(PlayerCharacter currentCharacter) {
+		this.currentCharacter = currentCharacter;
 	}
 
 	public double getCoin() {

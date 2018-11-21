@@ -1,5 +1,6 @@
 package view;
 
+import common.Log;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
@@ -34,11 +35,11 @@ public class EntityViewImpl implements EntityView {
 	}
 	
 	public void hide() {
-		GameView.getRoot().getChildren().remove(image);
+		GameView.getInstance().getRoot().getChildren().remove(image);
 	}
 	
 	public void show() {
-		GameView.getRoot().getChildren().add(image);
+		GameView.getInstance().getRoot().getChildren().add(image);
 	}
 
 	@Override

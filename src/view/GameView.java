@@ -1,24 +1,27 @@
 package view;
 
+import java.util.logging.Logger;
+
+import common.Log;
 import controller.GameController;
 import javafx.animation.AnimationTimer;
 import javafx.geometry.Dimension2D;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 
-public final class GameView {
+public class GameView implements View{
 	private static GameView instance = null;
 	
 	private static final Dimension2D SCREEN_DIMENSION = new Dimension2D(500, 500);
 	
-	private static AnchorPane root;
-	private static Camera camera;
-	private static Scene scene;
-	private static AnimationTimer animationTimer = new AnimationTimer() {
+	private AnchorPane root;
+	private Camera camera;
+	private Scene scene;
+	private AnimationTimer animationTimer = new AnimationTimer() {
 		
 		@Override
 		public void handle(long time) {
-			GameController.tick();	
+			GameController.getInstance().tick();	
 		}
 	};
 	
@@ -42,24 +45,29 @@ public final class GameView {
 		return instance;
 	}
 	
-	public static AnchorPane getRoot() {
+	public AnchorPane getRoot() {
 		return root;
 	}
 	
-	public static Camera getCamera() {
+	public Camera getCamera() {
 		return camera;
 	}
 	
-	public static Scene getScene() {
+	@Override
+	public Scene getScene() {
 		return scene;
 	}
 	
-	public static Dimension2D getScreenDimension() {
+	public Dimension2D getScreenDimension() {
 		return SCREEN_DIMENSION;
 	}
 	
-	public static void start() {
+	public void timerStart() {
 		animationTimer.start();
+	}
+	
+	public void timerStop() {
+		animationTimer.stop();
 	}
 	
 }

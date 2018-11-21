@@ -2,9 +2,11 @@ package controller;
 
 import common.CommonStrings;
 import common.SceneEvent;
+import enumerators.Level;
+import enumerators.PlayerCharacter;
 import enumerators.SceneType;
 import javafx.stage.Stage;
-import model.GameModel;
+import model.User;
 import view.GameView;
 
 public class MainControllerImpl extends EventBusConnection implements SceneEventHandler, MainController {
@@ -28,15 +30,10 @@ public class MainControllerImpl extends EventBusConnection implements SceneEvent
 				stage.setScene(menu.getScene());
 				break;
 			case GAME:
-				//Da modificare assolutamente!!
-				GameView.getInstance();
-				GameController.getInstance();
-				GameModel.getInstance();
-				stage.setScene(GameView.getScene());				
-				GameView.start();
+				GameController.getInstance().init(Level.LEVEL_1, User.getInstance().getUserData().getCurrentCharacter());
+				stage.setScene(GameView.getInstance().getScene());				
+				GameController.getInstance().start();
 				
-				//stage.setScene(GameController.getInstance().getScene());
-				//GameController.getInstance().start();
 				break;
 			case GAME_MENU:
 				GameMenuController gameMenu = new GameMenuController();

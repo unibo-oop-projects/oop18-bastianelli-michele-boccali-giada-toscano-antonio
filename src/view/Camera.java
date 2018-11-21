@@ -1,5 +1,6 @@
 package view;
 
+import common.CommonStrings;
 import controller.GameController;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
@@ -10,8 +11,8 @@ public class Camera {
 	private Point2D cameraPosition;
 	
 	public Camera() {
-		screenSize = GameView.getScreenDimension();
-		cameraPosition = new Point2D(0, screenSize.getHeight());
+		screenSize = new Dimension2D(CommonStrings.WINDOW_WIDTH, CommonStrings.WINDOW_HEIGHT);
+		cameraPosition = new Point2D(0, CommonStrings.WINDOW_HEIGHT);
 	}
 		
 	
@@ -40,7 +41,7 @@ public class Camera {
 	}
 	
 	private Point2D getPlayerPosition() {
-		return GameController.getPlayer().getPhysicPosition();
+		return GameController.getInstance().getLevelEntities().getPlayer().getPhysicPosition();
 	}
 	
 	public Point2D getCameraPosition() {

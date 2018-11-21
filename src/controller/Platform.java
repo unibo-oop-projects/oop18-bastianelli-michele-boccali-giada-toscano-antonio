@@ -3,7 +3,6 @@ package controller;
 import common.CollisionEvent;
 import common.UpdateEvent;
 import enumerators.PlatformType;
-import model.GameModel;
 import model.PlatformModel;
 import model.factories.AbstractFactory;
 import view.EntityView;
@@ -16,11 +15,8 @@ public class Platform extends AbstractEntity {
 	private EntityView entityView;
 	
 	public Platform(PlatformType platformType) {
-		GameController.getInstance();
-		GameView.getInstance();
-		GameModel.getInstance();
 		
-		platformModel = AbstractFactory.createPlatform(platformType, GameModel.getPlatformSet(), GameView.getScreenDimension(), GameController.getStep());
+		platformModel = AbstractFactory.createPlatform(platformType, GameController.getInstance().getLevelEntities().getPlatformSet(), GameView.getInstance().getScreenDimension(), GameController.getInstance().getStep());
 		entityView = new EntityViewImpl(platformModel);
 		entityView.fitViewToDimension(true);
 	}

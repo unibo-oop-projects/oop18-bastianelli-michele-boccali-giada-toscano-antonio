@@ -7,20 +7,19 @@ import common.UpdateEvent;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import model.EntityModel;
-import model.GameModel;
 import view.EntityView;
 
 /**
  * This Entity can handle {@link UpdateEvent} and {@link CollisionEvent}.
  * This entity is registered on the {@link UpdateEvent}.
  */
-public abstract class AbstractEntity implements Entity {
+public abstract class AbstractEntity extends EventBusConnection implements Entity {
 	
 	protected EntityModel model;
 	protected EntityView view;
 	
 	public AbstractEntity() {
-		GameModel.getEventBus().register(this);
+		super();
 	}
 	
 	/**
