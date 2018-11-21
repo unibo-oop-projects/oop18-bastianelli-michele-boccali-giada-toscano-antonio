@@ -2,33 +2,33 @@ package controller;
 
 import org.jbox2d.dynamics.World;
 
+import common.UpdateEvent;
+import enumerators.Level;
 import enumerators.PlayerCharacter;
 import javafx.geometry.Point2D;
-import model.EntityModel;
-import model.FactoryPlayer;
 import model.GameModel;
 import view.GameView;
 
-public class GameController {
+public final class GameController {
 	private static GameController instance = null;
+	private static PlatformGenerator platformGenerator;
 	
-	private static EntityModel player;
+	private static Player player;
+
+	private static int step;
 	
-	private static final float timeStep = 1.0f / 60.f;
-	private static final int velocityIterations = 6;
-	private static final int positionIterations = 2;
+	private static final float TIME_STEP = 1.0f / 60.f;
+	private static final int VELOCITY_ITERATION = 6;
+	private static final int POSITION_ITERATIONS = 2;
 	
 	/**
 	 * Empty constructor by singleton reference.
 	 */
 	private GameController() {
-		//initialize model and view
-		GameModel.getInstance();
-		GameView.getInstance();
-		
+		platformGenerator = new PlatformGenerator(Level.LEVEL_1);
+		platformGenerator.init();
 		//generate a player
-		player = FactoryPlayer.getInstance().createPlayer(PlayerCharacter.BIRD, new Point2D(0, 0));
-		
+		player = new Player(PlayerCharacter.BIRD, new Point2D(300, 300));
 	}
 	
 	/**
@@ -39,25 +39,34 @@ public class GameController {
 		if (instance == null) {
 			instance = new GameController();
 		}
-		return new GameController();
+		return instance;
 	}
 	
 	public static void tick() {
-		//get model instance
-		GameModel.getInstance();
+		step++;
+		//GameModel.getInstance();
 		
 		//physics tick
 		World world = GameModel.getWorld();
-		world.step(timeStep, velocityIterations, positionIterations);
+		world.step(TIME_STEP, VELOCITY_ITERATION, POSITION_ITERATIONS);
 		
 		//camera update
-		GameView.getInstance().getCamera().update();
+		GameView.getCamera().update();
+		
+		//tell all entities to update
+		GameModel.getEventBus().post(new UpdateEvent());
+		
+		platformGenerator.tick();
 		
 		//TODO: complete tick implementation
 	}
 	
-	public static EntityModel getPlayer() {
+	public static Player getPlayer() {
 		return player;
+	}
+	
+	public static int getStep() {
+		return step;
 	}
 	
 }

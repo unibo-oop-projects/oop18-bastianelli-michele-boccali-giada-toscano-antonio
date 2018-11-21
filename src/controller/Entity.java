@@ -20,5 +20,6 @@ public interface Entity {
 	 * The node position depends on the camera position and the physic position.
 	 */
 	public Point2D getViewPosition();
+
 	
 }
