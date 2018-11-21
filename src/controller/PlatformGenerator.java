@@ -28,7 +28,7 @@ public class PlatformGenerator {
 	}
 	
 	public void tick() {
-		Log.add("a");
+		
 		/*check if the threshold has been passed*/
 		if (((int) GameView.getInstance().getCamera().getCameraPosition().getY() / (int) GENERATION_THRESHOLD ) > GameController.getInstance().getStep()) {
 			double threshold = 0.0;
@@ -43,7 +43,7 @@ public class PlatformGenerator {
 		/*remove platforms out of the screen*/
 		Iterator<Platform> iterator = GameController.getInstance().getLevelEntities().getPlatformSet().iterator();
 		while (iterator.hasNext()) {
-			Platform platform  = iterator.next();
+			Platform platform = iterator.next();
 			if (platform.getModel().getPhysicPosition().getY() < GameController.getInstance().getLevelEntities().getPlayer().getPhysicPosition().getY()) {
 				//remove
 			}
