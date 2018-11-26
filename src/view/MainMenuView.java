@@ -56,14 +56,7 @@ public class MainMenuView extends EventBusConnection implements View {
 		statisticBtn.setOnAction(ev -> getBus().post(new MsgEvent(MsgStrings.STATISTICS, this.getClass().getName())));
 		
 		Button volumeBtn = new Button("Audio");
-		volumeBtn.setOnAction(ev -> {
-			/*if (BackgroundMusic.getInstance().isAudioOn()) {
-				getBus().post(new MsgEvent(MsgStrings.SWITCH_AUDIO_MODE, this.getClass().getName()));
-			}
-			else {
-				getBus().post(new MsgEvent(MsgStrings.SWITCH_AUDIO_MODE, this.getClass().getName()));
-			}*/
-		});
+		volumeBtn.setOnAction(ev ->	getBus().post(new MsgEvent(MsgStrings.SWITCH_AUDIO_MODE, this.getClass().getName())));
 		
 		other.getChildren().addAll(statisticBtn, volumeBtn);
 		

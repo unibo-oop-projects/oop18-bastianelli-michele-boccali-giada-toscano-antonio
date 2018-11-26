@@ -42,7 +42,7 @@ public class MainMenuController extends EventBusConnection implements MsgEventHa
 			
 			switch (msg) {
 				case MsgStrings.SWITCH_AUDIO_MODE:
-					//TODO
+					MusicPlayerManager.getInstance().getTrack().switchAudioMode();
 					break;
 				case MsgStrings.STATISTICS:
 					getBus().post(new SceneEvent(SceneType.STATISTICS));

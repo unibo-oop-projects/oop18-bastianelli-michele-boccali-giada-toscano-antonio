@@ -4,7 +4,6 @@ import common.CommonStrings;
 import common.SceneEvent;
 import enumerators.SceneType;
 import javafx.stage.Stage;
-import model.MusicPlayerManager;
 import model.User;
 import view.GameView;
 

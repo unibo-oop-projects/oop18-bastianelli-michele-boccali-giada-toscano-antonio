@@ -26,7 +26,7 @@ public class GameMenuController extends EventBusConnection implements Controller
 					getBus().post(new SceneEvent(SceneType.GAME));	
 					break;
 				case MsgStrings.SWITCH_AUDIO_MODE:
-					//TODO
+					MusicPlayerManager.getInstance().getTrack().switchAudioMode();
 					break;
 				case MsgStrings.MENU:
 					getBus().post(new SceneEvent(SceneType.MENU));
