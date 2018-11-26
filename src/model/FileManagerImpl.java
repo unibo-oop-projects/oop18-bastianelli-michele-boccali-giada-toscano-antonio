@@ -12,19 +12,19 @@ public class FileManagerImpl<T> implements FileManager<T> {
 	
 	@Override
 	public Set<T> load(final String fileName) {
+		
 		try {
 			final FileInputStream fis = new FileInputStream(fileName);
 			final ObjectInputStream ois = new ObjectInputStream(fis);
 
 			@SuppressWarnings("unchecked")
 			final Set<T> set =  (Set<T>) ois.readObject();
-
+			
 			ois.close();
-
 			return set;
 		}
 		catch (IOException | ClassNotFoundException e) {
-			System.out.println(e.getCause());
+			e.printStackTrace();
 		}
 		
 		final Set<T> setEmpty = new HashSet<>();
@@ -40,7 +40,7 @@ public class FileManagerImpl<T> implements FileManager<T> {
 			oos.flush();
 			oos.close();
 		} catch (IOException e) {
-			System.out.println(e.getCause());
+			e.printStackTrace();
 		}
 	}
 

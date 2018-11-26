@@ -53,27 +53,21 @@ public class LoginController extends EventBusConnection implements MsgEventHandl
 						view.setErrorMsg("Username and Password can't be empty");
 					}						
 					break;
+					
 				case MsgStrings.REGISTER:
 					if(isInputPresent()) {
-						boolean autenticate = true;
-						
 						UserProfile profile = getInputFromView();
 						FileManagerImpl<User> fm = new FileManagerImpl<User>();
 						Set<User> s = fm.load(CommonStrings.LOGIN_FILE);
 						
-						if(s.isEmpty()) {
+						if(s.isEmpty() || !searchUsername(s, profile.getUsername())) {
 							User.getInstance().setUser(profile, new UserData());				
 							s.add(User.getInstance());
 							fm.save(CommonStrings.LOGIN_FILE, s);
-						}
-						else {
-							if(searchUsername(s, profile.getUsername())) {
-								view.setErrorMsg("Profile already exist!");
-								autenticate = false;
-							}
-						}
-						if(autenticate) {
 							getBus().post(new SceneEvent(SceneType.MENU));
+						}
+						else if(searchUsername(s, profile.getUsername())) {
+								view.setErrorMsg("Profile already exist!");
 						}
 					}
 					else {

@@ -21,16 +21,15 @@ public class GameMenuView extends EventBusConnection implements View {
 		
 		VBox box = new VBox();
 		
-		String volumeText = (Settings.getInstance().isVolumeOn() ? MsgStrings.VOLUME_ON : MsgStrings.VOLUME_OFF);
-		Button volumeBtn = new Button(volumeText);
+		/*Button volumeBtn = new Button("Volume");
 		volumeBtn.setOnAction(ev -> {
-			if (Settings.getInstance().isVolumeOn()) {
-				getBus().post(new MsgEvent(MsgStrings.VOLUME_OFF, this.getClass().getName()));
+			if (BackgroundMusic.getInstance().isAudioOn()) {
+				getBus().post(new MsgEvent(MsgStrings.SWITCH_AUDIO_MODE, this.getClass().getName()));
 			}
 			else {
 				getBus().post(new MsgEvent(MsgStrings.VOLUME_ON, this.getClass().getName()));
 			}
-		});
+		});*/
 		
 		Button resume = new Button(MsgStrings.RESUME.toString());
 		resume.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.BACK, this.getClass().getName())));
@@ -39,7 +38,7 @@ public class GameMenuView extends EventBusConnection implements View {
 		menu.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.MENU, this.getClass().getName())));
 		
 		
-		box.getChildren().addAll(resume, menu, volumeBtn);
+		box.getChildren().addAll(resume, menu);
 		anchor.getChildren().add(box);
 	}
 	
