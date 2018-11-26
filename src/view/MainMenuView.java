@@ -30,6 +30,7 @@ public class MainMenuView extends EventBusConnection implements View {
 	private Label title;
 	private Label score;
 	private Label coin;
+	private String className = this.getClass().getName();
 	
 	public MainMenuView() {
 		anchorPane = new AnchorPane();
@@ -53,12 +54,15 @@ public class MainMenuView extends EventBusConnection implements View {
 		HBox other = new HBox();
 		
 		Button statisticBtn = new Button(MsgStrings.STATISTICS.toString());
-		statisticBtn.setOnAction(ev -> getBus().post(new MsgEvent(MsgStrings.STATISTICS, this.getClass().getName())));
+		statisticBtn.setOnAction(ev -> getBus().post(new MsgEvent(MsgStrings.STATISTICS, className)));
 		
-		Button volumeBtn = new Button("Audio");
-		volumeBtn.setOnAction(ev ->	getBus().post(new MsgEvent(MsgStrings.SWITCH_AUDIO_MODE, this.getClass().getName())));
+		AudioButton audioBtn = new AudioButton() {
+			public void setAction() {
+				getBus().post(new MsgEvent(MsgStrings.SWITCH_AUDIO_MODE, className));
+			}
+		};
 		
-		other.getChildren().addAll(statisticBtn, volumeBtn);
+		other.getChildren().addAll(statisticBtn, audioBtn.getButton());
 		
 		levelBox.getChildren().addAll(levelBtns);
 		
@@ -72,7 +76,7 @@ public class MainMenuView extends EventBusConnection implements View {
 			Button b = new Button(e.toString());
 			buttons.add(b);
 			b.setOnAction(ev -> {
-				getBus().post(new MsgEvent(e.toString(), this.getClass().getName()));
+				getBus().post(new MsgEvent(e.toString(), className));
 			});
 			if(e.ordinal() > unlocked) {
 				b.setDisable(true);

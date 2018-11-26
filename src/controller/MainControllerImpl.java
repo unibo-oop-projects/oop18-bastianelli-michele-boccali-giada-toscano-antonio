@@ -41,8 +41,6 @@ public class MainControllerImpl extends EventBusConnection implements SceneEvent
 				StatisticsController stat = new StatisticsController();
 				stage.setScene(stat.getScene());
 				break;
-			default:
-				break;
 			
 		}
 	}
