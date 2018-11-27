@@ -1,16 +1,18 @@
 package view;
 
+import common.CommonStrings;
 import controller.GameController;
 import javafx.animation.AnimationTimer;
 import javafx.geometry.Dimension2D;
+import javafx.geometry.Point2D;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 
 public class GameView implements View{
 	private static GameView instance = null;
 	
-	private static final Dimension2D SCREEN_DIMENSION = new Dimension2D(500, 500);
-	
+	private static final Dimension2D SCREEN_DIMENSION = new Dimension2D(CommonStrings.WINDOW_HEIGHT, CommonStrings.WINDOW_HEIGHT);
+
 	private AnchorPane root;
 	private Camera camera;
 	private Scene scene;
@@ -27,7 +29,7 @@ public class GameView implements View{
 	 */
 	private GameView() {
 		root = new AnchorPane();
-		scene = new Scene(root, SCREEN_DIMENSION.getHeight(), SCREEN_DIMENSION.getWidth());
+		scene = new Scene(root, SCREEN_DIMENSION.getWidth(), SCREEN_DIMENSION.getHeight());
 		camera = new Camera();
 	}
 
@@ -61,6 +63,10 @@ public class GameView implements View{
 	
 	public void timerStop() {
 		animationTimer.stop();
+	}
+	
+	public Point2D getCameraPosition() {
+		return camera.getCameraPosition();
 	}
 	
 }
