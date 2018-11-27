@@ -3,11 +3,11 @@ package model.factories;
 import java.util.HashSet;
 
 import controller.GameController;
-import controller.Platform;
+import controller.entities.Platform;
 import enumerators.EnemyCharacter;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
-import model.EnemyModel;
+import model.entities.EnemyModel;
 import model.physics.BodyBuilderImpl;
 
 public final class FactoryEnemy {

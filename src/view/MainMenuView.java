@@ -3,9 +3,10 @@ package view;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import common.MsgEvent;
+
+import common.EventBusConnection;
 import common.MsgStrings;
-import controller.EventBusConnection;
+import common.events.MsgEvent;
 import enumerators.Level;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;

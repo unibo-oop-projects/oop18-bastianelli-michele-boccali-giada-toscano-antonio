@@ -7,9 +7,9 @@ import org.jbox2d.dynamics.World;
 
 import com.google.common.eventbus.EventBus;
 
-import controller.Entity;
-import controller.Platform;
-import controller.Player;
+import controller.entities.Entity;
+import controller.entities.Platform;
+import controller.entities.Player;
 
 public final class LevelEntities {
 	

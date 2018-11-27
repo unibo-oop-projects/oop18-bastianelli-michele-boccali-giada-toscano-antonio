@@ -3,6 +3,7 @@ package controller;
 import java.util.Iterator;
 
 import common.Log;
+import controller.entities.Platform;
 import enumerators.Level;
 import enumerators.PlatformType;
 import javafx.geometry.Dimension2D;

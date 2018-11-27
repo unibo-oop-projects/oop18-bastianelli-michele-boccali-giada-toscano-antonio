@@ -1,12 +1,13 @@
-package controller;
+package controller.entities;
 
 import com.google.common.eventbus.Subscribe;
 
-import common.CollisionEvent;
-import common.UpdateEvent;
+import common.EventBusConnection;
+import common.events.CollisionEvent;
+import common.events.UpdateEvent;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
-import model.EntityModel;
+import model.entities.EntityModel;
 import view.EntityView;
 
 /**

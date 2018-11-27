@@ -1,8 +1,8 @@
 package view;
 
-import common.MsgEvent;
+import common.EventBusConnection;
 import common.MsgStrings;
-import controller.EventBusConnection;
+import common.events.MsgEvent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;

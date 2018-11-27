@@ -1,7 +1,8 @@
 package controller;
 
 import com.google.common.eventbus.Subscribe;
-import common.SceneEvent;
+
+import common.events.SceneEvent;
 
 public interface SceneEventHandler {
 

@@ -1,5 +1,5 @@
 
-package model;
+package model.entities;
 
 import enumerators.EntityType;
 import javafx.geometry.Dimension2D;

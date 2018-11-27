@@ -4,9 +4,9 @@ import java.util.Set;
 
 import javax.crypto.Cipher;
 
-import common.MsgEvent;
 import common.MsgStrings;
-import common.SceneEvent;
+import common.events.MsgEvent;
+import common.events.SceneEvent;
 import enumerators.SceneType;
 import javafx.scene.Scene;
 import model.CryptDecryptString;
@@ -16,6 +16,7 @@ import model.UserProfile;
 import model.UserData;
 import model.UserOne;
 import common.CommonStrings;
+import common.EventBusConnection;
 import view.LoginView;
 
 public class LoginController extends EventBusConnection implements MsgEventHandler, Controller {

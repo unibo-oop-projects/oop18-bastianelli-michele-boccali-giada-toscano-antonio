@@ -1,4 +1,4 @@
-package common;
+package common.events;
 
 /**
  * Common event interface

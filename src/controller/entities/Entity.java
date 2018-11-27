@@ -1,4 +1,4 @@
-package controller;
+package controller.entities;
 
 import org.jbox2d.dynamics.World;
 

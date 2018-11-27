@@ -2,15 +2,15 @@ package model.factories;
 
 import java.util.HashSet;
 
-import controller.Platform;
+import controller.entities.Platform;
 import enumerators.EnemyCharacter;
 import enumerators.PlatformType;
 import enumerators.PlayerCharacter;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
-import model.EnemyModel;
-import model.PlatformModel;
-import model.PlayerModel;
+import model.entities.EnemyModel;
+import model.entities.PlatformModel;
+import model.entities.PlayerModel;
 
 public final class AbstractFactory {
 	

@@ -1,6 +1,6 @@
-package model;
+package model.entities;
 
-import controller.AbstractComandableEntity;
+import controller.entities.AbstractComandableEntity;
 import enumerators.EntityType;
 import model.components.AbstractCollisionEffect;
 import model.physics.PhysicEntity;

@@ -1,7 +1,8 @@
 package controller;
 
 import common.CommonStrings;
-import common.SceneEvent;
+import common.EventBusConnection;
+import common.events.SceneEvent;
 import enumerators.SceneType;
 import javafx.stage.Stage;
 import model.UserOne;

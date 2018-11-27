@@ -1,7 +1,7 @@
 package model.factories;
 
-import controller.Entity;
-import controller.Platform;
+import controller.entities.Entity;
+import controller.entities.Platform;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 

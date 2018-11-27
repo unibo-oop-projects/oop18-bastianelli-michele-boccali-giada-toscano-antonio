@@ -1,6 +1,6 @@
 package model.components;
 
-import controller.AbstractComandableEntity;
+import controller.entities.AbstractComandableEntity;
 
 public abstract class AbstractCollisionEffect extends AbstractComponent implements Collision {
 

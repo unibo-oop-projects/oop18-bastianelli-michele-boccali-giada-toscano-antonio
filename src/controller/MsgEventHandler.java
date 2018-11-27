@@ -1,7 +1,8 @@
 package controller;
 
 import com.google.common.eventbus.Subscribe;
-import common.MsgEvent;
+
+import common.events.MsgEvent;
 
 public interface MsgEventHandler {
 

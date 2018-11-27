@@ -1,6 +1,6 @@
 package model.components;
 
-import model.EntityModel;
+import model.entities.EntityModel;
 
 public abstract class AbstractComponent implements Component {
 

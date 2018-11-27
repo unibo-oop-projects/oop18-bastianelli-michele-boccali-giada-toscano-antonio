@@ -3,12 +3,12 @@ package model.factories;
 import java.util.HashSet;
 import java.util.Random;
 
-import controller.Platform;
+import controller.entities.Platform;
 import enumerators.PlatformSize;
 import enumerators.PlatformType;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
-import model.PlatformModel;
+import model.entities.PlatformModel;
 import model.physics.BodyBuilderImpl;
 
 public class FactoryPlatform {

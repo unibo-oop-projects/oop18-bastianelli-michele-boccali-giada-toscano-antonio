@@ -1,4 +1,4 @@
-package controller;
+package common;
 
 import com.google.common.eventbus.EventBus;
 

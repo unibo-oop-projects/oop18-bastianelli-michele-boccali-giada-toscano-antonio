@@ -1,4 +1,4 @@
-package model;
+package model.entities;
 
 import enumerators.EntityType;
 import model.components.ComandableMovement;

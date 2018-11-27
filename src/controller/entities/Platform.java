@@ -1,9 +1,10 @@
-package controller;
+package controller.entities;
 
-import common.CollisionEvent;
-import common.UpdateEvent;
+import common.events.CollisionEvent;
+import common.events.UpdateEvent;
+import controller.GameController;
 import enumerators.PlatformType;
-import model.PlatformModel;
+import model.entities.PlatformModel;
 import model.factories.AbstractFactory;
 import view.EntityView;
 import view.EntityViewImpl;

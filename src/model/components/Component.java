@@ -1,6 +1,6 @@
 package model.components;
 
-import model.EntityModel;
+import model.entities.EntityModel;
 
 /**
  *	Represents a component that can be contained in one entity.

@@ -1,8 +1,8 @@
-package controller;
+package controller.entities;
 
-import common.CollisionEvent;
-import common.InputEvent;
-import common.UpdateEvent;
+import common.events.CollisionEvent;
+import common.events.InputEvent;
+import common.events.UpdateEvent;
 import enumerators.MovementDirection;
 import enumerators.PlayerCharacter;
 import javafx.geometry.Point2D;

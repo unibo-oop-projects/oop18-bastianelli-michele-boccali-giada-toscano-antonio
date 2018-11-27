@@ -1,8 +1,8 @@
-package controller;
+package controller.entities;
 
 import com.google.common.eventbus.Subscribe;
 
-import common.InputEvent;
+import common.events.InputEvent;
 
 
 	/**

@@ -1,6 +1,6 @@
 package model.components;
 
-import controller.AbstractComandableEntity;
+import controller.entities.AbstractComandableEntity;
 
 public interface Collision extends Component {
 

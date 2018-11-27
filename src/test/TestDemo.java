@@ -20,7 +20,7 @@ public class TestDemo extends Application {
 		
 		GameController.getInstance().setLevel(Level.LEVEL_1);
 		GameController.getInstance().init(PlayerCharacter.TUX);
-		stage.setScene(GameView.getInstance().getScene());				
+		stage.setScene(GameView.getInstance().getScene());
 		GameController.getInstance().start();
 		
 		stage.show();

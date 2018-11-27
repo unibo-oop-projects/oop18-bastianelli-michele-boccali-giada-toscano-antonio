@@ -4,7 +4,7 @@ package model.factories;
 import enumerators.PlayerCharacter;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
-import model.PlayerModel;
+import model.entities.PlayerModel;
 import model.physics.BodyBuilderImpl;
 import model.physics.Speed;
 

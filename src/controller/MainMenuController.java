@@ -2,9 +2,10 @@ package controller;
 
 import java.util.Arrays;
 
-import common.MsgEvent;
+import common.EventBusConnection;
 import common.MsgStrings;
-import common.SceneEvent;
+import common.events.MsgEvent;
+import common.events.SceneEvent;
 import enumerators.Level;
 import enumerators.SceneType;
 import javafx.scene.Scene;
