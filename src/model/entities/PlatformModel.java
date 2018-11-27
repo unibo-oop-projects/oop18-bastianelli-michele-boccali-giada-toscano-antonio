@@ -10,10 +10,5 @@ public class PlatformModel extends AbstractEntityModel {
 	public PlatformModel(PhysicEntity iPhysicEntity) {
 		super(TYPE, iPhysicEntity);
 	}
-	
-	@Override
-	public String getImageName() {
-		return "brick.png";
-	}
 
 }

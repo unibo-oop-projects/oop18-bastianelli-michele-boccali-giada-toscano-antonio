@@ -26,9 +26,9 @@ public final class AbstractFactory {
 		return fEnemy.createEnemy(enemyCharacter);
 	}
 	
-	public static PlatformModel createPlatform(PlatformType platformType, Set<Platform> set, Dimension2D screenDimension, int step) {
+	public static PlatformModel createPlatform(PlatformType platformType, Set<Platform> set, int step) {
 		FactoryPlatform fPlatform = new FactoryPlatform();
-		return fPlatform.createPlatform(platformType, set, screenDimension, step);
+		return fPlatform.createPlatform(platformType, set, step);
 	}
 	
 }

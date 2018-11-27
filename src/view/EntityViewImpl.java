@@ -19,6 +19,7 @@ public class EntityViewImpl implements EntityView {
 		this.dimension = entityModel.getDimension();
 		this.image = new ImageView(new Image("images/" + entityModel.getImageName()));
 		this.updateView();
+		Log.add(image.getX() + " " + image.getY());
 		this.show();
 	}
 
@@ -44,7 +45,7 @@ public class EntityViewImpl implements EntityView {
 
 	@Override
 	public Point2D getViewPosition() {
-		return	new Point2D(image.getX(), image.getY());
+		return new Point2D(image.getX(), image.getY());
 	}
 
 	@Override
