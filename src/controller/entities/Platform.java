@@ -6,7 +6,6 @@ import controller.GameController;
 import enumerators.PlatformType;
 import model.entities.EntityModel;
 import model.factories.AbstractFactory;
-import view.EntityView;
 import view.EntityViewImpl;
 
 public class Platform extends AbstractEntity {
