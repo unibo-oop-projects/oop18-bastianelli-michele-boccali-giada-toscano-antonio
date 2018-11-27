@@ -21,7 +21,7 @@ public interface EntityView {
 	
 	/**
 	 * @param preserveRatio
-	 * 				used to preserve the image ratio 
+	 * 				used to preserve the image ratio width x height
 	 */
 	public void fitViewToDimension(boolean preserveRatio);
 	
