@@ -10,14 +10,14 @@ public class UserData implements Serializable{
 	
 	private static final transient long serialVersionUID = -884046000480293330L;
 	
-	private int level;
+	private Level level;
 	private double score;
 	private double coin;
 	private HashSet<PlayerCharacter> characters;
 	private PlayerCharacter currentCharacter;
 	
 	public UserData() {
-		this.level = Level.LEVEL_1.ordinal();
+		this.level = Level.LEVEL_1;
 		this.score = 0;
 		this.coin = 0;
 		this.characters = new HashSet<PlayerCharacter>();
@@ -25,11 +25,11 @@ public class UserData implements Serializable{
 		currentCharacter = PlayerCharacter.BIRD;
 	}
 
-	public int getLevel() {
+	public Level getLevel() {
 		return level;
 	}
 
-	public void setLevel(int level) {
+	public void setLevel(Level level) {
 		this.level = level;
 	}
 

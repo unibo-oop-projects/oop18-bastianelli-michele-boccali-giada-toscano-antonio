@@ -17,7 +17,7 @@ public class Platform extends AbstractEntity {
 	
 	public Platform(PlatformType platformType) {
 		
-		platformModel = AbstractFactory.createPlatform(platformType, GameController.getInstance().getLevelEntities().getPlatformSet(), GameView.getInstance().getScreenDimension(), GameController.getInstance().getStep());
+		platformModel = AbstractFactory.createPlatform(platformType, GameController.getInstance().getGameModel().getPlatformSet(), GameView.getInstance().getScreenDimension(), GameController.getInstance().getStep());
 		entityView = new EntityViewImpl(platformModel);
 		entityView.fitViewToDimension(true);
 	}

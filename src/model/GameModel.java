@@ -5,13 +5,16 @@ import java.util.HashSet;
 import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.World;
 
-import com.google.common.eventbus.EventBus;
-
 import controller.entities.Entity;
 import controller.entities.Platform;
 import controller.entities.Player;
+import enumerators.Level;
 
-public final class LevelEntities {
+public final class GameModel {
+	
+	private static final float TIME_STEP = 1.0f / 20.f;
+	private static final int VELOCITY_ITERATION = 8;
+	private static final int POSITION_ITERATIONS = 3;
 	
 	private World world;
 	private HashSet<Platform> platformSet;
@@ -21,10 +24,14 @@ public final class LevelEntities {
 	private static final Vec2 GRAVITY = new Vec2(0, 9.8f);
 
 
-	public LevelEntities() {
-		world = new World(GRAVITY);
+	public GameModel(Level level) {
+		world = new World(GRAVITY.mul((float) level.getDifficulty()));
 		platformSet = new HashSet<>();
 		entities = new HashSet<>();
+	}
+	
+	public void updateModel() {
+		world.step(TIME_STEP, VELOCITY_ITERATION, POSITION_ITERATIONS);
 	}
 	
 	/**

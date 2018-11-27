@@ -42,10 +42,10 @@ public class PlatformGenerator {
 			}
 		}
 		/*remove platforms out of the screen*/
-		Iterator<Platform> iterator = GameController.getInstance().getLevelEntities().getPlatformSet().iterator();
+		Iterator<Platform> iterator = GameController.getInstance().getGameModel().getPlatformSet().iterator();
 		while (iterator.hasNext()) {
 			Platform platform = iterator.next();
-			if (platform.getModel().getPhysicPosition().getY() < GameController.getInstance().getLevelEntities().getPlayer().getPhysicPosition().getY()) {
+			if (platform.getModel().getPhysicPosition().getY() < GameController.getInstance().getGameModel().getPlayer().getPhysicPosition().getY()) {
 				//remove
 			}
 		}

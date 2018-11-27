@@ -1,30 +1,22 @@
 package controller;
 
-import org.jbox2d.dynamics.World;
-
 import common.EventBusConnection;
 import common.events.UpdateEvent;
 import controller.entities.Player;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import javafx.geometry.Point2D;
-import model.LevelEntities;
+import model.GameModel;
 import view.GameView;
 
 public class GameController extends EventBusConnection {
 	private final static GameController instance = new GameController();
 	private static PlatformGenerator platformGenerator;
 	
-	private LevelEntities levelEntities;
+	private GameModel model;
 	
-	private Player player;
-
 	private int step;
-	private Level level = Level.LEVEL_1;
-	
-	private static final float TIME_STEP = 1.0f / 20.f;
-	private static final int VELOCITY_ITERATION = 8;
-	private static final int POSITION_ITERATIONS = 3;
+	private Level level;
 	
 	/**
 	 * Empty constructor by singleton reference.
@@ -41,11 +33,12 @@ public class GameController extends EventBusConnection {
 		return instance;
 	}
 	
-	public void init(PlayerCharacter playerCharacter) {
-		levelEntities = new LevelEntities();
+	public void init(PlayerCharacter playerCharacter, Level selectedLevel) {
+		this.level = selectedLevel;
 		
-		levelEntities.setPlayer(new Player(playerCharacter, new Point2D(300, 300)));
-		
+		model = new GameModel(level);
+		model.setPlayer(new Player(playerCharacter, new Point2D(300, 300)));
+
 		platformGenerator = new PlatformGenerator(level);
 		platformGenerator.initLevel();
 		
@@ -62,9 +55,7 @@ public class GameController extends EventBusConnection {
 	public void tick() {
 		step++;
 		
-		//physics tick
-		World world = levelEntities.getWorld();
-		world.step(TIME_STEP, VELOCITY_ITERATION, POSITION_ITERATIONS);
+		model.updateModel();
 		
 		//camera update
 		GameView.getInstance().getCamera().update();
@@ -81,8 +72,12 @@ public class GameController extends EventBusConnection {
 		return step;
 	}
 	
-	public LevelEntities getLevelEntities() {
-		return levelEntities;
+	public GameModel getGameModel() {
+		return model;
+	}
+
+	public Level getLevel() {
+		return level;
 	}
 
 	public void setLevel(Level level) {

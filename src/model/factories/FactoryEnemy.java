@@ -20,7 +20,7 @@ public final class FactoryEnemy {
 	
 	public EnemyModel createEnemy(EnemyCharacter character) {
 		int rand = (int) Math.random();
-		Platform platform = getNthElement(GameController.getInstance().getLevelEntities().getPlatformSet(), 0);
+		Platform platform = getNthElement(GameController.getInstance().getGameModel().getPlatformSet(), 0);
 		Point2D position = EntityCreationUtils.getPositionOnPlatform(platform, DEFAULT_ENEMY_DIMENSION);
 		switch (character) {
 		case GOOMBA:

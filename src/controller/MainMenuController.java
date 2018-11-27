@@ -36,7 +36,7 @@ public class MainMenuController extends EventBusConnection implements MsgEventHa
 			
 			Arrays.asList(Level.values()).forEach(e -> {
 				if (e.toString().equals(msg)) {
-					GameController.getInstance().setLevel(e);
+					UserOne.getInstance().getUser().getUserData().setLevel(e);
 					getBus().post(new SceneEvent(SceneType.GAME));
 				}
 			});
