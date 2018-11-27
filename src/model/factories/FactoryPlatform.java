@@ -3,8 +3,6 @@ package model.factories;
 import java.util.Random;
 import java.util.Set;
 
-import com.sun.glass.ui.TouchInputSupport;
-
 import common.CommonStrings;
 import controller.entities.Platform;
 import enumerators.PlatformType;
@@ -19,10 +17,10 @@ public class FactoryPlatform {
 	private final static float DEFAULT_RESTITUTION = 1;
 	
 	private static final double PLATFORM_SPACING = 100.0;
-	private static final double DELTA_HEIGHT = 150.0;
+	private static final double DELTA_HEIGHT = 250.0;
 	private static final int DIFFICULTY_CHANGE_FACTOR = 10;
 	private static final Random RANDOM = new Random();
-	private static double topPlatformY;
+	private static double topPlatformY = CommonStrings.WINDOW_HEIGHT;
 	
 	public FactoryPlatform() {}
 	
@@ -62,11 +60,11 @@ public class FactoryPlatform {
 		System.out.println(totalDistance);
 		
 		double platformY;
-		if (topPlatformY == 0) {
+		if (topPlatformY == CommonStrings.WINDOW_WIDTH) {
 			platformY = spacing;
 			
 		} else {
-			platformY = topPlatformY + spacing; 
+			platformY = topPlatformY - spacing; 
 		}
 		topPlatformY = platformY; 
 		System.out.println(platformX + " " + platformY);
