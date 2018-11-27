@@ -2,7 +2,7 @@ package model;
 
 import java.io.Serializable;
 
-public class User implements Serializable {
+public final class User implements Serializable {
 
 	private static transient final long serialVersionUID = 1189272148450093523L;
 	

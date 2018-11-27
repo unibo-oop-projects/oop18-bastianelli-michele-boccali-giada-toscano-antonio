@@ -1,8 +1,5 @@
 package view;
 
-import java.util.logging.Logger;
-
-import common.Log;
 import controller.GameController;
 import javafx.animation.AnimationTimer;
 import javafx.geometry.Dimension2D;

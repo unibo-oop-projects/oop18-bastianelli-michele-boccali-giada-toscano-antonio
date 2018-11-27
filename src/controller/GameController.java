@@ -2,13 +2,10 @@ package controller;
 
 import org.jbox2d.dynamics.World;
 
-import com.google.common.eventbus.EventBus;
-
 import common.UpdateEvent;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import javafx.geometry.Point2D;
-import javafx.scene.Scene;
 import model.LevelEntities;
 import view.GameView;
 

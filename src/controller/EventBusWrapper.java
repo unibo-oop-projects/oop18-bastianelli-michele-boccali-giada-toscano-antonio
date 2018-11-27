@@ -2,7 +2,7 @@ package controller;
 
 import com.google.common.eventbus.EventBus;
 
-public class EventBusWrapper {
+public final class EventBusWrapper {
 	
 	private EventBus bus;
 	
