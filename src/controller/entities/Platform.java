@@ -6,19 +6,17 @@ import controller.GameController;
 import enumerators.PlatformType;
 import model.factories.AbstractFactory;
 import view.EntityViewImpl;
-import view.GameView;
 
 public class Platform extends AbstractEntity {
 	
 	public Platform(PlatformType platformType) {
-		model = AbstractFactory.createPlatform(platformType, GameController.getInstance().getGameModel().getPlatformSet(), GameView.getInstance().getScreenDimension(), GameController.getInstance().getStep());
+		model = AbstractFactory.createPlatform(platformType, GameController.getInstance().getGameModel().getPlatformSet(), GameController.getInstance().getStep());
 		view = new EntityViewImpl(model);
 		view.fitViewToDimension(false);
 	}
 	
 	@Override
 	void handleUpdateEvent(UpdateEvent updateEvent) {
-		// TODO Auto-generated method stub
 		
 	}
 
@@ -27,4 +25,5 @@ public class Platform extends AbstractEntity {
 		// TODO Auto-generated method stub
 
 	}
+	
 }

@@ -16,7 +16,6 @@ public class PlatformGenerator {
 	
 	private static final double GENERATION_THRESHOLD = 200.0;
 	private static final int MIN_PLATFORMS = 15;
-	private Dimension2D screenDimension;
 	
 	private Platform topPlatform;
 	
@@ -25,7 +24,6 @@ public class PlatformGenerator {
 	 * @param level to generate
 	 */
 	public PlatformGenerator(Level level) {
-		this.screenDimension = GameView.getInstance().getScreenDimension();
 	}
 	
 	public void tick() {

@@ -3,8 +3,8 @@ package model.factories;
 import java.util.Random;
 import java.util.Set;
 
+import common.CommonStrings;
 import controller.entities.Platform;
-import enumerators.PlatformSize;
 import enumerators.PlatformType;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
@@ -23,9 +23,8 @@ public class FactoryPlatform {
 	
 	public FactoryPlatform() {}
 	
-	public PlatformModel createPlatform(PlatformType type, Set<Platform> set , Dimension2D screenDimension, int step) {
-		final Point2D position = calculatePlatformPosition(set, screenDimension, step);
-		//final Point2D position = new Point2D(100, 100);
+	public PlatformModel createPlatform(PlatformType type, Set<Platform> set, int step) {
+		final Point2D position = calculatePlatformPosition(set, step);
 		switch (type) {
 		case SMALL:
 			return new SmallPlatform(position);
@@ -39,14 +38,13 @@ public class FactoryPlatform {
 	}
 	
 	
-	private Point2D calculatePlatformPosition(Set<Platform> set, Dimension2D screenDimension, int step) {
+	private Point2D calculatePlatformPosition(Set<Platform> set, int step) {
 		/*platform spacing is multiplied by 1,step.*/
 		double spacing = PLATFORM_SPACING * (1 + ((double) step / 10));
 		
 		/*jumping should not be impossible, max spacing is set to maximum jump height - maximum platform height*/
-		double maxPlatformSize = PlatformSize.BIG.getSize().getHeight();
-		if (spacing > MAX_JUMP - maxPlatformSize) {
-			spacing = MAX_JUMP - maxPlatformSize;
+		if (spacing > MAX_JUMP - PLATFORM_SPACING) {
+			spacing = MAX_JUMP - PLATFORM_SPACING;
 		}
 		
 		/* x + y must not be greater than the maximum jump*/
@@ -55,7 +53,7 @@ public class FactoryPlatform {
 		
 		double totalDistance = MAX_JUMP;
 		
-		double platformX = rnd * (screenDimension.getWidth() - PlatformSize.BIG.getSize().getWidth());
+		double platformX = rnd * (CommonStrings.WINDOW_WIDTH - PLATFORM_SPACING);
 		
 		totalDistance -= platformX;
 		System.out.println(totalDistance);

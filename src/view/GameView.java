@@ -57,10 +57,6 @@ public class GameView implements View{
 		return scene;
 	}
 	
-	public Dimension2D getScreenDimension() {
-		return SCREEN_DIMENSION;
-	}
-	
 	public void timerStart() {
 		animationTimer.start();
 	}
