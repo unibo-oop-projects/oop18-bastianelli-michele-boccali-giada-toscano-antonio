@@ -12,6 +12,7 @@ public class GameMenuView extends EventBusConnection implements View {
 	
 	private Scene scene;
 	private AnchorPane anchor;
+	private String className = this.getClass().getName();
 	
 	public GameMenuView() {
 		super();
@@ -21,25 +22,20 @@ public class GameMenuView extends EventBusConnection implements View {
 		
 		VBox box = new VBox();
 		
-		String volumeText = (Settings.getInstance().isVolumeOn() ? MsgStrings.VOLUME_ON : MsgStrings.VOLUME_OFF);
-		Button volumeBtn = new Button(volumeText);
-		volumeBtn.setOnAction(ev -> {
-			if (Settings.getInstance().isVolumeOn()) {
-				getBus().post(new MsgEvent(MsgStrings.VOLUME_OFF, this.getClass().getName()));
+		AudioButton audioBtn = new AudioButton() {
+			public void setAction() {
+				getBus().post(new MsgEvent(MsgStrings.SWITCH_AUDIO_MODE, className));
 			}
-			else {
-				getBus().post(new MsgEvent(MsgStrings.VOLUME_ON, this.getClass().getName()));
-			}
-		});
+		};
 		
 		Button resume = new Button(MsgStrings.RESUME.toString());
-		resume.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.BACK, this.getClass().getName())));
+		resume.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.BACK, className)));
 		
 		Button menu = new Button(MsgStrings.MENU.toString());
-		menu.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.MENU, this.getClass().getName())));
+		menu.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.MENU, className)));
 		
 		
-		box.getChildren().addAll(resume, menu, volumeBtn);
+		box.getChildren().addAll(resume, menu, audioBtn.getButton());
 		anchor.getChildren().add(box);
 	}
 	

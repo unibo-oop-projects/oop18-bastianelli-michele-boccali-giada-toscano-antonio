@@ -14,6 +14,7 @@ import model.FileManagerImpl;
 import model.User;
 import model.UserProfile;
 import model.UserData;
+import model.UserOne;
 import common.CommonStrings;
 import view.LoginView;
 
@@ -53,27 +54,21 @@ public class LoginController extends EventBusConnection implements MsgEventHandl
 						view.setErrorMsg("Username and Password can't be empty");
 					}						
 					break;
+					
 				case MsgStrings.REGISTER:
 					if(isInputPresent()) {
-						boolean autenticate = true;
-						
 						UserProfile profile = getInputFromView();
 						FileManagerImpl<User> fm = new FileManagerImpl<User>();
 						Set<User> s = fm.load(CommonStrings.LOGIN_FILE);
 						
-						if(s.isEmpty()) {
-							User.getInstance().setUser(profile, new UserData());				
-							s.add(User.getInstance());
+						if(s.isEmpty() || !searchUsername(s, profile.getUsername())) {
+							UserOne.getInstance().setUser(new User(profile, new UserData()));				
+							s.add(UserOne.getInstance().getUser());
 							fm.save(CommonStrings.LOGIN_FILE, s);
-						}
-						else {
-							if(searchUsername(s, profile.getUsername())) {
-								view.setErrorMsg("Profile already exist!");
-								autenticate = false;
-							}
-						}
-						if(autenticate) {
 							getBus().post(new SceneEvent(SceneType.MENU));
+						}
+						else if(searchUsername(s, profile.getUsername())) {
+								view.setErrorMsg("Profile already exist!");
 						}
 					}
 					else {
@@ -113,7 +108,7 @@ public class LoginController extends EventBusConnection implements MsgEventHandl
 		for (User user : set) {
 			if(user.getUserProfile().getUsername().equals(profile.getUsername())) {
 				if(user.getUserProfile().getPassword().equals(profile.getPassword())) {
-					User.getInstance().setUser(user.getUserProfile(), user.getUserData());
+					UserOne.getInstance().setUser(new User(user.getUserProfile(), user.getUserData()));
 					return true;
 				}
 			}

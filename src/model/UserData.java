@@ -3,6 +3,7 @@ package model;
 import java.io.Serializable;
 import java.util.HashSet;
 
+import enumerators.Level;
 import enumerators.PlayerCharacter;
 
 public class UserData implements Serializable{
@@ -16,7 +17,7 @@ public class UserData implements Serializable{
 	private PlayerCharacter currentCharacter;
 	
 	public UserData() {
-		this.level = 1;
+		this.level = Level.LEVEL_1.ordinal();
 		this.score = 0;
 		this.coin = 0;
 		this.characters = new HashSet<PlayerCharacter>();

@@ -18,6 +18,7 @@ public class GameController extends EventBusConnection {
 	private Player player;
 
 	private int step;
+	private Level level = Level.LEVEL_1;
 	
 	private static final float TIME_STEP = 1.0f / 20.f;
 	private static final int VELOCITY_ITERATION = 8;
@@ -38,7 +39,7 @@ public class GameController extends EventBusConnection {
 		return instance;
 	}
 	
-	public void init(Level level, PlayerCharacter playerCharacter) {
+	public void init(PlayerCharacter playerCharacter) {
 		levelEntities = new LevelEntities();
 		
 		levelEntities.setPlayer(new Player(playerCharacter, new Point2D(300, 300)));
@@ -52,9 +53,12 @@ public class GameController extends EventBusConnection {
 		GameView.getInstance().timerStart();
 	}
 	
+	public void stop() {
+		GameView.getInstance().timerStop();
+	}
+	
 	public void tick() {
 		step++;
-		//GameModel.getInstance();
 		
 		//physics tick
 		World world = levelEntities.getWorld();
@@ -77,6 +81,10 @@ public class GameController extends EventBusConnection {
 	
 	public LevelEntities getLevelEntities() {
 		return levelEntities;
+	}
+
+	public void setLevel(Level level) {
+		this.level = level;
 	}
 	
 }

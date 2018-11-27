@@ -1,12 +1,12 @@
 package view;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-import java.util.stream.IntStream;
-
 import common.MsgEvent;
 import common.MsgStrings;
 import controller.EventBusConnection;
+import enumerators.Level;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -15,7 +15,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
-import model.User;
+import model.UserOne;
 
 public class MainMenuView extends EventBusConnection implements View {
 
@@ -30,6 +30,7 @@ public class MainMenuView extends EventBusConnection implements View {
 	private Label title;
 	private Label score;
 	private Label coin;
+	private String className = this.getClass().getName();
 	
 	public MainMenuView() {
 		anchorPane = new AnchorPane();
@@ -46,27 +47,22 @@ public class MainMenuView extends EventBusConnection implements View {
 		borderPane.setTop(title);
 		
 		//center
-		int levels = User.getInstance().getUserData().getLevel();
-		List<Button> levelBtns = createLevelButtons(levels);
+		int levelUnlock = UserOne.getInstance().getUser().getUserData().getLevel();
+		List<Button> levelBtns = createLevelButtons(levelUnlock);
 		TilePane levelBox = new TilePane();
 		
 		HBox other = new HBox();
 		
 		Button statisticBtn = new Button(MsgStrings.STATISTICS.toString());
-		statisticBtn.setOnAction(ev -> getBus().post(new MsgEvent(MsgStrings.STATISTICS, this.getClass().getName())));
+		statisticBtn.setOnAction(ev -> getBus().post(new MsgEvent(MsgStrings.STATISTICS, className)));
 		
-		String volumeText = (Settings.getInstance().isVolumeOn() ? MsgStrings.VOLUME_ON : MsgStrings.VOLUME_OFF);
-		Button volumeBtn = new Button(volumeText);
-		volumeBtn.setOnAction(ev -> {
-			if (Settings.getInstance().isVolumeOn()) {
-				getBus().post(new MsgEvent(MsgStrings.VOLUME_OFF, this.getClass().getName()));
+		AudioButton audioBtn = new AudioButton() {
+			public void setAction() {
+				getBus().post(new MsgEvent(MsgStrings.SWITCH_AUDIO_MODE, className));
 			}
-			else {
-				getBus().post(new MsgEvent(MsgStrings.VOLUME_ON, this.getClass().getName()));
-			}
-		});
+		};
 		
-		other.getChildren().addAll(statisticBtn, volumeBtn);
+		other.getChildren().addAll(statisticBtn, audioBtn.getButton());
 		
 		levelBox.getChildren().addAll(levelBtns);
 		
@@ -74,15 +70,17 @@ public class MainMenuView extends EventBusConnection implements View {
 		borderPane.setBottom(other);
 	}
 
-	private List<Button> createLevelButtons(int number) {
+	private List<Button> createLevelButtons(int unlocked) {
 		List<Button> buttons = new ArrayList<Button>();
-		IntStream.range(0, number).forEach(e -> {
-			Button b = new Button(MsgStrings.LEVEL + (e + 1));
+		Arrays.asList(Level.values()).forEach(e -> {
+			Button b = new Button(e.toString());
 			buttons.add(b);
 			b.setOnAction(ev -> {
-				this.level = e + 1;
-				getBus().post(new MsgEvent(MsgStrings.LEVEL, this.getClass().getName()));
+				getBus().post(new MsgEvent(e.toString(), className));
 			});
+			if(e.ordinal() > unlocked) {
+				b.setDisable(true);
+			};
 		});
 		return buttons;
 	}
