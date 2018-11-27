@@ -1,6 +1,6 @@
 package model.factories;
 
-import java.util.HashSet;
+import java.util.Set;
 
 import controller.GameController;
 import controller.entities.Platform;
@@ -36,9 +36,9 @@ public final class FactoryEnemy {
 	/*
 	 * da spostare nella classe Utility
 	 */
-	private Platform getNthElement(HashSet<Platform> platformSet, int nth) {
+	private Platform getNthElement(Set<Platform> set, int nth) {
 		int x = 0;
-		for (Platform p : platformSet) {
+		for (Platform p : set) {
 			if(x == nth) {
 				return p;
 			}

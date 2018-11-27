@@ -1,9 +1,11 @@
 package model;
 
-import java.util.HashSet;
+import java.util.Set;
 
 import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.World;
+
+import com.google.common.collect.Sets;
 
 import controller.entities.Entity;
 import controller.entities.Platform;
@@ -17,8 +19,8 @@ public final class GameModel {
 	private static final int POSITION_ITERATIONS = 3;
 	
 	private World world;
-	private HashSet<Platform> platformSet;
-	private HashSet<Entity> entities;
+	private Set<Platform> platformSet;
+	private Set<Entity> entities;
 	private Player player;
 	
 	private static final Vec2 GRAVITY = new Vec2(0, 9.8f);
@@ -26,8 +28,8 @@ public final class GameModel {
 
 	public GameModel(Level level) {
 		world = new World(GRAVITY.mul((float) level.getDifficulty()));
-		platformSet = new HashSet<>();
-		entities = new HashSet<>();
+		platformSet = Sets.newConcurrentHashSet();
+		entities = Sets.newConcurrentHashSet();
 	}
 	
 	public void updateModel() {
@@ -42,11 +44,11 @@ public final class GameModel {
 		return world;
 	}
 
-	public HashSet<Platform> getPlatformSet() {
+	public Set<Platform> getPlatformSet() {
 		return platformSet;
 	}
 
-	public HashSet<Entity> getEntities() {
+	public Set<Entity> getEntities() {
 		return entities;
 	}
 

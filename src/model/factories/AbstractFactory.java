@@ -1,6 +1,6 @@
 package model.factories;
 
-import java.util.HashSet;
+import java.util.Set;
 
 import controller.entities.Platform;
 import enumerators.EnemyCharacter;
@@ -26,9 +26,9 @@ public final class AbstractFactory {
 		return fEnemy.createEnemy(enemyCharacter);
 	}
 	
-	public static PlatformModel createPlatform(PlatformType platformType, HashSet<Platform> platformSet, Dimension2D screenDimension, int step) {
+	public static PlatformModel createPlatform(PlatformType platformType, Set<Platform> set, Dimension2D screenDimension, int step) {
 		FactoryPlatform fPlatform = new FactoryPlatform();
-		return fPlatform.createPlatform(platformType, platformSet, screenDimension, step);
+		return fPlatform.createPlatform(platformType, set, screenDimension, step);
 	}
 	
 }
