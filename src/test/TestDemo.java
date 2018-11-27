@@ -18,7 +18,8 @@ public class TestDemo extends Application {
 		stage.setWidth(CommonStrings.WINDOW_WIDTH);
 		stage.setHeight(CommonStrings.WINDOW_HEIGHT);
 		
-		GameController.getInstance().init(Level.LEVEL_1, PlayerCharacter.TUX);
+		GameController.getInstance().setLevel(Level.LEVEL_1);
+		GameController.getInstance().init(PlayerCharacter.TUX);
 		stage.setScene(GameView.getInstance().getScene());				
 		GameController.getInstance().start();
 		
