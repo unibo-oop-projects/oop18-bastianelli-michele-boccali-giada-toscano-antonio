@@ -24,8 +24,8 @@ public class FactoryPlatform {
 	public FactoryPlatform() {}
 	
 	public PlatformModel createPlatform(PlatformType type, Set<Platform> set , Dimension2D screenDimension, int step) {
-		//final Point2D position = calculatePlatformPosition(set, screenDimension, step);
-		final Point2D position = new Point2D(100, 100);
+		final Point2D position = calculatePlatformPosition(set, screenDimension, step);
+		//final Point2D position = new Point2D(100, 100);
 		switch (type) {
 		case SMALL:
 			return new SmallPlatform(position);

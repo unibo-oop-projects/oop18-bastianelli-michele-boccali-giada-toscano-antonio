@@ -31,12 +31,12 @@ public class PlatformGenerator {
 	public void tick() {
 		Log.add("zzzzzz");
 		/*check if the threshold has been passed*/
-		//if (((int) GameView.getInstance().getCameraPosition().getY() / (int) GENERATION_THRESHOLD ) > GameController.getInstance().getStep()) {
+		if (((int) GameView.getInstance().getCameraPosition().getY() / (int) GENERATION_THRESHOLD ) > GameController.getInstance().getStep()) {
 			while (GameController.getInstance().getGameModel().getPlatformSet().size() < MIN_PLATFORMS) {
 				topPlatform = new Platform(PlatformType.NORMAL);
 				GameController.getInstance().getGameModel().getPlatformSet().add(topPlatform);
 			}
-		//}
+		}
 		/*remove platforms out of the screen*/
 		Iterator<Platform> iterator = GameController.getInstance().getGameModel().getPlatformSet().iterator();
 		while (iterator.hasNext()) {

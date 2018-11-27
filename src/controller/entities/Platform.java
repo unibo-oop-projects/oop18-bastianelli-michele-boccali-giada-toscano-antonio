@@ -13,7 +13,7 @@ public class Platform extends AbstractEntity {
 	public Platform(PlatformType platformType) {
 		model = AbstractFactory.createPlatform(platformType, GameController.getInstance().getGameModel().getPlatformSet(), GameView.getInstance().getScreenDimension(), GameController.getInstance().getStep());
 		view = new EntityViewImpl(model);
-		view.fitViewToDimension(true);
+		view.fitViewToDimension(false);
 	}
 	
 	@Override
