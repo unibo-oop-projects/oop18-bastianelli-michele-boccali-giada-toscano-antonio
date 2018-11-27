@@ -1,0 +1,6 @@
+package enumerators;
+
+public enum SceneType {
+	
+	LOGIN, MENU, GAME, GAME_MENU, STATISTICS;
+}

@@ -9,30 +9,31 @@ import org.jbox2d.dynamics.BodyType;
 import org.jbox2d.dynamics.FixtureDef;
 import org.jbox2d.dynamics.World;
 
+import controller.GameController;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
-import model.GameModel;
 
-public class BodyBuilderImpl implements BodyBuilder {
+public final class BodyBuilderImpl implements BodyBuilder {
 
 	private Optional<Point2D> pos;
 	private Optional<Dimension2D> dimension;
 	private float friction = 0;
 	private float density;
-	private float restitution;
+	private float restitution = 0;
+	private float gravity = 1;
 	private boolean isSubjectToForces = true;
     private boolean isSolid = true;
     private boolean isMoveable = true;
     private boolean isAllowedToSleep = true;
     private World world;
     
-    public final static BodyBuilderImpl BUILDER = new BodyBuilderImpl(GameModel.getWorld());
+    private final static BodyBuilder BUILDER = new BodyBuilderImpl(GameController.getInstance().getLevelEntities().getWorld());
     
     private BodyBuilderImpl(World world) {
 		this.world = world;
 	}
     
-    public static BodyBuilderImpl getInstance() {
+    public static BodyBuilder getInstance() {
     	return BUILDER;
     }
     
@@ -67,20 +68,26 @@ public class BodyBuilderImpl implements BodyBuilder {
 	}
 
 	@Override
-	public BodyBuilder friction(double friction) {
-		this.friction = (float) friction;
+	public BodyBuilder friction(float friction) {
+		this.friction = friction;
 		return this;
 	}
 
 	@Override
-	public BodyBuilder restitution(double restitution) {
-		this.restitution = (float) restitution;
+	public BodyBuilder restitution(float restitution) {
+		this.restitution = restitution;
 		return this;
 	}
 	
 	@Override
-	public BodyBuilder density(double density) {
-		this.density = (float) density;
+	public BodyBuilder density(float density) {
+		this.density = density;
+		return this;
+	}
+		
+	@Override
+	public BodyBuilder gravity(float gravity) {
+		this.gravity = gravity;
 		return this;
 	}
 
@@ -91,7 +98,7 @@ public class BodyBuilderImpl implements BodyBuilder {
 	}
 
 	@Override
-	public Body build() {
+	public PhysicEntity build() {
 		checkDataValidity();
 		
 		final BodyDef bodyDef = new BodyDef();
@@ -111,8 +118,11 @@ public class BodyBuilderImpl implements BodyBuilder {
         fixtureDef.setShape(shape);
         body.createFixture(fixtureDef);
         body.resetMassData();
+        body.setGravityScale(gravity);
+        
+        PhysicEntity entity = new PhysicEntityImpl(body, dimension.get());
 
-        return body;
+        return entity;
 	}
 	
 	private BodyType makeType() {
@@ -126,9 +136,6 @@ public class BodyBuilderImpl implements BodyBuilder {
     }
 	
 	private void checkDataValidity() {
-//		if(makeType() == BodyType.DYNAMIC && density == 0) {
-//			throw new IllegalArgumentException("Cant' use zero density with dynamic body!");
-//		}
 		assertPresent(pos, "Position");
         assertPresent(dimension, "Size");
     }
@@ -138,6 +145,4 @@ public class BodyBuilderImpl implements BodyBuilder {
             throw new IllegalArgumentException(varName + "not specified");
         }
     }
-
-
 }

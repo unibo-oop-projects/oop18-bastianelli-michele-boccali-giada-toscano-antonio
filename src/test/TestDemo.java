@@ -1,0 +1,31 @@
+package test;
+
+import common.CommonStrings;
+import controller.GameController;
+import enumerators.Level;
+import enumerators.PlayerCharacter;
+import javafx.application.Application;
+import javafx.stage.Stage;
+import view.GameView;
+
+/**
+ * Test class to just start the game
+ */
+public class TestDemo extends Application {
+
+	@Override
+	public void start(Stage stage) {
+		stage.setWidth(CommonStrings.WINDOW_WIDTH);
+		stage.setHeight(CommonStrings.WINDOW_HEIGHT);
+		
+		GameController.getInstance().init(Level.LEVEL_1, PlayerCharacter.TUX);
+		stage.setScene(GameView.getInstance().getScene());				
+		GameController.getInstance().start();
+		
+		stage.show();
+	}
+
+	public static void main(String[] args) {
+		launch(args);
+	}
+}
