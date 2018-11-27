@@ -14,6 +14,7 @@ import model.FileManagerImpl;
 import model.User;
 import model.UserProfile;
 import model.UserData;
+import model.UserOne;
 import common.CommonStrings;
 import view.LoginView;
 
@@ -61,8 +62,8 @@ public class LoginController extends EventBusConnection implements MsgEventHandl
 						Set<User> s = fm.load(CommonStrings.LOGIN_FILE);
 						
 						if(s.isEmpty() || !searchUsername(s, profile.getUsername())) {
-							User.getInstance().setUser(profile, new UserData());				
-							s.add(User.getInstance());
+							UserOne.getInstance().setUser(new User(profile, new UserData()));				
+							s.add(UserOne.getInstance().getUser());
 							fm.save(CommonStrings.LOGIN_FILE, s);
 							getBus().post(new SceneEvent(SceneType.MENU));
 						}
@@ -107,7 +108,7 @@ public class LoginController extends EventBusConnection implements MsgEventHandl
 		for (User user : set) {
 			if(user.getUserProfile().getUsername().equals(profile.getUsername())) {
 				if(user.getUserProfile().getPassword().equals(profile.getPassword())) {
-					User.getInstance().setUser(user.getUserProfile(), user.getUserData());
+					UserOne.getInstance().setUser(new User(user.getUserProfile(), user.getUserData()));
 					return true;
 				}
 			}

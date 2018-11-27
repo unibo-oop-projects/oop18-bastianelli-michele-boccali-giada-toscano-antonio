@@ -15,7 +15,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
-import model.User;
+import model.UserOne;
 
 public class MainMenuView extends EventBusConnection implements View {
 
@@ -47,7 +47,7 @@ public class MainMenuView extends EventBusConnection implements View {
 		borderPane.setTop(title);
 		
 		//center
-		int levelUnlock = User.getInstance().getUserData().getLevel();
+		int levelUnlock = UserOne.getInstance().getUser().getUserData().getLevel();
 		List<Button> levelBtns = createLevelButtons(levelUnlock);
 		TilePane levelBox = new TilePane();
 		

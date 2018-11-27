@@ -4,7 +4,7 @@ import common.CommonStrings;
 import common.SceneEvent;
 import enumerators.SceneType;
 import javafx.stage.Stage;
-import model.User;
+import model.UserOne;
 import view.GameView;
 
 public class MainControllerImpl extends EventBusConnection implements SceneEventHandler, MainController {
@@ -28,7 +28,7 @@ public class MainControllerImpl extends EventBusConnection implements SceneEvent
 				stage.setScene(menu.getScene());
 				break;
 			case GAME:
-				GameController.getInstance().init(User.getInstance().getUserData().getCurrentCharacter());
+				GameController.getInstance().init(UserOne.getInstance().getUser().getUserData().getCurrentCharacter());
 				stage.setScene(GameView.getInstance().getScene());				
 				GameController.getInstance().start();
 				break;
