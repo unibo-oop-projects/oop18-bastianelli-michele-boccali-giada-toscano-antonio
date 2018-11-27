@@ -15,7 +15,7 @@ import view.GameView;
 public class PlatformGenerator {
 	
 	private static final double GENERATION_THRESHOLD = 200.0;
-	private static final int MIN_PLATFORMS = 15;
+	private static final int MAX_PLATFORMS = 15;
 	
 	private Platform topPlatform;
 	
@@ -24,18 +24,24 @@ public class PlatformGenerator {
 	 * @param level to generate
 	 */
 	public PlatformGenerator(Level level) {
+		this.initLevel();
 	}
 	
 	public void tick() {
-		Log.add("zzzzzz");
-		/*check if the threshold has been passed*/
-		//if (((int) GameView.getInstance().getCameraPosition().getY() / (int) GENERATION_THRESHOLD ) > GameController.getInstance().getStep()) {
-			while (GameController.getInstance().getGameModel().getPlatformSet().size() < MIN_PLATFORMS) {
-				topPlatform = new Platform(PlatformType.NORMAL);
-				GameController.getInstance().getGameModel().getPlatformSet().add(topPlatform);
-			}
-		//}
-		/*remove platforms out of the screen*/
+		
+		/*check if new platforms are needed
+		
+		if (GameController.getInstance().getGameModel().getPlatformSet().size() < MAX_PLATFORMS) {
+			Log.add(GameController.getInstance().getGameModel().getPlatformSet().size() + "");
+			topPlatform = new Platform(PlatformType.NORMAL);
+			
+			if (GameController.getInstance().getGameModel().getPlatformSet().add(topPlatform)) {
+				Log.add("true");
+			} else {
+				Log.add("false");
+			};
+		}
+		/*remove platforms out of the screen
 		Iterator<Platform> iterator = GameController.getInstance().getGameModel().getPlatformSet().iterator();
 		while (iterator.hasNext()) {
 			Platform platform = iterator.next();
@@ -44,11 +50,14 @@ public class PlatformGenerator {
 				GameController.getInstance().getGameModel().getPlatformSet().remove(platform);
 			}
 		}
-		
+		*/
 	}
 	
 	public void initLevel() {
 		//generate the initial platforms
+		for (int i=0; i<10; i++) {
+			topPlatform = new Platform(PlatformType.NORMAL);
+		}
 	}
 	
 	public Platform getTopPlatform() {
