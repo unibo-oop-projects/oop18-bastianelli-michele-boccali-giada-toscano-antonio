@@ -25,13 +25,19 @@ public final class GameModel {
 	
 	private static final Vec2 GRAVITY = new Vec2(0, 9.8f);
 
-
+	/**
+	 * Instantiates the game entities and the JBox2D world
+	 * @param level
+	 */
 	public GameModel(Level level) {
 		world = new World(GRAVITY.mul((float) level.getDifficulty()));
 		platformSet = Sets.newConcurrentHashSet();
 		entities = Sets.newConcurrentHashSet();
 	}
 	
+	/**
+	 *	Does a JBox2D step and updates the model.
+	 */
 	public void updateModel() {
 		world.step(TIME_STEP, VELOCITY_ITERATION, POSITION_ITERATIONS);
 	}
@@ -43,19 +49,35 @@ public final class GameModel {
 	public World getWorld() {
 		return world;
 	}
-
+	
+	/**
+	 * Returns the set with platforms
+	 * @return the platform set
+	 */
 	public Set<Platform> getPlatformSet() {
 		return platformSet;
 	}
 
+	/**
+	 * Returns the set with all entities, except platforms.
+	 * @return the entities set
+	 */
 	public Set<Entity> getEntities() {
 		return entities;
 	}
 
+	/**
+	 * Returns the player entity.
+	 * @return player entity.
+	 */
 	public Player getPlayer() {
 		return player;
 	}
 
+	/**
+	 * Sets the player entity.
+	 * @param player entity.
+	 */
 	public void setPlayer(Player player) {
 		this.player = player;
 	}

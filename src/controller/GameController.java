@@ -1,5 +1,7 @@
 package controller;
-
+/**
+ * The game main controller
+ */
 import common.EventBusConnection;
 import common.events.UpdateEvent;
 import controller.entities.Player;
@@ -19,20 +21,25 @@ public class GameController extends EventBusConnection {
 	private Level level;
 	
 	/**
-	 * Empty constructor by singleton reference.
+	 * Private constructor by singleton reference.
 	 */
 	private GameController() {
 		super();
 	}
 	
 	/**
-	 * Returns the singleton instance and generates a new one if needed.
+	 * Returns the singleton instance. GameController must be initiated first.
 	 * @return singleton instance
 	 */
 	public static GameController getInstance() {
 		return instance;
 	}
 	
+	/**
+	 * Initiates the controller
+	 * @param current player Character
+	 * @param selected level
+	 */
 	public void init(PlayerCharacter playerCharacter, Level selectedLevel) {
 		this.level = selectedLevel;
 		
@@ -44,14 +51,23 @@ public class GameController extends EventBusConnection {
 		
 	}
 	
+	/**
+	 * Starts the controller
+	 */
 	public void start() {
 		GameView.getInstance().timerStart();
 	}
 	
+	/**
+	 * Stops the controller.
+	 */
 	public void stop() {
 		GameView.getInstance().timerStop();
 	}
 	
+	/**
+	 * Does a game tick, updates model, platform generator, and manages events.
+	 */
 	public void tick() {
 		step++;
 		
@@ -68,18 +84,34 @@ public class GameController extends EventBusConnection {
 		//TODO: complete tick implementation
 	}
 	
+	/**
+	 * Returns the current step
+	 * @return current step.
+	 */
 	public int getStep() {
 		return step;
 	}
 	
+	/**
+	 * Returns the game model, that is all the entities and the world.
+	 * @return game model
+	 */
 	public GameModel getGameModel() {
 		return model;
 	}
 
+	/**
+	 * Returns the actual level
+	 * @return the actual level
+	 */
 	public Level getLevel() {
 		return level;
 	}
 
+	/**
+	 * Sets the level
+	 * @param level
+	 */
 	public void setLevel(Level level) {
 		this.level = level;
 	}

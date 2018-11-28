@@ -44,10 +44,18 @@ public class GameView implements View{
 		return instance;
 	}
 	
+	/**
+	 * Returns the root pane.
+	 * @return the root pane
+	 */
 	public AnchorPane getRoot() {
 		return root;
 	}
 	
+	/**
+	 * Returns the game camera.
+	 * @return the game camera.
+	 */
 	public Camera getCamera() {
 		return camera;
 	}
@@ -57,14 +65,24 @@ public class GameView implements View{
 		return scene;
 	}
 	
+	/**
+	 * Starts the animationTimer
+	 */
 	public void timerStart() {
 		animationTimer.start();
 	}
 	
+	/**
+	 * Stops the animationTimer
+	 */
 	public void timerStop() {
 		animationTimer.stop();
 	}
 	
+	/**
+	 * Returns the camera position
+	 * @return the camera position
+	 */
 	public Point2D getCameraPosition() {
 		return camera.getCameraPosition();
 	}
