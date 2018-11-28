@@ -10,5 +10,5 @@ public interface Controller extends MsgEventListener {
 	/**
 	 * @return scene from the view
 	 */
-	public Scene getScene();
+	Scene getScene();
 }

@@ -8,5 +8,5 @@ public interface MainController {
 	/**
 	 * Method with the starting logic.
 	 */
-	public void start();
+	void start();
 }
