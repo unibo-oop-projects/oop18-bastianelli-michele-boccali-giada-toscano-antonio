@@ -144,10 +144,18 @@ public class GameController extends EventBusConnection {
 		this.level = level;
 	}
 
+	/**
+	 * Returns the game scene.
+	 * @return the game scene
+	 */
 	public Scene getScene() {
 		return view.getScene();
 	}
 
+	/**
+	 * Returns the children of the root of the scene
+	 * @return the ObservableList of the root nodes.
+	 */
 	public ObservableList<Node> getViewNodes() {
 		return view.getRootNodes();
 	}
