@@ -2,6 +2,7 @@ package controller;
 
 import java.util.Iterator;
 
+import common.CommonStrings;
 import common.Log;
 import controller.entities.Platform;
 import enumerators.Level;
@@ -13,7 +14,7 @@ import enumerators.PlatformType;
 public class PlatformGenerator {
 	
 	private static final double GENERATION_THRESHOLD = 200.0;
-	private static final int MAX_PLATFORMS = 15;
+	private static final int MAX_PLATFORMS = 1000;
 	
 	private Platform topPlatform;
 	
@@ -25,37 +26,34 @@ public class PlatformGenerator {
 		this.initLevel();
 	}
 	
-	public void tick() {
+	/**
+	 * Checks if new platforms are needed, and in that case it generates some. 
+	 */
+	public void update() {
 		//check if new platforms are needed
-		
 		if (GameController.getInstance().getGameModel().getPlatformSet().size() < MAX_PLATFORMS) {
-			Log.add(GameController.getInstance().getGameModel().getPlatformSet().size() + "");
-			topPlatform = new Platform(PlatformType.NORMAL);
-			
-			if (GameController.getInstance().getGameModel().getPlatformSet().add(topPlatform)) {
-				Log.add("true");
-			} else {
-				Log.add("false");
-			};
-		}
-		//remove platforms out of the screen
-		Iterator<Platform> iterator = GameController.getInstance().getGameModel().getPlatformSet().iterator();
-		while (iterator.hasNext()) {
-			Platform platform = iterator.next();
-			if (platform.getPhysicPosition().getY() < GameController.getInstance().getGameModel().getPlayer().getPhysicPosition().getY()) {
-				//platform.getView().hide();
-				GameController.getInstance().getGameModel().getPlatformSet().remove(platform);
-			}
+			topPlatform = new Platform(PlatformType.NORMAL);			
+			GameController.getInstance().getGameModel().getPlatformSet().add(topPlatform);
+			Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
+
 		}
 	}
 	
-	public void initLevel() {
-		//generate the initial platforms
+	/**
+	 * Generates the starting platforms
+	 */
+	public final void initLevel() {
 		for (int i=0; i<10; i++) {
 			topPlatform = new Platform(PlatformType.NORMAL);
+			GameController.getInstance().getGameModel().getPlatformSet().add(topPlatform); 
+			Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
 		}
 	}
 	
+	/**
+	 * Returns the highest platform in the scenary
+	 * @return platform
+	 */
 	public Platform getTopPlatform() {
 		return topPlatform;
 	}

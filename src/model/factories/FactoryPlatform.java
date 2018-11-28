@@ -4,6 +4,7 @@ import java.util.Random;
 import java.util.Set;
 
 import common.CommonStrings;
+import common.Log;
 import controller.entities.Platform;
 import enumerators.PlatformType;
 import javafx.geometry.Dimension2D;
@@ -16,9 +17,9 @@ public class FactoryPlatform {
 	private final static Dimension2D DEFAULT_PLATFORM_DIMENSION = new Dimension2D(70, 20);
 	private final static float DEFAULT_RESTITUTION = 1;
 	
-	private static final double PLATFORM_SPACING = 100.0;
+	private static final double PLATFORM_SPACING = 70.0;
 	private static final double DELTA_HEIGHT = 250.0;
-	private static final int DIFFICULTY_CHANGE_FACTOR = 10;
+	private static final int DIFFICULTY_CHANGE_FACTOR = 100;
 	private static final Random RANDOM = new Random();
 	private static double topPlatformY = CommonStrings.WINDOW_HEIGHT;
 	
@@ -42,7 +43,7 @@ public class FactoryPlatform {
 	private Point2D calculatePlatformPosition(Set<Platform> set, int step) {
 		/*platform spacing is multiplied by 1,step.*/
 		double spacing = PLATFORM_SPACING * (1 + ((double) step / DIFFICULTY_CHANGE_FACTOR));
-		
+		Log.add(spacing + "");
 		/*jumping should not be impossible, max spacing is set to maximum jump height - maximum platform height*/
 		if (spacing > DELTA_HEIGHT - PLATFORM_SPACING) {
 			spacing = DELTA_HEIGHT - PLATFORM_SPACING;
@@ -57,17 +58,12 @@ public class FactoryPlatform {
 		double platformX = rnd * (CommonStrings.WINDOW_WIDTH - PLATFORM_SPACING);
 		
 		totalDistance -= platformX;
-		System.out.println(totalDistance);
 		
 		double platformY;
-		if (topPlatformY == CommonStrings.WINDOW_WIDTH) {
-			platformY = spacing;
-			
-		} else {
-			platformY = topPlatformY - spacing; 
-		}
+		platformY = topPlatformY - spacing; 
 		topPlatformY = platformY; 
-		System.out.println(platformX + " " + platformY);
+		
+		Log.add(platformX + " - " + platformY);
 		return new Point2D(platformX, platformY);
 	}
 	

@@ -1,9 +1,15 @@
 package controller;
+import java.util.Iterator;
+import java.util.stream.Stream;
+
+import common.CommonStrings;
 /**
  * The game main controller
  */
 import common.EventBusConnection;
+import common.Log;
 import common.events.UpdateEvent;
+import controller.entities.Platform;
 import controller.entities.Player;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
@@ -12,7 +18,7 @@ import model.GameModel;
 import view.GameView;
 
 public class GameController extends EventBusConnection {
-	private final static GameController instance = new GameController();
+	private final static GameController INSTANCE = new GameController();
 	private static PlatformGenerator platformGenerator;
 	
 	private GameModel model;
@@ -31,8 +37,8 @@ public class GameController extends EventBusConnection {
 	 * Returns the singleton instance. GameController must be initiated first.
 	 * @return singleton instance
 	 */
-	public static GameController getInstance() {
-		return instance;
+	public final static GameController getInstance() {
+		return INSTANCE;
 	}
 	
 	/**
@@ -79,9 +85,23 @@ public class GameController extends EventBusConnection {
 		//tell all entities to update
 		super.getBus().post(new UpdateEvent());
 		
-		platformGenerator.tick();
+		platformGenerator.update();
 		
-		//TODO: complete tick implementation
+		//remove entities out of the screen
+		deletePassedEntities();
+		
+		//TODO: complete tick implementation		
+	}
+	
+	private void deletePassedEntities() {
+		Iterator<Platform> iterator = GameController.getInstance().getGameModel().getPlatformSet().iterator();
+		while (iterator.hasNext()) {
+			Platform platform = iterator.next();
+			if (platform.getViewPosition().getY() > (double) CommonStrings.WINDOW_WIDTH) {
+				Log.add("deleted");
+				GameController.getInstance().getGameModel().getPlatformSet().remove(platform);
+			}
+		}
 	}
 	
 	/**

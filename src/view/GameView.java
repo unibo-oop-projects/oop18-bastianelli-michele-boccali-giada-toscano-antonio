@@ -8,19 +8,19 @@ import javafx.geometry.Point2D;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 
-public class GameView implements View{
+public final class GameView implements View{
 	private static GameView instance = null;
 	
 	private static final Dimension2D SCREEN_DIMENSION = new Dimension2D(CommonStrings.WINDOW_HEIGHT, CommonStrings.WINDOW_HEIGHT);
 
-	private AnchorPane root;
-	private Camera camera;
-	private Scene scene;
-	private AnimationTimer animationTimer = new AnimationTimer() {
+	private final AnchorPane root;
+	private final Camera camera;
+	private final Scene scene;
+	private final AnimationTimer animationTimer = new AnimationTimer() {
 		
 		@Override
 		public void handle(long time) {
-			GameController.getInstance().tick();	
+			GameController.getInstance().tick();
 		}
 	};
 	
