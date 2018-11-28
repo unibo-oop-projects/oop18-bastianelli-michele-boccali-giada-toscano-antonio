@@ -3,6 +3,7 @@ package model;
 import java.util.HashSet;
 import java.util.Set;
 
+import enumerators.Level;
 import enumerators.PlayerCharacter;
 
 public interface UserDataInterface {
@@ -10,13 +11,13 @@ public interface UserDataInterface {
 	/**
 	 * @return number of level unlocked by the user
 	 */
-	public int getLevel();
+	public Level getLevel();
 	
 	/**
 	 * Set the number of levels unlocked by the user
 	 * @param level : the number of the level unlocked
 	 */
-	public void setLevel(int level);
+	public void setLevel(Level level);
 
 	/**
 	 * @return max score reached by the user
