@@ -14,7 +14,7 @@ import enumerators.PlatformType;
 public class PlatformGenerator {
 	
 	private static final double GENERATION_THRESHOLD = 200.0;
-	private static final int MAX_PLATFORMS = 1000;
+	private static final int MAX_PLATFORMS = 15;
 	
 	private Platform topPlatform;
 	

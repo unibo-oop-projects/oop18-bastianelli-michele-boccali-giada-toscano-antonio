@@ -40,6 +40,7 @@ public class Camera {
 	 * @return point in camera
 	 */
 	public static Point2D physicsPointToCamera(Point2D physicsPoint) {
+		//TODO: implementation
 		physicsPoint = physicsPoint.multiply(PIXELS_PER_METER);
 		return new Point2D(physicsPoint.getX(), -physicsPoint.getY());
 	}
@@ -58,7 +59,7 @@ public class Camera {
 	 * Updates the camera.
 	 */
 	public void update() {
-		
+		//TODO: implementation
 	}
 	
 	public Point2D getCameraPosition() {
