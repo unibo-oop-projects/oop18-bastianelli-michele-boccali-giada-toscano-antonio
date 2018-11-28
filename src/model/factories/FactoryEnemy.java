@@ -58,8 +58,7 @@ public final class FactoryEnemy {
 					.gravity(DEFAULT_ENEMY_GRAVITY)
 					.moveable(true)
 					.solid(true)
-					.build());
-			this.setImageName(IMAGE);
+					.build(), IMAGE);
 		}
 	}
 	
@@ -75,8 +74,7 @@ public final class FactoryEnemy {
 					.solid(true)
 					.restitution(DEFAULT_ENEMY_RESTITUTION)
 					.gravity(DEFAULT_ENEMY_GRAVITY)
-					.build());
-			this.setImageName(IMAGE);
+					.build(), IMAGE);
 		}
 	}
 	

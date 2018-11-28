@@ -2,9 +2,6 @@ package controller;
 import java.util.Iterator;
 
 import common.CommonStrings;
-/**
- * The game main controller
- */
 import common.EventBusConnection;
 import common.Log;
 import controller.entities.Platform;
@@ -17,7 +14,10 @@ import javafx.scene.Scene;
 import model.GameModel;
 import view.GameView;
 
-public class GameController extends EventBusConnection {
+/**
+ * The game main controller
+ */
+public final class GameController extends EventBusConnection {
 	private final static GameController INSTANCE = new GameController();
 	private static PlatformGenerator platformGenerator;
 	
