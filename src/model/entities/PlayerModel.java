@@ -13,5 +13,10 @@ public class PlayerModel extends AbstractEntityModel {
 		super(TYPE, iPhysicEntity);
 		this.add(new ComandableMovement(speed));
 	}
+	
+	public PlayerModel(Speed speed, PhysicEntity iPhysicEntity, String imageName) {
+		super(TYPE, iPhysicEntity, imageName);
+		this.add(new ComandableMovement(speed));
+	}
 
 }
