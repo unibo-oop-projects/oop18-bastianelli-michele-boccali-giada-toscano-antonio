@@ -1,4 +1,4 @@
-package controller;
+package controller.menu;
 
 import java.util.Arrays;
 
@@ -10,7 +10,8 @@ import enumerators.Level;
 import enumerators.SceneType;
 import javafx.scene.Scene;
 import model.CurrentUser;
-import view.MainMenuView;
+import utils.MusicPlayerManager;
+import view.menu.MainMenuView;
 
 /**
  * The main menu controller class. This class create the MainMenuView.

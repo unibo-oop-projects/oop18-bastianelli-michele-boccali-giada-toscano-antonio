@@ -1,7 +1,6 @@
-package controller;
+package utils;
 
 import enumerators.FileAudio;
-import model.BackgroundMusic;
 
 public class MusicPlayerManager {
 

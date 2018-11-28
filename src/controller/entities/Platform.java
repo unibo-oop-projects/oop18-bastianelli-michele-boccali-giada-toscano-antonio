@@ -5,11 +5,10 @@ package controller.entities;
  */
 
 import common.events.CollisionEvent;
-import common.events.UpdateEvent;
 import controller.GameController;
 import enumerators.PlatformType;
 import model.factories.AbstractFactory;
-import view.EntityViewImpl;
+import view.entities.EntityViewImpl;
 
 public class Platform extends AbstractEntity {
 	
@@ -24,14 +23,13 @@ public class Platform extends AbstractEntity {
 	}
 	
 	@Override
-	void handleUpdateEvent(UpdateEvent updateEvent) {
+	public void updateEntity() {
 		
 	}
 
 	@Override
-	void handleCollisionEvent(CollisionEvent collisionEvent) {
+	protected void handleCollisionEvent(CollisionEvent collisionEvent) {
 		// TODO Auto-generated method stub
-
 	}
 	
 }

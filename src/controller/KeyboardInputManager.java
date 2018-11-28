@@ -2,9 +2,9 @@ package controller;
 
 import javafx.scene.Scene;
 
-public class InputManager {
+public class KeyboardInputManager {
 
-	public InputManager(Scene scene) {
+	public KeyboardInputManager(Scene scene) {
 		// TODO Auto-generated constructor stub
 	}
 

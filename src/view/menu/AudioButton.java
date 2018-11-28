@@ -1,4 +1,4 @@
-package view;
+package view.menu;
 
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;

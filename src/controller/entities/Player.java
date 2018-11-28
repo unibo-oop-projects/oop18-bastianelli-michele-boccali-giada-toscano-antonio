@@ -2,13 +2,12 @@ package controller.entities;
 
 import common.events.CollisionEvent;
 import common.events.InputEvent;
-import common.events.UpdateEvent;
 import enumerators.MovementDirection;
 import enumerators.PlayerCharacter;
 import javafx.geometry.Point2D;
 import model.components.ComandableMovement;
 import model.factories.AbstractFactory;
-import view.EntityViewImpl;
+import view.entities.EntityViewImpl;
 
 public class Player extends AbstractComandableEntity {
 	
@@ -20,12 +19,13 @@ public class Player extends AbstractComandableEntity {
 	}
 
 	@Override
-	void handleUpdateEvent(UpdateEvent updateEvent) {
+	public
+	void updateEntity() {
 		view.updateView();
 	}
 
 	@Override
-	void handleCollisionEvent(CollisionEvent event) {
+	protected void handleCollisionEvent(CollisionEvent event) {
 		
 	}
 

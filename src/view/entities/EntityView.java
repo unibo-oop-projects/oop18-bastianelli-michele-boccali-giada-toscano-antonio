@@ -1,4 +1,4 @@
-package view;
+package view.entities;
 
 import javafx.geometry.Point2D;
 import javafx.scene.image.ImageView;

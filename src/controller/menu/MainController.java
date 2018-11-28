@@ -1,7 +1,7 @@
-package controller;
+package controller.menu;
 
 /**
- * The main application controller.
+ * The main application controller
  */
 public interface MainController {
 

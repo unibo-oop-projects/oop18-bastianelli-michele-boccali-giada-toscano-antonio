@@ -8,7 +8,7 @@ import common.events.UpdateEvent;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import model.entities.EntityModel;
-import view.EntityView;
+import view.entities.EntityView;
 
 /**
  * This Entity can handle {@link UpdateEvent} and {@link CollisionEvent}.
@@ -24,16 +24,10 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
 	}
 	
 	/**
-	 * @param updateEvent is received when an update occurs
-	 */
-	@Subscribe
-	abstract void handleUpdateEvent(UpdateEvent updateEvent);
-	
-	/**
 	 * @param collisionEvent is received when a collision occurs.
 	 */
 	@Subscribe
-	abstract void handleCollisionEvent(CollisionEvent collisionEvent);
+	protected abstract void handleCollisionEvent(CollisionEvent collisionEvent);
 	
 	public Point2D getPhysicPosition() {
 		return model.getPhysicPosition();

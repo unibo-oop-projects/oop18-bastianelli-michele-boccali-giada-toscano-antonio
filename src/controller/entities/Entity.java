@@ -3,7 +3,7 @@ package controller.entities;
 import org.jbox2d.dynamics.World;
 
 import javafx.geometry.Point2D;
-import view.EntityView;
+import view.entities.EntityView;
 
 /**
  * Base interface implemented by the entity's controllers
@@ -21,5 +21,7 @@ public interface Entity {
 	 */
 	public Point2D getViewPosition();
 
+	
+	public void updateEntity(); 
 	
 }

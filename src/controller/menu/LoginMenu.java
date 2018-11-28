@@ -1,23 +1,23 @@
-package controller;
+package controller.menu;
 
 import java.util.Set;
 
 import javax.crypto.Cipher;
 
+import common.CommonStrings;
+import common.EventBusConnection;
 import common.MsgStrings;
 import common.events.MsgEvent;
 import common.events.SceneEvent;
 import enumerators.SceneType;
 import javafx.scene.Scene;
-import model.CryptDecryptString;
-import model.FileManagerImpl;
-import model.User;
-import model.UserProfile;
-import model.UserData;
 import model.CurrentUser;
-import common.CommonStrings;
-import common.EventBusConnection;
-import view.LoginView;
+import model.User;
+import model.UserData;
+import model.UserProfile;
+import utils.CryptDecryptString;
+import utils.FileManagerImpl;
+import view.menu.LoginView;
 
 /**
  * The login menu controller class. This class create the LoginView and manage MsgEvent.

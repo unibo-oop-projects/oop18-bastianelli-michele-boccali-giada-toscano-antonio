@@ -1,4 +1,4 @@
-package controller;
+package controller.menu;
 
 import common.EventBusConnection;
 import common.MsgStrings;
@@ -6,7 +6,7 @@ import common.events.MsgEvent;
 import common.events.SceneEvent;
 import enumerators.SceneType;
 import javafx.scene.Scene;
-import view.StatisticsView;
+import view.menu.StatisticsView;
 
 /**
  * The statistic menu controller class. This class create the StatisticView.

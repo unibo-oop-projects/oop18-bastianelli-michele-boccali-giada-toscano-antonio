@@ -1,6 +1,6 @@
 package test;
 
-import controller.MainControllerImpl;
+import controller.menu.MainControllerImpl;
 import javafx.application.Application;
 import javafx.stage.Stage;
 

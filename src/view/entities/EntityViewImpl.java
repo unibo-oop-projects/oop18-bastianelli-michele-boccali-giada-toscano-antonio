@@ -1,6 +1,5 @@
-package view;
+package view.entities;
 
-import common.Log;
 import controller.GameController;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
