@@ -2,6 +2,10 @@ package common.events;
 
 import enumerators.SceneType;
 
+/**
+ * Event that contains a scene from SceneType
+ */
+
 public class SceneEvent implements Event {
 
 	private SceneType scene;

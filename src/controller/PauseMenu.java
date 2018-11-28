@@ -8,11 +8,14 @@ import enumerators.SceneType;
 import javafx.scene.Scene;
 import view.GameMenuView;
 
-public class GameMenuController extends EventBusConnection implements Controller, MsgEventHandler {
+/**
+ * The game menu controller. This class create and handle the GameMenuView.
+ */
+public class PauseMenu extends EventBusConnection implements Controller {
 
 	private GameMenuView view;
 	
-	public GameMenuController() {
+	public PauseMenu() {
 		super();
 		view = new GameMenuView();
 	}

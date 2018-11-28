@@ -5,9 +5,12 @@ import common.EventBusConnection;
 import common.events.SceneEvent;
 import enumerators.SceneType;
 import javafx.stage.Stage;
-import model.UserOne;
+import model.CurrentUser;
 import view.GameView;
 
+/**
+ * MainController implementation. This class handle SceneEvent.
+ */
 public class MainControllerImpl extends EventBusConnection implements SceneEventHandler, MainController {
 
 	private Stage stage;
@@ -21,25 +24,25 @@ public class MainControllerImpl extends EventBusConnection implements SceneEvent
 	public void handleSceneEvent(SceneEvent event) {
 		switch(event.getSceneType()) {
 			case LOGIN:
-				LoginController log = new LoginController();
+				LoginMenu log = new LoginMenu();
 				stage.setScene(log.getScene());
 				break;
 			case MENU:
-				MainMenuController menu = new MainMenuController();
+				MainMenu menu = new MainMenu();
 				stage.setScene(menu.getScene());
 				break;
 			case GAME:
-				GameController.getInstance().init(UserOne.getInstance().getUser().getUserData().getCurrentCharacter());
+				GameController.getInstance().init(CurrentUser.getInstance().getUser().getUserData().getCurrentCharacter());
 				stage.setScene(GameView.getInstance().getScene());				
 				GameController.getInstance().start();
 				break;
 			case GAME_MENU:
-				GameMenuController gameMenu = new GameMenuController();
+				PauseMenu gameMenu = new PauseMenu();
 				GameController.getInstance().stop();
 				stage.setScene(gameMenu.getScene());
 				break;
 			case STATISTICS:
-				StatisticsController stat = new StatisticsController();
+				StatisticMenu stat = new StatisticMenu();
 				stage.setScene(stat.getScene());
 				break;
 			
@@ -48,7 +51,7 @@ public class MainControllerImpl extends EventBusConnection implements SceneEvent
 	
 	@Override
 	public void start() {
-		MusicPlayerManager.getInstance().getTrack().start();
+		//MusicPlayerManager.getInstance().getTrack().start();
 		getBus().post(new SceneEvent(SceneType.LOGIN));
 		stage.setWidth(CommonStrings.WINDOW_WIDTH);
 		stage.setHeight(CommonStrings.WINDOW_HEIGHT);

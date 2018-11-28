@@ -2,6 +2,9 @@ package common;
 
 import java.awt.Toolkit;
 
+/**
+ * Class with constant strings
+ */
 public class CommonStrings {
 
 	public static final int WINDOW_WIDTH = (int) (Toolkit.getDefaultToolkit().getScreenSize().width * 0.3);

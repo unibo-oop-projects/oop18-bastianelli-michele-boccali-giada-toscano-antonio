@@ -2,6 +2,9 @@ package common;
 
 import com.google.common.eventbus.EventBus;
 
+/**
+ * Create a singleton EventBus.
+ */
 public final class EventBusWrapper {
 	
 	private EventBus bus;

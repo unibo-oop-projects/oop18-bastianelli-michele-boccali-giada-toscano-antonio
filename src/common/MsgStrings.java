@@ -1,5 +1,8 @@
 package common;
 
+/**
+ * Class that contains constant message strings.
+ */
 public class MsgStrings {
 
 	public static final String LOGIN = "Login";

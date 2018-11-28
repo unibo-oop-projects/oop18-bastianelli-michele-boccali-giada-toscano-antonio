@@ -14,16 +14,19 @@ import model.FileManagerImpl;
 import model.User;
 import model.UserProfile;
 import model.UserData;
-import model.UserOne;
+import model.CurrentUser;
 import common.CommonStrings;
 import common.EventBusConnection;
 import view.LoginView;
 
-public class LoginController extends EventBusConnection implements MsgEventHandler, Controller {
+/**
+ * The login menu controller class. This class create the LoginView and manage MsgEvent.
+ */
+public class LoginMenu extends EventBusConnection implements Controller {
 
 	private LoginView view;
 	
-	public LoginController() {
+	public LoginMenu() {
 		super();
 		this.view = new LoginView();
 	}
@@ -63,8 +66,8 @@ public class LoginController extends EventBusConnection implements MsgEventHandl
 						Set<User> s = fm.load(CommonStrings.LOGIN_FILE);
 						
 						if(s.isEmpty() || !searchUsername(s, profile.getUsername())) {
-							UserOne.getInstance().setUser(new User(profile, new UserData()));				
-							s.add(UserOne.getInstance().getUser());
+							CurrentUser.getInstance().setUser(new User(profile, new UserData()));				
+							s.add(CurrentUser.getInstance().getUser());
 							fm.save(CommonStrings.LOGIN_FILE, s);
 							getBus().post(new SceneEvent(SceneType.MENU));
 						}
@@ -85,6 +88,11 @@ public class LoginController extends EventBusConnection implements MsgEventHandl
 		return this.view.getScene();
 	}
 	
+	/**
+	 * Create a UserProfile with the credential given by input.
+	 * The password is crypted.
+	 * @return The UserProfile created.
+	 */
 	private UserProfile getInputFromView() {
 		final String key = CommonStrings.KEY;
 		String pass = CryptDecryptString.execCryptDecrypt(Cipher.ENCRYPT_MODE, key, view.getPassword());
@@ -92,10 +100,20 @@ public class LoginController extends EventBusConnection implements MsgEventHandl
 		return user;
 	}
 	
+	/**
+	 * Check if fields in LoginView are filled
+	 * @return true if username and password are present
+	 */
 	private boolean isInputPresent() {
 		return ((view.getUsername().isEmpty() || view.getPassword().isEmpty()) ? false : true);
 	}
 	
+	/**
+	 * Search if the username is present in the given set of User
+	 * @param set : the set of already existing User
+	 * @param username : username to be search
+	 * @return true if the username is already present
+	 */
 	private boolean searchUsername(Set<User> set, String username) {
 		for (User user : set) {
 			if(user.getUserProfile().getUsername().equals(username)) {
@@ -105,11 +123,17 @@ public class LoginController extends EventBusConnection implements MsgEventHandl
 		return false;
 	}
 	
+	/**
+	 * Search if a profile is present in the given set of User
+	 * @param set : the set of already existing User
+	 * @param profile : profile to be search
+	 * @return true if username and password match
+	 */
 	private boolean searchUserProfile(Set<User> set, UserProfile profile) {
 		for (User user : set) {
 			if(user.getUserProfile().getUsername().equals(profile.getUsername())) {
 				if(user.getUserProfile().getPassword().equals(profile.getPassword())) {
-					UserOne.getInstance().setUser(new User(user.getUserProfile(), user.getUserData()));
+					CurrentUser.getInstance().setUser(new User(user.getUserProfile(), user.getUserData()));
 					return true;
 				}
 			}

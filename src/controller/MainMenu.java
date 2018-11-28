@@ -9,19 +9,22 @@ import common.events.SceneEvent;
 import enumerators.Level;
 import enumerators.SceneType;
 import javafx.scene.Scene;
-import model.UserOne;
+import model.CurrentUser;
 import view.MainMenuView;
 
-public class MainMenuController extends EventBusConnection implements MsgEventHandler, Controller {
+/**
+ * The main menu controller class. This class create the MainMenuView.
+ */
+public class MainMenu extends EventBusConnection implements Controller {
 
 	private MainMenuView view;
 	
-	public MainMenuController() {
+	public MainMenu() {
 		super();
 		this.view = new MainMenuView();
-		this.view.setTitle(UserOne.getInstance().getUser().getUserProfile().getUsername());
-		this.view.setCoin(String.valueOf(UserOne.getInstance().getUser().getUserData().getCoin()));
-		this.view.setScore(String.valueOf(UserOne.getInstance().getUser().getUserData().getScore()));
+		this.view.setTitle(CurrentUser.getInstance().getUser().getUserProfile().getUsername());
+		this.view.setCoin(String.valueOf(CurrentUser.getInstance().getUser().getUserData().getCoin()));
+		this.view.setScore(String.valueOf(CurrentUser.getInstance().getUser().getUserData().getScore()));
 	}
 	
 	@Override

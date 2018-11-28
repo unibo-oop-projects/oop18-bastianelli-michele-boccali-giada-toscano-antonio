@@ -8,11 +8,14 @@ import enumerators.SceneType;
 import javafx.scene.Scene;
 import view.StatisticsView;
 
-public class StatisticsController extends EventBusConnection implements Controller, MsgEventHandler {
+/**
+ * The statistic menu controller class. This class create the StatisticView.
+ */
+public class StatisticMenu extends EventBusConnection implements Controller {
 
 	private StatisticsView view;
 	
-	public StatisticsController() {
+	public StatisticMenu() {
 		super();
 		this.view = new StatisticsView();
 	}
