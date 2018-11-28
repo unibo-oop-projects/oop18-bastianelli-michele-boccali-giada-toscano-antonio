@@ -3,14 +3,14 @@ package view;
 import common.CommonStrings;
 import controller.GameController;
 import javafx.animation.AnimationTimer;
+import javafx.collections.ObservableList;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 
-public final class GameView implements View{
-	private static GameView instance = null;
-	
+public final class GameView implements View{	
 	private static final Dimension2D SCREEN_DIMENSION = new Dimension2D(CommonStrings.WINDOW_HEIGHT, CommonStrings.WINDOW_HEIGHT);
 
 	private final AnchorPane root;
@@ -27,29 +27,18 @@ public final class GameView implements View{
 	/**
 	 * Private constructor by singleton reference.
 	 */
-	private GameView() {
+	public GameView() {
 		root = new AnchorPane();
 		scene = new Scene(root, SCREEN_DIMENSION.getWidth(), SCREEN_DIMENSION.getHeight());
 		camera = new Camera();
 	}
-
-	/**
-	 * Returns the singleton instance and generates a new one if needed.
-	 * @return singleton instance
-	 */
-	public synchronized static GameView getInstance() {
-		if (instance == null) {
-			instance = new GameView();
-		}
-		return instance;
-	}
 	
 	/**
-	 * Returns the root pane.
-	 * @return the root pane
+	 * Returns the children of the root of the scene
+	 * @return the ObservableList of the root nodes.
 	 */
-	public AnchorPane getRoot() {
-		return root;
+	public ObservableList<Node> getRootNodes() {
+		return root.getChildren();
 	}
 	
 	/**

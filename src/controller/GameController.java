@@ -13,7 +13,12 @@ import controller.entities.Platform;
 import controller.entities.Player;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
+import javafx.collections.ObservableList;
 import javafx.geometry.Point2D;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.layout.AnchorPane;
 import model.GameModel;
 import view.GameView;
 
@@ -22,6 +27,7 @@ public class GameController extends EventBusConnection {
 	private static PlatformGenerator platformGenerator;
 	
 	private GameModel model;
+	private GameView view;
 	
 	private int step;
 	private Level level;
@@ -49,6 +55,8 @@ public class GameController extends EventBusConnection {
 	public void init(PlayerCharacter playerCharacter, Level selectedLevel) {
 		this.level = selectedLevel;
 		
+		view = new GameView();
+		
 		model = new GameModel(level);
 		model.setPlayer(new Player(playerCharacter, new Point2D(300, 300)));
 
@@ -61,14 +69,14 @@ public class GameController extends EventBusConnection {
 	 * Starts the controller
 	 */
 	public void start() {
-		GameView.getInstance().timerStart();
+		view.timerStart();
 	}
 	
 	/**
 	 * Stops the controller.
 	 */
 	public void stop() {
-		GameView.getInstance().timerStop();
+		view.timerStop();
 	}
 	
 	/**
@@ -80,7 +88,7 @@ public class GameController extends EventBusConnection {
 		model.updateModel();
 		
 		//camera update
-		GameView.getInstance().getCamera().update();
+		view.getCamera().update();
 		
 		//tell all entities to update
 		super.getBus().post(new UpdateEvent());
@@ -134,6 +142,14 @@ public class GameController extends EventBusConnection {
 	 */
 	public void setLevel(Level level) {
 		this.level = level;
+	}
+
+	public Scene getScene() {
+		return view.getScene();
+	}
+
+	public ObservableList<Node> getViewNodes() {
+		return view.getRootNodes();
 	}
 	
 }
