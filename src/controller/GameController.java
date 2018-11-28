@@ -1,6 +1,5 @@
 package controller;
 import java.util.Iterator;
-import java.util.stream.Stream;
 
 import common.CommonStrings;
 /**
@@ -8,17 +7,13 @@ import common.CommonStrings;
  */
 import common.EventBusConnection;
 import common.Log;
-import common.events.UpdateEvent;
 import controller.entities.Platform;
-import controller.entities.Player;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import javafx.collections.ObservableList;
 import javafx.geometry.Point2D;
 import javafx.scene.Node;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.layout.AnchorPane;
 import model.GameModel;
 import view.GameView;
 
@@ -58,7 +53,7 @@ public class GameController extends EventBusConnection {
 		view = new GameView();
 		
 		model = new GameModel(level);
-		model.setPlayer(new Player(playerCharacter, new Point2D(300, 300)));
+		model.createPlayer(playerCharacter, new Point2D(300, 300));
 
 		platformGenerator = new PlatformGenerator(level);
 		platformGenerator.initLevel();
@@ -85,13 +80,14 @@ public class GameController extends EventBusConnection {
 	public void tick() {
 		step++;
 		
-		model.updateModel();
+		model.updateWorld();
 		
 		//camera update
 		view.getCamera().update();
 		
 		//tell all entities to update
-		super.getBus().post(new UpdateEvent());
+		model.getEntities().stream().forEach(e -> e.updateEntity());
+		//super.getBus().post(new UpdateEvent());
 		
 		platformGenerator.update();
 		

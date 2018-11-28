@@ -11,6 +11,8 @@ import controller.entities.Entity;
 import controller.entities.Platform;
 import controller.entities.Player;
 import enumerators.Level;
+import enumerators.PlayerCharacter;
+import javafx.geometry.Point2D;
 
 public final class GameModel {
 	
@@ -38,7 +40,7 @@ public final class GameModel {
 	/**
 	 *	Does a JBox2D step and updates the model.
 	 */
-	public void updateModel() {
+	public void updateWorld() {
 		world.step(TIME_STEP, VELOCITY_ITERATION, POSITION_ITERATIONS);
 	}
 	
@@ -73,13 +75,17 @@ public final class GameModel {
 	public Player getPlayer() {
 		return player;
 	}
-
+	
 	/**
-	 * Sets the player entity.
-	 * @param player entity.
+	 * Create the player entity and put it into the entities set
+	 * @param character
+	 * 			the player character to create
+	 * @param position
+	 * 			the position where to create the player
 	 */
-	public void setPlayer(Player player) {
-		this.player = player;
+	public void createPlayer(PlayerCharacter character, Point2D position) {
+		player = new Player(character, position);
+		entities.add(player);
 	}
 
 }
