@@ -1,51 +1,50 @@
 package view;
 
+import common.CommonStrings;
 import controller.GameController;
 import javafx.animation.AnimationTimer;
+import javafx.collections.ObservableList;
 import javafx.geometry.Dimension2D;
+import javafx.geometry.Point2D;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 
-public class GameView implements View{
-	private static GameView instance = null;
-	
-	private static final Dimension2D SCREEN_DIMENSION = new Dimension2D(500, 500);
-	
-	private AnchorPane root;
-	private Camera camera;
-	private Scene scene;
-	private AnimationTimer animationTimer = new AnimationTimer() {
+public final class GameView implements View{	
+	private static final Dimension2D SCREEN_DIMENSION = new Dimension2D(CommonStrings.WINDOW_HEIGHT, CommonStrings.WINDOW_HEIGHT);
+
+	private final AnchorPane root;
+	private final Camera camera;
+	private final Scene scene;
+	private final AnimationTimer animationTimer = new AnimationTimer() {
 		
 		@Override
 		public void handle(long time) {
-			GameController.getInstance().tick();	
+			GameController.getInstance().tick();
 		}
 	};
 	
 	/**
 	 * Private constructor by singleton reference.
 	 */
-	private GameView() {
+	public GameView() {
 		root = new AnchorPane();
-		scene = new Scene(root, SCREEN_DIMENSION.getHeight(), SCREEN_DIMENSION.getWidth());
+		scene = new Scene(root, SCREEN_DIMENSION.getWidth(), SCREEN_DIMENSION.getHeight());
 		camera = new Camera();
 	}
-
+	
 	/**
-	 * Returns the singleton instance and generates a new one if needed.
-	 * @return singleton instance
+	 * Returns the children of the root of the scene
+	 * @return the ObservableList of the root nodes.
 	 */
-	public synchronized static GameView getInstance() {
-		if (instance == null) {
-			instance = new GameView();
-		}
-		return instance;
+	public ObservableList<Node> getRootNodes() {
+		return root.getChildren();
 	}
 	
-	public AnchorPane getRoot() {
-		return root;
-	}
-	
+	/**
+	 * Returns the game camera.
+	 * @return the game camera.
+	 */
 	public Camera getCamera() {
 		return camera;
 	}
@@ -55,16 +54,26 @@ public class GameView implements View{
 		return scene;
 	}
 	
-	public Dimension2D getScreenDimension() {
-		return SCREEN_DIMENSION;
-	}
-	
+	/**
+	 * Starts the animationTimer
+	 */
 	public void timerStart() {
 		animationTimer.start();
 	}
 	
+	/**
+	 * Stops the animationTimer
+	 */
 	public void timerStop() {
 		animationTimer.stop();
+	}
+	
+	/**
+	 * Returns the camera position
+	 * @return the camera position
+	 */
+	public Point2D getCameraPosition() {
+		return camera.getCameraPosition();
 	}
 	
 }

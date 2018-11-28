@@ -19,10 +19,23 @@ public abstract class AbstractEntityModel implements EntityModel {
 	private PhysicEntity physicEntity;
 	private ComponentSetImpl<Component> myComponents;
 	
+	/**
+	 * No image constructor. Please use the equivalent constructor with the image name field
+	 * @param entityType
+	 * @param physicEntity
+	 */
+	@Deprecated
 	public AbstractEntityModel(EntityType entityType, PhysicEntity physicEntity) {
 		this.physicEntity = physicEntity;
 		this.entityType = entityType;
 		this.imageName = "";
+		this.myComponents = new ComponentSetImpl<>();
+	}
+	
+	public AbstractEntityModel(EntityType entityType, PhysicEntity physicEntity, String imageName) {
+		this.physicEntity = physicEntity;
+		this.entityType = entityType;
+		this.imageName = imageName;
 		this.myComponents = new ComponentSetImpl<>();
 	}
 

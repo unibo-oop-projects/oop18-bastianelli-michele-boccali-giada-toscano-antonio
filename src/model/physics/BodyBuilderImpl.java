@@ -27,7 +27,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
     private boolean isAllowedToSleep = true;
     private World world;
     
-    private final static BodyBuilder BUILDER = new BodyBuilderImpl(GameController.getInstance().getLevelEntities().getWorld());
+    private final static BodyBuilder BUILDER = new BodyBuilderImpl(GameController.getInstance().getGameModel().getWorld());
     
     private BodyBuilderImpl(World world) {
 		this.world = world;

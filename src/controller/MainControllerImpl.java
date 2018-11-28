@@ -32,8 +32,9 @@ public class MainControllerImpl extends EventBusConnection implements SceneEvent
 				stage.setScene(menu.getScene());
 				break;
 			case GAME:
-				GameController.getInstance().init(CurrentUser.getInstance().getUser().getUserData().getCurrentCharacter());
-				stage.setScene(GameView.getInstance().getScene());				
+				GameController.getInstance().init(UserOne.getInstance().getUser().getUserData().getCurrentCharacter(), 
+						UserOne.getInstance().getUser().getUserData().getLevel());
+				stage.setScene(GameController.getInstance().getScene());				
 				GameController.getInstance().start();
 				break;
 			case GAME_MENU:

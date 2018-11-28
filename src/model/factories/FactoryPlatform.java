@@ -1,10 +1,11 @@
 package model.factories;
 
-import java.util.HashSet;
 import java.util.Random;
+import java.util.Set;
 
+import common.CommonStrings;
+import common.Log;
 import controller.entities.Platform;
-import enumerators.PlatformSize;
 import enumerators.PlatformType;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
@@ -16,15 +17,16 @@ public class FactoryPlatform {
 	private final static Dimension2D DEFAULT_PLATFORM_DIMENSION = new Dimension2D(70, 20);
 	private final static float DEFAULT_RESTITUTION = 1;
 	
-	private static final double PLATFORM_SPACING = 20.0;
-	private static final double MAX_JUMP = 50.0;
+	private static final double PLATFORM_SPACING = 70.0;
+	private static final double DELTA_HEIGHT = 250.0;
+	private static final int DIFFICULTY_CHANGE_FACTOR = 100;
 	private static final Random RANDOM = new Random();
-	private static PlatformModel topPlatform;
+	private static double topPlatformY = CommonStrings.WINDOW_HEIGHT;
 	
 	public FactoryPlatform() {}
 	
-	public PlatformModel createPlatform(PlatformType type, HashSet<Platform> platformQueue , Dimension2D screenDimension, int step) {
-		final Point2D position = calculatePlatformPosition(platformQueue, screenDimension, step);
+	public PlatformModel createPlatform(PlatformType type, Set<Platform> set, int step) {
+		final Point2D position = calculatePlatformPosition(set, step);
 		switch (type) {
 		case SMALL:
 			return new SmallPlatform(position);
@@ -38,23 +40,30 @@ public class FactoryPlatform {
 	}
 	
 	
-	private Point2D calculatePlatformPosition(HashSet<Platform> platformSet, Dimension2D screenDimension, int step) {
+	private Point2D calculatePlatformPosition(Set<Platform> set, int step) {
 		/*platform spacing is multiplied by 1,step.*/
-		double spacing = PLATFORM_SPACING * (1 + ((double) step / 10));
-		
+		double spacing = PLATFORM_SPACING * (1 + ((double) step / DIFFICULTY_CHANGE_FACTOR));
+		Log.add(spacing + "");
 		/*jumping should not be impossible, max spacing is set to maximum jump height - maximum platform height*/
-		double maxPlatformSize = PlatformSize.BIG.getSize().getHeight();
-		if (spacing > MAX_JUMP - maxPlatformSize) {
-			spacing = MAX_JUMP - maxPlatformSize;
+		if (spacing > DELTA_HEIGHT - PLATFORM_SPACING) {
+			spacing = DELTA_HEIGHT - PLATFORM_SPACING;
 		}
 		
+		/* x + y must not be greater than the maximum jump*/
 		/*get random y*/
 		double rnd = RANDOM.nextDouble();
-		double platformX = rnd * (screenDimension.getWidth() - PlatformSize.BIG.getSize().getWidth());
 		
-		double platformY = topPlatform == null ? spacing : topPlatform.getPhysicPosition().getY() + spacing;
+		double totalDistance = DELTA_HEIGHT;
 		
-		System.out.println(platformX + " " + platformY);
+		double platformX = rnd * (CommonStrings.WINDOW_WIDTH - PLATFORM_SPACING);
+		
+		totalDistance -= platformX;
+		
+		double platformY;
+		platformY = topPlatformY - spacing; 
+		topPlatformY = platformY; 
+		
+		Log.add(platformX + " - " + platformY);
 		return new Point2D(platformX, platformY);
 	}
 	
@@ -68,6 +77,7 @@ public class FactoryPlatform {
 					.moveable(false)
 					.restitution(DEFAULT_RESTITUTION)
 					.build());
+			this.setImageName("brick.png");
 		}
 	}
 	
@@ -81,6 +91,7 @@ public class FactoryPlatform {
 					.moveable(false)
 					.restitution(DEFAULT_RESTITUTION)
 					.build());
+			this.setImageName("brick.png");
 		}
 	}
 	
@@ -94,6 +105,7 @@ public class FactoryPlatform {
 					.moveable(false)
 					.restitution(DEFAULT_RESTITUTION)
 					.build());
+			this.setImageName("brick.png");
 		}
 	}
 }

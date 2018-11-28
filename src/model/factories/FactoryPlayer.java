@@ -33,8 +33,7 @@ public final class FactoryPlayer {
 			super(DEFAULT_SPEED, BodyBuilderImpl.getInstance()
 					.position(position)
 					.size(DEFAULT_DIMENSION)
-					.build());
-			this.setImageName(IMAGE);
+					.build(), IMAGE);
 		}
 	}
 	
@@ -51,8 +50,7 @@ public final class FactoryPlayer {
 					.size(DEFAULT_DIMENSION)
 					.friction(FRICTION)
 					.gravity(GRAVITY)
-					.build());
-			this.setImageName(IMAGE);
+					.build(), IMAGE);
 		}
 	}
 }

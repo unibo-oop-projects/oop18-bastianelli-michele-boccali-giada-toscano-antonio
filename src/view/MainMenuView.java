@@ -48,7 +48,7 @@ public class MainMenuView extends EventBusConnection implements View {
 		borderPane.setTop(title);
 		
 		//center
-		int levelUnlock = CurrentUser.getInstance().getUser().getUserData().getLevel();
+		int levelUnlock = UserOne.getInstance().getUser().getUserData().getLevel().ordinal();
 		List<Button> levelBtns = createLevelButtons(levelUnlock);
 		TilePane levelBox = new TilePane();
 		
