@@ -17,6 +17,7 @@ public class TestDemo extends Application {
 	public void start(Stage stage) {
 		stage.setWidth(CommonStrings.WINDOW_WIDTH);
 		stage.setHeight(CommonStrings.WINDOW_HEIGHT);
+		stage.setResizable(false);
 		
 		GameController.getInstance().setLevel(Level.LEVEL_1);
 		GameController.getInstance().init(PlayerCharacter.TUX, Level.LEVEL_1);

@@ -16,10 +16,11 @@ public class FactoryPlatform {
 	private final static Dimension2D DEFAULT_PLATFORM_DIMENSION = new Dimension2D(70, 20);
 	private final static float DEFAULT_RESTITUTION = 1;
 	
-	private static final double PLATFORM_SPACING = 20.0;
-	private static final double MAX_JUMP = 50.0;
+	private static final double PLATFORM_SPACING = 100.0;
+	private static final double DELTA_HEIGHT = 250.0;
+	private static final int DIFFICULTY_CHANGE_FACTOR = 10;
 	private static final Random RANDOM = new Random();
-	private static PlatformModel topPlatform;
+	private static double topPlatformY = CommonStrings.WINDOW_HEIGHT;
 	
 	public FactoryPlatform() {}
 	
@@ -40,26 +41,32 @@ public class FactoryPlatform {
 	
 	private Point2D calculatePlatformPosition(Set<Platform> set, int step) {
 		/*platform spacing is multiplied by 1,step.*/
-		double spacing = PLATFORM_SPACING * (1 + ((double) step / 10));
+		double spacing = PLATFORM_SPACING * (1 + ((double) step / DIFFICULTY_CHANGE_FACTOR));
 		
 		/*jumping should not be impossible, max spacing is set to maximum jump height - maximum platform height*/
-		if (spacing > MAX_JUMP - PLATFORM_SPACING) {
-			spacing = MAX_JUMP - PLATFORM_SPACING;
+		if (spacing > DELTA_HEIGHT - PLATFORM_SPACING) {
+			spacing = DELTA_HEIGHT - PLATFORM_SPACING;
 		}
 		
 		/* x + y must not be greater than the maximum jump*/
 		/*get random y*/
 		double rnd = RANDOM.nextDouble();
 		
-		double totalDistance = MAX_JUMP;
+		double totalDistance = DELTA_HEIGHT;
 		
 		double platformX = rnd * (CommonStrings.WINDOW_WIDTH - PLATFORM_SPACING);
 		
 		totalDistance -= platformX;
 		System.out.println(totalDistance);
 		
-		double platformY = topPlatform == null ? spacing : topPlatform.getPhysicPosition().getY() + spacing;
-		
+		double platformY;
+		if (topPlatformY == CommonStrings.WINDOW_WIDTH) {
+			platformY = spacing;
+			
+		} else {
+			platformY = topPlatformY - spacing; 
+		}
+		topPlatformY = platformY; 
 		System.out.println(platformX + " " + platformY);
 		return new Point2D(platformX, platformY);
 	}
