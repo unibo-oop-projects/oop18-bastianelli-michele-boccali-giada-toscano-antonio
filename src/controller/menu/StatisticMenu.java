@@ -9,7 +9,7 @@ import javafx.scene.Scene;
 import view.menu.StatisticsView;
 
 /**
- * The statistic menu controller class. This class create the StatisticView.
+ * The statistic menu controller class. This class create a StatisticView and manage the events.
  */
 public class StatisticMenu extends EventBusConnection implements Controller {
 
@@ -22,13 +22,14 @@ public class StatisticMenu extends EventBusConnection implements Controller {
 
 	@Override
 	public void handleMsgEvent(MsgEvent event) {
-		if(event.getSource().equals(view.getClass().getName())) {
+		if(event.getSource().equals(view.getClass())) {
 			String msg = event.getMsg();
-			
 			
 			switch (msg) {
 				case MsgStrings.BACK:
 					getBus().post(new SceneEvent(SceneType.MENU));
+					getBus().unregister(view);
+					getBus().unregister(this);
 					break;
 			}
 		}

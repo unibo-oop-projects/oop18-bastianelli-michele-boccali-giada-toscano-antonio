@@ -35,13 +35,15 @@ public class MainMenu extends EventBusConnection implements Controller {
 
 	@Override
 	public void handleMsgEvent(MsgEvent event) {
-		if(event.getSource().equals(view.getClass().getName())) {
+		if(event.getSource().equals(view.getClass())) {
 			String msg = event.getMsg();
 			
 			Arrays.asList(Level.values()).forEach(e -> {
 				if (e.toString().equals(msg)) {
 					CurrentUser.getInstance().setCurrentLevel(e);
 					getBus().post(new SceneEvent(SceneType.GAME));
+					getBus().unregister(view);
+					getBus().unregister(this);
 				}
 			});
 			
@@ -51,6 +53,8 @@ public class MainMenu extends EventBusConnection implements Controller {
 					break;
 				case MsgStrings.STATISTICS:
 					getBus().post(new SceneEvent(SceneType.STATISTICS));
+					getBus().unregister(view);
+					getBus().unregister(this);
 					break;
 			}
 		}

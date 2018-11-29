@@ -4,39 +4,33 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import common.EventBusConnection;
 import common.MsgStrings;
 import common.events.MsgEvent;
 import enumerators.Level;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import model.CurrentUser;
+import view.GenericView;
 
-public class MainMenuView extends EventBusConnection implements View {
+public class MainMenuView extends GenericView {
 
 	private static final String WELCOME = "Welcome ";
 	private static final String SCORE = "Score: ";
 	private static final String COIN = "Coin: ";
 	
-	private AnchorPane anchorPane;
-	private BorderPane borderPane = new BorderPane();
-	private Scene scene;
 	private int level = 0;
 	private Label title;
 	private Label score;
 	private Label coin;
-	private String className = this.getClass().getName();
 	
 	public MainMenuView() {
-		anchorPane = new AnchorPane();
-		scene = new Scene(anchorPane);
-		anchorPane.getChildren().add(borderPane);
+		super();
+		BorderPane borderPane = new BorderPane();
+		super.init(borderPane);
 		
 		title = new Label();
 		score = new Label("0");
@@ -55,11 +49,11 @@ public class MainMenuView extends EventBusConnection implements View {
 		HBox other = new HBox();
 		
 		Button statisticBtn = new Button(MsgStrings.STATISTICS.toString());
-		statisticBtn.setOnAction(ev -> getBus().post(new MsgEvent(MsgStrings.STATISTICS, className)));
+		statisticBtn.setOnAction(ev -> getBus().post(new MsgEvent(MsgStrings.STATISTICS, this.getClass())));
 		
 		AudioButton audioBtn = new AudioButton() {
 			public void setAction() {
-				getBus().post(new MsgEvent(MsgStrings.SWITCH_AUDIO_MODE, className));
+				getBus().post(new MsgEvent(MsgStrings.SWITCH_AUDIO_MODE,  MainMenuView.class));
 			}
 		};
 		
@@ -77,7 +71,7 @@ public class MainMenuView extends EventBusConnection implements View {
 			Button b = new Button(e.toString());
 			buttons.add(b);
 			b.setOnAction(ev -> {
-				getBus().post(new MsgEvent(e.toString(), className));
+				getBus().post(new MsgEvent(e.toString(), this.getClass()));
 			});
 			if(e.ordinal() > unlocked) {
 				b.setDisable(true);
@@ -100,11 +94,6 @@ public class MainMenuView extends EventBusConnection implements View {
 	
 	public void setCoin(String coin) {
 		this.coin.setText(COIN + coin);
-	}
-	
-	@Override
-	public Scene getScene() {
-		return this.scene;
 	}
 
 }
