@@ -3,25 +3,20 @@ package controller.entities;
 import common.events.CollisionEvent;
 import common.events.InputEvent;
 import enumerators.MovementDirection;
-import enumerators.PlayerCharacter;
-import javafx.geometry.Point2D;
 import model.components.ComandableMovement;
-import model.factories.AbstractFactory;
-import view.entities.EntityViewImpl;
+import model.entities.EntityModel;
+import view.entities.EntityView;
 
 public class Player extends AbstractComandableEntity {
 	
-	public Player(PlayerCharacter character, Point2D position) {
-		super();
-		model = AbstractFactory.createPlayer(character, position);
-		view = new EntityViewImpl(model);
-		view.fitViewToDimension(true);
+	public Player(EntityModel model, EntityView view) {
+		super(model, view);
 	}
 
 	@Override
 	public
 	void updateEntity() {
-		view.updateView();
+		this.getView().updateView();
 	}
 
 	@Override
@@ -31,7 +26,7 @@ public class Player extends AbstractComandableEntity {
 
 	@Override
 	void handleInputEvent(InputEvent event) {
-		model.getComponent(ComandableMovement.class).move(MovementDirection.LEFT);
+		this.getModel().getComponent(ComandableMovement.class).move(MovementDirection.LEFT);
 	}
 
 }

@@ -3,6 +3,8 @@ package controller.entities;
 import com.google.common.eventbus.Subscribe;
 
 import common.events.InputEvent;
+import model.entities.EntityModel;
+import view.entities.EntityView;
 
 
 	/**
@@ -11,6 +13,10 @@ import common.events.InputEvent;
 	public abstract class AbstractComandableEntity extends AbstractEntity {
 
 	
+	public AbstractComandableEntity(EntityModel model, EntityView view) {
+			super(model, view);
+		}
+
 	/**
 	 * @param InputEvent must contain the direction to which the entity has to move to
 	 */

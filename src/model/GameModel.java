@@ -12,6 +12,7 @@ import controller.entities.Platform;
 import controller.entities.Player;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
+import factories.AbstractFactory;
 import javafx.geometry.Point2D;
 
 public final class GameModel {
@@ -84,7 +85,7 @@ public final class GameModel {
 	 * 			the position where to create the player
 	 */
 	public void createPlayer(PlayerCharacter character, Point2D position) {
-		player = new Player(character, position);
+		player = AbstractFactory.createPlayer(character, position);
 		entities.add(player);
 	}
 

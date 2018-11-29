@@ -19,7 +19,6 @@ public abstract class EventBusConnection {
 		return EventBusWrapper.getInstance().getBus();
 	}
 	
-	
 	public void registerOnBus() {
 		EventBusWrapper.getInstance().getBus().register(this);
 	}

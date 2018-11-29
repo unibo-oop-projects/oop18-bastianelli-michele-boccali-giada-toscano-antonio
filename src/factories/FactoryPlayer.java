@@ -1,12 +1,15 @@
-package model.factories;
+package factories;
 
 
+import controller.entities.Player;
 import enumerators.PlayerCharacter;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import model.entities.PlayerModel;
 import model.physics.BodyBuilderImpl;
 import model.physics.Speed;
+import view.entities.EntityView;
+import view.entities.EntityViewImpl;
 
 public final class FactoryPlayer {
 	
@@ -15,14 +18,32 @@ public final class FactoryPlayer {
 	
 	public FactoryPlayer() {}
 	
-	public PlayerModel createPlayer(PlayerCharacter character, Point2D position) { 
+	public Player createPlayer(PlayerCharacter character, Point2D position) { 
+		final PlayerModel model = createModel(character, position);
+		final EntityView view = createView(model);
+		return new Player(model, view);
+	}
+	
+	private PlayerModel createModel(PlayerCharacter character, Point2D position) {
 		switch (character) {
 		case BIRD:
 			return new Bird(position);
 		case TUX:
 			return new Tux(position);
+		default:
+			generateError(character.toString());
 		}
 		return null;
+	}
+	
+	private EntityView createView(PlayerModel eModel) {
+		final EntityView view = new EntityViewImpl(eModel);
+		view.fitViewToDimension(true);
+		return view;
+	}
+	
+	private void generateError(String msg) {
+		throw new IllegalArgumentException("Character not found: " + msg);
 	}
 	
 	private class Bird extends PlayerModel {

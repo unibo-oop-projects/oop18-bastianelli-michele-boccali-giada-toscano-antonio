@@ -5,7 +5,7 @@ package model;
  * This class is singleton
  */
 
-public class CurrentUser {
+public final class CurrentUser {
 
 	private static CurrentUser instance = new CurrentUser();
 	private User user;
