@@ -1,12 +1,15 @@
 package utils;
 
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.HashSet;
 import java.util.Set;
+
+import common.Log;
 
 public class FileManagerImpl<T> implements FileManager<T> {
 	
@@ -23,12 +26,14 @@ public class FileManagerImpl<T> implements FileManager<T> {
 			ois.close();
 			return set;
 		}
+		catch (FileNotFoundException ex) {
+			Log.add(ex.getMessage());
+		}
 		catch (IOException | ClassNotFoundException e) {
 			e.printStackTrace();
 		}
 		
-		final Set<T> setEmpty = new HashSet<>();
-		return setEmpty;
+		return new HashSet<>();
 	}
 
 	@Override

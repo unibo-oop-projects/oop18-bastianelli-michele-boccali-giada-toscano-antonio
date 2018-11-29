@@ -1,12 +1,13 @@
 package test;
 
+import java.util.Optional;
+
 import common.CommonStrings;
 import controller.GameController;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import javafx.application.Application;
 import javafx.stage.Stage;
-import view.GameView;
 
 /**
  * Test class to just start the game
@@ -20,7 +21,7 @@ public class TestDemo extends Application {
 		stage.setResizable(false);
 		
 		GameController.getInstance().setLevel(Level.LEVEL_1);
-		GameController.getInstance().init(PlayerCharacter.TUX, Level.LEVEL_1);
+		GameController.getInstance().init(PlayerCharacter.TUX, Optional.of(Level.LEVEL_1));
 		stage.setScene(GameController.getInstance().getScene());
 		GameController.getInstance().start();
 		

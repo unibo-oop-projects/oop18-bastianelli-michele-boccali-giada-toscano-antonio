@@ -1,8 +1,5 @@
 package controller;
 
-import java.util.Iterator;
-
-import common.CommonStrings;
 import common.Log;
 import controller.entities.Platform;
 import enumerators.Level;
@@ -17,13 +14,14 @@ public class PlatformGenerator {
 	private static final int MAX_PLATFORMS = 15;
 	
 	private Platform topPlatform;
+	private Level level;
 	
 	/**
 	 * Generates platforms based on level
 	 * @param level to generate
 	 */
 	public PlatformGenerator(Level level) {
-		this.initLevel();
+		this.level = level;
 	}
 	
 	/**

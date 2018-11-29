@@ -2,7 +2,7 @@ package utils;
 
 import enumerators.FileAudio;
 
-public class MusicPlayerManager {
+public final class MusicPlayerManager {
 
 	private static final MusicPlayerManager INSTANCE = new MusicPlayerManager();
 	private BackgroundMusic currentTrack;

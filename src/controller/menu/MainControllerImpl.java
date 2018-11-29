@@ -16,7 +16,7 @@ public class MainControllerImpl extends EventBusConnection implements SceneEvent
 
 	private Stage stage;
 	
-	public MainControllerImpl(Stage stage) {
+	public MainControllerImpl(final Stage stage) {
 		super();
 		this.stage = stage;
 	}
@@ -34,7 +34,7 @@ public class MainControllerImpl extends EventBusConnection implements SceneEvent
 				break;
 			case GAME:
 				GameController.getInstance().init(CurrentUser.getInstance().getUser().getUserData().getCurrentCharacter(), 
-						CurrentUser.getInstance().getUser().getUserData().getLevel());
+						CurrentUser.getInstance().getCurrentLevel());
 				stage.setScene(GameController.getInstance().getScene());				
 				GameController.getInstance().start();
 				break;
@@ -47,6 +47,8 @@ public class MainControllerImpl extends EventBusConnection implements SceneEvent
 				StatisticMenu stat = new StatisticMenu();
 				stage.setScene(stat.getScene());
 				break;
+			default:
+				throw new IllegalAccessError("Scene not present");
 			
 		}
 	}

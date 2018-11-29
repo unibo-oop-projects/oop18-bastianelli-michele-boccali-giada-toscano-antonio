@@ -1,5 +1,6 @@
 package controller;
 import java.util.Iterator;
+import java.util.Optional;
 
 import common.CommonStrings;
 import common.EventBusConnection;
@@ -18,6 +19,7 @@ import view.GameView;
  * The game main controller
  */
 public final class GameController extends EventBusConnection {
+	
 	private final static GameController INSTANCE = new GameController();
 	private static PlatformGenerator platformGenerator;
 	
@@ -47,17 +49,21 @@ public final class GameController extends EventBusConnection {
 	 * @param current player Character
 	 * @param selected level
 	 */
-	public void init(PlayerCharacter playerCharacter, Level selectedLevel) {
-		this.level = selectedLevel;
-		
-		view = new GameView();
-		
-		model = new GameModel(level);
-		model.createPlayer(playerCharacter, new Point2D(300, 300));
+	public void init(PlayerCharacter playerCharacter, Optional<Level> optionalLevel) {
+		if(optionalLevel.isPresent()) {
+			this.level = optionalLevel.get();
+			
+			view = new GameView();
+			
+			model = new GameModel(level);
+			model.createPlayer(playerCharacter, new Point2D(300, 300));
 
-		platformGenerator = new PlatformGenerator(level);
-		platformGenerator.initLevel();
-		
+			platformGenerator = new PlatformGenerator(level);
+			platformGenerator.initLevel();
+		}
+		else {
+			throw new IllegalArgumentException("Null level exception");
+		}
 	}
 	
 	/**

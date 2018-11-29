@@ -40,7 +40,7 @@ public class MainMenu extends EventBusConnection implements Controller {
 			
 			Arrays.asList(Level.values()).forEach(e -> {
 				if (e.toString().equals(msg)) {
-					CurrentUser.getInstance().getUser().getUserData().setLevel(e);
+					CurrentUser.getInstance().setCurrentLevel(e);
 					getBus().post(new SceneEvent(SceneType.GAME));
 				}
 			});
