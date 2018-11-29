@@ -6,15 +6,15 @@ package common.events;
 public class MsgEvent implements Event {
 
 	private String msg;
-	private String source;
+	private Class<?> source;
 
-	public MsgEvent(String msg, String source) {
+	public MsgEvent(String msg, Class<?> source) {
 		super();
 		this.msg = msg;
 		this.source = source;
 	}
 
-	public String getSource() {
+	public Class<?> getSource() {
 		return source;
 	}
 

@@ -4,14 +4,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import common.EventBusConnection;
 import common.MsgStrings;
 import common.events.MsgEvent;
 import enumerators.Level;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
@@ -29,7 +26,6 @@ public class MainMenuView extends GenericView {
 	private Label title;
 	private Label score;
 	private Label coin;
-	private String className = this.getClass().getName();
 	
 	public MainMenuView() {
 		super();
@@ -53,11 +49,11 @@ public class MainMenuView extends GenericView {
 		HBox other = new HBox();
 		
 		Button statisticBtn = new Button(MsgStrings.STATISTICS.toString());
-		statisticBtn.setOnAction(ev -> getBus().post(new MsgEvent(MsgStrings.STATISTICS, className)));
+		statisticBtn.setOnAction(ev -> getBus().post(new MsgEvent(MsgStrings.STATISTICS, this.getClass())));
 		
 		AudioButton audioBtn = new AudioButton() {
 			public void setAction() {
-				getBus().post(new MsgEvent(MsgStrings.SWITCH_AUDIO_MODE, className));
+				getBus().post(new MsgEvent(MsgStrings.SWITCH_AUDIO_MODE,  MainMenuView.class));
 			}
 		};
 		
@@ -75,7 +71,7 @@ public class MainMenuView extends GenericView {
 			Button b = new Button(e.toString());
 			buttons.add(b);
 			b.setOnAction(ev -> {
-				getBus().post(new MsgEvent(e.toString(), className));
+				getBus().post(new MsgEvent(e.toString(), this.getClass()));
 			});
 			if(e.ordinal() > unlocked) {
 				b.setDisable(true);

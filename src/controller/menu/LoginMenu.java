@@ -33,7 +33,7 @@ public class LoginMenu extends EventBusConnection implements Controller {
 
 	@Override
 	public void handleMsgEvent(MsgEvent event) {
-		if(event.getSource().equals(view.getClass().getName())) {
+		if(event.getSource().equals(view.getClass())) {
 			String msg = event.getMsg();
 			
 			switch (msg) {

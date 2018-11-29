@@ -15,7 +15,7 @@ public class StatisticsView extends GenericView {
 		
 		//creare button con msg associato nel set on action. passato nel costruttore
 		Button back = new Button(MsgStrings.BACK.toString());
-		back.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.BACK, this.getClass().getName())));
+		back.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.BACK, this.getClass())));
 		
 		box.getChildren().addAll(back);
 	}

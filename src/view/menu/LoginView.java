@@ -46,9 +46,9 @@ public class LoginView extends GenericView {
 		HBox buttonBox = new HBox();
 		
 		Button loginBtn = new Button("Login");
-		loginBtn.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.LOGIN, this.getClass().getName())));
+		loginBtn.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.LOGIN, this.getClass())));
 		Button newProfileBtn = new Button("New Profile");
-		newProfileBtn.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.REGISTER, this.getClass().getName())));
+		newProfileBtn.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.REGISTER, this.getClass())));
 		
 		buttonBox.getChildren().addAll(loginBtn, newProfileBtn);
 		borderPane.setBottom(buttonBox);
