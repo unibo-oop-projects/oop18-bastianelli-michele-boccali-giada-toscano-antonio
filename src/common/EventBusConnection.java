@@ -8,14 +8,19 @@ import com.google.common.eventbus.EventBus;
 public abstract class EventBusConnection {
 
 	public EventBusConnection() {
-		register();
+		init();
+	}
+	
+	private void init() {
+		EventBusWrapper.getInstance().getBus().register(this);
 	}
 
 	public EventBus getBus() {
 		return EventBusWrapper.getInstance().getBus();
 	}
-
-	public void register() {
+	
+	
+	public void registerOnBus() {
 		EventBusWrapper.getInstance().getBus().register(this);
 	}
 	
