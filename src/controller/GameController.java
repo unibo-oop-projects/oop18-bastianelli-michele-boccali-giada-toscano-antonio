@@ -56,8 +56,6 @@ public final class GameController extends EventBusConnection {
 		model.createPlayer(playerCharacter, new Point2D(300, 300));
 
 		platformGenerator = new PlatformGenerator(level);
-		platformGenerator.initLevel();
-		
 	}
 	
 	/**

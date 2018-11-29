@@ -1,7 +1,5 @@
 package model.factories;
 
-import java.util.Set;
-
 import controller.GameController;
 import controller.entities.Platform;
 import enumerators.EnemyCharacter;
@@ -18,7 +16,7 @@ public final class FactoryEnemy {
 	
 	public FactoryEnemy() {}
 	
-	public EnemyModel createEnemy(EnemyCharacter character) {
+	public EnemyModel createEnemy(EnemyCharacter character, Platform platform) {
 		int rand = (int) Math.random();
 		Platform platform = getNthElement(GameController.getInstance().getGameModel().getPlatformSet(), 0);
 		Point2D position = EntityCreationUtils.getPositionOnPlatform(platform, DEFAULT_ENEMY_DIMENSION);
@@ -29,20 +27,6 @@ public final class FactoryEnemy {
 			return new Frosty(position);
 		default:
 			generateError(character);
-		}
-		return null;
-	}
-	
-	/*
-	 * da spostare nella classe Utility
-	 */
-	private Platform getNthElement(Set<Platform> set, int nth) {
-		int x = 0;
-		for (Platform p : set) {
-			if(x == nth) {
-				return p;
-			}
-			x++;
 		}
 		return null;
 	}

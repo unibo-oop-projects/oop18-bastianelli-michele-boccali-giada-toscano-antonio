@@ -1,8 +1,5 @@
 package controller;
 
-import java.util.Iterator;
-
-import common.CommonStrings;
 import common.Log;
 import controller.entities.Platform;
 import enumerators.Level;
@@ -42,7 +39,7 @@ public class PlatformGenerator {
 	/**
 	 * Generates the starting platforms
 	 */
-	public final void initLevel() {
+	private final void initLevel() {
 		for (int i=0; i<10; i++) {
 			topPlatform = new Platform(PlatformType.NORMAL);
 			GameController.getInstance().getGameModel().getPlatformSet().add(topPlatform); 
