@@ -28,13 +28,17 @@ public class PauseMenu extends EventBusConnection implements Controller {
 			
 			switch (msg) {
 				case MsgStrings.RESUME:
-					getBus().post(new SceneEvent(SceneType.GAME));	
+					getBus().post(new SceneEvent(SceneType.GAME));
+					getBus().unregister(view);
+					getBus().unregister(this);
 					break;
 				case MsgStrings.SWITCH_AUDIO_MODE:
 					MusicPlayerManager.getInstance().getTrack().switchAudioMode();
 					break;
 				case MsgStrings.MENU:
 					getBus().post(new SceneEvent(SceneType.MENU));
+					getBus().unregister(view);
+					getBus().unregister(this);
 					break;
 			}
 		}

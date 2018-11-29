@@ -1,23 +1,18 @@
 package view.menu;
 
-import common.EventBusConnection;
 import common.MsgStrings;
 import common.events.MsgEvent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import view.GenericView;
 
-public class LoginView extends EventBusConnection implements View {
+public class LoginView extends GenericView {
 	
-	private BorderPane borderPane = new BorderPane();
-	private AnchorPane anchorPane;
-	private Scene scene;
 	private TextField usernameField;
 	private PasswordField passwordField;
 	private Label error;
@@ -25,9 +20,8 @@ public class LoginView extends EventBusConnection implements View {
 	
 	public LoginView() {
 		super();
-		anchorPane = new AnchorPane();
-		this.scene = new Scene(anchorPane);
-		anchorPane.getChildren().add(borderPane);
+		BorderPane borderPane = new BorderPane();
+		super.init(borderPane);
 		
 		//title
 		Label title = new Label("Jump Mania");
@@ -48,15 +42,12 @@ public class LoginView extends EventBusConnection implements View {
 		textBox.getChildren().addAll(username, usernameField, password, passwordField, error);
 		borderPane.setCenter(textBox);
 		
-		
 		//bottom
 		HBox buttonBox = new HBox();
 		
 		Button loginBtn = new Button("Login");
-		//TODO generare evento
 		loginBtn.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.LOGIN, this.getClass().getName())));
 		Button newProfileBtn = new Button("New Profile");
-		//TODO generare evento
 		newProfileBtn.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.REGISTER, this.getClass().getName())));
 		
 		buttonBox.getChildren().addAll(loginBtn, newProfileBtn);
@@ -68,19 +59,26 @@ public class LoginView extends EventBusConnection implements View {
 		return l;
 	}
 	
-	@Override
-	public Scene getScene() {
-		return this.scene;
-	}
-	
+	/**
+	 * Returns the given input username
+	 * @return the username
+	 */
 	public String getUsername() {
 		return usernameField.getText();
 	}
 
+	/**
+	 * Returns the given input password
+	 * @return the password
+	 */
 	public String getPassword() {
 		return passwordField.getText();
 	}
 
+	/**
+	 * Set the error message and set it visible
+	 * @param errorMsg : String with the error message
+	 */
 	public void setErrorMsg(String errorMsg) {
 		error.setText(errorMsg);
 		error.setVisible(true);

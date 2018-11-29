@@ -17,16 +17,14 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import model.CurrentUser;
+import view.GenericView;
 
-public class MainMenuView extends EventBusConnection implements View {
+public class MainMenuView extends GenericView {
 
 	private static final String WELCOME = "Welcome ";
 	private static final String SCORE = "Score: ";
 	private static final String COIN = "Coin: ";
 	
-	private AnchorPane anchorPane;
-	private BorderPane borderPane = new BorderPane();
-	private Scene scene;
 	private int level = 0;
 	private Label title;
 	private Label score;
@@ -34,9 +32,9 @@ public class MainMenuView extends EventBusConnection implements View {
 	private String className = this.getClass().getName();
 	
 	public MainMenuView() {
-		anchorPane = new AnchorPane();
-		scene = new Scene(anchorPane);
-		anchorPane.getChildren().add(borderPane);
+		super();
+		BorderPane borderPane = new BorderPane();
+		super.init(borderPane);
 		
 		title = new Label();
 		score = new Label("0");
@@ -100,11 +98,6 @@ public class MainMenuView extends EventBusConnection implements View {
 	
 	public void setCoin(String coin) {
 		this.coin.setText(COIN + coin);
-	}
-	
-	@Override
-	public Scene getScene() {
-		return this.scene;
 	}
 
 }

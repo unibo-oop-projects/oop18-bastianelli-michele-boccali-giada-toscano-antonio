@@ -1,22 +1,14 @@
 package view;
 
-import common.CommonStrings;
 import controller.GameController;
 import javafx.animation.AnimationTimer;
 import javafx.collections.ObservableList;
-import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.scene.Node;
-import javafx.scene.Scene;
-import javafx.scene.layout.AnchorPane;
-import view.menu.View;
 
-public final class GameView implements View{	
-	private static final Dimension2D SCREEN_DIMENSION = new Dimension2D(CommonStrings.WINDOW_HEIGHT, CommonStrings.WINDOW_HEIGHT);
-
-	private final AnchorPane root;
+public final class GameView extends GenericView {	
+	
 	private final Camera camera;
-	private final Scene scene;
 	private final AnimationTimer animationTimer = new AnimationTimer() {
 		
 		@Override
@@ -29,8 +21,6 @@ public final class GameView implements View{
 	 * Private constructor by singleton reference.
 	 */
 	public GameView() {
-		root = new AnchorPane();
-		scene = new Scene(root, SCREEN_DIMENSION.getWidth(), SCREEN_DIMENSION.getHeight());
 		camera = new Camera();
 	}
 	
@@ -39,7 +29,7 @@ public final class GameView implements View{
 	 * @return the ObservableList of the root nodes.
 	 */
 	public ObservableList<Node> getRootNodes() {
-		return root.getChildren();
+		return super.getAnchorPane().getChildren();
 	}
 	
 	/**
@@ -48,11 +38,6 @@ public final class GameView implements View{
 	 */
 	public Camera getCamera() {
 		return camera;
-	}
-	
-	@Override
-	public Scene getScene() {
-		return scene;
 	}
 	
 	/**

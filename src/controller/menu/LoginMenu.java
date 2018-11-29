@@ -70,6 +70,8 @@ public class LoginMenu extends EventBusConnection implements Controller {
 							s.add(CurrentUser.getInstance().getUser());
 							fm.save(CommonStrings.LOGIN_FILE, s);
 							getBus().post(new SceneEvent(SceneType.MENU));
+							getBus().unregister(view);
+							getBus().unregister(this);
 						}
 						else if(searchUsername(s, profile.getUsername())) {
 								view.setErrorMsg("Profile already exist!");
