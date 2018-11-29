@@ -9,7 +9,7 @@ import javafx.scene.Scene;
 import utils.MusicPlayerManager;
 
 /**
- * The game menu controller. This class create and handle the GameMenuView.
+ * The pause menu controller. This class create and handle the PauseView.
  */
 public class PauseMenu extends EventBusConnection implements Controller {
 
