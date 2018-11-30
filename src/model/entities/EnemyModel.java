@@ -1,6 +1,6 @@
 package model.entities;
 
-import controller.entities.AbstractComandableEntity;
+import controller.entities.Entity;
 import enumerators.EntityType;
 import model.components.AbstractCollisionEffect;
 import model.physics.PhysicEntity;
@@ -15,7 +15,7 @@ public class EnemyModel extends AbstractEntityModel {
 		this.add(new AbstractCollisionEffect() {
 			
 			@Override
-			public void applyCollisionEffect(AbstractComandableEntity entity) {
+			public void applyCollisionEffect(Entity entity) {
 				System.out.println("Collisione");
 			}
 		});
