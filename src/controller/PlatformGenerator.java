@@ -16,23 +16,23 @@ import javafx.geometry.Point2D;
 public class PlatformGenerator {
 	
 	private static final double GENERATION_THRESHOLD = 200.0;
-	private static final int MAX_PLATFORMS = 15;
+	private static final int MAX_PLATFORMS = 10;
 	private static final double PLATFORM_SPACING = 70.0;
 	private static final double DELTA_HEIGHT = 250.0;
 	private static final int DIFFICULTY_CHANGE_FACTOR = 100;
 	private static final Random RANDOM = new Random();
-	private static double topPlatformY;
+	private static double topPlatformY = CommonStrings.WINDOW_HEIGHT;
 	
 	private PlatformType platformType = PlatformType.SIMPLE;
 	private Platform topPlatform;
+	private Level level;
 	
 	/**
 	 * Generates platforms based on level
 	 * @param level to generate
 	 */
 	public PlatformGenerator(Level level) {
-		this.initLevel();
-		this.topPlatformY = GameController.getInstance().getScene().getHeight();
+		this.level = level;
 	}
 	
 	/**
@@ -47,6 +47,27 @@ public class PlatformGenerator {
 //
 //		}
 	}
+
+	/**
+	 * Generates the starting platforms
+	 */
+	public void initLevel() {
+		for (int i=0; i<MAX_PLATFORMS; i++) {
+			final Point2D position = calculatePlatformPosition();
+			topPlatform = AbstractFactory.createPlatform(platformType, position);
+			GameController.getInstance().addPlatformToCollection(topPlatform);
+			Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
+		}
+	}
+
+	/**
+	 * Returns the highest platform in the scenary
+	 * @return platform
+	 */
+	public Platform getTopPlatform() {
+		return topPlatform;
+	}
+	
 	
 	private Point2D calculatePlatformPosition() {
 		/*platform spacing is multiplied by 1,step.*/
@@ -60,40 +81,20 @@ public class PlatformGenerator {
 		
 		/* x + y must not be greater than the maximum jump*/
 		/*get random y*/
-		double rnd = RANDOM.nextDouble();
+		final double rnd = RANDOM.nextDouble();
 		
 		double totalDistance = DELTA_HEIGHT;
 		
-		double platformX = rnd * (CommonStrings.WINDOW_WIDTH - PLATFORM_SPACING);
+		final double platformX = rnd * (CommonStrings.WINDOW_WIDTH - PLATFORM_SPACING);
 		
 		totalDistance -= platformX;
 		
-		double platformY;
+		final double platformY;
 		platformY = topPlatformY - spacing; 
 		topPlatformY = platformY; 
 		
 		Log.add(platformX + " - " + platformY);
 		return new Point2D(platformX, platformY);
-	}
-
-	/**
-	 * Returns the highest platform in the scenary
-	 * @return platform
-	 */
-	public Platform getTopPlatform() {
-		return topPlatform;
-	}
-	
-	/**
-	 * Generates the starting platforms
-	 */
-	private void initLevel() {
-		for (int i=0; i<10; i++) {
-			final Point2D position = calculatePlatformPosition();
-			topPlatform = AbstractFactory.createPlatform(platformType, position);
-			GameController.getInstance().getGameModel().getPlatformSet().add(topPlatform); 
-			Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
-		}
 	}
 	
 }

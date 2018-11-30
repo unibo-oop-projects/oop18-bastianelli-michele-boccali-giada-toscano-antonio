@@ -11,8 +11,8 @@ import controller.entities.Platform;
 import enumerators.EnemyCharacter;
 import enumerators.Level;
 import factories.AbstractFactory;
-import factories.EntityCreationUtils;
 import javafx.geometry.Point2D;
+import utils.EntityCreationUtils;
 
 public class EnemyGenerator {
 
@@ -35,7 +35,7 @@ public class EnemyGenerator {
 			final Point2D pos = EntityCreationUtils.getPositionOnPlatform(platform, levelEnemy.getWidth(), levelEnemy.getHeight());
 			
 			final Enemy enemy = AbstractFactory.createEnemy(levelEnemy, pos);
-			GameController.getInstance().getGameModel().getEntities().add(enemy);
+			GameController.getInstance().addEntityToCollection(enemy);
 			
 		}
 	}

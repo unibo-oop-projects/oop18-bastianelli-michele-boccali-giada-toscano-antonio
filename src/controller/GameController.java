@@ -4,10 +4,12 @@ import java.util.Iterator;
 import common.CommonStrings;
 import common.EventBusConnection;
 import common.Log;
+import controller.entities.Entity;
 import controller.entities.Platform;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import javafx.collections.ObservableList;
+import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.scene.Node;
 import javafx.scene.Scene;
@@ -19,7 +21,8 @@ import view.GameView;
  */
 public final class GameController extends EventBusConnection {
 	private final static GameController INSTANCE = new GameController();
-	private static PlatformGenerator platformGenerator;
+	private PlatformGenerator platformGenerator;
+	private EnemyGenerator enemyGenerator;
 	
 	private GameModel model;
 	private GameView view;
@@ -56,6 +59,9 @@ public final class GameController extends EventBusConnection {
 		model.createPlayer(playerCharacter, new Point2D(300, 300));
 
 		platformGenerator = new PlatformGenerator(level);
+		platformGenerator.initLevel();
+		enemyGenerator = new EnemyGenerator(level);
+		enemyGenerator.init();
 	}
 	
 	/**
@@ -107,6 +113,18 @@ public final class GameController extends EventBusConnection {
 	}
 	
 	/**
+	 * Add an entity to the collection
+	 * @param entity
+	 */
+	public void addEntityToCollection(Entity entity) {
+		model.getEntities().add(entity);
+	}
+	
+	public void addPlatformToCollection(Platform platform) {
+		model.getPlatformSet().add(platform);
+	}
+	
+	/**
 	 * Returns the current step
 	 * @return current step.
 	 */
@@ -118,6 +136,7 @@ public final class GameController extends EventBusConnection {
 	 * Returns the game model, that is all the entities and the world.
 	 * @return game model
 	 */
+	@Deprecated
 	public GameModel getGameModel() {
 		return model;
 	}
@@ -144,6 +163,10 @@ public final class GameController extends EventBusConnection {
 	 */
 	public Scene getScene() {
 		return view.getScene();
+	}
+	
+	public Dimension2D getViewDimension() {
+		return view.getDimension();
 	}
 
 	/**
