@@ -11,7 +11,7 @@ import model.physics.Speed;
 import view.entities.EntityView;
 import view.entities.EntityViewImpl;
 
-public final class FactoryPlayer {
+final class FactoryPlayer {
 	
 	static final Dimension2D DEFAULT_DIMENSION = new Dimension2D(50, 70);
 	static final  Speed DEFAULT_SPEED = new Speed(1, 0);

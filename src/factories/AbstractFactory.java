@@ -19,7 +19,7 @@ public final class AbstractFactory {
 	
 	public static Enemy createEnemy(EnemyCharacter enemyCharacter, Point2D position) {
 		FactoryEnemy fEnemy = new FactoryEnemy();
-		return fEnemy.createEnemy(enemyCharacter, position);
+		return (Enemy) fEnemy.createEntity(enemyCharacter, position);
 	}
 	
 	public static Platform createPlatform(PlatformType platformType, Point2D position) {

@@ -13,7 +13,7 @@ import model.physics.BodyBuilderImpl;
 import view.entities.EntityView;
 import view.entities.EntityViewImpl;
 
-public class FactoryPlatform {
+final class FactoryPlatform {
 	
 	private final static Dimension2D DEFAULT_PLATFORM_DIMENSION = new Dimension2D(70, 20);
 	private final static String IMAGE = "brick.png";

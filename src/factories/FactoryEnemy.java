@@ -1,49 +1,44 @@
 package factories;
 
 import controller.entities.Enemy;
+import controller.entities.Entity;
 import enumerators.EnemyCharacter;
+import enumerators.Type;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import model.entities.EnemyModel;
 import model.entities.EntityModel;
 import model.physics.BodyBuilderImpl;
 import view.entities.EntityView;
-import view.entities.EntityViewImpl;
 
-public final class FactoryEnemy {
+public class FactoryEnemy extends ABaseFactory {
 	
 	private final static float DEFAULT_ENEMY_GRAVITY = 0;
 	private final static float DEFAULT_ENEMY_RESTITUTION = 0;
-
-	public FactoryEnemy() {}
 	
-	public Enemy createEnemy(EnemyCharacter character, Point2D position) {
-		final EnemyModel model = createModel(character, position);
+	@Override
+	protected Entity createEntity(Type type, Point2D position) {
+		final EnemyModel model = (EnemyModel) createModel(type, position);
 		final EntityView view = createView(model);
 		return new Enemy(model, view);
 	}
 	
-	private EnemyModel createModel(EnemyCharacter character, Point2D position) {
-		switch (character) {
-		case GOOMBA:
-			return new Goomba(position);
-		case FROSTY:
-			return new Frosty(position);
-		default:
-			generateError(character.toString());
+	@Override
+	protected EntityModel createModel(Type type, Point2D position) {
+		if(type instanceof EnemyCharacter) {
+			final EnemyCharacter c = EnemyCharacter.class.cast(type);
+			switch (c) {
+			case GOOMBA:
+				return new Goomba(position);
+			case FROSTY:
+				return new Frosty(position);
+			default:
+				throwErrorBadCharacter(c.toString());
+			}
+		} else {
+			throwErrorBadClass(type.getClass().toString());
 		}
 		return null;
-	}
-	
-	private EntityView createView(EntityModel eModel) {
-		final EntityView view = new EntityViewImpl(eModel);
-		view.fitViewToDimension(true);
-		return view;
-	}
-
-
-	private void generateError(String msg) {
-		throw new IllegalArgumentException("Character not found: " + msg);
 	}
 	
 	/**
@@ -86,6 +81,4 @@ public final class FactoryEnemy {
 					.build(), IMAGE);
 		}
 	}
-	
-
 }
