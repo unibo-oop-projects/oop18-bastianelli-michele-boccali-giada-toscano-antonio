@@ -1,12 +1,12 @@
 package controller.entities;
 
 import common.events.InputEvent;
-import common.events.InputListener;
 
 /**
  *	Represents an entity (such as a Player) that can receive an {@link InputEvent} from the real world.
  */
-public abstract class AbstractComandableEntity extends AbstractEntity implements InputListener {
+@Deprecated
+public abstract class AbstractComandableEntity extends AbstractEntity {
 
 	
 	/**

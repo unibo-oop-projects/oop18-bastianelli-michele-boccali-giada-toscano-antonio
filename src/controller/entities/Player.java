@@ -3,15 +3,13 @@ package controller.entities;
 import common.Log;
 import common.events.CollisionEvent;
 import common.events.InputEvent;
-import controller.GameController;
-import enumerators.MovementDirection;
 import enumerators.PlayerCharacter;
 import javafx.geometry.Point2D;
 import model.components.ComandableMovement;
 import model.factories.AbstractFactory;
 import view.entities.EntityViewImpl;
 
-public class Player extends AbstractComandableEntity {
+public class Player extends AbstractEntity  implements ComandableEntity {
 	
 	public Player(PlayerCharacter character, Point2D position) {
 		super();
@@ -33,15 +31,8 @@ public class Player extends AbstractComandableEntity {
 
 	@Override
 	public void handleInputEvent(InputEvent event) {
-		Log.add("Moving");
-		model.getComponent(ComandableMovement.class).move(MovementDirection.LEFT);
-	}
-
-	@Override
-	public void handleMoveEvent(MovementDirection direction) {
-		model.getComponent(ComandableMovement.class).move(direction);
-		Log.add("Moving" + direction);
-		
+		Log.add("Moving" + event.getDirection().toString());
+		model.getComponent(ComandableMovement.class).move(event.getDirection());
 	}
 
 }

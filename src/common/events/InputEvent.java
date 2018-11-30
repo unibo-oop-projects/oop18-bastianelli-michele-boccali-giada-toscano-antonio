@@ -8,12 +8,18 @@ import enumerators.MovementDirection;
 public class InputEvent implements Event {
 	
 	private MovementDirection movementDirection;
+	private int counter;
 	
-	public InputEvent(MovementDirection movementDirection) {
+	public InputEvent(int counter, MovementDirection movementDirection) {
+		this.counter = counter;
 		this.movementDirection = movementDirection;
 	}
 	
 	public MovementDirection getDirection() {
 		return movementDirection;
+	}
+
+	public void setCounter(int counter) {
+		this.counter = counter;
 	}
 }

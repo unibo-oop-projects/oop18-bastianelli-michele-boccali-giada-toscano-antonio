@@ -4,7 +4,6 @@ import common.CommonStrings;
 import common.EventBusConnection;
 import common.events.SceneEvent;
 import controller.GameController;
-import controller.entities.SceneEventHandler;
 import enumerators.SceneType;
 import javafx.stage.Stage;
 import model.CurrentUser;
