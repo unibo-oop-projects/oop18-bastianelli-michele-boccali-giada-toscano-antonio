@@ -1,4 +1,4 @@
-package factories;
+package utils;
 
 import controller.entities.Entity;
 import controller.entities.Platform;
@@ -8,7 +8,7 @@ import javafx.geometry.Point2D;
 /**
  *	Utility class used to help the creation of an entity
  */
-public class EntityCreationUtils {
+public final class EntityCreationUtils {
 	
 	/**
 	 * @param platform

@@ -3,7 +3,7 @@ package enumerators;
 /**
  *	Contain all the enemies of the game. Enemies dimension will be used to calculate collisions and placing.
  */
-public enum EnemyCharacter {
+public enum EnemyCharacter implements Type {
 	GOOMBA(40, 60),
 	FROSTY(40,60);
 	

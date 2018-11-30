@@ -55,6 +55,10 @@ public final class GameView implements View{
 		return scene;
 	}
 	
+	public Dimension2D getDimension() {
+		return SCREEN_DIMENSION;
+	}
+	
 	/**
 	 * Starts the animationTimer
 	 */
