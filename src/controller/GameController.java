@@ -21,6 +21,7 @@ import view.GameView;
 public class GameController extends EventBusConnection {
 	private final static GameController INSTANCE = new GameController();
 	private static PlatformGenerator platformGenerator;
+	private KeyboardInputManager keyboardInputManager;
 	
 	private GameModel model;
 	private GameView view;
@@ -59,6 +60,9 @@ public class GameController extends EventBusConnection {
 
 			platformGenerator = new PlatformGenerator(level);
 			platformGenerator.initLevel();
+			
+			keyboardInputManager = new KeyboardInputManager(view.getScene(), model.getPlayer());
+			
 		}
 		else {
 			throw new IllegalArgumentException("Null level exception");

@@ -1,7 +1,9 @@
 package controller.entities;
 
+import common.Log;
 import common.events.CollisionEvent;
 import common.events.InputEvent;
+import controller.GameController;
 import enumerators.MovementDirection;
 import enumerators.PlayerCharacter;
 import javafx.geometry.Point2D;
@@ -30,8 +32,16 @@ public class Player extends AbstractComandableEntity {
 	}
 
 	@Override
-	void handleInputEvent(InputEvent event) {
+	public void handleInputEvent(InputEvent event) {
+		Log.add("Moving");
 		model.getComponent(ComandableMovement.class).move(MovementDirection.LEFT);
+	}
+
+	@Override
+	public void handleMoveEvent(MovementDirection direction) {
+		model.getComponent(ComandableMovement.class).move(direction);
+		Log.add("Moving" + direction);
+		
 	}
 
 }
