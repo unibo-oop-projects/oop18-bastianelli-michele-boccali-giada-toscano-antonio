@@ -1,7 +1,8 @@
 package enumerators;
 
 /**
- * Enumerator for the platform types.
+ * Contain all the platform those can be found in the game.
+ * A platform type has to contain at least its width and height
  */
 public enum PlatformType implements Type {
 	SIMPLE(70, 20),
