@@ -56,6 +56,12 @@ public class MainMenu extends EventBusConnection implements Controller {
 					getBus().unregister(view);
 					getBus().unregister(this);
 					break;
+				case MsgStrings.SHOP:
+					getBus().post(new SceneEvent(SceneType.SHOP));
+					getBus().unregister(view);
+					getBus().unregister(this);
+					break;
+					
 			}
 		}
 	}

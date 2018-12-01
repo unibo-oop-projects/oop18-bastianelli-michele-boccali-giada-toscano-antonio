@@ -47,6 +47,10 @@ public class MainControllerImpl extends EventBusConnection implements SceneEvent
 				StatisticMenu stat = new StatisticMenu();
 				stage.setScene(stat.getScene());
 				break;
+			case SHOP:
+				ShopMenu shop = new ShopMenu();
+				stage.setScene(shop.getScene());
+				break;
 			default:
 				throw new IllegalAccessError("Scene not present");
 			

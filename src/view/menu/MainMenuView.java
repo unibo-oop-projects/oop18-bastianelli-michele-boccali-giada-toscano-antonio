@@ -51,13 +51,18 @@ public class MainMenuView extends GenericView {
 		Button statisticBtn = new Button(MsgStrings.STATISTICS.toString());
 		statisticBtn.setOnAction(ev -> getBus().post(new MsgEvent(MsgStrings.STATISTICS, this.getClass())));
 		
+		Button shopBtn = new Button(MsgStrings.SHOP.toString());
+		shopBtn.setOnAction(ev -> getBus().post(new MsgEvent(MsgStrings.SHOP, this.getClass())));
+		
+		
 		AudioButton audioBtn = new AudioButton() {
 			public void setAction() {
 				getBus().post(new MsgEvent(MsgStrings.SWITCH_AUDIO_MODE,  MainMenuView.class));
 			}
 		};
 		
-		other.getChildren().addAll(statisticBtn, audioBtn.getButton());
+		
+		other.getChildren().addAll(statisticBtn, shopBtn, audioBtn.getButton());
 		
 		levelBox.getChildren().addAll(levelBtns);
 		
