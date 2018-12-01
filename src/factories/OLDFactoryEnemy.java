@@ -57,13 +57,13 @@ final class OLDFactoryEnemy {
 		private final static String IMAGE = "goomba.png";
 		
 		private Goomba(Point2D position) {
-			super(BodyBuilderImpl.getInstance()
-					.position(position)
-					.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
-					.gravity(DEFAULT_ENEMY_GRAVITY)
-					.moveable(true)
-					.solid(true)
-					.build(), IMAGE);
+			super(IMAGE, BodyBuilderImpl.getInstance()
+							.position(position)
+							.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+							.gravity(DEFAULT_ENEMY_GRAVITY)
+							.moveable(true)
+							.solid(true)
+							.build());
 		}
 	}
 	
@@ -77,14 +77,14 @@ final class OLDFactoryEnemy {
 		private final static String IMAGE = "frosty.png";
 		
 		private Frosty(Point2D position) {
-			super(BodyBuilderImpl.getInstance()
-					.position(position)
-					.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
-					.moveable(false)
-					.solid(true)
-					.restitution(DEFAULT_ENEMY_RESTITUTION)
-					.gravity(DEFAULT_ENEMY_GRAVITY)
-					.build(), IMAGE);
+			super(IMAGE, BodyBuilderImpl.getInstance()
+							.position(position)
+							.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+							.moveable(false)
+							.solid(true)
+							.restitution(DEFAULT_ENEMY_RESTITUTION)
+							.gravity(DEFAULT_ENEMY_GRAVITY)
+							.build());
 		}
 	}
 	

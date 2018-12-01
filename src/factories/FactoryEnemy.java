@@ -11,7 +11,7 @@ import model.entities.EntityModel;
 import model.physics.BodyBuilderImpl;
 import view.entities.EntityView;
 
-public class FactoryEnemy extends ABaseFactory {
+public class FactoryEnemy extends GenericFactory {
 	
 	private final static float DEFAULT_ENEMY_GRAVITY = 0;
 	private final static float DEFAULT_ENEMY_RESTITUTION = 0;
@@ -36,7 +36,7 @@ public class FactoryEnemy extends ABaseFactory {
 				throwErrorBadCharacter(c.toString());
 			}
 		} else {
-			throwErrorBadClass(type.getClass().toString());
+			throwErrorBadClass(type.getClass());
 		}
 		return null;
 	}
@@ -51,13 +51,13 @@ public class FactoryEnemy extends ABaseFactory {
 		private final static String IMAGE = "goomba.png";
 		
 		private Goomba(Point2D position) {
-			super(BodyBuilderImpl.getInstance()
-					.position(position)
-					.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
-					.gravity(DEFAULT_ENEMY_GRAVITY)
-					.moveable(true)
-					.solid(true)
-					.build(), IMAGE);
+			super(IMAGE, BodyBuilderImpl.getInstance()
+							.position(position)
+							.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+							.gravity(DEFAULT_ENEMY_GRAVITY)
+							.moveable(true)
+							.solid(true)
+							.build());
 		}
 	}
 	
@@ -71,14 +71,14 @@ public class FactoryEnemy extends ABaseFactory {
 		private final static String IMAGE = "frosty.png";
 		
 		private Frosty(Point2D position) {
-			super(BodyBuilderImpl.getInstance()
-					.position(position)
-					.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
-					.moveable(false)
-					.solid(true)
-					.restitution(DEFAULT_ENEMY_RESTITUTION)
-					.gravity(DEFAULT_ENEMY_GRAVITY)
-					.build(), IMAGE);
+			super(IMAGE, BodyBuilderImpl.getInstance()
+							.position(position)
+							.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+							.moveable(false)
+							.solid(true)
+							.restitution(DEFAULT_ENEMY_RESTITUTION)
+							.gravity(DEFAULT_ENEMY_GRAVITY)
+							.build());
 		}
 	}
 }
