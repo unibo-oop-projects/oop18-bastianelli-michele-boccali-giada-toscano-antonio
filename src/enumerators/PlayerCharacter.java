@@ -3,11 +3,12 @@ package enumerators;
 
 /**
  * Contain all the player characters those can be chosen.
+ * Be sure that the linked image has the same width and height.
  * A player character has to contain at least its with, height, image name and money cost to be unlocked.
  */
 public enum PlayerCharacter implements Type {
-	TUX(50, 70, "tux.png", 0),
-	BIRD(50, 70, "bird.png", 1000);
+	TUX(53, 60, "tux.png", 0),
+	BIRD(60, 44, "bird.png", 1000);
 	
 	
 	private String imageName;
@@ -30,7 +31,7 @@ public enum PlayerCharacter implements Type {
 	}
 
 	/**
-	 * @return th emoney cost of the character
+	 * @return the money cost of the character
 	 */
 	public int getCost() {
 		return cost;

@@ -32,6 +32,10 @@ public class FactoryEnemy extends GenericFactory {
 				return new Goomba(position);
 			case FROSTY:
 				return new Frosty(position);
+			case BOMB:
+				return new Bomb(position);
+			case PARABEETLE:
+				return new Parabeetle(position);
 			default:
 				throwErrorBadCharacter(c.toString());
 			}
@@ -45,7 +49,7 @@ public class FactoryEnemy extends GenericFactory {
 	 *	Goomba model class.
 	 *	Specialization of the EnemyModel class
 	 */
-	private static class Goomba extends EnemyModel {
+	private static final class Goomba extends EnemyModel {
 		
 		private final static EnemyCharacter E_TYPE = EnemyCharacter.GOOMBA;
 		private final static String IMAGE = "goomba.png";
@@ -65,7 +69,7 @@ public class FactoryEnemy extends GenericFactory {
 	 *	Frosty model class.
 	 *	Specialization of the EnemyModel class
 	 */
-	private static class Frosty extends EnemyModel {
+	private static final class Frosty extends EnemyModel {
 		
 		private final static EnemyCharacter E_TYPE = EnemyCharacter.FROSTY;
 		private final static String IMAGE = "frosty.png";
@@ -80,5 +84,43 @@ public class FactoryEnemy extends GenericFactory {
 							.gravity(DEFAULT_ENEMY_GRAVITY)
 							.build());
 		}
+	}
+	
+	private static final class Bomb extends EnemyModel {
+		
+		private final static EnemyCharacter E_TYPE = EnemyCharacter.BOMB;
+		private final static String IMAGE = "bomb.png";
+		
+		public Bomb(Point2D position) {
+			super(IMAGE, BodyBuilderImpl.getInstance()
+						.position(position)
+						.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+						.moveable(false)
+						.solid(true)
+						.restitution(DEFAULT_ENEMY_RESTITUTION)
+						.gravity(DEFAULT_ENEMY_GRAVITY)
+						.build());
+			
+		}
+		
+	}
+	
+	private static final class Parabeetle extends EnemyModel {
+
+		private final static EnemyCharacter E_TYPE = EnemyCharacter.PARABEETLE;
+		private final static String IMAGE = "parabeetle.png";
+		
+		public Parabeetle(Point2D position) {
+			super(IMAGE, BodyBuilderImpl.getInstance()
+						.position(position)
+						.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+						.moveable(false)
+						.solid(true)
+						.restitution(DEFAULT_ENEMY_RESTITUTION)
+						.gravity(DEFAULT_ENEMY_GRAVITY)
+						.build());
+			
+		}
+		
 	}
 }

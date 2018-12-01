@@ -23,7 +23,7 @@ public class EnemyGenerator {
 	
 	public EnemyGenerator(Level level) {
 		this.level = level;
-		levelEnemy = EnemyCharacter.GOOMBA;
+		levelEnemy = EnemyCharacter.PARABEETLE;
 	}
 	
 	public void init() {
