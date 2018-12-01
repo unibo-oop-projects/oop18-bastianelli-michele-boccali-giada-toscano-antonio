@@ -3,7 +3,7 @@ package enumerators;
 /**
  * Enumerator for the platform types.
  */
-public enum PlatformType {
+public enum PlatformType implements Type {
 	SIMPLE(70, 20),
 	ANIMATE(70, 20),
 	ONEJUMP(70, 20);
