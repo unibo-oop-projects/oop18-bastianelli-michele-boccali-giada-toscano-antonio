@@ -2,6 +2,9 @@ package utils;
 
 import enumerators.FileAudio;
 
+/*
+ * Work in progress, don't use
+ */
 public final class MusicPlayerManager {
 
 	private static final MusicPlayerManager INSTANCE = new MusicPlayerManager();

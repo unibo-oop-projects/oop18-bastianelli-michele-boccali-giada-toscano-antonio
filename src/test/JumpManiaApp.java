@@ -6,12 +6,12 @@ import javafx.stage.Stage;
 
 public class JumpManiaApp extends Application {
 	
-	public static void main(String[] args) {
+	public static void main(final String[] args) {
 		launch(args);
 	}
 
 	@Override
-	public void start(Stage primaryStage) throws Exception {
+	public final void start(final Stage primaryStage) throws Exception {
 		MainControllerImpl startController = new MainControllerImpl(primaryStage);
 		startController.start();
 	}

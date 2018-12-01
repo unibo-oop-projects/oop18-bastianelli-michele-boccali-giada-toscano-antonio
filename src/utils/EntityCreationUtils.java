@@ -1,4 +1,4 @@
-package model.factories;
+package utils;
 
 import controller.entities.Entity;
 import controller.entities.Platform;
@@ -8,7 +8,7 @@ import javafx.geometry.Point2D;
 /**
  *	Utility class used to help the creation of an entity
  */
-public class EntityCreationUtils {
+public final class EntityCreationUtils {
 	
 	/**
 	 * @param platform
@@ -17,11 +17,10 @@ public class EntityCreationUtils {
 	 * 			the entity physic dimension
 	 * @return	the right position at the centre of the platform where to place the entity
 	 */
-	public static Point2D getPositionOnPlatform(Platform platform, Dimension2D entityDimension) {
+	public static Point2D getPositionOnPlatform(Platform platform, int entityWidth, int entityHeight) {
 		double pWidth = platform.getDimension().getWidth() / 2;
-		double eWidth = entityDimension.getWidth() / 2;
-		double eHeight = entityDimension.getHeight();
-		return platform.getPhysicPosition().add((pWidth - eWidth), -eHeight);
+		double eWidth = entityWidth / 2;
+		return platform.getPhysicPosition().add((pWidth - eWidth), -entityHeight);
 	}
 	
 	public static Point2D getPlatformPositionUnderEntity(Entity entity, Dimension2D platformDimension) {

@@ -2,27 +2,52 @@ package enumerators;
 
 
 /**
- * Enum containing the list of the player characters those can be chosen. 
+ * Contain all the player characters those can be chosen.
+ * A player character has to contain at least its with, height, image name and money cost to be unlocked.
  */
-public enum PlayerCharacter {
-	TUX("tux.png", 0),
-	BIRD("bird.png", 1000);
+public enum PlayerCharacter implements Type {
+	TUX(50, 70, "tux.png", 0),
+	BIRD(50, 70, "bird.png", 1000);
 	
 	
 	private String imageName;
 	private int cost;
+	private int width;
+	private int height;
 
-	PlayerCharacter(String imageName, int cost) {
+	PlayerCharacter(int width, int height, String imageName, int cost) {
+		this.width = width;
+		this.height = height;
 		this.imageName = imageName;
 		this.cost = cost;
 	}
 	
+	/**
+	 * @return the image name of the character
+	 */
 	public String getImageName() {
 		return imageName;
 	}
 
+	/**
+	 * @return th emoney cost of the character
+	 */
 	public int getCost() {
 		return cost;
+	}
+
+	/**
+	 * @return the character's width
+	 */
+	public int getWidth() {
+		return width;
+	}
+
+	/**
+	 * @return the character's height
+	 */
+	public int getHeight() {
+		return height;
 	}
 
 }

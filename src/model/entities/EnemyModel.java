@@ -10,7 +10,8 @@ public class EnemyModel extends AbstractEntityModel {
 
 	private final static EntityType TYPE = EntityType.ENEMY;
 	
-	public EnemyModel(PhysicEntity physicEntity, String imageName) {
+	
+	public EnemyModel(String imageName, PhysicEntity physicEntity) {
 		super(TYPE, physicEntity, imageName);
 		
 		this.add(new AbstractCollisionEffect() {

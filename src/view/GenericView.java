@@ -59,6 +59,14 @@ public class GenericView {
 	}
 	
 	/**
+	 * Returns the dimension of the window
+	 * @return the dimension of the window
+	 */
+	public Dimension2D getDimension() {
+		return this.SCREEN_DIMENSION;
+	}
+	
+	/**
 	 * Returns the anchorPane of the generic view.
 	 * @return the anchorPane
 	 */
