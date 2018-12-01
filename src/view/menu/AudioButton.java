@@ -20,7 +20,8 @@ public abstract class AudioButton {
 		b.setGraphic(new ImageView(FIRST));
 		b.setOnAction(e -> {
 			this.setAction();
-			this.switchImages();});
+			this.switchImages();
+		});
 	}
 	
 	public void switchImages() {

@@ -3,10 +3,7 @@ package view.menu;
 import java.util.ArrayList;
 import java.util.List;
 
-import common.MsgStrings;
-import common.events.MsgEvent;
 import controller.menu.Controller;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import model.CurrentUser;
@@ -29,11 +26,11 @@ public class StatisticsView extends GenericView {
 		
 		final List<Label> listStat = new ArrayList<Label>(getStat());
 		
-		final Button back = new Button(MsgStrings.BACK.toString());
-		back.setOnAction(e -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.BACK)));
+		final BackButton back = new BackButton(this);
+
 		
 		box.getChildren().addAll(listStat);
-		box.getChildren().addAll(back);
+		box.getChildren().add(back.getButton());
 	}
 	
 	

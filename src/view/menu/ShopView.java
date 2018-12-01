@@ -4,11 +4,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import common.MsgStrings;
-import common.events.MsgEvent;
 import controller.menu.Controller;
 import enumerators.PlayerCharacter;
-import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.TilePane;
 import model.CurrentUser;
@@ -17,7 +14,6 @@ import view.GenericView;
 public class ShopView extends GenericView {
 	
 	private PlayerCharacter characterSelected;
-
 	private final List<CharacterShopVBox> charactersList;
 	
 	public ShopView(final Controller c) {
@@ -37,12 +33,11 @@ public class ShopView extends GenericView {
 				}
 			});
 		});
-		final Button back = new Button(MsgStrings.BACK.toString());
-		back.setOnAction(ex -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.BACK)));
+		final BackButton back = new BackButton(this);
 		
 		charactersBox.getChildren().addAll(charactersList);
 		box.setCenter(charactersBox);
-		box.setBottom(back);
+		box.setBottom(back.getButton());
 	}
 	
 	/**
@@ -57,12 +52,16 @@ public class ShopView extends GenericView {
 		}
 	}
 	
-	public void setCharacterSelected(final PlayerCharacter characterSelected) {
+	/**
+	 * Set character to buy
+	 * @param characterSelected from view
+	 */
+	protected void setCharacterSelected(final PlayerCharacter characterSelected) {
 		this.characterSelected = characterSelected;
 	}
 	
 	/**
-	 * Get character to buy
+	 * Get character to buy from the shop
 	 * @return
 	 */
 	public PlayerCharacter getSelectedPlayer() {
