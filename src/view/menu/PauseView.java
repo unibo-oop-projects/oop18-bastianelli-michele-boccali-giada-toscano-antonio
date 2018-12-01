@@ -14,11 +14,7 @@ public class PauseView extends GenericView {
 		final VBox box = new VBox();
 		super.init(box);
 		
-		final AudioButton audioBtn = new AudioButton() {
-			public void setAction() {
-				PauseView.super.getController().sendMsgEvent(this.getMsgEvent());
-			}
-		};
+		final AudioButton audioBtn = new AudioButton(this);
 		
 		final Button resume = new Button(MsgStrings.RESUME.toString());
 		resume.setOnAction(e -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.BACK)));

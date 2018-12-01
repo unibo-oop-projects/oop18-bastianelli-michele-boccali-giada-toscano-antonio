@@ -5,8 +5,9 @@ import common.events.MsgEvent;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import view.GenericView;
 
-public abstract class AudioButton {
+public class AudioButton {
 
 	private final Image FIRST = new Image("images/sound.png", 25, 25, true, true);
 	private final Image SECOND = new Image("images/mute.png", 25, 25, true, true);
@@ -14,12 +15,12 @@ public abstract class AudioButton {
 	private boolean isFirst = true;
 	private final Button b;
 	
-	public AudioButton() {
+	public AudioButton(final GenericView view) {
 		b = new Button(); 
 		   
 		b.setGraphic(new ImageView(FIRST));
 		b.setOnAction(e -> {
-			this.setAction();
+			view.getController().sendMsgEvent(this.getMsgEvent());
 			this.switchImages();
 		});
 	}
@@ -30,8 +31,6 @@ public abstract class AudioButton {
 		img = (isFirst? FIRST: SECOND);
 		b.setGraphic(new ImageView(img));
 	}
-	
-	public abstract void setAction();
 	
 	public Button getButton() {
 		return b;

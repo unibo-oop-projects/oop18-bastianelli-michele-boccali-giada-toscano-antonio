@@ -55,12 +55,7 @@ public class MainMenuView extends GenericView {
 		shopBtn.setOnAction(ev -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.SHOP)));
 		
 		
-		final AudioButton audioBtn = new AudioButton() {
-			public void setAction() {
-				MainMenuView.super.getController().sendMsgEvent(this.getMsgEvent());
-			}
-		};
-		
+		final AudioButton audioBtn = new AudioButton(this);		
 		
 		other.getChildren().addAll(statisticBtn, shopBtn, audioBtn.getButton());
 		
