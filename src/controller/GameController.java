@@ -5,7 +5,9 @@ import java.util.Optional;
 import common.CommonStrings;
 import common.EventBusConnection;
 import common.Log;
+import common.events.MsgEvent;
 import controller.entities.Platform;
+import controller.menu.Controller;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import javafx.collections.ObservableList;
@@ -18,7 +20,7 @@ import view.GameView;
 /**
  * The game main controller
  */
-public final class GameController extends EventBusConnection {
+public final class GameController extends EventBusConnection implements Controller {
 	
 	private final static GameController INSTANCE = new GameController();
 	private static PlatformGenerator platformGenerator;
@@ -53,7 +55,7 @@ public final class GameController extends EventBusConnection {
 		if(optionalLevel.isPresent()) {
 			this.level = optionalLevel.get();
 			
-			view = new GameView();
+			view = new GameView(this);
 			
 			model = new GameModel(level);
 			model.createPlayer(playerCharacter, new Point2D(300, 300));
@@ -161,6 +163,9 @@ public final class GameController extends EventBusConnection {
 	public ObservableList<Node> getViewNodes() {
 		return view.getRootNodes();
 	}
+
+	@Override
+	public void sendMsgEvent(MsgEvent event) {}
 	
 }
 

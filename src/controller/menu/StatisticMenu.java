@@ -13,25 +13,24 @@ import view.menu.StatisticsView;
  */
 public class StatisticMenu extends EventBusConnection implements Controller {
 
-	private StatisticsView view;
+	private final StatisticsView view;
 	
 	public StatisticMenu() {
 		super();
-		this.view = new StatisticsView();
+		this.view = new StatisticsView(this);
 	}
 
 	@Override
-	public void handleMsgEvent(MsgEvent event) {
-		if(event.getSource().equals(view.getClass())) {
-			String msg = event.getMsg();
-			
-			switch (msg) {
-				case MsgStrings.BACK:
-					getBus().post(new SceneEvent(SceneType.MENU));
-					getBus().unregister(view);
-					getBus().unregister(this);
-					break;
-			}
+	public void sendMsgEvent(final MsgEvent event) {
+		final String msg = event.getMsg();
+		
+		switch (msg) {
+			case MsgStrings.BACK:
+				getBus().post(new SceneEvent(SceneType.MENU));
+				getBus().unregister(this);
+				break;
+			default:
+				break;
 		}
 	}
 

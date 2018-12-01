@@ -2,28 +2,29 @@ package view.menu;
 
 import common.MsgStrings;
 import common.events.MsgEvent;
+import controller.menu.Controller;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import view.GenericView;
 
 public class PauseView extends GenericView {
 	
-	public PauseView() {
-		super();
-		VBox box = new VBox();
+	public PauseView(final Controller c) {
+		super(c);
+		final VBox box = new VBox();
 		super.init(box);
 		
-		AudioButton audioBtn = new AudioButton() {
+		final AudioButton audioBtn = new AudioButton() {
 			public void setAction() {
-				getBus().post(new MsgEvent(MsgStrings.SWITCH_AUDIO_MODE, this.getClass()));
+				PauseView.super.getController().sendMsgEvent(this.getMsgEvent());
 			}
 		};
 		
-		Button resume = new Button(MsgStrings.RESUME.toString());
-		resume.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.BACK, this.getClass())));
+		final Button resume = new Button(MsgStrings.RESUME.toString());
+		resume.setOnAction(e -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.BACK)));
 		
-		Button menu = new Button(MsgStrings.MENU.toString());
-		menu.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.MENU, this.getClass())));
+		final Button menu = new Button(MsgStrings.MENU.toString());
+		menu.setOnAction(e -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.MENU)));
 		
 		box.getChildren().addAll(resume, menu, audioBtn.getButton());
 	}

@@ -1,6 +1,7 @@
 package view;
 
 import controller.GameController;
+import controller.menu.Controller;
 import javafx.animation.AnimationTimer;
 import javafx.collections.ObservableList;
 import javafx.geometry.Point2D;
@@ -12,15 +13,16 @@ public final class GameView extends GenericView {
 	private final AnimationTimer animationTimer = new AnimationTimer() {
 		
 		@Override
-		public void handle(long time) {
+		public void handle(final long time) {
 			GameController.getInstance().tick();
 		}
 	};
 	
 	/**
-	 * Private constructor by singleton reference.
+	 * View constructor. Create camera
 	 */
-	public GameView() {
+	public GameView(final Controller c) {
+		super(c);
 		camera = new Camera();
 	}
 	

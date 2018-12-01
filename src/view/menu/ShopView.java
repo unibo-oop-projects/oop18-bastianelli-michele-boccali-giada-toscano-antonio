@@ -6,6 +6,7 @@ import java.util.List;
 
 import common.MsgStrings;
 import common.events.MsgEvent;
+import controller.menu.Controller;
 import enumerators.PlayerCharacter;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
@@ -15,29 +16,29 @@ import view.GenericView;
 
 public class ShopView extends GenericView {
 	
-	private PlayerCharacter characterSelected = null;
-	private List<CharacterShopVBox> charactersList;
+	private PlayerCharacter characterSelected;
+
+	private final List<CharacterShopVBox> charactersList;
 	
-	public ShopView() {
-		super();
+	public ShopView(final Controller c) {
+		super(c);
 		final BorderPane box = new BorderPane();
 		super.init(box);
 		
-		TilePane charactersBox = new TilePane();
+		final TilePane charactersBox = new TilePane();
 		charactersList = new ArrayList<>();
-		Arrays.asList(PlayerCharacter.values()).forEach(ev -> {
-			charactersList.add( new CharacterShopVBox(ev) {
+		final double coin = CurrentUser.getInstance().getUser().getUserData().getCoin();
+		Arrays.asList(PlayerCharacter.values()).forEach(player -> {
+			charactersList.add( new CharacterShopVBox(player, coin) {
 				@Override
 				public void setAction() {
-					characterSelected = ev;
-					getBus().post(new MsgEvent(MsgStrings.BUY_CHARACTER, ShopView.class));
+					setCharacterSelected(player);
+					ShopView.super.getController().sendMsgEvent(this.getMsgEvent());
 				}
 			});
 		});
-		this.updateBtnActivation();
-		Button back = new Button(MsgStrings.BACK.toString());
-		back.setOnAction(ex -> getBus().post(new MsgEvent(MsgStrings.BACK, this.getClass())));
-		
+		final Button back = new Button(MsgStrings.BACK.toString());
+		back.setOnAction(ex -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.BACK)));
 		
 		charactersBox.getChildren().addAll(charactersList);
 		box.setCenter(charactersBox);
@@ -48,10 +49,16 @@ public class ShopView extends GenericView {
 	 * Disable buy button if there aren't enought coin or if character is unlocked
 	 */
 	public void updateBtnActivation() {
-		for (CharacterShopVBox characterShopVBox : charactersList) {
-			characterShopVBox.checkEnabled(CurrentUser.getInstance().getUser().getUserData().getCharacters(), 
-							CurrentUser.getInstance().getUser().getUserData().getCoin());
+		for (final CharacterShopVBox characterShopVBox : charactersList) {
+			Arrays.asList(PlayerCharacter.values()).forEach(e ->{
+				characterShopVBox.checkEnabled(e);
+			});
+			characterShopVBox.checkTooExpensive(CurrentUser.getInstance().getUser().getUserData().getCoin());
 		}
+	}
+	
+	public void setCharacterSelected(final PlayerCharacter characterSelected) {
+		this.characterSelected = characterSelected;
 	}
 	
 	/**

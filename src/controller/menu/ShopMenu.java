@@ -11,33 +11,30 @@ import view.menu.ShopView;
 
 public class ShopMenu extends EventBusConnection implements Controller {
 
-	private ShopView view;
+	private final ShopView view;
 	
 	public ShopMenu() {
 		super();
-		this.view = new ShopView();
+		this.view = new ShopView(this);
 	}
 
 	@Override
-	public void handleMsgEvent(MsgEvent event) {
-		if(event.getSource().equals(view.getClass())) {
-			String msg = event.getMsg();
-			
-			switch (msg) {
-				case MsgStrings.BUY_CHARACTER:
-					CurrentUser.getInstance().getUser().getUserData().addCharacter(view.getSelectedPlayer());
-					CurrentUser.getInstance().getUser().getUserData().addCoin(-1 * view.getSelectedPlayer().getCost());
-					System.out.println(CurrentUser.getInstance().getUser().getUserData().getCharacters());
-					view.updateBtnActivation();
-					break;
-				case MsgStrings.BACK:
-					getBus().post(new SceneEvent(SceneType.MENU));
-					getBus().unregister(view);
-					getBus().unregister(this);
-					break;
-				default:
-					break;
-			}
+	public void sendMsgEvent(final MsgEvent event) {
+		final String msg = event.getMsg();
+		
+		switch (msg) {
+			case MsgStrings.BUY_CHARACTER:
+				CurrentUser.getInstance().getUser().getUserData().addCharacter(view.getSelectedPlayer());
+				CurrentUser.getInstance().getUser().getUserData().addCoin(-1 * view.getSelectedPlayer().getCost());
+				System.out.println(CurrentUser.getInstance().getUser().getUserData().getCharacters());
+				view.updateBtnActivation();
+				break;
+			case MsgStrings.BACK:
+				getBus().post(new SceneEvent(SceneType.MENU));
+				getBus().unregister(this);
+				break;
+			default:
+				break;
 		}
 	}
 

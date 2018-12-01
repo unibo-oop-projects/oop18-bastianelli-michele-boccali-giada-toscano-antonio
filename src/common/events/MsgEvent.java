@@ -1,23 +1,21 @@
 package common.events;
 
 /**
- * Event with a message string and the name of the souce that generate the event.
+ * Event with a string message.
  */
 public class MsgEvent implements Event {
 
-	private String msg;
-	private Class<?> source;
+	private final String msg;
 
-	public MsgEvent(String msg, Class<?> source) {
+	public MsgEvent(final String msg) {
 		super();
 		this.msg = msg;
-		this.source = source;
 	}
-
-	public Class<?> getSource() {
-		return source;
-	}
-
+	
+	/**
+	 * Get event message
+	 * @return a String with a message
+	 */
 	public String getMsg() {
 		return msg;
 	}

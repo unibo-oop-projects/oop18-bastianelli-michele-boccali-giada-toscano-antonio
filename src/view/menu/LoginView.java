@@ -2,6 +2,7 @@ package view.menu;
 
 import common.MsgStrings;
 import common.events.MsgEvent;
+import controller.menu.Controller;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
@@ -13,27 +14,27 @@ import view.GenericView;
 
 public class LoginView extends GenericView {
 	
-	private TextField usernameField;
-	private PasswordField passwordField;
-	private Label error;
+	private final TextField usernameField;
+	private final PasswordField passwordField;
+	private final Label error;
 	
 	
-	public LoginView() {
-		super();
-		BorderPane borderPane = new BorderPane();
+	public LoginView(final Controller c) {
+		super(c);
+		final BorderPane borderPane = new BorderPane();
 		super.init(borderPane);
 		
 		//title
-		Label title = new Label("Jump Mania");
+		final Label title = new Label("Jump Mania");
 		borderPane.setTop(title);
 		
 		//central
-		VBox textBox = new VBox();
+		final VBox textBox = new VBox();
 		
-		Label username = createLabel("Username");
+		final Label username = createLabel("Username");
 		usernameField = new TextField();
 		
-		Label password = createLabel("Password");
+		final Label password = createLabel("Password");
 		passwordField = new PasswordField();
 		
 		error = new Label();
@@ -43,20 +44,19 @@ public class LoginView extends GenericView {
 		borderPane.setCenter(textBox);
 		
 		//bottom
-		HBox buttonBox = new HBox();
+		final HBox buttonBox = new HBox();
 		
-		Button loginBtn = new Button("Login");
-		loginBtn.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.LOGIN, this.getClass())));
-		Button newProfileBtn = new Button("New Profile");
-		newProfileBtn.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.REGISTER, this.getClass())));
+		final Button loginBtn = new Button("Login");
+		loginBtn.setOnAction(e -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.LOGIN)));
+		final Button newProfileBtn = new Button("New Profile");
+		newProfileBtn.setOnAction(e -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.REGISTER)));
 		
 		buttonBox.getChildren().addAll(loginBtn, newProfileBtn);
 		borderPane.setBottom(buttonBox);
 	}
 
-	private Label createLabel(String name){
-		Label l = new Label(name);
-		return l;
+	private Label createLabel(final String name){
+		return new Label(name);
 	}
 	
 	/**
@@ -79,7 +79,7 @@ public class LoginView extends GenericView {
 	 * Set the error message and set it visible
 	 * @param errorMsg : String with the error message
 	 */
-	public void setErrorMsg(String errorMsg) {
+	public void setErrorMsg(final String errorMsg) {
 		error.setText(errorMsg);
 		error.setVisible(true);
 	}
