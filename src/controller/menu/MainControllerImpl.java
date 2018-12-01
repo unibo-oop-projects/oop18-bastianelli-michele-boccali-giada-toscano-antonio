@@ -67,7 +67,7 @@ public class MainControllerImpl extends EventBusConnection implements SceneEvent
 		return menu;
 	}
 
-	private void setMenu(Controller menu) {
+	private void setMenu(final Controller menu) {
 		this.menu = menu;
 	}
 	

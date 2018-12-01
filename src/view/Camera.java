@@ -1,9 +1,5 @@
 package view;
 
-/**
- * Handles the movement of the camera in the game.
- */
-import common.CommonStrings;
 import javafx.geometry.Point2D;
 
 public class Camera {
