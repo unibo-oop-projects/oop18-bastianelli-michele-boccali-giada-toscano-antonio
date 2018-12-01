@@ -6,7 +6,6 @@ import enumerators.Level;
 import enumerators.PlayerCharacter;
 import javafx.application.Application;
 import javafx.stage.Stage;
-import view.GameView;
 
 /**
  * Test class to just start the game
@@ -14,7 +13,7 @@ import view.GameView;
 public class TestDemo extends Application {
 
 	@Override
-	public void start(Stage stage) {
+	public final void start(final Stage stage) {
 		stage.setWidth(CommonStrings.WINDOW_WIDTH);
 		stage.setHeight(CommonStrings.WINDOW_HEIGHT);
 		stage.setResizable(false);
@@ -27,7 +26,7 @@ public class TestDemo extends Application {
 		stage.show();
 	}
 
-	public static void main(String[] args) {
+	public static void main(final String[] args) {
 		launch(args);
 	}
 }
