@@ -17,11 +17,30 @@ public final class GameView implements View{
 	private final AnchorPane root;
 	private final Camera camera;
 	private final Scene scene;
+	
+	private static final double FRAMERATE = 0.0120f;
+	private static final double NANOSTEP = FRAMERATE * 1e9f;
+	private long previousTime;
+	
 	private final AnimationTimer animationTimer = new AnimationTimer() {
 		
 		@Override
 		public void handle(long time) {
-			GameController.getInstance().tick();
+			if(handleTick(time)) {
+				GameController.getInstance().tick();
+			}
+		}
+
+		@Override
+		public void start() {
+			previousTime = 0;
+			super.start();
+		}
+
+		@Override
+		public void stop() {
+			previousTime = 0;
+			super.stop();
 		}
 	};
 	
@@ -77,4 +96,25 @@ public final class GameView implements View{
 		return camera.getCameraPosition();
 	}
 	
+	/**
+	 * Keep the framerate stable according to FRAMERATE 
+	 * @param time
+	 * 		actual nanoseconds time from AnimationTimer
+	 * @return
+	 * 		true if the animation timer has to update, false otherwise
+	 */
+	private boolean handleTick(long time) {
+		if (previousTime == 0) {
+	        previousTime = time;
+	        return true;
+	    }
+		//Log.add("DIFF: " + String.valueOf(diff));
+		//Log.add("STEP: " + String.valueOf(nanoStep));
+		if(time > previousTime + NANOSTEP)	{
+			previousTime = time;
+			return true;
+		} else {
+			return false;
+		}
+	}
 }
