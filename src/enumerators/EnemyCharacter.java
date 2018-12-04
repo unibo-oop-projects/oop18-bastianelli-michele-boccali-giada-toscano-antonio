@@ -6,15 +6,17 @@ package enumerators;
  * A new enemy has to contain at least the character dimension.
  */
 public enum EnemyCharacter implements Type {
-	GOOMBA(40, 40),
-	FROSTY(30, 30),
-	BOMB(30, 30),
-	PARABEETLE(52, 32);
+	GOOMBA("goomba.png", 40, 40),
+	FROSTY("frosty.png", 30, 30),
+	BOMB("bomb.png", 30, 30),
+	PARABEETLE("parabeetle.png", 52, 32);
 	
 	private int width;
 	private int height;
+	private String imageName;
 	
-	private EnemyCharacter(int width, int height) {
+	private EnemyCharacter(final String imageName, final int width, final int height) {
+		this.imageName = imageName;
 		this.width = width;
 		this.height = height;
 	}
@@ -33,5 +35,10 @@ public enum EnemyCharacter implements Type {
 	 */
 	public int getHeight() {
 		return height;
+	}
+
+	@Override
+	public String getImageName() {
+		return imageName;
 	}
 }

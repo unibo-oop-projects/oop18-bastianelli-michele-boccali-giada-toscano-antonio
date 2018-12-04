@@ -1,5 +1,6 @@
 package model.entities;
 
+import enumerators.EnemyCharacter;
 import enumerators.EntityType;
 import model.physics.PhysicEntity;
 
@@ -8,8 +9,8 @@ public class EnemyModel extends AbstractEntityModel {
 	private final static EntityType TYPE = EntityType.ENEMY;
 	
 	
-	public EnemyModel(String imageName, PhysicEntity physicEntity) {
-		super(TYPE, physicEntity, imageName);
+	public EnemyModel(EnemyCharacter character, PhysicEntity physicEntity) {
+		super(TYPE, character, physicEntity);
 		
 //		this.add(new AbstractCollisionEffect() {
 //			
