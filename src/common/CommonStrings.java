@@ -1,9 +1,13 @@
 package common;
 
+import javafx.stage.Screen;
+import javafx.stage.Window;
+
 public class CommonStrings {
 
-	public static final int WINDOW_WIDTH = (int) 400;
-	public static final int WINDOW_HEIGHT = (int) 700;
+	public static final int WINDOW_WIDTH = (int) (Screen.getPrimary().getVisualBounds().getMaxX() * 0.3);
+	public static final int WINDOW_HEIGHT = (int) (Screen.getPrimary().getVisualBounds().getMaxY() * 0.8);
+	public static final double SCALING_FACTOR = 1.1;
 	
 	public static final char FIELD_SEPARATOR = ';';
 	public static final String FILE_SEPARATOR = System.getProperty("file.separator");

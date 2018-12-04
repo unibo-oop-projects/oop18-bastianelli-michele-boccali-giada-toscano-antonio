@@ -16,13 +16,14 @@ public class TestDemo extends Application {
 
 	@Override
 	public final void start(final Stage stage) {
-		stage.setWidth(CommonStrings.WINDOW_WIDTH);
-		stage.setHeight(CommonStrings.WINDOW_HEIGHT);
+		stage.setWidth(CommonStrings.WINDOW_WIDTH * CommonStrings.SCALING_FACTOR);
+		stage.setHeight(CommonStrings.WINDOW_HEIGHT * CommonStrings.SCALING_FACTOR);
 		stage.setResizable(false);
 		
 		GameController.getInstance().setLevel(Level.LEVEL_1);
 		GameController.getInstance().init(PlayerCharacter.TUX, Optional.of(Level.LEVEL_1));
 		stage.setScene(GameController.getInstance().getScene());
+
 		GameController.getInstance().start();
 		
 		stage.show();

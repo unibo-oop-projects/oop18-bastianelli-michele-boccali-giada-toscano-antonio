@@ -1,11 +1,13 @@
 package view.entities;
 
+import common.Log;
 import controller.GameController;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import model.entities.EntityModel;
+import view.Camera;
 
 public class EntityViewImpl implements EntityView {
 	
@@ -25,7 +27,10 @@ public class EntityViewImpl implements EntityView {
 	}
 
 	private void initView() {
-		Point2D position = entityModel.getPhysicEntity().getPosition();
+		//Point2D position = entityModel.getPhysicEntity().getPosition();
+		Point2D position =  Camera.viewPointToCamera(entityModel.getPhysicEntity().getPosition());
+
+
 		image.setX(position.getX());
 		image.setY(position.getY());
 		GameController.getInstance().getViewNodes().add(image);
@@ -34,8 +39,8 @@ public class EntityViewImpl implements EntityView {
 	@Override
 	public void updateView() {
 		// test
-		Point2D position = entityModel.getPhysicEntity().getPosition();
-		//Point2D position =  Camera.physicsPointToCamera(entityModel.getPhysicEntity().getPosition());
+		//Point2D position = entityModel.getPhysicEntity().getPosition();
+		Point2D position =  Camera.viewPointToCamera(entityModel.getPhysicEntity().getPosition());
 		image.setX(position.getX());
 		image.setY(position.getY());
 	}

@@ -1,66 +1,52 @@
 package view;
 
-/**
- * Handles the movement of the camera in the game.
- */
+
+import common.CommonStrings;
+import common.Log;
 import javafx.geometry.Point2D;
 
+/**
+ * Handles the movement of the camera in the game. It also handles conversion between JavaFX coordinates and JBox2D coordinates
+ */
 public class Camera {
-	
-	private Point2D cameraPosition;
-	
-	private final static double PIXELS_PER_METER = 50.0; 
-	
-	public Camera() {
-		this.cameraPosition = new Point2D(0, 0);
-	}
+
+	private static Point2D cameraPosition;
 		
 	/**
-	 * Converts JBox2D meters to JavaFX pixels.
-	 * @param JBox2D meters
-	 * @return JavaFX pixels
+	 * Constructor for the camera.
 	 */
-	public static double metersToPixels(double meters) {
-		return meters * PIXELS_PER_METER;
+	public Camera() {
+		Camera.cameraPosition = new Point2D(0,0);
 	}
 	
 	/**
-	 * Converts JavaFX pixels to JBox2D meters.
-	 * @param JavaFX pixels
-	 * @return JBox2D meters
+	 * Returns the position in the view from the view position.
+	 * @param viewPoint - point in physics
+	 * @return point in view
 	 */
-	public static double pixelsToMeters(double pixels) {
-		return pixels / PIXELS_PER_METER;
+	public static Point2D viewPointToCamera(final Point2D viewPoint) {
+		return new Point2D(viewPoint.getX() + cameraPosition.getX(), viewPoint.getY() + cameraPosition.getY());
 	}
 	
 	/**
-	 * Returns the position in camera from the physics position.
-	 * @param point in physics
-	 * @return point in camera
+	 * Returns the view position from the camera position.
+	 * @param cameraPoint - point in view
+	 * @return point in view
 	 */
-	public static Point2D physicsPointToCamera(Point2D physicsPoint) {
-		//TODO: implementation
-		physicsPoint = physicsPoint.multiply(PIXELS_PER_METER);
-		return new Point2D(physicsPoint.getX(), -physicsPoint.getY());
+	public static Point2D cameraPointToView(final Point2D cameraPoint) {
+		return new Point2D(cameraPoint.getX() - cameraPosition.getX(), cameraPoint.getY() - cameraPosition.getY());	
 	}
-	
-	/**
-	 * Returns the physics position from the camera position.
-	 * @param point in camera
-	 * @return point in physics
-	 */
-	public static Point2D cameraPointToPhysics(Point2D cameraPoint) {
-		//TODO: implementation
-		return null;
-	}
-	
 	/**
 	 * Updates the camera.
 	 */
 	public void update() {
-		//TODO: implementation
+		//TODO: implementation.
 	}
 	
+	/**
+	 * Returns the actual camera position.
+	 * @return camera position
+	 */
 	public Point2D getCameraPosition() {
 		return cameraPosition;
 	}

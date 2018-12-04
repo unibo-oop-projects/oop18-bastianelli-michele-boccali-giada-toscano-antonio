@@ -20,11 +20,11 @@ import model.GameModel;
 import view.GameView;
 
 /**
- * The game main controller
+ * The game main controller.
  */
 public final class GameController extends EventBusConnection implements Controller {
-	
-	private final static GameController INSTANCE = new GameController();
+
+	private static final GameController INSTANCE = new GameController();
 	private PlatformGenerator platformGenerator;
 	private EnemyGenerator enemyGenerator;
 	
@@ -50,31 +50,31 @@ public final class GameController extends EventBusConnection implements Controll
 	}
 	
 	/**
-	 * Initiates the controller
-	 * @param current player Character
-	 * @param selected level
+	 * Initiates the controller.
+	 * @param playerCharacter - current player Character
+	 * @param optionalLevel - selected level
 	 */
-	public void init(PlayerCharacter playerCharacter, Optional<Level> optionalLevel) {
-		if(optionalLevel.isPresent()) {
+	public void init(final PlayerCharacter playerCharacter, Optional<Level> optionalLevel) {
+		if (optionalLevel.isPresent()) {
 			this.level = optionalLevel.get();
 			
+
 			view = new GameView(this);
-			
+
 			model = new GameModel(level);
-			model.createPlayer(playerCharacter, new Point2D(300, 300));
+			model.createPlayer(playerCharacter, new Point2D((CommonStrings.WINDOW_WIDTH/2), 300));
 
 			platformGenerator = new PlatformGenerator(level);
 			platformGenerator.initLevel();
 			enemyGenerator = new EnemyGenerator(level);
 			enemyGenerator.init();
-		}	
-		else {
+		} else {
 			throw new IllegalArgumentException("Null level exception");
 		}
 	}
 	
 	/**
-	 * Starts the controller
+	 * Starts the controller.
 	 */
 	public void start() {
 		view.timerStart();
@@ -92,21 +92,21 @@ public final class GameController extends EventBusConnection implements Controll
 	 */
 	public void tick() {
 		step++;
-		
+
 		model.updateWorld();
-		
+
 		//camera update
 		view.getCamera().update();
-		
+
 		//tell all entities to update
 		model.getEntities().stream().forEach(e -> e.updateEntity());
 		//super.getBus().post(new UpdateEvent());
-		
+
 		platformGenerator.update();
-		
+
 		//remove entities out of the screen
 		deletePassedEntities();
-		
+
 		//TODO: complete tick implementation		
 	}
 	
@@ -122,19 +122,23 @@ public final class GameController extends EventBusConnection implements Controll
 	}
 	
 	/**
-	 * Add an entity to the collection
-	 * @param entity
+	 * Adds an entity to the collection.
+	 * @param entity - entity to add
 	 */
-	public void addEntityToCollection(Entity entity) {
+	public void addEntityToCollection(final Entity entity) {
 		model.getEntities().add(entity);
 	}
 	
-	public void addPlatformToCollection(Platform platform) {
+	/**
+	 * Adds a platform to the platform collection.
+	 * @param platform - platform to add
+	 */
+	public void addPlatformToCollection(final Platform platform) {
 		model.getPlatformSet().add(platform);
 	}
 	
 	/**
-	 * Returns the current step
+	 * Returns the current step.
 	 * @return current step.
 	 */
 	public int getStep() {
