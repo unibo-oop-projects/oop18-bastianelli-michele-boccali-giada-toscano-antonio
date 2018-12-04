@@ -6,12 +6,11 @@ import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import model.entities.PlayerModel;
 import model.physics.BodyBuilderImpl;
-import model.physics.Speed;
 
 public final class FactoryPlayer {
 	
 	static final Dimension2D DEFAULT_DIMENSION = new Dimension2D(50, 70);
-	static final  Speed DEFAULT_SPEED = new Speed(1, 0);
+	static final float DEFAULT_SPEED = 1;
 	
 	public FactoryPlayer() {}
 	
@@ -41,7 +40,7 @@ public final class FactoryPlayer {
 		
 		private final static float FRICTION = 0.5f;
 		private final static float GRAVITY = 0.9f;
-		private final static Speed SPEED = new Speed(2, 0);
+		private final static float SPEED = 1;
 		private final static String IMAGE = "tux.png";
 		
 		private Tux(Point2D position) {

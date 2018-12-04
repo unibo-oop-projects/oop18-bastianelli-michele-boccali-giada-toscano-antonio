@@ -1,5 +1,7 @@
 package model.components;
 
+import model.entities.EntityModel;
+
 /**
  * Implementation of {@link Life}
  */
@@ -17,7 +19,8 @@ public class LifeImpl extends AbstractComponent implements Life {
 	 * @param currentLife
 	 * 			the starting value of life that the entity must keep
 	 */
-	public LifeImpl(int minLife, int maxLife, int currentLife) {
+	public LifeImpl(EntityModel owner, int minLife, int maxLife, int currentLife) {
+		super(owner);
 		this.minLife = minLife;
 		this.maxLife = maxLife;
 		this.currentLife = currentLife;

@@ -1,6 +1,6 @@
 package model.components;
 
-import enumerators.MovementDirection;
+import javafx.geometry.Point2D;
 
 /**
  * Interface to represents a movement component
@@ -11,5 +11,5 @@ public interface Movement {
 	 * @param direction
 	 * 			the direction of the movement to be applied.
 	 */
-	void move(MovementDirection direction);
+	void move(Point2D movementValue);
 }

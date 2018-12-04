@@ -14,6 +14,7 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import model.GameModel;
 import view.GameView;
+import view.PlayerInputManager;
 
 /**
  * The game main controller
@@ -21,7 +22,7 @@ import view.GameView;
 public class GameController extends EventBusConnection {
 	private final static GameController INSTANCE = new GameController();
 	private static PlatformGenerator platformGenerator;
-	private KeyboardInputManager keyboardInputManager;
+	private PlayerInputManager keyboardInputManager;
 	
 	private GameModel model;
 	private GameView view;
@@ -61,7 +62,7 @@ public class GameController extends EventBusConnection {
 			platformGenerator = new PlatformGenerator(level);
 			platformGenerator.initLevel();
 			
-			keyboardInputManager = new KeyboardInputManager(view.getScene(), model.getPlayer());
+			keyboardInputManager = new PlayerInputManager(view.getScene(), model.getPlayer());
 			
 		}
 		else {

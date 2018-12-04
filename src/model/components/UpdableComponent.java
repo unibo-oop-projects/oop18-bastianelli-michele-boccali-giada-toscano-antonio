@@ -8,5 +8,5 @@ public interface UpdableComponent extends Component {
 	/**
 	 * Update the component according to its behaviour
 	 */
-	public void update();
+	void update();
 }

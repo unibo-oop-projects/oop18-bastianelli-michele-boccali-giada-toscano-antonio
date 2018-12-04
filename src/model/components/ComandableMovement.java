@@ -1,16 +1,16 @@
 package model.components;
 
-import enumerators.MovementDirection;
-import model.physics.Speed;
+import javafx.geometry.Point2D;
+import model.entities.EntityModel;
 
 public class ComandableMovement extends AbstractMovement {
 
-	public ComandableMovement(Speed speed) {
-		super(speed);
+	public ComandableMovement(EntityModel owner, float speed) {
+		super(owner, speed);
 	}
 	
-	public void move(MovementDirection direction) {
-		//calculate movement and direction
-		//this.getOwner().getPhysicEntity().applyImpulse(speed.speedToPoint());
+	public void move(Point2D point) {
+		final Point2D movement = point.multiply(this.getSpeed());
+		this.getOwner().getPhysicEntity().applyImpulse(movement);
 	}
 }
