@@ -8,36 +8,36 @@ import javafx.scene.image.ImageView;
  * 
  */
 public interface EntityView {
-	
+
 	/**
-	 * @return the {@link ImageView} that represents the player into the game
+	 * @return the {@link ImageView} that represents the player into the game.
 	 */
-	public ImageView getImage();
+	ImageView getImage();
 	
 	/**
 	 * @return the node position
 	 */
-	public Point2D getViewPosition();
+	Point2D getViewPosition();
 	
 	/**
 	 * @param preserveRatio
-	 * 				used to preserve the image ratio width x height
+	 * 				used to preserve the image ratio width x height.
 	 */
-	public void fitViewToDimension(boolean preserveRatio);
+	void fitViewToDimension(boolean preserveRatio);
 	
 	/**
-	 * update the node position by getting the entity's position from the physic world, 
+	 * Update the node position by getting the entity's position from the physic world, 
 	 * according to the camera position of the view.
 	 */
-	public void updateView();
+	void updateView();
 	
 	/**
-	 * remove the node from the visible view
+	 * remove the node from the visible view.
 	 */
-	public void hide();
+	void hide();
 	
 	/**
-	 * add the node into the visible view
+	 * add the node into the visible view.
 	 */
-	public void show();
+	void show();
 }

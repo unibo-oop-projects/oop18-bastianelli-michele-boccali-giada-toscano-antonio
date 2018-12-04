@@ -29,56 +29,61 @@ public abstract class AbstractEntityModel implements EntityModel {
 //		this.myComponents = new ComponentSetImpl<>();
 //	}
 	
-	public AbstractEntityModel(EntityType entityType, Type type, PhysicEntity physicEntity) {
+	public AbstractEntityModel(final EntityType entityType, final Type type, final PhysicEntity physicEntity) {
 		this.physicEntity = physicEntity;
 		this.entityType = entityType;
 		this.specificType = type;
 		this.myComponents = new ComponentSetImpl<>();
 	}
-
-	public void setImageName(String imageName) {
-		this.imageName = imageName;
-	}
-
-	public String getImageName() {
-		return specificType.getImageName();
-	}
 	
-	public EntityType getEntityType() {
+	@Override
+	public final EntityType getEntityType() {
 		return entityType;
 	}
 	
-	public Type getSpecificType() {
+	@Override
+	public final Type getSpecificType() {
 		return specificType;
 	}
 	
-	public PhysicEntity getPhysicEntity() {
+	@Override
+	public final PhysicEntity getPhysicEntity() {
 		return physicEntity;
 	}
 	
-	public Point2D getPhysicPosition() {
+	@Override
+	public final Point2D getPhysicPosition() {
 		return physicEntity.getPosition();
 	}
-
-	public Dimension2D getDimension() {
+	
+	@Override
+	public final Dimension2D getDimension() {
 		return physicEntity.getDimension();
 	}
-
-	public void add(Component component) {
+	
+	@Override
+	public final void add(final Component component) {
 		myComponents.add(component);
 	}
 	
-	public <C extends Component> C getComponent(Class<C> component) {
+	@Override
+	public final <C extends Component> C getComponent(final Class<C> component) {
 		return myComponents.getComponent(component);
 	}
 
-	public void update() {
-		myComponents.stream()
-			.forEach(c -> {
-				if(c instanceof UpdableComponent) {
-					((UpdableComponent) c).update();
-				}
-			});
+	@Override
+	public final void update() {
+//		myComponents.stream()
+//			.forEach(c -> {
+//				if(c instanceof UpdableComponent) {
+//					((UpdableComponent) c).update();
+//				}
+//			});
+		myComponents
+			.stream()
+			.filter(c -> (c instanceof UpdableComponent))
+			.map(UpdableComponent.class::cast)
+			.forEach(c->update());
 	}
 
 }

@@ -7,13 +7,13 @@ import org.jbox2d.dynamics.World;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 
-public class PhysicEntityImpl implements PhysicEntity {
+public final class PhysicEntityImpl implements PhysicEntity {
 
-	private Body body;
-	private Dimension2D dimension;
+	private final Body body;
+	private final Dimension2D dimension;
 	
 	
-	public PhysicEntityImpl(Body body, Dimension2D dimension) {
+	public PhysicEntityImpl(final Body body, final Dimension2D dimension) {
 		this.body = body;
 		this.dimension = dimension;
 	}
@@ -35,7 +35,7 @@ public class PhysicEntityImpl implements PhysicEntity {
 	}
 
 	@Override
-	public void setLinearVelocity(Point2D velocity) {
+	public void setLinearVelocity(final Point2D velocity) {
 		body.setLinearVelocity(Box2DUtils.pointToVec(velocity));
 	}
 
@@ -45,17 +45,17 @@ public class PhysicEntityImpl implements PhysicEntity {
 	}
 
 	@Override
-	public void applyImpulse(Point2D impulse) {
+	public void applyImpulse(final Point2D impulse) {
 		body.applyLinearImpulse(Box2DUtils.pointToVec(impulse).mul(body.getMass()), body.getWorldCenter(), true);
 	}
 	
 	@Override
-	public void applyForce(Vec2 force, Vec2 point) {
+	public void applyForce(final Vec2 force, final Vec2 point) {
 		body.applyForce(force, point);
 	}
 
 	@Override
-	public void setGravityScale(double scale) {
+	public void setGravityScale(final double scale) {
 		body.setGravityScale((float) scale);
 	}
 
@@ -65,7 +65,7 @@ public class PhysicEntityImpl implements PhysicEntity {
 	}
 
 	@Override
-	public void setToSleep(boolean allowSleep) {
+	public void setToSleep(final boolean allowSleep) {
 		body.setSleepingAllowed(allowSleep);
 	}
 
@@ -75,7 +75,7 @@ public class PhysicEntityImpl implements PhysicEntity {
 	}
 
 	@Override
-	public void removeBodyFromWorld(World world) {
+	public void removeBodyFromWorld(final World world) {
 		world.destroyBody(body);
 	}
 }

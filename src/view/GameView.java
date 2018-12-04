@@ -7,8 +7,11 @@ import javafx.collections.ObservableList;
 import javafx.geometry.Point2D;
 import javafx.scene.Node;
 
-public final class GameView extends GenericView {	
-	
+/**
+ * View of the game.
+ */
+public final class GameView extends GenericView {
+
 	private final Camera camera;
 	
 	private static final double FRAMERATE = 0.0120f;
@@ -16,29 +19,32 @@ public final class GameView extends GenericView {
 	private long previousTime;
 	
 	private final AnimationTimer animationTimer = new AnimationTimer() {
-		
+
 		@Override
-		public void handle(long time) {
-			if(handleTick(time)) {
+		public void handle(final long time) {
+			if (handleTick(time)) {
 				GameController.getInstance().tick();
 			}
 		}
-
-		@Override
-		public void start() {
-			previousTime = 0;
-			super.start();
-		}
-
-		@Override
-		public void stop() {
-			previousTime = 0;
-			super.stop();
-		}
+		//controllare se funziona senza prima di eliminare
+//
+//		@Override
+//		public void start() {
+//			previousTime = 0;
+//			super.start();
+//		}
+//
+//		@Override
+//		public void stop() {
+//			previousTime = 0;
+//			super.stop();
+//		}
 	};
 	
 	/**
 	 * View constructor. Create camera
+	 * @param c
+	 * 		the controller
 	 */
 	public GameView(final Controller c) {
 		super(c);
@@ -46,7 +52,7 @@ public final class GameView extends GenericView {
 	}
 	
 	/**
-	 * Returns the children of the root of the scene
+	 * Returns the children of the root of the scene.
 	 * @return the ObservableList of the root nodes.
 	 */
 	public ObservableList<Node> getRootNodes() {
@@ -62,21 +68,21 @@ public final class GameView extends GenericView {
 	}
 	
 	/**
-	 * Starts the animationTimer
+	 * Starts the animationTimer.
 	 */
 	public void timerStart() {
 		animationTimer.start();
 	}
 	
 	/**
-	 * Stops the animationTimer
+	 * Stops the animationTimer.
 	 */
 	public void timerStop() {
 		animationTimer.stop();
 	}
 	
 	/**
-	 * Returns the camera position
+	 * Returns the camera position.
 	 * @return the camera position
 	 */
 	public Point2D getCameraPosition() {
@@ -84,20 +90,20 @@ public final class GameView extends GenericView {
 	}
 	
 	/**
-	 * Keep the framerate stable according to FRAMERATE 
+	 * Keep the framerate stable according to FRAMERATE.
 	 * @param time
 	 * 		actual nanoseconds time from AnimationTimer
 	 * @return
 	 * 		true if the animation timer has to update, false otherwise
 	 */
-	private boolean handleTick(long time) {
+	private boolean handleTick(final long time) {
 		if (previousTime == 0) {
 	        previousTime = time;
 	        return true;
 	    }
 		//Log.add("DIFF: " + String.valueOf(diff));
 		//Log.add("STEP: " + String.valueOf(nanoStep));
-		if(time > previousTime + NANOSTEP)	{
+		if (time > (previousTime + NANOSTEP))	{
 			previousTime = time;
 			return true;
 		} else {

@@ -18,17 +18,19 @@ public interface EntityModel {
 	 */
 	EntityType getEntityType();
 	
-	/**
-	 * Set the image name
-	 * @param imageName
-	 * 			is the image name associated to this entity
-	 */
-	void setImageName(String imageName);
-
-	/**
-	 * @return the image name
-	 */
-	String getImageName();
+//	/**
+//	 * Set the image name
+//	 * @param imageName
+//	 * 			is the image name associated to this entity
+//	 */
+//	@Deprecated
+//	void setImageName(String imageName);
+//
+//	/**
+//	 * @return the image name
+//	 */
+//	@Deprecated
+//	String getImageName();
 	
 	/**
 	 * @return the {@link PhysicEntity}

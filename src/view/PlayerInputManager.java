@@ -22,6 +22,7 @@ public class PlayerInputManager extends EventBusConnection {
 	private static final KeyCode RIGHT_KEY = KeyCode.D;
 	
 	public PlayerInputManager(final Scene scene) {
+		super();
 		//this.listener = Optional.of(listener);
 		scene.addEventHandler(KeyEvent.KEY_PRESSED, this::keyPressed);
 		scene.addEventHandler(KeyEvent.KEY_RELEASED, this::keyPressed);

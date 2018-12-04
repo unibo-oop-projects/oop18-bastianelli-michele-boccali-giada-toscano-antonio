@@ -17,30 +17,30 @@ public class PlayerModel extends AbstractEntityModel {
 	
 
 	/**
-	 * @param imageName
-	 * 			image to display the entity
+	 * @param character
+	 * 			the specific player character
 	 * @param speed
 	 * 			the custom speed of the entity
 	 * @param physicEntity
 	 */
-	public PlayerModel(PlayerCharacter character, float speed, PhysicEntity physicEntity) {
+	public PlayerModel(final PlayerCharacter character, final float speed, final PhysicEntity physicEntity) {
 		super(TYPE, character, physicEntity);
 		addMovement(speed);
 	}
 
 	/**
-	 * No speed selected, will be used the default speed.
-	 * @param imageName
-	 * 			image to display the entity
+	 * No speed selected, the default speed will be used.
+	 * @param character
+	 * 			the specific player character
 	 * @param physicEntity
 	 */
-	public PlayerModel(PlayerCharacter character, PhysicEntity physicEntity) {
+	public PlayerModel(final PlayerCharacter character, final PhysicEntity physicEntity) {
 		super(TYPE, character, physicEntity);
 		addMovement(DEFAULT_SPEED);
 	}
 	
 	
-	private void addMovement(float speed) {
+	private void addMovement(final float speed) {
 		this.add(new ComandableMovement(this, speed));
 	}
 	
