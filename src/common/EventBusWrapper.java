@@ -7,7 +7,7 @@ import com.google.common.eventbus.EventBus;
  */
 public final class EventBusWrapper {
 	
-	private EventBus bus;
+	private final EventBus bus;
 	
 	private static final EventBusWrapper INSTANCE = new EventBusWrapper();
 	

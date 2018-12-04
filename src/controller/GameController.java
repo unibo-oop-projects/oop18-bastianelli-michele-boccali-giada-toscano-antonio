@@ -1,28 +1,33 @@
 package controller;
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Optional;
 
 import common.CommonStrings;
 import common.EventBusConnection;
 import common.Log;
+import common.MsgStrings;
 import common.events.MsgEvent;
+import common.events.SceneEvent;
 import controller.entities.Entity;
 import controller.entities.Platform;
-import controller.menu.Controller;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
+import enumerators.SceneType;
 import javafx.collections.ObservableList;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import model.CurrentUser;
 import model.GameModel;
+import utils.MusicPlayerManager;
 import view.GameView;
 
 /**
  * The game main controller
  */
-public final class GameController extends EventBusConnection implements Controller {
+public final class GameController extends EventBusConnection implements GameControllerInterface {
 	
 	private final static GameController INSTANCE = new GameController();
 	private PlatformGenerator platformGenerator;
@@ -34,27 +39,16 @@ public final class GameController extends EventBusConnection implements Controll
 	private int step;
 	private Level level;
 	
-	/**
-	 * Private constructor by singleton reference.
-	 */
 	private GameController() {
 		super();
 	}
-	
-	/**
-	 * Returns the singleton instance. GameController must be initiated first.
-	 * @return singleton instance
-	 */
+
 	public final static GameController getInstance() {
 		return INSTANCE;
 	}
-	
-	/**
-	 * Initiates the controller
-	 * @param current player Character
-	 * @param selected level
-	 */
-	public void init(PlayerCharacter playerCharacter, Optional<Level> optionalLevel) {
+
+	@Override
+	public void init(final PlayerCharacter playerCharacter, final Optional<Level> optionalLevel) {
 		if(optionalLevel.isPresent()) {
 			this.level = optionalLevel.get();
 			
@@ -73,23 +67,17 @@ public final class GameController extends EventBusConnection implements Controll
 		}
 	}
 	
-	/**
-	 * Starts the controller
-	 */
+	@Override
 	public void start() {
 		view.timerStart();
 	}
 	
-	/**
-	 * Stops the controller.
-	 */
+	@Override
 	public void stop() {
 		view.timerStop();
 	}
-	
-	/**
-	 * Does a game tick, updates model, platform generator, and manages events.
-	 */
+
+	@Override
 	public void tick() {
 		step++;
 		
@@ -111,9 +99,9 @@ public final class GameController extends EventBusConnection implements Controll
 	}
 	
 	private void deletePassedEntities() {
-		Iterator<Platform> iterator = GameController.getInstance().getGameModel().getPlatformSet().iterator();
+		final Iterator<Platform> iterator = GameController.getInstance().getGameModel().getPlatformSet().iterator();
 		while (iterator.hasNext()) {
-			Platform platform = iterator.next();
+			final Platform platform = iterator.next();
 			if (platform.getViewPosition().getY() > (double) CommonStrings.WINDOW_WIDTH) {
 				Log.add("deleted");
 				GameController.getInstance().getGameModel().getPlatformSet().remove(platform);
@@ -121,73 +109,67 @@ public final class GameController extends EventBusConnection implements Controll
 		}
 	}
 	
-	/**
-	 * Add an entity to the collection
-	 * @param entity
-	 */
-	public void addEntityToCollection(Entity entity) {
+	@Override
+	public void addEntityToCollection(final Entity entity) {
 		model.getEntities().add(entity);
 	}
 	
-	public void addPlatformToCollection(Platform platform) {
+	@Override
+	public void addPlatformToCollection(final Platform platform) {
 		model.getPlatformSet().add(platform);
 	}
 	
-	/**
-	 * Returns the current step
-	 * @return current step.
-	 */
+	@Override
 	public int getStep() {
 		return step;
 	}
 	
-	/**
-	 * Returns the game model, that is all the entities and the world.
-	 * @return game model
-	 */
-	@Deprecated
+	@Override
 	public GameModel getGameModel() {
 		return model;
 	}
 
-	/**
-	 * Returns the actual level
-	 * @return the actual level
-	 */
+	@Override
 	public Level getLevel() {
 		return level;
 	}
 
-	/**
-	 * Sets the level
-	 * @param level
-	 */
-	public void setLevel(Level level) {
+	@Override
+	public void setLevel(final Level level) {
 		this.level = level;
 	}
 
-	/**
-	 * Returns the game scene.
-	 * @return the game scene
-	 */
+	@Override
 	public Scene getScene() {
 		return view.getScene();
 	}
 	
+	@Override
 	public Dimension2D getViewDimension() {
 		return view.getDimension();
 	}
 
-	/**
-	 * Returns the children of the root of the scene
-	 * @return the ObservableList of the root nodes.
-	 */
+	@Override
 	public ObservableList<Node> getViewNodes() {
 		return view.getRootNodes();
 	}
 
 	@Override
-	public void sendMsgEvent(MsgEvent event) {}
-	
+	public void sendMsgEvent(final MsgEvent event) {
+		final String msg = event.getMsg();
+			
+		switch (msg) {
+			case MsgStrings.END_GAME:
+				getBus().post(new SceneEvent(SceneType.END_GAME));
+				getBus().unregister(this);
+				break;
+			case MsgStrings.PAUSE:
+				getBus().post(new SceneEvent(SceneType.GAME_MENU));
+				getBus().unregister(this);
+				break;
+			default:
+				break;
+		}
+	}
 }
 

@@ -36,15 +36,7 @@ public class MainMenu extends EventBusConnection implements Controller {
 	@Override
 	public void sendMsgEvent(final MsgEvent event) {
 		final String msg = event.getMsg();
-		
-		Arrays.asList(Level.values()).forEach(e -> {
-			if (e.toString().equals(msg)) {
-				CurrentUser.getInstance().setCurrentLevel(e);
-				getBus().post(new SceneEvent(SceneType.GAME));
-				getBus().unregister(this);
-			}
-		});
-		
+			
 		switch (msg) {
 			case MsgStrings.SWITCH_AUDIO_MODE:
 				MusicPlayerManager.getInstance().getTrack().switchAudioMode();
@@ -58,6 +50,13 @@ public class MainMenu extends EventBusConnection implements Controller {
 				getBus().unregister(this);
 				break;
 			default:
+				Arrays.asList(Level.values()).forEach(e -> {
+					if (e.toString().equals(msg)) {
+						CurrentUser.getInstance().setCurrentLevel(e);
+						getBus().post(new SceneEvent(SceneType.GAME));
+						getBus().unregister(this);
+					}
+				});
 				break;
 		}
 	}

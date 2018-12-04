@@ -10,7 +10,7 @@ public class SceneEvent implements Event {
 
 	private SceneType scene;
 
-	public SceneEvent(SceneType scene) {
+	public SceneEvent(final SceneType scene) {
 		super();
 		this.scene = scene;
 	}
@@ -19,7 +19,7 @@ public class SceneEvent implements Event {
 		return scene;
 	}
 
-	public void setSceneType(SceneType scene) {
+	public void setSceneType(final SceneType scene) {
 		this.scene = scene;
 	}
 

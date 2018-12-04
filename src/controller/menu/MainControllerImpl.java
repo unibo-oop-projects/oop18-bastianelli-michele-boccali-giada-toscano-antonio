@@ -47,6 +47,9 @@ public class MainControllerImpl extends EventBusConnection implements SceneEvent
 			case SHOP:
 				this.setMenu(new ShopMenu());
 				break;
+			case END_GAME:
+				this.setMenu(new EndGameMenu());
+				break;
 			default:
 				throw new IllegalAccessError("Scene not present");			
 		}
