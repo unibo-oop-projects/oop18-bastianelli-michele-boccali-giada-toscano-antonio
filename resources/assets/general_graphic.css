@@ -1,0 +1,4 @@
+.root {
+    -fx-text-align:center;
+    -fx-background-image : url("../images/tux.png");
+}

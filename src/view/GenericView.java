@@ -12,9 +12,6 @@ import javafx.scene.layout.AnchorPane;
  * The implementing class is registered on the EventBus.
  */
 public class GenericView {
-
-	private static final Dimension2D SCREEN_DIMENSION = new Dimension2D(CommonStrings.WINDOW_HEIGHT, CommonStrings.WINDOW_HEIGHT);
-
 	private final Scene scene;
 	private final AnchorPane anchor;
 	private final Controller controller;
@@ -22,7 +19,8 @@ public class GenericView {
 	public GenericView(final Controller c) {
 		super();
 		this.anchor = new AnchorPane();
-		this.scene = new Scene(anchor, SCREEN_DIMENSION.getWidth(), SCREEN_DIMENSION.getHeight());
+		this.scene = new Scene(anchor, CommonStrings.WINDOW_HEIGHT, CommonStrings.WINDOW_HEIGHT);
+		this.scene.getStylesheets().add("assets/general_graphic.css");
 		controller = c;
 	}
 
@@ -63,7 +61,7 @@ public class GenericView {
 	 * @return the dimension of the window
 	 */
 	public Dimension2D getDimension() {
-		return this.SCREEN_DIMENSION;
+		return new Dimension2D(scene.getWidth(), scene.getHeight());
 	}
 	
 	/**

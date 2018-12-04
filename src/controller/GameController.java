@@ -1,5 +1,4 @@
 package controller;
-import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Optional;
 
@@ -19,9 +18,7 @@ import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import model.CurrentUser;
 import model.GameModel;
-import utils.MusicPlayerManager;
 import view.GameView;
 
 /**
