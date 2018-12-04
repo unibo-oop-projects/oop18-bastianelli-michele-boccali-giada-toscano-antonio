@@ -6,6 +6,10 @@ public abstract class AbstractComponent implements Component {
 
 	private EntityModel owner;
 	
+	public AbstractComponent(EntityModel owner) {
+		this.owner = owner;
+	}
+	
 	@Override
 	public void setOwner(EntityModel owner) {
 		this.owner = owner;

@@ -1,9 +1,7 @@
 package model.entities;
 
-import common.Log;
-import controller.entities.AbstractComandableEntity;
+import enumerators.EnemyCharacter;
 import enumerators.EntityType;
-import model.components.AbstractCollisionEffect;
 import model.physics.PhysicEntity;
 
 public class EnemyModel extends AbstractEntityModel {
@@ -11,16 +9,17 @@ public class EnemyModel extends AbstractEntityModel {
 	private final static EntityType TYPE = EntityType.ENEMY;
 	
 	
-	public EnemyModel(String imageName, PhysicEntity physicEntity) {
-		super(TYPE, physicEntity, imageName);
+	public EnemyModel(EnemyCharacter character, PhysicEntity physicEntity) {
+		super(TYPE, character, physicEntity);
 		
-		this.add(new AbstractCollisionEffect() {
-			
-			@Override
-			public void applyCollisionEffect(AbstractComandableEntity entity) {
-				Log.add("Collisione");
-			}
-		});
+//		this.add(new AbstractCollisionEffect() {
+//			
+//			@Override
+//			public void applyCollisionEffect(Entity entity) {
+//				System.out.println("Collisione");
+//			}
+//		});
+
 	}
 
 }

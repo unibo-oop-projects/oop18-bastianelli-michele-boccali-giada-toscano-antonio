@@ -2,6 +2,7 @@
 package model.entities;
 
 import enumerators.EntityType;
+import enumerators.Type;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import model.components.Component;
@@ -15,73 +16,74 @@ import model.physics.PhysicEntity;
 public abstract class AbstractEntityModel implements EntityModel {
 	
 	private EntityType entityType;
+	private Type specificType;
 	private String imageName;
 	private PhysicEntity physicEntity;
 	private ComponentSetImpl<Component> myComponents;
 	
-	/**
-	 * No image constructor. Please use the equivalent constructor with the image name field
-	 * @param entityType
-	 * @param physicEntity
-	 */
-	@Deprecated
-	public AbstractEntityModel(EntityType entityType, PhysicEntity physicEntity) {
+	
+//	public AbstractEntityModel(EntityType entityType, PhysicEntity physicEntity, String imageName) {
+//		this.physicEntity = physicEntity;
+//		this.entityType = entityType;
+//		this.imageName = imageName;
+//		this.myComponents = new ComponentSetImpl<>();
+//	}
+	
+	public AbstractEntityModel(final EntityType entityType, final Type type, final PhysicEntity physicEntity) {
 		this.physicEntity = physicEntity;
 		this.entityType = entityType;
-		this.imageName = "";
+		this.specificType = type;
 		this.myComponents = new ComponentSetImpl<>();
 	}
 	
-	public AbstractEntityModel(EntityType entityType, PhysicEntity physicEntity, String imageName) {
-		this.physicEntity = physicEntity;
-		this.entityType = entityType;
-		this.imageName = imageName;
-		this.myComponents = new ComponentSetImpl<>();
-	}
-
-	public void setImageName(String imageName) {
-		this.imageName = imageName;
-	}
-
-	public String getImageName() {
-		return imageName;
-	}
-	
-	public EntityType getEntityType() {
+	@Override
+	public final EntityType getEntityType() {
 		return entityType;
 	}
 	
 	@Override
-	public PhysicEntity getPhysicEntity() {
+	public final Type getSpecificType() {
+		return specificType;
+	}
+	
+	@Override
+	public final PhysicEntity getPhysicEntity() {
 		return physicEntity;
 	}
 	
 	@Override
-	public Point2D getPhysicPosition() {
+	public final Point2D getPhysicPosition() {
 		return physicEntity.getPosition();
 	}
-
+	
 	@Override
-	public Dimension2D getDimension() {
+	public final Dimension2D getDimension() {
 		return physicEntity.getDimension();
 	}
-
-	public void add(Component component) {
+	
+	@Override
+	public final void add(final Component component) {
 		myComponents.add(component);
 	}
 	
 	@Override
-	public <C extends Component> C getComponent(Class<C> component) {
+	public final <C extends Component> C getComponent(final Class<C> component) {
 		return myComponents.getComponent(component);
 	}
 
-	public void update() {
-		myComponents.stream()
-			.forEach(c -> {
-				if(c instanceof UpdableComponent) {
-					((UpdableComponent) c).update();
-				}
-			});
+	@Override
+	public final void update() {
+//		myComponents.stream()
+//			.forEach(c -> {
+//				if(c instanceof UpdableComponent) {
+//					((UpdableComponent) c).update();
+//				}
+//			});
+		myComponents
+			.stream()
+			.filter(c -> (c instanceof UpdableComponent))
+			.map(UpdableComponent.class::cast)
+			.forEach(c->update());
 	}
 
 }

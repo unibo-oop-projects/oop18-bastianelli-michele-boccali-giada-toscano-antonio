@@ -23,6 +23,7 @@ import model.CurrentUser;
 import model.GameModel;
 import utils.MusicPlayerManager;
 import view.GameView;
+import view.PlayerInputManager;
 
 /**
  * The game main controller
@@ -32,6 +33,7 @@ public final class GameController extends EventBusConnection implements GameCont
 	private final static GameController INSTANCE = new GameController();
 	private PlatformGenerator platformGenerator;
 	private EnemyGenerator enemyGenerator;
+	private PlayerInputManager keyboardInputManager;
 	
 	private GameModel model;
 	private GameView view;
@@ -56,7 +58,9 @@ public final class GameController extends EventBusConnection implements GameCont
 			
 			model = new GameModel(level);
 			model.createPlayer(playerCharacter, new Point2D(300, 300));
-
+			
+			keyboardInputManager = new PlayerInputManager(view.getScene());
+			
 			platformGenerator = new PlatformGenerator(level);
 			platformGenerator.initLevel();
 			enemyGenerator = new EnemyGenerator(level);
@@ -172,4 +176,3 @@ public final class GameController extends EventBusConnection implements GameCont
 		}
 	}
 }
-

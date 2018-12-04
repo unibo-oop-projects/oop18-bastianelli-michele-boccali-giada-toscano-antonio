@@ -9,11 +9,13 @@ import javafx.geometry.Point2D;
 import model.entities.EntityModel;
 import model.entities.PlayerModel;
 import model.physics.BodyBuilderImpl;
-import model.physics.Speed;
 import view.entities.EntityView;
 
+/**
+ * Factory to generate the {@link Player}.
+ */
 public class FactoryPlayer extends GenericFactory {
-	
+
 	@Override
 	protected final Entity createEntity(final Type type, final Point2D position) {
 		final PlayerModel model = (PlayerModel) createModel(type, position);
@@ -42,9 +44,8 @@ public class FactoryPlayer extends GenericFactory {
 	private static final class Bird extends PlayerModel {
 		private static final PlayerCharacter TYPE = PlayerCharacter.BIRD;
 
-		private Bird(final Point2D position) {
-			super(TYPE.getImageName(), 
-					BodyBuilderImpl.getInstance()
+		Bird(final Point2D position) {
+			super(TYPE, BodyBuilderImpl.getInstance()
 							.position(position)
 							.size(new Dimension2D(TYPE.getWidth(), TYPE.getHeight()))
 							.build()); 
@@ -56,10 +57,10 @@ public class FactoryPlayer extends GenericFactory {
 		
 		private static final float FRICTION = 0.5f;
 		private static final float GRAVITY = 0.9f;
-		private static final Speed SPEED = new Speed(2, 0);
+		private static final float SPEED = 2;
 		
-		private Tux(final Point2D position) {
-			super(TYPE.getImageName(), SPEED, 
+		Tux(final Point2D position) {
+			super(TYPE, SPEED, 
 					BodyBuilderImpl.getInstance()
 							.position(position)
 							.size(new Dimension2D(TYPE.getWidth(), TYPE.getHeight()))

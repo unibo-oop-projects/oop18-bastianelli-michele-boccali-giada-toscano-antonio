@@ -17,82 +17,87 @@ public final class BodyBuilderImpl implements BodyBuilder {
 
 	private Optional<Point2D> pos;
 	private Optional<Dimension2D> dimension;
-	private float friction = 0;
-	private float density;
-	private float restitution = 0;
-	private float gravity = 1;
+	private float frictionValue = 0;
+	private float densityValue;
+	private float restitutionValue = 0;
+	private float gravityValue = 1;
 	private boolean isSubjectToForces = true;
     private boolean isSolid = true;
     private boolean isMoveable = true;
     private boolean isAllowedToSleep = true;
     private World world;
     
-    private final static BodyBuilder BUILDER = new BodyBuilderImpl(GameController.getInstance().getGameModel().getWorld());
+    private static final BodyBuilder BUILDER = new BodyBuilderImpl(GameController.getInstance().getGameModel().getWorld());
     
-    private BodyBuilderImpl(World world) {
+    private BodyBuilderImpl(final World world) {
 		this.world = world;
 	}
-    
+
+    /**
+     * Get the BodyBuider unique instance.
+     * @return
+     * 		the body builder
+     */
     public static BodyBuilder getInstance() {
     	return BUILDER;
     }
-    
+
 	@Override
-	public BodyBuilder position(Point2D position) {
+	public BodyBuilder position(final Point2D position) {
 		this.pos = Optional.of(position);
         return this;
 	}
 
 	@Override
-	public BodyBuilder size(Dimension2D size) {
+	public BodyBuilder size(final Dimension2D size) {
 		 this.dimension = Optional.of(size);
 	     return this;
 	}
 
 	@Override
-	public BodyBuilder subjectToForces(boolean isSubjectToForces) {
+	public BodyBuilder subjectToForces(final boolean isSubjectToForces) {
 		this.isSubjectToForces = isSubjectToForces;
         return this;
 	}
 
 	@Override
-	public BodyBuilder solid(boolean isSolid) {
+	public BodyBuilder solid(final boolean isSolid) {
 		this.isSolid = isSolid;
         return this;
 	}
 
 	@Override
-	public BodyBuilder moveable(boolean moveable) {
+	public BodyBuilder moveable(final boolean moveable) {
 		this.isMoveable = moveable;
 		return this;
 	}
 
 	@Override
-	public BodyBuilder friction(float friction) {
-		this.friction = friction;
+	public BodyBuilder friction(final float friction) {
+		this.frictionValue = friction;
 		return this;
 	}
 
 	@Override
-	public BodyBuilder restitution(float restitution) {
-		this.restitution = restitution;
+	public BodyBuilder restitution(final float restitution) {
+		this.restitutionValue = restitution;
 		return this;
 	}
 	
 	@Override
-	public BodyBuilder density(float density) {
-		this.density = density;
+	public BodyBuilder density(final float density) {
+		this.densityValue = density;
 		return this;
 	}
 		
 	@Override
-	public BodyBuilder gravity(float gravity) {
-		this.gravity = gravity;
+	public BodyBuilder gravity(final float gravity) {
+		this.gravityValue = gravity;
 		return this;
 	}
 
 	@Override
-	public BodyBuilder allowedToSleep(boolean allowedToSleep) {
+	public BodyBuilder allowedToSleep(final boolean allowedToSleep) {
 		this.isAllowedToSleep = allowedToSleep;
 		return this;
 	}
@@ -106,23 +111,21 @@ public final class BodyBuilderImpl implements BodyBuilder {
         bodyDef.setType(makeType());
         bodyDef.setPosition(Box2DUtils.pointToVec(pos.get()));
         
-        Body body = world.createBody(bodyDef);
+        final Body body = world.createBody(bodyDef);
         body.setSleepingAllowed(isAllowedToSleep);
-        FixtureDef fixtureDef = new FixtureDef();
-        fixtureDef.setFriction(friction);
+        final FixtureDef fixtureDef = new FixtureDef();
+        fixtureDef.setFriction(frictionValue);
         fixtureDef.setSensor(!isSolid);
-        fixtureDef.setDensity(density);
-        fixtureDef.setRestitution(restitution);
+        fixtureDef.setDensity(densityValue);
+        fixtureDef.setRestitution(restitutionValue);
         final PolygonShape shape = new PolygonShape();
         shape.setAsBox((float) dimension.get().getWidth() / 2, (float) dimension.get().getHeight() / 2);
         fixtureDef.setShape(shape);
         body.createFixture(fixtureDef);
         body.resetMassData();
-        body.setGravityScale(gravity);
+        body.setGravityScale(gravityValue);
         
-        PhysicEntity entity = new PhysicEntityImpl(body, dimension.get());
-
-        return entity;
+        return new PhysicEntityImpl(body, dimension.get());
 	}
 	
 	private BodyType makeType() {

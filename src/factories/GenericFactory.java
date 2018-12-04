@@ -8,7 +8,7 @@ import view.entities.EntityView;
 import view.entities.EntityViewImpl;
 
 /**
- *	Abstract base factory
+ *	Abstract base factory.
  */
 abstract class GenericFactory {
 
@@ -16,6 +16,12 @@ abstract class GenericFactory {
 	
 	protected abstract EntityModel createModel(Type type, Point2D position);
 	
+	/**
+	 * @param eModel
+	 * 			the {@link EntityModel} of the entity to create
+	 * @return
+	 * 		the entity view
+	 */
 	protected EntityView createView(final EntityModel eModel) {
 		final EntityView view = new EntityViewImpl(eModel);
 		view.fitViewToDimension(true);
@@ -23,19 +29,19 @@ abstract class GenericFactory {
 	}
 	
 	/**
-	 * Throw an exception for a bad entity character
+	 * Throw an exception for a bad entity character.
 	 * @param msg
 	 */
-	protected void throwErrorBadCharacter(String msg) {
+	protected void throwErrorBadCharacter(final String msg) {
 		throw new IllegalArgumentException("Character not found: " + msg);
 	}
 	
 	
 	/**
-	 * Throw an exception for a bad Class type
+	 * Throw an exception for a bad Class type.
 	 * @param msg
 	 */
-	protected <T> void throwErrorBadClass(Class<T> type) {
+	protected <T> void throwErrorBadClass(final Class<T> type) {
 		throw new IllegalArgumentException("Class type not valid: " + type.toString());
 	}
 }

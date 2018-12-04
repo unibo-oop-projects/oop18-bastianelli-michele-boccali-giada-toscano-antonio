@@ -8,55 +8,56 @@ import javafx.scene.image.ImageView;
 import model.entities.EntityModel;
 
 public class EntityViewImpl implements EntityView {
+
+	private final EntityModel entityModel;
+	private final ImageView image;
+	private final Dimension2D dimension;
+	private static final String IMAGE_PATH = "images/";
 	
-	private EntityModel entityModel;
-	private ImageView image;
-	private Dimension2D dimension;
-	
-	public EntityViewImpl(EntityModel entityModel) {
+	public EntityViewImpl(final EntityModel entityModel) {
 		this.entityModel = entityModel;
 		this.dimension = entityModel.getDimension();
-		this.image = new ImageView(new Image("images/" + entityModel.getImageName()));
+		this.image = new ImageView(new Image(IMAGE_PATH + entityModel.getSpecificType().getImageName()));
 		initView();
 	}
 	
-	public ImageView getImage() {
+	public final ImageView getImage() {
 		return this.image;
 	}
 
 	private void initView() {
-		Point2D position = entityModel.getPhysicEntity().getPosition();
+		final Point2D position = entityModel.getPhysicEntity().getPosition();
 		image.setX(position.getX());
 		image.setY(position.getY());
 		GameController.getInstance().getViewNodes().add(image);
 	}
 	
 	@Override
-	public void updateView() {
+	public final void updateView() {
 		// test
-		Point2D position = entityModel.getPhysicEntity().getPosition();
+		final Point2D position = entityModel.getPhysicEntity().getPosition();
 		//Point2D position =  Camera.physicsPointToCamera(entityModel.getPhysicEntity().getPosition());
 		image.setX(position.getX());
 		image.setY(position.getY());
 	}
 	
 	@Override
-	public void hide() {
+	public final void hide() {
 		GameController.getInstance().getViewNodes().remove(image);
 	}
 	
 	@Override
-	public void show() {
+	public final void show() {
 		GameController.getInstance().getViewNodes().add(image);
 	}
 
 	@Override
-	public Point2D getViewPosition() {
+	public final Point2D getViewPosition() {
 		return new Point2D(image.getX(), image.getY());
 	}
 
 	@Override
-	public void fitViewToDimension(boolean preserveRatio) {
+	public final void fitViewToDimension(final boolean preserveRatio) {
 		image.setPreserveRatio(preserveRatio);
 		image.setFitWidth(dimension.getWidth());
 		image.setFitHeight(dimension.getHeight());

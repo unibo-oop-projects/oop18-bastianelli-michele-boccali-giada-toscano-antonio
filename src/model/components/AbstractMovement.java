@@ -1,20 +1,21 @@
 package model.components;
 
-import model.physics.Speed;
+import model.entities.EntityModel;
 
 public abstract class AbstractMovement extends AbstractComponent implements Movement {
 
-	private Speed speed;
+	private float speed;
 	
-	public AbstractMovement(Speed speed) {
+	public AbstractMovement(EntityModel owner, float speed) {
+		super(owner);
 		this.speed = speed;
 	}
 
-	protected Speed getSpeed() {
+	protected float getSpeed() {
 		return speed;
 	}
 
-	protected void setSpeed(Speed speed) {
+	protected void setSpeed(float speed) {
 		this.speed = speed;
 	}
 	

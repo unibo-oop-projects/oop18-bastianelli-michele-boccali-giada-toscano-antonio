@@ -1,4 +1,4 @@
-package controller.entities;
+package controller.menu;
 
 import com.google.common.eventbus.Subscribe;
 

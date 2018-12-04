@@ -2,9 +2,9 @@ package model.entities;
 
 import controller.entities.Player;
 import enumerators.EntityType;
+import enumerators.PlayerCharacter;
 import model.components.ComandableMovement;
 import model.physics.PhysicEntity;
-import model.physics.Speed;
 
 /**
  * PlayerModel to be used inside a {@link Player}.
@@ -13,32 +13,35 @@ import model.physics.Speed;
 public class PlayerModel extends AbstractEntityModel {
 
 	private static final EntityType TYPE = EntityType.PLAYER;
-	private static final Speed DEFAULT_SPEED = new Speed(2, 0);
+	private static final float DEFAULT_SPEED = 2;
 	
+
 	/**
-	 * @param imageName
-	 * 			image to display the entity
+	 * @param character
+	 * 			the specific player character
 	 * @param speed
 	 * 			the custom speed of the entity
 	 * @param physicEntity
 	 */
-	public PlayerModel(String imageName, Speed speed, PhysicEntity physicEntity) {
-		super(TYPE, physicEntity, imageName);
+	public PlayerModel(final PlayerCharacter character, final float speed, final PhysicEntity physicEntity) {
+		super(TYPE, character, physicEntity);
 		addMovement(speed);
 	}
 
 	/**
-	 * No speed selected, will be used the default speed.
-	 * @param imageName
-	 * 			image to display the entity
+	 * No speed selected, the default speed will be used.
+	 * @param character
+	 * 			the specific player character
 	 * @param physicEntity
 	 */
-	public PlayerModel(String imageName, PhysicEntity physicEntity) {
-		super(TYPE, physicEntity, imageName);
+	public PlayerModel(final PlayerCharacter character, final PhysicEntity physicEntity) {
+		super(TYPE, character, physicEntity);
 		addMovement(DEFAULT_SPEED);
 	}
 	
-	private void addMovement(Speed speed) {
-		this.add(new ComandableMovement(speed));
+	
+	private void addMovement(final float speed) {
+		this.add(new ComandableMovement(this, speed));
 	}
+	
 }

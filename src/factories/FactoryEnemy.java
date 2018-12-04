@@ -51,11 +51,10 @@ public class FactoryEnemy extends GenericFactory {
 	 */
 	private static final class Goomba extends EnemyModel {
 		
-		private final static EnemyCharacter E_TYPE = EnemyCharacter.GOOMBA;
-		private final static String IMAGE = "goomba.png";
+		private static final EnemyCharacter E_TYPE = EnemyCharacter.GOOMBA;
 		
-		private Goomba(Point2D position) {
-			super(IMAGE, BodyBuilderImpl.getInstance()
+		Goomba(final Point2D position) {
+			super(E_TYPE, BodyBuilderImpl.getInstance()
 							.position(position)
 							.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
 							.gravity(DEFAULT_ENEMY_GRAVITY)
@@ -71,11 +70,10 @@ public class FactoryEnemy extends GenericFactory {
 	 */
 	private static final class Frosty extends EnemyModel {
 		
-		private final static EnemyCharacter E_TYPE = EnemyCharacter.FROSTY;
-		private final static String IMAGE = "frosty.png";
+		private static final EnemyCharacter E_TYPE = EnemyCharacter.FROSTY;
 		
-		private Frosty(Point2D position) {
-			super(IMAGE, BodyBuilderImpl.getInstance()
+		Frosty(final Point2D position) {
+			super(E_TYPE, BodyBuilderImpl.getInstance()
 							.position(position)
 							.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
 							.moveable(false)
@@ -88,11 +86,10 @@ public class FactoryEnemy extends GenericFactory {
 	
 	private static final class Bomb extends EnemyModel {
 		
-		private final static EnemyCharacter E_TYPE = EnemyCharacter.BOMB;
-		private final static String IMAGE = "bomb.png";
+		private static final EnemyCharacter E_TYPE = EnemyCharacter.BOMB;
 		
-		public Bomb(Point2D position) {
-			super(IMAGE, BodyBuilderImpl.getInstance()
+		Bomb(final Point2D position) {
+			super(E_TYPE, BodyBuilderImpl.getInstance()
 						.position(position)
 						.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
 						.moveable(false)
@@ -107,11 +104,10 @@ public class FactoryEnemy extends GenericFactory {
 	
 	private static final class Parabeetle extends EnemyModel {
 
-		private final static EnemyCharacter E_TYPE = EnemyCharacter.PARABEETLE;
-		private final static String IMAGE = "parabeetle.png";
+		private static final EnemyCharacter E_TYPE = EnemyCharacter.PARABEETLE;
 		
-		public Parabeetle(Point2D position) {
-			super(IMAGE, BodyBuilderImpl.getInstance()
+		Parabeetle(final Point2D position) {
+			super(E_TYPE, BodyBuilderImpl.getInstance()
 						.position(position)
 						.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
 						.moveable(false)

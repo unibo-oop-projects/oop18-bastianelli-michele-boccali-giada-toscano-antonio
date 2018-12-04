@@ -1,13 +1,14 @@
 package model.entities;
 
 import enumerators.EntityType;
+import enumerators.PlatformType;
 import model.physics.PhysicEntity;
 
 public class PlatformModel extends AbstractEntityModel {
 
 	private final static EntityType TYPE = EntityType.PLATFORM;
 	
-	public PlatformModel(String imageName, PhysicEntity physicEntity) {
-		super(TYPE, physicEntity, imageName);
+	public PlatformModel(PlatformType character, PhysicEntity physicEntity) {
+		super(TYPE, character, physicEntity);
 	}
 }

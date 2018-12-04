@@ -1,6 +1,7 @@
 package model.entities;
 
 import enumerators.EntityType;
+import enumerators.Type;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import model.components.Component;
@@ -15,31 +16,33 @@ public interface EntityModel {
 	 * @return
 	 * 		the {@link EntityType} of the entity
 	 */
-	public EntityType getEntityType();
+	EntityType getEntityType();
 	
-	/**
-	 * Set the image name
-	 * @param imageName
-	 * 			is the image name associated to this entity
-	 */
-	public void setImageName(String imageName);
-
-	/**
-	 * @return the image name
-	 */
-	public String getImageName();
+//	/**
+//	 * Set the image name
+//	 * @param imageName
+//	 * 			is the image name associated to this entity
+//	 */
+//	@Deprecated
+//	void setImageName(String imageName);
+//
+//	/**
+//	 * @return the image name
+//	 */
+//	@Deprecated
+//	String getImageName();
 	
 	/**
 	 * @return the {@link PhysicEntity}
 	 */
-	public PhysicEntity getPhysicEntity();
+	PhysicEntity getPhysicEntity();
 
 	/**
-	 * Add a component (a behaviour) to the entity
+	 * Add a component (a behavior) to the entity
 	 * @param component
 	 * 			is the {@link Component} that must be contained into the entity
 	 */
-	public void add(Component component);
+	void add(Component component);
 	
 	/**
 	 * Get the requested component
@@ -47,22 +50,27 @@ public interface EntityModel {
 	 * 			the component Class
 	 * @return the requested component
 	 */
-	public <C extends Component> C getComponent(Class<C> component);
+	<C extends Component> C getComponent(Class<C> component);
 	
 	/**
 	 * Update all entity components
 	 */
-	public void update();
+	void update();
 
 	/**
 	 * Get the physic position of the entity
 	 * @return a {@link Point2D} of the physic position of the entity
 	 */
-	public Point2D getPhysicPosition();
+	Point2D getPhysicPosition();
 	
 	/**
 	 * Get the dimension of the entity
 	 * @return the {@link Dimension2D} of the entity
 	 */
-	public Dimension2D getDimension();
+	Dimension2D getDimension();
+	
+	/**
+	 * @return
+	 */
+	Type getSpecificType();
 }

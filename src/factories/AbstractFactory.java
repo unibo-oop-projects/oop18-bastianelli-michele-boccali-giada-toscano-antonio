@@ -9,14 +9,14 @@ import enumerators.PlayerCharacter;
 import javafx.geometry.Point2D;
 
 /**
- * Abstract Factory to create all entities by calling the appropriate method
+ * Abstract Factory to create all entities by calling the appropriate method.
  */
 public final class AbstractFactory {
-	
-	private AbstractFactory() {}
+
+	private AbstractFactory() {	}
 	
 	/**
-	 * Create a Player
+	 * Create a Player.
 	 * @param playerCharacter
 	 * 			type of the player to create
 	 * @param position
@@ -24,12 +24,12 @@ public final class AbstractFactory {
 	 * @return a {@link Player} entity
 	 */
 	public static Player createPlayer(final PlayerCharacter playerCharacter, final Point2D position) {
-		FactoryPlayer fPlayer = new FactoryPlayer();
+		final FactoryPlayer fPlayer = new FactoryPlayer();
 		return (Player) fPlayer.createEntity(playerCharacter, position);
 	}
 	
 	/**
-	 * Create an Enemy
+	 * Create an Enemy.
 	 * @param enemyCharacter
 	 * 			type of the enemy to create
 	 * @param position
@@ -37,12 +37,12 @@ public final class AbstractFactory {
 	 * @return a {@link Enemy} entity
 	 */
 	public static Enemy createEnemy(final EnemyCharacter enemyCharacter, final Point2D position) {
-		FactoryEnemy fEnemy = new FactoryEnemy();
+		final FactoryEnemy fEnemy = new FactoryEnemy();
 		return (Enemy) fEnemy.createEntity(enemyCharacter, position);
 	}
 	
 	/**
-	 * Create a Platform
+	 * Create a Platform.
 	 * @param platformType
 	 * 			type of the platform to create
 	 * @param position
@@ -50,7 +50,7 @@ public final class AbstractFactory {
 	 * @return a {@link Platform} entity
 	 */
 	public static Platform createPlatform(final PlatformType platformType, final Point2D position) {
-		FactoryPlatform fPlatform = new FactoryPlatform();
+		final FactoryPlatform fPlatform = new FactoryPlatform();
 		return (Platform) fPlatform.createEntity(platformType, position);
 	}
 	

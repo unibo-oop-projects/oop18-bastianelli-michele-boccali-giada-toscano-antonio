@@ -4,11 +4,12 @@ import org.jbox2d.common.Vec2;
 
 import javafx.geometry.Point2D;
 
-
 /**
- *	Utility class to work with the physic engine
+ * Utility class to work with the physic engine.
  */
-final public class Box2DUtils {
+public final class Box2DUtils {
+
+	private Box2DUtils() { }
 
 	/**
      * Converts a {@link Vec2} to a {@link Point2D}.
@@ -22,7 +23,7 @@ final public class Box2DUtils {
 	        }
 	        return new Point2D(vector.x, vector.y);
 	    }
-	 
+
     /**
      * Converts a {@link Point2D} to a {@link Vec2}.
      * @param point

@@ -6,4 +6,6 @@ package enumerators;
  */
 public interface Type {
 	
+	public String getImageName();
+	
 }
