@@ -13,14 +13,17 @@ import view.entities.EntityView;
 /**
  * This Entity can handle {@link UpdateEvent} and {@link CollisionEvent}.
  * This entity is registered on the {@link UpdateEvent}.
+ * Call the super() constructor to register on the bus.
  */
 public abstract class AbstractEntity extends EventBusConnection implements Entity {
 	
-	protected EntityModel model;
-	protected EntityView view;
+	private EntityModel model;
+	private EntityView view;
 	
-	public AbstractEntity() {
+	public AbstractEntity(EntityModel model, EntityView view) {
 		super();
+		this.model = model;
+		this.view = view;
 	}
 	
 	/**
@@ -29,6 +32,14 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
 	@Subscribe
 	protected abstract void handleCollisionEvent(CollisionEvent collisionEvent);
 	
+	protected EntityModel getModel() {
+		return model;
+	}
+
+	protected EntityView getView() {
+		return view;
+	}
+
 	public Point2D getPhysicPosition() {
 		return model.getPhysicPosition();
 	}

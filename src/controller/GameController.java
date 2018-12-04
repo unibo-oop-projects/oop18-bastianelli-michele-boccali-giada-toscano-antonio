@@ -5,10 +5,14 @@ import java.util.Optional;
 import common.CommonStrings;
 import common.EventBusConnection;
 import common.Log;
+import common.events.MsgEvent;
+import controller.entities.Entity;
 import controller.entities.Platform;
+import controller.menu.Controller;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import javafx.collections.ObservableList;
+import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.scene.Node;
 import javafx.scene.Scene;
@@ -19,9 +23,11 @@ import view.PlayerInputManager;
 /**
  * The game main controller
  */
-public class GameController extends EventBusConnection {
+public final class GameController extends EventBusConnection implements Controller {
+	
 	private final static GameController INSTANCE = new GameController();
-	private static PlatformGenerator platformGenerator;
+	private PlatformGenerator platformGenerator;
+	private EnemyGenerator enemyGenerator;
 	private PlayerInputManager keyboardInputManager;
 	
 	private GameModel model;
@@ -54,17 +60,18 @@ public class GameController extends EventBusConnection {
 		if(optionalLevel.isPresent()) {
 			this.level = optionalLevel.get();
 			
-			view = new GameView();
+			view = new GameView(this);
 			
 			model = new GameModel(level);
 			model.createPlayer(playerCharacter, new Point2D(300, 300));
-
-			platformGenerator = new PlatformGenerator(level);
-			platformGenerator.initLevel();
 			
 			keyboardInputManager = new PlayerInputManager(view.getScene(), model.getPlayer());
 			
-		}
+			platformGenerator = new PlatformGenerator(level);
+			platformGenerator.initLevel();
+			enemyGenerator = new EnemyGenerator(level);
+			enemyGenerator.init();
+		}	
 		else {
 			throw new IllegalArgumentException("Null level exception");
 		}
@@ -119,6 +126,18 @@ public class GameController extends EventBusConnection {
 	}
 	
 	/**
+	 * Add an entity to the collection
+	 * @param entity
+	 */
+	public void addEntityToCollection(Entity entity) {
+		model.getEntities().add(entity);
+	}
+	
+	public void addPlatformToCollection(Platform platform) {
+		model.getPlatformSet().add(platform);
+	}
+	
+	/**
 	 * Returns the current step
 	 * @return current step.
 	 */
@@ -130,6 +149,7 @@ public class GameController extends EventBusConnection {
 	 * Returns the game model, that is all the entities and the world.
 	 * @return game model
 	 */
+	@Deprecated
 	public GameModel getGameModel() {
 		return model;
 	}
@@ -157,6 +177,10 @@ public class GameController extends EventBusConnection {
 	public Scene getScene() {
 		return view.getScene();
 	}
+	
+	public Dimension2D getViewDimension() {
+		return view.getDimension();
+	}
 
 	/**
 	 * Returns the children of the root of the scene
@@ -165,6 +189,8 @@ public class GameController extends EventBusConnection {
 	public ObservableList<Node> getViewNodes() {
 		return view.getRootNodes();
 	}
+
+	@Override
+	public void sendMsgEvent(MsgEvent event) {}
 	
 }
-

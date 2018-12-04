@@ -1,25 +1,21 @@
 package controller.entities;
 
 import common.events.CollisionEvent;
-import enumerators.PlayerCharacter;
 import javafx.geometry.Point2D;
 import model.components.ComandableMovement;
-import model.factories.AbstractFactory;
-import view.entities.EntityViewImpl;
+import model.entities.EntityModel;
+import view.entities.EntityView;
 
-public class Player extends AbstractEntity  implements ComandableEntity {
+public class Player extends AbstractEntity implements ComandableEntity {
 	
-	public Player(PlayerCharacter character, Point2D position) {
-		super();
-		model = AbstractFactory.createPlayer(character, position);
-		view = new EntityViewImpl(model);
-		view.fitViewToDimension(true);
+	public Player(EntityModel model, EntityView view) {
+		super(model, view);
 	}
 
 	@Override
 	public
 	void updateEntity() {
-		view.updateView();
+		this.getView().updateView();
 	}
 
 	@Override
@@ -28,9 +24,8 @@ public class Player extends AbstractEntity  implements ComandableEntity {
 	}
 
 	@Override
-	public void handleInputEvent(Point2D point) {
-		//Log.add("Moving" + event.getDirection().toString());
-		model.getComponent(ComandableMovement.class).move(point);
+	public void handleInputEvent(final Point2D point) {
+		this.getModel().getComponent(ComandableMovement.class).move(point);
 	}
 
 }

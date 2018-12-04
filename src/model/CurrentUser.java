@@ -10,7 +10,6 @@ import enumerators.Level;
  */
 
 public final class CurrentUser {
-	
 	private static CurrentUser instance = new CurrentUser();
 	private User user;
 	private Level currentLevel;

@@ -7,8 +7,9 @@ public class EnemyModel extends AbstractEntityModel {
 
 	private final static EntityType TYPE = EntityType.ENEMY;
 	
-	public EnemyModel(PhysicEntity physicEntity) {
-		super(TYPE, physicEntity);
+	
+	public EnemyModel(String imageName, PhysicEntity physicEntity) {
+		super(TYPE, physicEntity, imageName);
 		
 //		this.add(new AbstractCollisionEffect() {
 //			
@@ -17,6 +18,7 @@ public class EnemyModel extends AbstractEntityModel {
 //				System.out.println("Collisione");
 //			}
 //		});
+
 	}
 
 }

@@ -17,14 +17,20 @@ public class EntityViewImpl implements EntityView {
 		this.entityModel = entityModel;
 		this.dimension = entityModel.getDimension();
 		this.image = new ImageView(new Image("images/" + entityModel.getImageName()));
-		this.updateView();
-		this.show();
+		initView();
 	}
-
+	
 	public ImageView getImage() {
 		return this.image;
 	}
 
+	private void initView() {
+		Point2D position = entityModel.getPhysicEntity().getPosition();
+		image.setX(position.getX());
+		image.setY(position.getY());
+		GameController.getInstance().getViewNodes().add(image);
+	}
+	
 	@Override
 	public void updateView() {
 		// test
@@ -34,6 +40,7 @@ public class EntityViewImpl implements EntityView {
 		image.setY(position.getY());
 	}
 	
+	@Override
 	public void hide() {
 		GameController.getInstance().getViewNodes().remove(image);
 	}

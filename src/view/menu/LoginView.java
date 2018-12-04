@@ -1,45 +1,40 @@
 package view.menu;
 
-import common.EventBusConnection;
 import common.MsgStrings;
 import common.events.MsgEvent;
-import javafx.scene.Scene;
+import controller.menu.Controller;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import view.GenericView;
 
-public class LoginView extends EventBusConnection implements View {
+public class LoginView extends GenericView {
 	
-	private BorderPane borderPane = new BorderPane();
-	private AnchorPane anchorPane;
-	private Scene scene;
-	private TextField usernameField;
-	private PasswordField passwordField;
-	private Label error;
+	private final TextField usernameField;
+	private final PasswordField passwordField;
+	private final Label error;
 	
 	
-	public LoginView() {
-		super();
-		anchorPane = new AnchorPane();
-		this.scene = new Scene(anchorPane);
-		anchorPane.getChildren().add(borderPane);
+	public LoginView(final Controller c) {
+		super(c);
+		final BorderPane borderPane = new BorderPane();
+		super.init(borderPane);
 		
 		//title
-		Label title = new Label("Jump Mania");
+		final Label title = new Label("Jump Mania");
 		borderPane.setTop(title);
 		
 		//central
-		VBox textBox = new VBox();
+		final VBox textBox = new VBox();
 		
-		Label username = createLabel("Username");
+		final Label username = createLabel("Username");
 		usernameField = new TextField();
 		
-		Label password = createLabel("Password");
+		final Label password = createLabel("Password");
 		passwordField = new PasswordField();
 		
 		error = new Label();
@@ -48,40 +43,43 @@ public class LoginView extends EventBusConnection implements View {
 		textBox.getChildren().addAll(username, usernameField, password, passwordField, error);
 		borderPane.setCenter(textBox);
 		
-		
 		//bottom
-		HBox buttonBox = new HBox();
+		final HBox buttonBox = new HBox();
 		
-		Button loginBtn = new Button("Login");
-		//TODO generare evento
-		loginBtn.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.LOGIN, this.getClass().getName())));
-		Button newProfileBtn = new Button("New Profile");
-		//TODO generare evento
-		newProfileBtn.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.REGISTER, this.getClass().getName())));
+		final Button loginBtn = new Button("Login");
+		loginBtn.setOnAction(e -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.LOGIN)));
+		final Button newProfileBtn = new Button("New Profile");
+		newProfileBtn.setOnAction(e -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.REGISTER)));
 		
 		buttonBox.getChildren().addAll(loginBtn, newProfileBtn);
 		borderPane.setBottom(buttonBox);
 	}
 
-	private Label createLabel(String name){
-		Label l = new Label(name);
-		return l;
+	private Label createLabel(final String name){
+		return new Label(name);
 	}
 	
-	@Override
-	public Scene getScene() {
-		return this.scene;
-	}
-	
+	/**
+	 * Returns the given input username
+	 * @return the username
+	 */
 	public String getUsername() {
 		return usernameField.getText();
 	}
 
+	/**
+	 * Returns the given input password
+	 * @return the password
+	 */
 	public String getPassword() {
 		return passwordField.getText();
 	}
 
-	public void setErrorMsg(String errorMsg) {
+	/**
+	 * Set the error message and set it visible
+	 * @param errorMsg : String with the error message
+	 */
+	public void setErrorMsg(final String errorMsg) {
 		error.setText(errorMsg);
 		error.setVisible(true);
 	}

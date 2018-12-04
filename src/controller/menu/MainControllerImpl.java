@@ -13,43 +13,43 @@ import model.CurrentUser;
  */
 public class MainControllerImpl extends EventBusConnection implements SceneEventHandler, MainController {
 
-	private Stage stage;
-	
+	private final Stage stage;
+	private Controller menu;
+
 	public MainControllerImpl(final Stage stage) {
 		super();
 		this.stage = stage;
 	}
 
 	@Override
-	public void handleSceneEvent(SceneEvent event) {
+	public void handleSceneEvent(final SceneEvent event) {
 		switch(event.getSceneType()) {
 			case LOGIN:
-				LoginMenu log = new LoginMenu();
-				stage.setScene(log.getScene());
+				this.setMenu(new LoginMenu());
 				break;
 			case MENU:
-				MainMenu menu = new MainMenu();
-				stage.setScene(menu.getScene());
+				this.setMenu(new MainMenu());
 				break;
 			case GAME:
 				GameController.getInstance().init(CurrentUser.getInstance().getUser().getUserData().getCurrentCharacter(), 
 						CurrentUser.getInstance().getCurrentLevel());
-				stage.setScene(GameController.getInstance().getScene());				
+				this.setMenu(GameController.getInstance());				
 				GameController.getInstance().start();
 				break;
 			case GAME_MENU:
-				PauseMenu gameMenu = new PauseMenu();
+				this.setMenu(new PauseMenu());
 				GameController.getInstance().stop();
-				stage.setScene(gameMenu.getScene());
 				break;
 			case STATISTICS:
-				StatisticMenu stat = new StatisticMenu();
-				stage.setScene(stat.getScene());
+				this.setMenu(new StatisticMenu());
+				break;
+			case SHOP:
+				this.setMenu(new ShopMenu());
 				break;
 			default:
-				throw new IllegalAccessError("Scene not present");
-			
+				throw new IllegalAccessError("Scene not present");			
 		}
+		stage.setScene(this.getMenu().getScene());
 	}
 	
 	@Override
@@ -59,6 +59,15 @@ public class MainControllerImpl extends EventBusConnection implements SceneEvent
 		stage.setWidth(CommonStrings.WINDOW_WIDTH);
 		stage.setHeight(CommonStrings.WINDOW_HEIGHT);
 		stage.show();
+	}
+	
+	
+	private Controller getMenu() {
+		return menu;
+	}
+
+	private void setMenu(final Controller menu) {
+		this.menu = menu;
 	}
 	
 }

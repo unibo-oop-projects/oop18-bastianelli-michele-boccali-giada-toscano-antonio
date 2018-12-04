@@ -1,11 +1,13 @@
 package common;
 
 /**
- * Class to write in the "standard" output stream.
+ * Class to write on the "standard" output stream.
  */
-public class Log {
+public final class Log {
 
-	public static void add(String s){
+	private Log() { }
+
+	public static void add(final String s){
 		 System.out.println(s);
 	}
 }

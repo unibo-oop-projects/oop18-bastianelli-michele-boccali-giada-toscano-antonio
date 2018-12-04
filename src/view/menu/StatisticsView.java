@@ -1,36 +1,50 @@
 package view.menu;
 
-import common.EventBusConnection;
-import common.MsgStrings;
-import common.events.MsgEvent;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.layout.AnchorPane;
+import java.util.ArrayList;
+import java.util.List;
+
+import controller.menu.Controller;
+import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import model.CurrentUser;
+import model.UserDataInterface;
+import view.GenericView;
 
-public class StatisticsView extends EventBusConnection implements View {
+public class StatisticsView extends GenericView {
 
-	private Scene scene;
-	private AnchorPane anchor;
+	private static final String COIN = "Coin: ";
+	private static final String SCORE = "Score: ";
+	private static final String LEVELS = "Max level unlocked: ";
+	private static final String USERNAME = "Username: ";	
+	private static final String CHARACTERS = "Characters unlocked: ";
+	private static final String CURRENT_CHARACTERS = "Current character: ";
 	
-	public StatisticsView() {
-		super();
+	public StatisticsView(final Controller c) {
+		super(c);
+		final VBox box = new VBox();
+		super.init(box);
+		
+		final List<Label> listStat = new ArrayList<Label>(getStat());
+		
+		final BackButton back = new BackButton(this);
 
-		anchor = new AnchorPane();
-		scene = new Scene(anchor);
 		
-		VBox box = new VBox();
-		//creare button con msg associato nel set on action. passato nel costruttore
-		Button back = new Button(MsgStrings.BACK.toString());
-		back.setOnAction(e -> getBus().post(new MsgEvent(MsgStrings.BACK, this.getClass().getName())));
-		
-		box.getChildren().addAll(back);
-		anchor.getChildren().add(box);
+		box.getChildren().addAll(listStat);
+		box.getChildren().add(back.getButton());
 	}
-
-	@Override
-	public Scene getScene() {
-		return this.scene;
+	
+	
+	private List<Label> getStat() {
+		final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
+		
+		final List<Label> list = new ArrayList<>();
+		list.add(new Label(USERNAME + CurrentUser.getInstance().getUser().getUserProfile().getUsername()));
+		list.add(new Label(COIN + data.getCoin()));
+		list.add(new Label(SCORE + data.getScore()));
+		list.add(new Label(LEVELS + data.getLevel()));
+		list.add(new Label(CHARACTERS + data.getCharacters().toString()));
+		list.add(new Label(CURRENT_CHARACTERS + data.getCurrentCharacter().name()));
+		return list;
 	}
 
 }

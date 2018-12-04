@@ -1,7 +1,5 @@
 package view;
 
-import static javafx.scene.input.KeyCode.A;
-import static javafx.scene.input.KeyCode.D;
 import static javafx.scene.input.KeyCode.LEFT;
 import static javafx.scene.input.KeyCode.RIGHT;
 
@@ -11,8 +9,8 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 import common.EventBusConnection;
+import common.Log;
 import controller.entities.ComandableEntity;
-import enumerators.MovementDirection;
 import javafx.geometry.Point2D;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -24,11 +22,6 @@ public class PlayerInputManager extends EventBusConnection {
 	private Set<KeyCode> pressedKeys = new HashSet<>();
 	private final static KeyCode LEFT_KEY = KeyCode.A;
 	private final static KeyCode RIGHT_KEY = KeyCode.D;
-	
-	private final static int MAX_COUNTER_VALUE = 3;
-	private int counter = 0;
-	// valore temporaneo
-	private MovementDirection prevDirection = MovementDirection.LEFT;
 	
 	public PlayerInputManager(Scene scene, ComandableEntity listener) {
 		this.listener = Optional.of(listener);
@@ -43,7 +36,6 @@ public class PlayerInputManager extends EventBusConnection {
 	private void keyPressed(final KeyEvent event) {
 		if (event.getEventType().equals(KeyEvent.KEY_PRESSED)) {
 			pressedKeys.add(event.getCode());
-			//final MovementDirection direction = KeyToDirection(event);
 		} else if (event.getEventType().equals(KeyEvent.KEY_RELEASED)) {
 			pressedKeys.remove(event.getCode());
 		}
@@ -53,11 +45,13 @@ public class PlayerInputManager extends EventBusConnection {
 		
 	private Point2D KeyToDirection() {
         Point2D direction = Point2D.ZERO;
-        if (pressedKeys.contains(D) || pressedKeys.contains(RIGHT)) {
+        if (pressedKeys.contains(RIGHT_KEY) || pressedKeys.contains(RIGHT)) {
             direction = direction.add(1, 0);
+            Log.add("dx");
         }
-        if (pressedKeys.contains(A) || pressedKeys.contains(LEFT)) {
+        if (pressedKeys.contains(LEFT_KEY) || pressedKeys.contains(LEFT)) {
             direction = direction.add(-1, 0);
+            Log.add("sx");
         }
         return direction;
 	}

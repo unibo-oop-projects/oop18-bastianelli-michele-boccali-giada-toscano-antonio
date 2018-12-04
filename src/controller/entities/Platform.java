@@ -5,10 +5,8 @@ package controller.entities;
  */
 
 import common.events.CollisionEvent;
-import controller.GameController;
-import enumerators.PlatformType;
-import model.factories.AbstractFactory;
-import view.entities.EntityViewImpl;
+import model.entities.EntityModel;
+import view.entities.EntityView;
 
 public class Platform extends AbstractEntity {
 	
@@ -16,10 +14,8 @@ public class Platform extends AbstractEntity {
 	 * Creates a new platform and adds it to the view
 	 * @param the platformType
 	 */
-	public Platform(PlatformType platformType) {
-		model = AbstractFactory.createPlatform(platformType, GameController.getInstance().getGameModel().getPlatformSet(), GameController.getInstance().getStep());
-		view = new EntityViewImpl(model);
-		view.fitViewToDimension(false);
+	public Platform(EntityModel model, EntityView view) {
+		super(model, view);
 	}
 	
 	@Override
