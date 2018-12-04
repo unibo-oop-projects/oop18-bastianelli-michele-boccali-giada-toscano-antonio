@@ -13,22 +13,21 @@ import view.entities.EntityView;
 
 public class FactoryPlatform  extends GenericFactory {
 
-	private final static Dimension2D DEFAULT_PLATFORM_DIMENSION = new Dimension2D(70, 20);
-	private final static String IMAGE = "brick.png";
-	private final static float DEFAULT_RESTITUTION = 1;
+	private static final Dimension2D DEFAULT_PLATFORM_DIMENSION = new Dimension2D(70, 20);
+	private static final float DEFAULT_RESTITUTION = 1;
 	
 	public FactoryPlatform() {}
 	
 	@Override
-	protected Entity createEntity(Type type, Point2D position) {
+	protected final Entity createEntity(final Type type, final Point2D position) {
 		final PlatformModel model = (PlatformModel) createModel(type, position);
 		final EntityView view = createView(model);
 		return new Platform(model, view);
 	}
 	
 	@Override
-	protected EntityModel createModel(Type type, Point2D position) {
-		if(type instanceof PlatformType) {
+	protected final EntityModel createModel(final Type type, final Point2D position) {
+		if (type instanceof PlatformType) {
 			final PlatformType c  = PlatformType.class.cast(type);
 			switch (c) {
 			case SIMPLE:
@@ -47,12 +46,14 @@ public class FactoryPlatform  extends GenericFactory {
 	}
 	
 	/**
-	 *	Simple static platform
+	 *	Simple static platform.
 	 */
-	private final class SimplePlatform extends PlatformModel {
+	private static final class SimplePlatform extends PlatformModel {
 
-		public SimplePlatform(Point2D position) {
-			super(IMAGE, BodyBuilderImpl.getInstance()
+		private static final PlatformType P_TYPE = PlatformType.SIMPLE;
+
+		SimplePlatform(final Point2D position) {
+			super(P_TYPE, BodyBuilderImpl.getInstance()
 							.size(DEFAULT_PLATFORM_DIMENSION)
 							.position(position)
 							.allowedToSleep(true)
@@ -63,12 +64,14 @@ public class FactoryPlatform  extends GenericFactory {
 	}
 	
 	/**
-	 *	A platform that can move
+	 *	A platform that can move.
 	 */
-	private final class AnimatePlatform extends PlatformModel {
+	private static final class AnimatePlatform extends PlatformModel {
 
-		public AnimatePlatform(Point2D position) {
-			super(IMAGE, BodyBuilderImpl.getInstance()
+		private static final PlatformType P_TYPE = PlatformType.ANIMATE;
+
+		AnimatePlatform(final Point2D position) {
+			super(P_TYPE, BodyBuilderImpl.getInstance()
 							.size(DEFAULT_PLATFORM_DIMENSION)
 							.position(position)
 							.allowedToSleep(true)
@@ -78,13 +81,15 @@ public class FactoryPlatform  extends GenericFactory {
 		}
 	}
 	
-	/**
-	 *	A platform that will disappears after one jump
+	/**	
+	 * A platform that will disappears after one jump.
 	 */
-	private final class OneJumpPlatform extends PlatformModel {
+	private static final class OneJumpPlatform extends PlatformModel {
 
-		public OneJumpPlatform(Point2D position) {
-			super(IMAGE, BodyBuilderImpl.getInstance()
+		private static final PlatformType P_TYPE = PlatformType.ONEJUMP;
+
+		OneJumpPlatform(final Point2D position) {
+			super(P_TYPE, BodyBuilderImpl.getInstance()
 							.size(DEFAULT_PLATFORM_DIMENSION)
 							.position(position)
 							.allowedToSleep(true)
