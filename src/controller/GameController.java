@@ -1,5 +1,4 @@
 package controller;
-import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Optional;
 
@@ -19,9 +18,7 @@ import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import model.CurrentUser;
 import model.GameModel;
-import utils.MusicPlayerManager;
 import view.GameView;
 import view.PlayerInputManager;
 
@@ -30,44 +27,42 @@ import view.PlayerInputManager;
  */
 public final class GameController extends EventBusConnection implements GameControllerInterface {
 	
-	private final static GameController INSTANCE = new GameController();
+	private static final Point2D PLAYER_POSITION = new Point2D(300, 300);
+	
+	private static final GameController INSTANCE = new GameController();
 	private PlatformGenerator platformGenerator;
 	private EnemyGenerator enemyGenerator;
-	private PlayerInputManager keyboardInputManager;
+	private PlayerInputManager input;
 	
 	private GameModel model;
 	private GameView view;
 	
 	private int step;
 	private Level level;
+
 	
 	private GameController() {
 		super();
 	}
 
-	public final static GameController getInstance() {
+	public static GameController getInstance() {
 		return INSTANCE;
 	}
 
 	@Override
 	public void init(final PlayerCharacter playerCharacter, final Optional<Level> optionalLevel) {
-		if(optionalLevel.isPresent()) {
+		if (optionalLevel.isPresent()) {
 			this.level = optionalLevel.get();
-			
 			view = new GameView(this);
-			
 			model = new GameModel(level);
-			model.createPlayer(playerCharacter, new Point2D(300, 300));
-			
-			keyboardInputManager = new PlayerInputManager(view.getScene());
-			
+			model.createPlayer(playerCharacter, PLAYER_POSITION);
+			input = new PlayerInputManager(view.getScene());
 			platformGenerator = new PlatformGenerator(level);
 			platformGenerator.initLevel();
 			enemyGenerator = new EnemyGenerator(level);
 			enemyGenerator.init();
-		}	
-		else {
-			throw new IllegalArgumentException("Null level exception");
+		} else {
+			throw new IllegalArgumentException("Level not valid");
 		}
 	}
 	
@@ -84,18 +79,13 @@ public final class GameController extends EventBusConnection implements GameCont
 	@Override
 	public void tick() {
 		step++;
-		
 		model.updateWorld();
-		
 		//camera update
 		view.getCamera().update();
-		
 		//tell all entities to update
 		model.getEntities().stream().forEach(e -> e.updateEntity());
 		//super.getBus().post(new UpdateEvent());
-		
 		platformGenerator.update();
-		
 		//remove entities out of the screen
 		deletePassedEntities();
 		
@@ -161,7 +151,6 @@ public final class GameController extends EventBusConnection implements GameCont
 	@Override
 	public void sendMsgEvent(final MsgEvent event) {
 		final String msg = event.getMsg();
-			
 		switch (msg) {
 			case MsgStrings.END_GAME:
 				getBus().post(new SceneEvent(SceneType.END_GAME));

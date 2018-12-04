@@ -27,8 +27,10 @@ public class EntityViewImpl implements EntityView {
 
 	private void initView() {
 		final Point2D position = entityModel.getPhysicEntity().getPosition();
-		image.setX(position.getX());
-		image.setY(position.getY());
+		if (position != null) {
+			image.setX(position.getX());
+			image.setY(position.getY());
+		}
 		GameController.getInstance().getViewNodes().add(image);
 	}
 	
@@ -41,7 +43,6 @@ public class EntityViewImpl implements EntityView {
 		image.setY(position.getY());
 	}
 	
-	@Override
 	public final void hide() {
 		GameController.getInstance().getViewNodes().remove(image);
 	}
