@@ -65,7 +65,7 @@ public final class GameController extends EventBusConnection implements Controll
 			model = new GameModel(level);
 			model.createPlayer(playerCharacter, new Point2D(300, 300));
 			
-			keyboardInputManager = new PlayerInputManager(view.getScene(), model.getPlayer());
+			keyboardInputManager = new PlayerInputManager(view.getScene());
 			
 			platformGenerator = new PlatformGenerator(level);
 			platformGenerator.initLevel();

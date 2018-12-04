@@ -10,16 +10,16 @@ public class SceneEvent implements Event {
 
 	private SceneType scene;
 
-	public SceneEvent(SceneType scene) {
+	public SceneEvent(final SceneType scene) {
 		super();
 		this.scene = scene;
 	}
 	
-	public SceneType getSceneType() {
+	public final SceneType getSceneType() {
 		return scene;
 	}
 
-	public void setSceneType(SceneType scene) {
+	public final void setSceneType(final SceneType scene) {
 		this.scene = scene;
 	}
 

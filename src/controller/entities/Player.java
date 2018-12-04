@@ -1,7 +1,10 @@
 package controller.entities;
 
+import com.google.common.eventbus.Subscribe;
+
+import common.Log;
 import common.events.CollisionEvent;
-import javafx.geometry.Point2D;
+import common.events.MovementEvent;
 import model.components.ComandableMovement;
 import model.entities.EntityModel;
 import view.entities.EntityView;
@@ -23,9 +26,10 @@ public class Player extends AbstractEntity implements ComandableEntity {
 		
 	}
 
-	@Override
-	public void handleInputEvent(final Point2D point) {
-		this.getModel().getComponent(ComandableMovement.class).move(point);
+	@Subscribe
+	public void handleInputEvent(final MovementEvent event) {
+		Log.add("player risvegliato");
+		this.getModel().getComponent(ComandableMovement.class).move(event.getMovementValue());
 	}
 
 }

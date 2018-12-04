@@ -4,15 +4,13 @@ import com.google.common.eventbus.Subscribe;
 
 import common.EventBusConnection;
 import common.events.CollisionEvent;
-import common.events.UpdateEvent;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import model.entities.EntityModel;
 import view.entities.EntityView;
 
 /**
- * This Entity can handle {@link UpdateEvent} and {@link CollisionEvent}.
- * This entity is registered on the {@link UpdateEvent}.
+ * This Entity can handle multiple type of events.
  * Call the super() constructor to register on the bus.
  */
 public abstract class AbstractEntity extends EventBusConnection implements Entity {
