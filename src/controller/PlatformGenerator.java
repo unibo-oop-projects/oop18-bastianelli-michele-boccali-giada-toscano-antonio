@@ -16,7 +16,7 @@ import javafx.geometry.Point2D;
 public class PlatformGenerator {
 	
 	private static final double GENERATION_THRESHOLD = 200.0;
-	private static final int MAX_PLATFORMS = 10;
+	private static final int MAX_PLATFORMS = 1;
 	private static final double PLATFORM_SPACING = 70.0;
 	private static final double DELTA_HEIGHT = 250.0;
 	private static final int DIFFICULTY_CHANGE_FACTOR = 100;

@@ -39,6 +39,8 @@ public final class GameController extends EventBusConnection implements GameCont
 	private int step;
 	private Level level;
 	
+	private HUD hud;
+	
 	private GameController() {
 		super();
 	}
@@ -61,6 +63,7 @@ public final class GameController extends EventBusConnection implements GameCont
 			platformGenerator.initLevel();
 			enemyGenerator = new EnemyGenerator(level);
 			enemyGenerator.init();
+			hud = new HUDImpl();
 		}	
 		else {
 			throw new IllegalArgumentException("Null level exception");
@@ -80,24 +83,42 @@ public final class GameController extends EventBusConnection implements GameCont
 	@Override
 	public void tick() {
 		step++;
-		
+
 		model.updateWorld();
-		
+
 		//camera update
 		view.getCamera().update();
-		
+
 		//tell all entities to update
 		model.getEntities().stream().forEach(e -> e.updateEntity());
 		//super.getBus().post(new UpdateEvent());
-		
+
 		platformGenerator.update();
-		
+
 		//remove entities out of the screen
 		deletePassedEntities();
 		
-		//TODO: complete tick implementation		
+		double currentY = model.getPlayer().getViewPosition().getY();
+		
+		checkDeath(currentY);
+		hud.setMaxHeight(currentY);
+		//TODO: complete tick implementation
 	}
 	
+	
+	
+	private void checkDeath(double currentY) {
+		if (currentY > CommonStrings.WINDOW_HEIGHT) {
+			CurrentUser.getInstance().getUser().getUserData().setScore(hud.getScore());
+			CurrentUser.getInstance().getUser().getUserData().setCoin(hud.getCoins());
+			//CurrentUser.getInstance().getUser().getUserData().setMaxHeight(hud.getMaxHeight());
+			
+			Log.add("dead");
+			getBus().register(new SceneEvent(SceneType.END_GAME));
+			getBus().unregister(this);
+		}
+	}
+
 	private void deletePassedEntities() {
 		final Iterator<Platform> iterator = GameController.getInstance().getGameModel().getPlatformSet().iterator();
 		while (iterator.hasNext()) {
