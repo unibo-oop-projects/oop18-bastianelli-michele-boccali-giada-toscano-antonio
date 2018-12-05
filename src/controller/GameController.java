@@ -32,14 +32,17 @@ public final class GameController extends EventBusConnection implements GameCont
 	private final static GameController INSTANCE = new GameController();
 	private PlatformGenerator platformGenerator;
 	private EnemyGenerator enemyGenerator;
-	
+	private HUD hud;
 	private GameModel model;
 	private GameView view;
 	
 	private int step;
 	private Level level;
+	private boolean victory;
 	
-	private HUD hud;
+	private static final double VICTORY_HEIGHT = 30000f;
+	private static final double STARTING_X = 300;
+	private static final double STARTING_Y = 300;
 	
 	private GameController() {
 		super();
@@ -51,21 +54,23 @@ public final class GameController extends EventBusConnection implements GameCont
 
 	@Override
 	public void init(final PlayerCharacter playerCharacter, final Optional<Level> optionalLevel) {
-		if(optionalLevel.isPresent()) {
+		if (optionalLevel.isPresent()) {
 			this.level = optionalLevel.get();
-			
+
 			view = new GameView(this);
-			
+
 			model = new GameModel(level);
-			model.createPlayer(playerCharacter, new Point2D(300, 300));
+			model.createPlayer(playerCharacter, new Point2D(STARTING_X, STARTING_Y));
+
+			hud = new HUDImpl();
 
 			platformGenerator = new PlatformGenerator(level);
 			platformGenerator.initLevel();
 			enemyGenerator = new EnemyGenerator(level);
 			enemyGenerator.init();
-			hud = new HUDImpl();
-		}	
-		else {
+
+			victory = false;
+		} else {
 			throw new IllegalArgumentException("Null level exception");
 		}
 	}
@@ -97,25 +102,34 @@ public final class GameController extends EventBusConnection implements GameCont
 
 		//remove entities out of the screen
 		deletePassedEntities();
-		
-		double currentY = model.getPlayer().getViewPosition().getY();
-		
-		checkDeath(currentY);
-		hud.setMaxHeight(currentY);
+
+
+		checkDeath(model.getPlayer().getViewPosition().getY());
+
+		double currentPhyY = model.getPlayer().getPhysicPosition().getY(); 
+		hud.setMaxHeight(currentPhyY);
+		checkVictory(currentPhyY);
 		//TODO: complete tick implementation
 	}
 	
-	
-	
-	private void checkDeath(double currentY) {
+
+	private void checkDeath(final double currentY) {
 		if (currentY > CommonStrings.WINDOW_HEIGHT) {
 			CurrentUser.getInstance().getUser().getUserData().setScore(hud.getScore());
 			CurrentUser.getInstance().getUser().getUserData().setCoin(hud.getCoins());
 			//CurrentUser.getInstance().getUser().getUserData().setMaxHeight(hud.getMaxHeight());
-			
+
 			Log.add("dead");
-			getBus().register(new SceneEvent(SceneType.END_GAME));
-			getBus().unregister(this);
+			sendMsgEvent(new MsgEvent(MsgStrings.END_GAME));
+		}
+	}
+	
+	private void checkVictory(final double currentY) {
+		if (currentY >= VICTORY_HEIGHT) {
+			if (!victory) {
+				int unlockedLevel = CurrentUser.getInstance().getUser().getUserData().getLevel().ordinal();
+				CurrentUser.getInstance().getUser().getUserData().setLevel(Level.values()[unlockedLevel + 1]);
+			}
 		}
 	}
 
@@ -123,8 +137,8 @@ public final class GameController extends EventBusConnection implements GameCont
 		final Iterator<Platform> iterator = GameController.getInstance().getGameModel().getPlatformSet().iterator();
 		while (iterator.hasNext()) {
 			final Platform platform = iterator.next();
-			if (platform.getViewPosition().getY() > (double) CommonStrings.WINDOW_WIDTH) {
-				Log.add("deleted");
+			if (platform.getViewPosition().getY() > (double) CommonStrings.WINDOW_HEIGHT) {
+				Log.add("deleted, " + platform.getViewPosition().getY() + " > " + CommonStrings.WINDOW_HEIGHT);
 				GameController.getInstance().getGameModel().getPlatformSet().remove(platform);
 			}
 		}
@@ -178,7 +192,7 @@ public final class GameController extends EventBusConnection implements GameCont
 	@Override
 	public void sendMsgEvent(final MsgEvent event) {
 		final String msg = event.getMsg();
-			
+
 		switch (msg) {
 			case MsgStrings.END_GAME:
 				getBus().post(new SceneEvent(SceneType.END_GAME));
@@ -191,6 +205,11 @@ public final class GameController extends EventBusConnection implements GameCont
 			default:
 				break;
 		}
+	}
+
+	@Deprecated
+	public int getMaxHeight() {
+		return hud.getMaxHeight();
 	}
 }
 

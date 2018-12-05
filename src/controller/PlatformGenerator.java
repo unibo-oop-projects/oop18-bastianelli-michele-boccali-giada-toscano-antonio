@@ -2,6 +2,9 @@ package controller;
 
 import java.util.Random;
 
+import javax.swing.Box.Filler;
+import javax.swing.text.Position;
+
 import common.CommonStrings;
 import common.Log;
 import controller.entities.Platform;
@@ -9,6 +12,7 @@ import enumerators.Level;
 import enumerators.PlatformType;
 import factories.AbstractFactory;
 import javafx.geometry.Point2D;
+import javafx.stage.Window;
 
 /**
  * Generates platforms based on player height and difficulty level
@@ -16,7 +20,7 @@ import javafx.geometry.Point2D;
 public class PlatformGenerator {
 	
 	private static final double GENERATION_THRESHOLD = 200.0;
-	private static final int MAX_PLATFORMS = 1;
+	private static final int MAX_PLATFORMS = 10;
 	private static final double PLATFORM_SPACING = 70.0;
 	private static final double DELTA_HEIGHT = 250.0;
 	private static final int DIFFICULTY_CHANGE_FACTOR = 100;
@@ -41,23 +45,36 @@ public class PlatformGenerator {
 	public void update() {
 //		//check if new platforms are needed
 //		if (GameController.getInstance().getGameModel().getPlatformSet().size() < MAX_PLATFORMS) {
-//			topPlatform = new Platform(PlatformType.NORMAL);			
-//			GameController.getInstance().getGameModel().getPlatformSet().add(topPlatform);
-//			Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
+//			topPlatform = new Platform(PlatformType.NORMAL);
+//		GameController.getInstance().getGameModel().getPlatformSet().add(topPlatform);
+//		Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
 //
 //		}
 	}
 
 	/**
-	 * Generates the starting platforms
+	 * Generates the starting platforms.
 	 */
 	public void initLevel() {
-		for (int i=0; i<MAX_PLATFORMS; i++) {
-			final Point2D position = calculatePlatformPosition();
-			topPlatform = AbstractFactory.createPlatform(platformType, position);
-			GameController.getInstance().addPlatformToCollection(topPlatform);
-			Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
-		}
+			double fill = 0; 
+			//stub platform to get height
+			double platformHeight = AbstractFactory.createPlatform(platformType, new Point2D(CommonStrings.WINDOW_HEIGHT, CommonStrings.WINDOW_WIDTH)).getDimension().getHeight();
+
+			while (fill < CommonStrings.WINDOW_WIDTH) {
+				//final Point2D position = new Point2D(fill, CommonStrings.WINDOW_HEIGHT - platformHeight);
+				final Point2D position = new Point2D(fill, GameController.getInstance().getViewDimension().getHeight() - 55);
+				Log.add(position.getX() + " " + position.getY());
+				topPlatform = AbstractFactory.createPlatform(platformType, position);
+				GameController.getInstance().addPlatformToCollection(topPlatform);
+				Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
+				fill += topPlatform.getDimension().getWidth();
+			}
+			for (int i = 0; i < MAX_PLATFORMS; i++) {
+				final Point2D position = calculatePlatformPosition();
+				topPlatform = AbstractFactory.createPlatform(platformType, position);
+				GameController.getInstance().getGameModel().getPlatformSet().add(topPlatform);
+				Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
+			}
 	}
 
 	/**
@@ -72,8 +89,10 @@ public class PlatformGenerator {
 	private Point2D calculatePlatformPosition() {
 		/*platform spacing is multiplied by 1,step.*/
 		final int step = GameController.getInstance().getStep();
-		double spacing = PLATFORM_SPACING * (1 + ((double) step / DIFFICULTY_CHANGE_FACTOR));
-		Log.add(spacing + "");
+		final int maxHeight = GameController.getInstance().getMaxHeight();
+		Log.add(GameController.getInstance().getMaxHeight() + "");
+		double spacing = PLATFORM_SPACING * (1 + ((double) maxHeight / DIFFICULTY_CHANGE_FACTOR));
+		Log.add("Spacing: " + spacing);
 		/*jumping should not be impossible, max spacing is set to maximum jump height - maximum platform height*/
 		if (spacing > DELTA_HEIGHT - PLATFORM_SPACING) {
 			spacing = DELTA_HEIGHT - PLATFORM_SPACING;
@@ -93,7 +112,6 @@ public class PlatformGenerator {
 		platformY = topPlatformY - spacing; 
 		topPlatformY = platformY; 
 		
-		Log.add(platformX + " - " + platformY);
 		return new Point2D(platformX, platformY);
 	}
 	
