@@ -21,6 +21,7 @@ public class EntityViewImpl implements EntityView {
 		initView();
 	}
 	
+	@Override
 	public final ImageView getImage() {
 		return this.image;
 	}
@@ -30,8 +31,8 @@ public class EntityViewImpl implements EntityView {
 		if (position != null) {
 			image.setX(position.getX());
 			image.setY(position.getY());
+			GameController.getInstance().getViewNodes().add(image);
 		}
-		GameController.getInstance().getViewNodes().add(image);
 	}
 	
 	@Override

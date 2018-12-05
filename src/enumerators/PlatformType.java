@@ -5,9 +5,9 @@ package enumerators;
  * A platform type has to contain at least its width and height
  */
 public enum PlatformType implements Type {
-	SIMPLE("brick.png", 70, 20),
-	ANIMATE("brick.png", 70, 20),
-	ONEJUMP("brick.png", 70, 20);
+	SIMPLE("brick.png", 70, 10),
+	ANIMATE("brick.png", 70, 10),
+	ONEJUMP("brick.png", 70, 10);
 	
 	private int width;
 	private int height;

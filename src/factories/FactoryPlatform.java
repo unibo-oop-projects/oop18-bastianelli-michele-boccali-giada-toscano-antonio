@@ -1,5 +1,6 @@
 package factories;
 
+import common.Log;
 import controller.entities.Entity;
 import controller.entities.Platform;
 import enumerators.PlatformType;
@@ -13,15 +14,14 @@ import view.entities.EntityView;
 
 public class FactoryPlatform  extends GenericFactory {
 
-	private static final Dimension2D DEFAULT_PLATFORM_DIMENSION = new Dimension2D(70, 20);
-	private static final float DEFAULT_RESTITUTION = 1;
-	
-	public FactoryPlatform() {}
+	private static final float DEFAULT_RESTITUTION = 1.0f;
 	
 	@Override
 	protected final Entity createEntity(final Type type, final Point2D position) {
 		final PlatformModel model = (PlatformModel) createModel(type, position);
+		Log.add("MODEL: " + model.getPhysicPosition().toString());
 		final EntityView view = createView(model);
+		Log.add("VIEW: " + view.getViewPosition().toString());
 		return new Platform(model, view);
 	}
 	
@@ -54,9 +54,10 @@ public class FactoryPlatform  extends GenericFactory {
 
 		SimplePlatform(final Point2D position) {
 			super(P_TYPE, BodyBuilderImpl.getInstance()
-							.size(DEFAULT_PLATFORM_DIMENSION)
+							.size(new Dimension2D(P_TYPE.getWidth(), P_TYPE.getHeight()))
 							.position(position)
 							.allowedToSleep(true)
+							.friction(0)
 							.moveable(false)
 							.restitution(DEFAULT_RESTITUTION)
 							.build());
@@ -72,7 +73,7 @@ public class FactoryPlatform  extends GenericFactory {
 
 		AnimatePlatform(final Point2D position) {
 			super(P_TYPE, BodyBuilderImpl.getInstance()
-							.size(DEFAULT_PLATFORM_DIMENSION)
+							.size(new Dimension2D(P_TYPE.getWidth(), P_TYPE.getHeight()))
 							.position(position)
 							.allowedToSleep(true)
 							.moveable(false)
@@ -90,7 +91,7 @@ public class FactoryPlatform  extends GenericFactory {
 
 		OneJumpPlatform(final Point2D position) {
 			super(P_TYPE, BodyBuilderImpl.getInstance()
-							.size(DEFAULT_PLATFORM_DIMENSION)
+							.size(new Dimension2D(P_TYPE.getWidth(), P_TYPE.getHeight()))
 							.position(position)
 							.allowedToSleep(true)
 							.moveable(false)

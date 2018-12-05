@@ -3,8 +3,8 @@ package model.components;
 import model.entities.EntityModel;
 
 /**
- *	Represents a component that can be contained in one entity.
- *	Components can have many different behaviours.
+ * Represents a component that can be contained in one entity.
+ * Components can have many different behaviors.
  */
 public interface Component {
 
@@ -13,16 +13,16 @@ public interface Component {
 	 * @param owner 
 	 * 			the EntityModel that will own the component
 	 */
-	public void setOwner(EntityModel owner);
+	void setOwner(EntityModel owner);
 	
 	/**
 	 * Remove the actually owner
 	 */
-	public void removeOwner();
+	void removeOwner();
 	
 	/**
 	 * @return
 	 * 			the owner
 	 */
-	public EntityModel getOwner();
+	EntityModel getOwner();
 }

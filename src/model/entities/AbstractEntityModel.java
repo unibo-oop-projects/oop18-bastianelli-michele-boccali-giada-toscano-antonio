@@ -83,7 +83,7 @@ public abstract class AbstractEntityModel implements EntityModel {
 			.stream()
 			.filter(c -> (c instanceof UpdableComponent))
 			.map(UpdableComponent.class::cast)
-			.forEach(c->update());
+			.forEach(c -> update());
 	}
 
 }

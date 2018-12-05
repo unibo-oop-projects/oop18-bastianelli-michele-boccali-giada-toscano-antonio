@@ -12,20 +12,20 @@ import model.physics.BodyBuilderImpl;
 import view.entities.EntityView;
 
 public class FactoryEnemy extends GenericFactory {
-	
-	private final static float DEFAULT_ENEMY_GRAVITY = 0;
-	private final static float DEFAULT_ENEMY_RESTITUTION = 0;
+
+	private static final float DEFAULT_ENEMY_GRAVITY = 0;
+	private static final float DEFAULT_ENEMY_RESTITUTION = 0;
 	
 	@Override
-	protected Entity createEntity(Type type, Point2D position) {
+	protected final Entity createEntity(Type type, Point2D position) {
 		final EnemyModel model = (EnemyModel) createModel(type, position);
 		final EntityView view = createView(model);
 		return new Enemy(model, view);
 	}
 	
 	@Override
-	protected EntityModel createModel(Type type, Point2D position) {
-		if(type instanceof EnemyCharacter) {
+	protected EntityModel createModel(final Type type, final Point2D position) {
+		if (type instanceof EnemyCharacter) {
 			final EnemyCharacter c = EnemyCharacter.class.cast(type);
 			switch (c) {
 			case GOOMBA:

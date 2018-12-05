@@ -2,6 +2,8 @@ package controller;
 
 import java.util.Optional;
 
+import org.jbox2d.dynamics.Body;
+
 import common.events.MsgEvent;
 import controller.entities.Entity;
 import controller.entities.Platform;
@@ -41,8 +43,9 @@ public interface GameControllerInterface extends Controller {
 	/**
 	 * Add an entity to the collection
 	 * @param entity
+	 * @param body
 	 */
-	void addEntityToCollection(Entity entity);
+	void addEntityToCollection(Entity entity, Body body);
 
 	void addPlatformToCollection(Platform platform);
 

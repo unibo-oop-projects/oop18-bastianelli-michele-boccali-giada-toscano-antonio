@@ -24,7 +24,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
 	private boolean isSubjectToForces = true;
     private boolean isSolid = true;
     private boolean isMoveable = true;
-    private boolean isAllowedToSleep = true;
+    private boolean isAllowedToSleep = false;
     private World world;
     
     private static final BodyBuilder BUILDER = new BodyBuilderImpl(GameController.getInstance().getGameModel().getWorld());

@@ -52,10 +52,11 @@ public class PlatformGenerator {
 	 * Generates the starting platforms
 	 */
 	public void initLevel() {
-		for (int i=0; i<MAX_PLATFORMS; i++) {
+		for (int i=0; i< MAX_PLATFORMS; i++) {
 			final Point2D position = calculatePlatformPosition();
 			topPlatform = AbstractFactory.createPlatform(platformType, position);
 			GameController.getInstance().addPlatformToCollection(topPlatform);
+			GameController.getInstance().addEntityToCollection(topPlatform, topPlatform.getBody());
 			Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
 		}
 	}

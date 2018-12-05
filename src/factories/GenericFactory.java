@@ -8,7 +8,7 @@ import view.entities.EntityView;
 import view.entities.EntityViewImpl;
 
 /**
- *	Abstract base factory.
+ * Abstract base factory.
  */
 abstract class GenericFactory {
 
@@ -24,7 +24,7 @@ abstract class GenericFactory {
 	 */
 	protected EntityView createView(final EntityModel eModel) {
 		final EntityView view = new EntityViewImpl(eModel);
-		view.fitViewToDimension(true);
+		view.fitViewToDimension(false);
 		return view;
 	}
 	

@@ -21,7 +21,7 @@ public class TestDemo extends Application {
 		stage.setResizable(false);
 		
 		GameController.getInstance().setLevel(Level.LEVEL_1);
-		GameController.getInstance().init(PlayerCharacter.TUX, Optional.of(Level.LEVEL_1));
+		GameController.getInstance().init(PlayerCharacter.BIRD, Optional.of(Level.LEVEL_1));
 		stage.setScene(GameController.getInstance().getScene());
 		GameController.getInstance().start();
 		

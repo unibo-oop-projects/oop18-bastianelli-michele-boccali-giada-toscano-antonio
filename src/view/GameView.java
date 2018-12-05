@@ -1,5 +1,6 @@
 package view;
 
+import common.Log;
 import controller.GameController;
 import controller.menu.Controller;
 import javafx.animation.AnimationTimer;
@@ -13,18 +14,18 @@ import javafx.scene.Node;
 public final class GameView extends GenericView {
 
 	private final Camera camera;
-	
-	private static final double FRAMERATE = 0.0120f;
-	private static final double NANOSTEP = FRAMERATE * 1e9f;
+	private double nanoStep;
 	private long previousTime;
+	private float framerate;
 	
 	private final AnimationTimer animationTimer = new AnimationTimer() {
 
 		@Override
 		public void handle(final long time) {
-			if (handleTick(time)) {
+//			if (handleTick(time)) {
+//				Log.add("true++++++++++++");
 				GameController.getInstance().tick();
-			}
+//			}
 		}
 		//controllare se funziona senza prima di eliminare
 //
@@ -40,15 +41,19 @@ public final class GameView extends GenericView {
 //			super.stop();
 //		}
 	};
+
 	
 	/**
 	 * View constructor. Create camera
 	 * @param c
 	 * 		the controller
 	 */
-	public GameView(final Controller c) {
+	public GameView(float framerate, final Controller c) {
 		super(c);
-		camera = new Camera();
+		this.camera = new Camera();
+		this.framerate = framerate;
+		//applicare moltiplicatori o divisori per stabilizzare framerate
+		nanoStep = framerate;
 	}
 	
 	/**
@@ -90,7 +95,7 @@ public final class GameView extends GenericView {
 	}
 	
 	/**
-	 * Keep the framerate stable according to FRAMERATE.
+	 * Keep the framerate stable.
 	 * @param time
 	 * 		actual nanoseconds time from AnimationTimer
 	 * @return
@@ -101,9 +106,10 @@ public final class GameView extends GenericView {
 	        previousTime = time;
 	        return true;
 	    }
-		//Log.add("DIFF: " + String.valueOf(diff));
-		//Log.add("STEP: " + String.valueOf(nanoStep));
-		if (time > (previousTime + NANOSTEP))	{
+		Log.add("time: " + String.valueOf(time));
+		Log.add("Prev: " + String.valueOf(previousTime));
+		Log.add("STEP: " + String.valueOf(nanoStep));
+		if (time >= (previousTime + nanoStep))	{
 			previousTime = time;
 			return true;
 		} else {
