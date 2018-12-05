@@ -30,23 +30,25 @@ public class MainMenuView extends GenericView {
 	public MainMenuView(final Controller c) {
 		super(c);
 		final BorderPane borderPane = new BorderPane();
-		super.init(borderPane);
+		super.init(borderPane, 80.0, 100.0, 40.0, 40.0);
 		
 		title = new Label();
+		title.setId("title");
+		final VBox titleBox = new VBox();
 		score = new Label("0");
 		coin = new Label("0");
-		final VBox infoBox = new VBox();
+		final HBox infoBox = new HBox();
 		infoBox.getChildren().addAll(score, coin);
+		titleBox.getChildren().addAll(title, infoBox);
 		
-		borderPane.setLeft(infoBox);
-		borderPane.setTop(title);
+		borderPane.setTop(titleBox);
 		
 		//center
 		final int levelUnlock = CurrentUser.getInstance().getUser().getUserData().getLevel().ordinal();
 		final List<Button> levelBtns = createLevelButtons(levelUnlock);
 		final TilePane levelBox = new TilePane();
 		
-		final HBox other = new HBox();
+		final TilePane optionsPane = new TilePane();
 		
 		final Button statisticBtn = new Button(MsgStrings.STATISTICS.toString());
 		statisticBtn.setOnAction(ev -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.STATISTICS)));
@@ -54,15 +56,14 @@ public class MainMenuView extends GenericView {
 		final Button shopBtn = new Button(MsgStrings.SHOP.toString());
 		shopBtn.setOnAction(ev -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.SHOP)));
 		
-		
 		final AudioButton audioBtn = new AudioButton(this);		
 		
-		other.getChildren().addAll(statisticBtn, shopBtn, audioBtn.getButton());
+		optionsPane.getChildren().addAll(statisticBtn, shopBtn, audioBtn.getButton());
 		
 		levelBox.getChildren().addAll(levelBtns);
 		
 		borderPane.setCenter(levelBox);
-		borderPane.setBottom(other);
+		borderPane.setBottom(optionsPane);
 	}
 
 	private List<Button> createLevelButtons(final int unlocked) {
