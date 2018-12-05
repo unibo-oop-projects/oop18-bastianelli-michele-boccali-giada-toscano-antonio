@@ -10,7 +10,7 @@ public class MsgStrings {
 	public static final String LEVEL = "Level";
 	public static final String REGISTER = "Register";
 	public static final String SWITCH_AUDIO_MODE = "Audio";
-	public static final String STATISTICS = "Statistics";
+	public static final String STATISTICS = "Profile";
 	public static final String BACK = "Back";
 	public static final String MENU = "Menu";
 	public static final String RESUME = "Resume";

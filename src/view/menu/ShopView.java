@@ -4,9 +4,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import common.MsgStrings;
 import controller.menu.Controller;
 import enumerators.PlayerCharacter;
+import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import model.CurrentUser;
 import view.GenericView;
@@ -19,8 +22,15 @@ public class ShopView extends GenericView {
 	public ShopView(final Controller c) {
 		super(c);
 		final BorderPane box = new BorderPane();
-		super.init(box);
+		super.init(box, 20.0, 40.0, 20.0, 20.0);
 		
+		//top
+		final Label title = new Label(MsgStrings.SHOP);
+		title.setId("title");
+		final HBox titleBox = new HBox();
+		titleBox.getChildren().add(title);
+		
+		//center
 		final TilePane charactersBox = new TilePane();
 		charactersList = new ArrayList<>();
 		final double coin = CurrentUser.getInstance().getUser().getUserData().getCoin();
@@ -33,11 +43,17 @@ public class ShopView extends GenericView {
 				}
 			});
 		});
-		final BackButton back = new BackButton(this);
-		
 		charactersBox.getChildren().addAll(charactersList);
+		
+		//buttom
+		final BackButton backBtn = new BackButton(this);
+		final HBox buttonBox = new HBox();
+		buttonBox.getChildren().add(backBtn.getButton());
+		
+		
+		box.setTop(titleBox);
 		box.setCenter(charactersBox);
-		box.setBottom(back.getButton());
+		box.setBottom(buttonBox);
 	}
 	
 	/**
