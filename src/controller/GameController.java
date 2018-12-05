@@ -129,6 +129,7 @@ public final class GameController extends EventBusConnection implements GameCont
 			if (!victory) {
 				int unlockedLevel = CurrentUser.getInstance().getUser().getUserData().getLevel().ordinal();
 				CurrentUser.getInstance().getUser().getUserData().setLevel(Level.values()[unlockedLevel + 1]);
+				victory = true;
 			}
 		}
 	}
