@@ -86,7 +86,7 @@ public interface BodyBuilder {
      * @return The {@link BodyBuilder} instance.
      */
     BodyBuilder allowedToSleep(boolean allowedToSleep);
-
+    
     /**
      * @return The built {@link IPhysicEntity} instance.
      */

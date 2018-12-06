@@ -35,17 +35,13 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
 	@Subscribe
 	protected abstract void handleCollisionEvent(CollisionEvent collisionEvent);
 	
-	/**
-	 * @return the entity model
-	 */
-	protected final EntityModel getModel() {
+	@Override
+	public final EntityModel getModel() {
 		return model;
 	}
 	
-	/**
-	 * @return the entity view
-	 */
-	protected final EntityView getView() {
+	@Override
+	public final EntityView getView() {
 		return view;
 	}
 	@Override

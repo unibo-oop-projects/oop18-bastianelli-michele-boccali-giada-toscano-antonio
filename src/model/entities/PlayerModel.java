@@ -24,30 +24,28 @@ public class PlayerModel extends AbstractEntityModel {
 	 * 			the custom speed of the entity
 	 * @param physicEntity
 	 */
+	@Deprecated
 	public PlayerModel(final PlayerCharacter character, final float speed, final float jumpHeight, final PhysicEntity physicEntity) {
 		super(TYPE, character, physicEntity);
-		addMovement(speed);
-		addJump(jumpHeight);
 	}
 
 	/**
-	 * No speed selected, the default speed will be used.
 	 * @param character
 	 * 			the specific player character
 	 * @param physicEntity
 	 */
 	public PlayerModel(final PlayerCharacter character, final PhysicEntity physicEntity) {
 		super(TYPE, character, physicEntity);
-		addMovement(DEFAULT_SPEED);
-		addJump(DEFAULT_JUMP);
+	}
+	
+	protected void addDefaultMovement() {
+		add(new ComandableMovement(this, DEFAULT_SPEED));
+	}
+	
+	protected void addDefaultJump() {
+		add(new Jump(this, DEFAULT_JUMP));
 	}
 	
 	
-	private void addMovement(final float speed) {
-		this.add(new ComandableMovement(this, speed));
-	}
 	
-	private void addJump(final float jumpHeight) {
-		this.add(new Jump(jumpHeight, this));
-	}
 }

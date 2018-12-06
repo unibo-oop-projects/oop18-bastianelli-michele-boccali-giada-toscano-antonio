@@ -64,7 +64,7 @@ public final class GameController extends EventBusConnection implements GameCont
 			platformGenerator = new PlatformGenerator(level);
 			platformGenerator.initLevel();
 			enemyGenerator = new EnemyGenerator(level);
-			//enemyGenerator.init();
+			enemyGenerator.init();
 			//CollisionHandler collisionHandler = new CollisionHandler();
 		} else {
 			throw new IllegalArgumentException("Level not valid");

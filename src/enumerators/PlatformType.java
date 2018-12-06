@@ -6,7 +6,7 @@ package enumerators;
  */
 public enum PlatformType implements Type {
 	SIMPLE("brick.png", 70, 10),
-	ANIMATE("brick.png", 70, 10),
+	SUPERJUMP("brick.png", 70, 10),
 	ONEJUMP("brick.png", 70, 10);
 	
 	private int width;

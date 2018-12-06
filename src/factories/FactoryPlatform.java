@@ -2,10 +2,13 @@ package factories;
 
 import controller.entities.Entity;
 import controller.entities.Platform;
+import enumerators.EntityType;
 import enumerators.PlatformType;
 import enumerators.Type;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
+import model.components.AbstractCollisionEffect;
+import model.components.Jump;
 import model.entities.EntityModel;
 import model.entities.PlatformModel;
 import model.physics.BodyBuilderImpl;
@@ -29,7 +32,7 @@ public class FactoryPlatform  extends GenericFactory {
 			switch (c) {
 			case SIMPLE:
 				return new SimplePlatform(position);
-			case ANIMATE:
+			case SUPERJUMP:
 				return new AnimatePlatform(position);
 			case ONEJUMP:
 				return new OneJumpPlatform(position);
@@ -58,6 +61,15 @@ public class FactoryPlatform  extends GenericFactory {
 							.moveable(false)
 							.restitution(DEFAULT_RESTITUTION)
 							.build());
+			this.add(new AbstractCollisionEffect(this) {
+
+				@Override
+				public void applyCollisionEffect(Entity entity) {
+					if(entity.getEntityType().equals(EntityType.PLAYER)) {
+						entity.getModel().getComponent(Jump.class).jump();
+					}
+				}
+			});
 		}
 	}
 	
@@ -66,7 +78,7 @@ public class FactoryPlatform  extends GenericFactory {
 	 */
 	private static final class AnimatePlatform extends PlatformModel {
 
-		private static final PlatformType P_TYPE = PlatformType.ANIMATE;
+		private static final PlatformType P_TYPE = PlatformType.SUPERJUMP;
 
 		AnimatePlatform(final Point2D position) {
 			super(P_TYPE, BodyBuilderImpl.getInstance()

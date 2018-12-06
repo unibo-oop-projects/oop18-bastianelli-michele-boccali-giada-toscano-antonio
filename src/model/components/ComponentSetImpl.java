@@ -23,7 +23,7 @@ public class ComponentSetImpl<T> implements ComponentSet<T> {
 	@Override
 	public final void add(final T component) {
 		if (componentSet.containsValue(component)) {
-			// componenent già presente, genera errore
+			throw new IllegalArgumentException("Component already included: " + component.toString());
 		} else {
 			componentSet.put(component.getClass(), component);
 		}

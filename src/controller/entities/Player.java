@@ -10,7 +10,7 @@ import model.components.Jump;
 import model.entities.EntityModel;
 import view.entities.EntityView;
 
-public class Player extends AbstractEntity implements ComandableEntity {
+public class Player extends AbstractEntity implements Comandable, Jumper {
 
 	public Player(final EntityModel model, final EntityView view) {
 		super(model, view);
@@ -34,7 +34,6 @@ public class Player extends AbstractEntity implements ComandableEntity {
 	@Subscribe
 	public final void handleJumpEvent(final JumpEvent event) {
 		this.getModel().getComponent(Jump.class).jump();
-//		Log.add("JUMP");
 	}
 
 }

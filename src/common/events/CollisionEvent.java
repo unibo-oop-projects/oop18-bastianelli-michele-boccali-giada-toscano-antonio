@@ -1,8 +1,31 @@
 package common.events;
 
-/*
- * da implementare
- */
+import controller.CollisionHandler.CollisionSide;
+import controller.entities.Entity;
+import controller.entities.Player;
+
 public class CollisionEvent implements Event {
 
+	private CollisionSide collisionSide;
+	private Player player;
+	private Entity entityB;
+
+	public CollisionEvent(final Player player, final Entity entityB, final CollisionSide collisionSide) {
+		this.player = player;
+		this.entityB = entityB;
+		this.collisionSide = collisionSide;
+	}
+
+	public CollisionSide getCollisionSide() {
+		return collisionSide;
+	}
+
+	public Player getPlayer() {
+		return player;
+	}
+
+	public Entity getEntityB() {
+		return entityB;
+	}
+	
 }

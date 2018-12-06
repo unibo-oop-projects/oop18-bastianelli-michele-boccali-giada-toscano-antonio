@@ -122,6 +122,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
         final PolygonShape shape = new PolygonShape();
         shape.setAsBox((float) dimension.get().getWidth() / 2, (float) dimension.get().getHeight() / 2);
         fixtureDef.setShape(shape);
+        
         body.createFixture(fixtureDef);
         //body.resetMassData();
         body.setGravityScale(gravityValue);

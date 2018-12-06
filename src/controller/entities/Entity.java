@@ -6,6 +6,7 @@ import org.jbox2d.dynamics.World;
 
 import enumerators.EntityType;
 import javafx.geometry.Point2D;
+import model.entities.EntityModel;
 import view.entities.EntityView;
 
 /**
@@ -64,5 +65,15 @@ public interface Entity {
 	 * Update the entity when a tick occurs.
 	 */
 	void updateEntity();
+	
+	/**
+	 * @return the entity model
+	 */
+	EntityModel getModel();
+	
+	/**
+	 * @return the entity view
+	 */
+	EntityView getView();
 	
 }

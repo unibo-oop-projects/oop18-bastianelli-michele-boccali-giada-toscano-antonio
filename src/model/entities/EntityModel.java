@@ -38,6 +38,15 @@ public interface EntityModel {
 	 */
 	<C extends Component> C getComponent(Class<C> component);
 	
+	
+	/**
+	 * Check if the entity model contain this component.
+	 * @param component
+	 * 			the component class to check
+	 * @return true if contained, false otherwise
+	 */
+	<C extends Component> boolean contain(Class<C> component);
+	
 	/**
 	 * Update all entity components
 	 */
