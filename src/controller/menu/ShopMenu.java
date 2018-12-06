@@ -25,9 +25,13 @@ public class ShopMenu extends EventBusConnection implements Controller {
 		switch (msg) {
 			case MsgStrings.BUY_CHARACTER:
 				CurrentUser.getInstance().getUser().getUserData().addCharacter(view.getSelectedPlayer());
-				CurrentUser.getInstance().getUser().getUserData().addCoin(-1 * view.getSelectedPlayer().getCost());
+				CurrentUser.getInstance().getUser().getUserData().subtractCoin(view.getSelectedPlayer().getCost());
 				System.out.println(CurrentUser.getInstance().getUser().getUserData().getCharacters());
-				view.updateBtnActivation();
+				view.updateActivation();
+				break;
+			case MsgStrings.SET_CHARACTER:
+				CurrentUser.getInstance().getUser().getUserData().setCurrentCharacter(view.getSelectedPlayer());
+				view.updateActivation();
 				break;
 			case MsgStrings.BACK:
 				getBus().post(new SceneEvent(SceneType.MENU));

@@ -11,7 +11,6 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
-import model.CurrentUser;
 import view.GenericView;
 
 public class ShopView extends GenericView {
@@ -33,15 +32,15 @@ public class ShopView extends GenericView {
 		//center
 		final TilePane charactersBox = new TilePane();
 		charactersList = new ArrayList<>();
-		final double coin = CurrentUser.getInstance().getUser().getUserData().getCoin();
 		Arrays.asList(PlayerCharacter.values()).forEach(player -> {
-			charactersList.add( new CharacterShopVBox(player, coin) {
+			charactersList.add(new CharacterShopVBox(player, this) {
 				@Override
-				public void setAction() {
+				public void selectCharacter() {
 					setCharacterSelected(player);
-					ShopView.super.getController().sendMsgEvent(this.getMsgEvent());
 				}
 			});
+			charactersList.get(charactersList.size()-1).setButtonActivation();
+			charactersList.get(charactersList.size()-1).checkTooExpensive();
 		});
 		charactersBox.getChildren().addAll(charactersList);
 		
@@ -50,29 +49,27 @@ public class ShopView extends GenericView {
 		final HBox buttonBox = new HBox();
 		buttonBox.getChildren().add(backBtn.getButton());
 		
-		
 		box.setTop(titleBox);
 		box.setCenter(charactersBox);
 		box.setBottom(buttonBox);
 	}
 	
 	/**
-	 * Disable buy button if there aren't enought coin or if character is unlocked
+	 * Set buttons enable od disable foreach player character
 	 */
-	public void updateBtnActivation() {
-		for (final CharacterShopVBox characterShopVBox : charactersList) {
-			Arrays.asList(PlayerCharacter.values()).forEach(e ->{
-				characterShopVBox.checkEnabled(e);
-			});
-			characterShopVBox.checkTooExpensive(CurrentUser.getInstance().getUser().getUserData().getCoin());
+	public void updateActivation() {
+		for (final CharacterShopVBox characterShop : charactersList) {
+			characterShop.setButtonActivation();
+			characterShop.checkTooExpensive();
 		}
+		this.characterSelected = null;
 	}
 	
 	/**
 	 * Set character to buy
 	 * @param characterSelected from view
 	 */
-	protected void setCharacterSelected(final PlayerCharacter characterSelected) {
+	private void setCharacterSelected(final PlayerCharacter characterSelected) {
 		this.characterSelected = characterSelected;
 	}
 	

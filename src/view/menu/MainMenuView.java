@@ -30,7 +30,7 @@ public class MainMenuView extends GenericView {
 	public MainMenuView(final Controller c) {
 		super(c);
 		final BorderPane borderPane = new BorderPane();
-		super.init(borderPane, 80.0, 100.0, 40.0, 40.0);
+		super.init(borderPane, 80.0, 100.0, 0.0, 0.0);
 		
 		title = new Label();
 		title.setId("title");

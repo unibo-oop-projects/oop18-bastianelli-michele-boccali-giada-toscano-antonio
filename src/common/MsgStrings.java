@@ -14,8 +14,9 @@ public class MsgStrings {
 	public static final String BACK = "Back";
 	public static final String MENU = "Menu";
 	public static final String RESUME = "Resume";
-	public static final String BUY_CHARACTER = "Buy character";
+	public static final String BUY_CHARACTER = "Buy";
 	public static final String SHOP = "Shop";
 	public static final String END_GAME = "End Game";
 	public static final String RESTART = "Restart";
+	public static final String SET_CHARACTER = "Set";
 }

@@ -7,9 +7,10 @@ package enumerators;
  * A player character has to contain at least its with, height, image name and money cost to be unlocked.
  */
 public enum PlayerCharacter implements Type {
-	TUX(49, 63, "tux.png", 0),
-	BIRD(60, 44, "bird.png", 1000);
-	
+
+	BIRD(60, 44, "bird.png", 0),
+	SHEEP(58, 60, "sheep.png", 50),
+	TUX(49, 63, "tux.png", 100);
 	
 	private String imageName;
 	private int cost;

@@ -1,7 +1,5 @@
 package view.menu;
 
-import java.util.Arrays;
-
 import common.MsgStrings;
 import common.events.MsgEvent;
 import enumerators.PlayerCharacter;
@@ -9,15 +7,19 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import model.CurrentUser;
+import model.UserDataInterface;
+import view.GenericView;
 
-public abstract class CharacterShopVBox extends VBox {
+public abstract class CharacterShopVBox extends BorderPane {
 	
 	private final Button buyBtn;
+	private final Button selectBtn;
 	private final PlayerCharacter character;
 	
-	public CharacterShopVBox(final PlayerCharacter character, final double coin) {
+	public CharacterShopVBox(final PlayerCharacter character, final GenericView view) {
 		super();
 		this.character = character;
 		
@@ -26,33 +28,65 @@ public abstract class CharacterShopVBox extends VBox {
 		final HBox infoBox = new HBox();
 		final Label coinLabel = new Label(String.valueOf(character.getCost()));
 		
-		buyBtn = new Button("buy");
-		buyBtn.setOnAction(e -> this.setAction());
-		Arrays.asList(PlayerCharacter.values()).forEach(e ->{
-			this.checkEnabled(e);
+		buyBtn = new Button(MsgStrings.BUY_CHARACTER);
+		buyBtn.setOnAction(e -> {
+			this.selectCharacter();
+			view.getController().sendMsgEvent(new MsgEvent(MsgStrings.BUY_CHARACTER));
 		});
-		checkTooExpensive(coin);
 		
-		infoBox.getChildren().addAll(coinLabel, buyBtn);
-		this.getChildren().addAll(img, infoBox);
+		selectBtn = new Button(MsgStrings.SET_CHARACTER);
+		selectBtn.setDisable(true);
+		selectBtn.setOnAction(e -> {
+				this.selectCharacter();
+				view.getController().sendMsgEvent(new MsgEvent(MsgStrings.SET_CHARACTER));
+		});
+		
+		infoBox.getChildren().addAll(coinLabel, buyBtn, selectBtn);
+		this.setCenter(img);
+		this.setBottom(infoBox);
 		this.setId("characters");
 	}
 
-	public void checkEnabled(final PlayerCharacter character) {
-		if(character.equals(this.character)) {
+	/**
+	 * Disable set button of current or locked characters, enable other
+	 * Disable buy button if character is unlocked
+	 */
+	public void setButtonActivation() {
+		final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
+		if(data.getCharacters().contains(character)) {
 			buyBtn.setDisable(true);
+			if(character.equals(data.getCurrentCharacter())) {
+				selectBtn.setDisable(true);
+			}
+			else {
+				selectBtn.setDisable(false);
+			}
 		}
-	};
+		else {
+			buyBtn.setDisable(false);
+			selectBtn.setDisable(true);
+		}
+		this.checkTooExpensive();
+	}
 	
-	public void checkTooExpensive(final double coin) {
+	public void setBuyActivation(final Boolean active) {
+		buyBtn.setDisable(active);
+	}
+	
+	public void setSelectActivation(final Boolean active) {
+		selectBtn.setDisable(active);
+	}
+	
+	public void checkTooExpensive() {
+		final Double coin = CurrentUser.getInstance().getUser().getUserData().getCoin();
 		if(coin < this.character.getCost()) {
 			buyBtn.setDisable(true);
 		}
 	}
 	
-	public abstract void setAction();
-	
-	public MsgEvent getMsgEvent() {
-		return new MsgEvent(MsgStrings.BUY_CHARACTER);
+	public abstract void selectCharacter();
+
+	public PlayerCharacter getCharacter() {
+		return character;
 	}
 }
