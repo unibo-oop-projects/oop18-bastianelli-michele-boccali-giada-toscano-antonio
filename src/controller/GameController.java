@@ -52,6 +52,10 @@ public final class GameController extends EventBusConnection implements GameCont
 		super();
 	}
 
+	/**
+	 * Returns the singleton instance of the GameController.
+	 * @return instance
+	 */
 	public static GameController getInstance() {
 		return INSTANCE;
 	}
@@ -89,25 +93,20 @@ public final class GameController extends EventBusConnection implements GameCont
 	public void tick() {
 		step++;
 		model.updateWorld();
-		//camera update
 		view.getCamera().update();
-		//tell all entities to update
 		model.getEntities().stream().forEach(e -> e.updateEntity());
-		//super.getBus().post(new UpdateEvent());
 		platformGenerator.update();
-		//remove entities out of the screen
+		enemyGenerator.update();
 		deletePassedEntities();
 		checkDeath(model.getPlayer().getViewPosition().getY());
 
 		double currentPhyY = model.getPlayer().getPhysicPosition().getY(); 
 		checkVictory(currentPhyY);
 
-		//check max height
 		if (currentPhyY > this.maxHeight) { 
 			this.maxHeight = currentPhyY;
 			hud.setMaxHeight(maxHeight);
 		}
-
 	}
 	
 
@@ -133,13 +132,22 @@ public final class GameController extends EventBusConnection implements GameCont
 	}
 
 	private void deletePassedEntities() {
-		final Iterator<Platform> iterator = GameController.getInstance().getGameModel().getPlatformSet().iterator();
-		while (iterator.hasNext()) {
-			final Platform platform = iterator.next();
+		final Iterator<Platform> platformIterator = GameController.getInstance().getGameModel().getPlatformSet().iterator();
+		while (platformIterator.hasNext()) {
+			final Platform platform = platformIterator.next();
 			if (platform.getViewPosition().getY() > (double) CommonStrings.WINDOW_HEIGHT) {
-				Log.add("deleted, " + platform.getViewPosition().getY() + " > " + CommonStrings.WINDOW_HEIGHT);
+				Log.add("deleted platform, " + platform.getViewPosition().getY() + " > " + CommonStrings.WINDOW_HEIGHT);
 				GameController.getInstance().getGameModel().getPlatformSet().remove(platform);
 			}
+		}
+		final Iterator<Entity> entityIterator = GameController.getInstance().getGameModel().getEntities().iterator();
+		while (entityIterator.hasNext()) {
+			final Entity entity = entityIterator.next();
+			if (entity.getViewPosition().getY() > (double) CommonStrings.WINDOW_HEIGHT) {
+				Log.add("deleted enemy, " + entity.getViewPosition().getY()+ " > " + CommonStrings.WINDOW_HEIGHT);
+				GameController.getInstance().getGameModel().getPlatformSet().remove(entity);
+			}
+			
 		}
 	}
 	
