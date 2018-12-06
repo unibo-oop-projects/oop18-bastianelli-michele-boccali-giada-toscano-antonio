@@ -5,6 +5,7 @@ package controller.entities;
  */
 
 import common.events.CollisionEvent;
+import controller.GameController;
 import model.entities.EntityModel;
 import view.entities.EntityView;
 
@@ -17,15 +18,16 @@ public class Platform extends AbstractEntity {
 	public Platform(EntityModel model, EntityView view) {
 		super(model, view);
 	}
-	
-	@Override
-	public void updateEntity() {
-		
-	}
 
 	@Override
 	protected void handleCollisionEvent(CollisionEvent collisionEvent) {
 		// TODO Auto-generated method stub
+	}
+
+	@Override
+	public void updateEntity() {
+		getView().updateView();
+		
 	}
 	
 }

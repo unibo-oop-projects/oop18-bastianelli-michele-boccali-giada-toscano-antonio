@@ -63,6 +63,7 @@ public final class GameController extends EventBusConnection implements GameCont
 			view = new GameView(this);
 			model = new GameModel(level);
 			model.createPlayer(playerCharacter, PLAYER_POSITION);
+			hud = new HUDImpl();
 			input = new PlayerInputManager(view.getScene());
 			platformGenerator = new PlatformGenerator(level);
 			platformGenerator.initLevel();

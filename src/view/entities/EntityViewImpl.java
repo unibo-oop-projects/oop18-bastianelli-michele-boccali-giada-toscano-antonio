@@ -6,6 +6,7 @@ import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import model.entities.EntityModel;
+import view.Camera;
 
 public class EntityViewImpl implements EntityView {
 
@@ -37,8 +38,8 @@ public class EntityViewImpl implements EntityView {
 	@Override
 	public final void updateView() {
 		// test
-		final Point2D position = entityModel.getPhysicEntity().getPosition();
-		//Point2D position =  Camera.physicsPointToCamera(entityModel.getPhysicEntity().getPosition());
+		//final Point2D position = entityModel.getPhysicEntity().getPosition();
+		Point2D position =  Camera.viewPointToCamera(entityModel.getPhysicEntity().getPosition());
 		image.setX(position.getX());
 		image.setY(position.getY());
 	}
