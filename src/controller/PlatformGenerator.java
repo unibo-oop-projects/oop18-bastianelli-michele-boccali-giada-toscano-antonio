@@ -50,19 +50,27 @@ public class PlatformGenerator {
 	 * Generates the starting platforms.
 	 */
 	public void initLevel() {
-			double fill = 0; 
-			//stub platform to get height
-			double platformHeight = AbstractFactory.createPlatform(platformType, new Point2D(CommonStrings.WINDOW_HEIGHT, CommonStrings.WINDOW_WIDTH)).getDimension().getHeight();
+		double fill = 0; 
+		//stub platform to get height
+		double platformHeight = AbstractFactory.createPlatform(platformType, new Point2D(CommonStrings.WINDOW_HEIGHT, CommonStrings.WINDOW_WIDTH)).getDimension().getHeight();
 
-			while (fill < CommonStrings.WINDOW_WIDTH) {
-				//final Point2D position = new Point2D(fill, CommonStrings.WINDOW_WIDTH - platformHeight);
-				final Point2D position = new Point2D(fill, CommonStrings.WINDOW_HEIGHT - platformHeight*2);
-				Log.add(position.getX() + " " + position.getY());
-				topPlatform = AbstractFactory.createPlatform(platformType, position);
-				GameController.getInstance().addPlatformToCollection(topPlatform);
-				Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
-				fill += topPlatform.getDimension().getWidth();
-			}
+		while (fill < CommonStrings.WINDOW_WIDTH) {
+			//final Point2D position = new Point2D(fill, CommonStrings.WINDOW_HEIGHT - platformHeight);
+			final Point2D position = new Point2D(fill, GameController.getInstance().getViewDimension().getHeight() - 55);
+			Log.add(position.getX() + " " + position.getY());
+			topPlatform = AbstractFactory.createPlatform(platformType, position);
+			GameController.getInstance().addPlatformToCollection(topPlatform);
+			GameController.getInstance().addEntityToCollection(topPlatform, topPlatform.getBody());
+			Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
+			fill += topPlatform.getDimension().getWidth();
+		}
+		for (int i = 0; i < MAX_PLATFORMS; i++) {
+			final Point2D position = calculatePlatformPosition();
+			topPlatform = AbstractFactory.createPlatform(platformType, position);
+			GameController.getInstance().getGameModel().getPlatformSet().add(topPlatform);
+			GameController.getInstance().addEntityToCollection(topPlatform, topPlatform.getBody());
+			Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
+		}
 	}
 
 	/**
@@ -95,10 +103,9 @@ public class PlatformGenerator {
 		final double rnd = RANDOM.nextDouble();
 
 		final double platformX = rnd * (CommonStrings.WINDOW_WIDTH - PLATFORM_SPACING);
-
-		final double platformY;
-		platformY = topPlatform.getPhysicPosition().getY() - spacing; 
-
+		
+		final double platformY = topPlatform.getPhysicPosition().getY() - spacing; 
+		
 		Point2D generatedPlatform = new Point2D(platformX, platformY);
 
 		if (generatedPlatform.distance(topPlatform.getPhysicPosition()) > DELTA_HEIGHT) {

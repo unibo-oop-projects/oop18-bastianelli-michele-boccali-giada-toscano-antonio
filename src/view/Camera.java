@@ -1,20 +1,11 @@
 package view;
 
 
-import java.util.Iterator;
-import java.util.function.Consumer;
-
-import com.google.common.util.concurrent.Service.Listener;
-
 import common.CommonStrings;
 import common.EventBusConnection;
 import common.Log;
-import common.events.UpdateEvent;
 import controller.GameController;
-import controller.entities.Entity;
-import controller.entities.Platform;
 import javafx.geometry.Point2D;
-import javafx.scene.Node;
 
 /**
  * Handles the movement of the camera in the game. It also handles conversion between JavaFX coordinates and JBox2D coordinates.
@@ -66,27 +57,15 @@ public class Camera extends EventBusConnection {
 			yDifference = y - lastY;
 			lastY = y;
 		}
-		if (yDifference > 2) {
-			yDifference = 2;
-		}
-		if (yDifference < 0) {
+		/*if (yDifference < -2) {
+			yDifference = -2;
+		}*/
+		if (yDifference > 0) {
 			yDifference = 0;
 		}
 		Log.add("Y = " + yDifference);
-		if (y < CAMERA_THRESHOLD / 4) {
-			cameraPosition = cameraPosition.add(0, yDifference);
-
-			Iterator<Platform> iterator = GameController.getInstance().getGameModel().getPlatformSet().iterator();
-			while (iterator.hasNext()) {
-				Platform p = iterator.next();
-				p.updateEntity();
-			}
-
-			Iterator<Entity> iterator2 = GameController.getInstance().getGameModel().getEntities().iterator();
-			while (iterator2.hasNext()) {
-				Entity entity = iterator2.next();
-				entity.updateEntity();
-			}
+		if (y < CAMERA_THRESHOLD) {
+			cameraPosition = cameraPosition.add(0, -yDifference);
 		}
 	}
 

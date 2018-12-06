@@ -2,6 +2,8 @@ package controller;
 import java.util.Iterator;
 import java.util.Optional;
 
+import org.jbox2d.dynamics.Body;
+
 import common.CommonStrings;
 import common.EventBusConnection;
 import common.Log;
@@ -28,9 +30,11 @@ import view.PlayerInputManager;
  */
 public final class GameController extends EventBusConnection implements GameControllerInterface {
 	
-	private static final Point2D PLAYER_POSITION = new Point2D(300, 300);
-	
 	private static final GameController INSTANCE = new GameController();
+
+	private static final Point2D PLAYER_POSITION = new Point2D(300, 300);
+	private static final float FRAMERATE  = 1.0f / 60.0f;
+	
 	private PlatformGenerator platformGenerator;
 	private EnemyGenerator enemyGenerator;
 	private PlayerInputManager input;
@@ -64,8 +68,8 @@ public final class GameController extends EventBusConnection implements GameCont
 	public void init(final PlayerCharacter playerCharacter, final Optional<Level> optionalLevel) {
 		if (optionalLevel.isPresent()) {
 			this.level = optionalLevel.get();
-			view = new GameView(this);
-			model = new GameModel(level);
+			view = new GameView(FRAMERATE, this);
+			model = new GameModel(FRAMERATE, level);
 			model.createPlayer(playerCharacter, PLAYER_POSITION);
 			hud = new HUDImpl();
 			input = new PlayerInputManager(view.getScene());
@@ -73,6 +77,7 @@ public final class GameController extends EventBusConnection implements GameCont
 			platformGenerator.initLevel();
 			enemyGenerator = new EnemyGenerator(level);
 			enemyGenerator.init();
+			CollisionHandler collisionHandler = new CollisionHandler();
 			victory = false;
 		} else {
 			throw new IllegalArgumentException("Null level exception");
@@ -94,7 +99,7 @@ public final class GameController extends EventBusConnection implements GameCont
 		step++;
 		model.updateWorld();
 		view.getCamera().update();
-		model.getEntities().stream().forEach(e -> e.updateEntity());
+		model.updateEntities();
 		platformGenerator.update();
 		enemyGenerator.update();
 		deletePassedEntities();
@@ -140,6 +145,7 @@ public final class GameController extends EventBusConnection implements GameCont
 				GameController.getInstance().getGameModel().getPlatformSet().remove(platform);
 			}
 		}
+		/*
 		final Iterator<Entity> entityIterator = GameController.getInstance().getGameModel().getEntities().iterator();
 		while (entityIterator.hasNext()) {
 			final Entity entity = entityIterator.next();
@@ -147,13 +153,13 @@ public final class GameController extends EventBusConnection implements GameCont
 				Log.add("deleted enemy, " + entity.getViewPosition().getY()+ " > " + CommonStrings.WINDOW_HEIGHT);
 				GameController.getInstance().getGameModel().getPlatformSet().remove(entity);
 			}
-			
 		}
+		*/
 	}
 	
 	@Override
-	public void addEntityToCollection(final Entity entity) {
-		model.getEntities().add(entity);
+	public void addEntityToCollection(final Entity entity, final Body body) {
+		model.addEntityToMap(entity, body);
 	}
 	
 	@Override

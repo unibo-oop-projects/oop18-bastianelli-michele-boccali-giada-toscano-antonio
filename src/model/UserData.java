@@ -18,7 +18,7 @@ public class UserData implements Serializable, UserDataInterface {
 	private Level level;
 	private double score;
 	private double coin;
-	private HashSet<PlayerCharacter> characters;
+	private Set<PlayerCharacter> characters;
 	private PlayerCharacter currentCharacter;
 	
 	public UserData() {
@@ -34,7 +34,7 @@ public class UserData implements Serializable, UserDataInterface {
 		return level;
 	}
 
-	public void setLevel(Level level) {
+	public void setLevel(final Level level) {
 		this.level = level;
 	}
 
@@ -44,13 +44,13 @@ public class UserData implements Serializable, UserDataInterface {
 	}
 
 	@Override
-	public void setScore(double score) {
+	public void setScore(final double score) {
 		this.score = score;
 	}
 
 	@Override
 	public HashSet<PlayerCharacter> getCharacters() {
-		return characters;
+		return new HashSet<>(characters);
 	}
 
 	@Override
@@ -59,7 +59,7 @@ public class UserData implements Serializable, UserDataInterface {
 	}
 
 	@Override
-	public void setCurrentCharacter(PlayerCharacter currentCharacter) {
+	public void setCurrentCharacter(final PlayerCharacter currentCharacter) {
 		this.currentCharacter = currentCharacter;
 	}
 
@@ -69,23 +69,31 @@ public class UserData implements Serializable, UserDataInterface {
 	}
 
 	@Override
-	public void setCoin(double coin) {
+	public void setCoin(final double coin) {
 		this.coin = coin;
 	}
 
 	@Override
-	public void addCoin(double coin) {
-		// TODO Auto-generated method stub
-		
+	public void subtractCoin(final double coin) {
+		if(coin >= 0 && coin <= this.coin) {
+			this.coin -= coin;
+		}
+	}
+	
+	@Override
+	public void addCoin(final double coin) {
+		if(coin >= 0) {
+			this.coin += coin;
+		}
 	}
 
 	@Override
-	public void setCharacters(Set<PlayerCharacter> character) {
+	public void setCharacters(final Set<PlayerCharacter> character) {
 		this.characters = new HashSet<>(character);
 	}
 
 	@Override
-	public void addCharacter(PlayerCharacter character) {
+	public void addCharacter(final PlayerCharacter character) {
 		this.characters.add(character);
 	}
 

@@ -22,11 +22,14 @@ public class LoginView extends GenericView {
 	public LoginView(final Controller c) {
 		super(c);
 		final BorderPane borderPane = new BorderPane();
-		super.init(borderPane);
+		super.init(borderPane, 90.0, 150.0, 40.0, 40.0);
 		
 		//title
 		final Label title = new Label("Jump Mania");
-		borderPane.setTop(title);
+		title.setId("title");
+		final HBox titleBox = new HBox();
+		titleBox.getChildren().add(title);
+		borderPane.setTop(titleBox);
 		
 		//central
 		final VBox textBox = new VBox();
@@ -39,6 +42,7 @@ public class LoginView extends GenericView {
 		
 		error = new Label();
 		error.setVisible(false);
+		error.setId("error-label");
 		
 		textBox.getChildren().addAll(username, usernameField, password, passwordField, error);
 		borderPane.setCenter(textBox);

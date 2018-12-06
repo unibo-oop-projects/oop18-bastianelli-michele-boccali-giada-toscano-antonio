@@ -37,7 +37,7 @@ public class EnemyGenerator {
 	 */
 	public EnemyGenerator(final Level level) {
 		this.level = level;
-		levelEnemy = EnemyCharacter.PARABEETLE;
+		this.levelEnemy = EnemyCharacter.PARABEETLE;
 	}
 	
 	/**
@@ -50,6 +50,7 @@ public class EnemyGenerator {
 		}
 	}
 	
+	
 	/**
 	 * Does a tick of the enemy generator.
 	 */
@@ -58,7 +59,7 @@ public class EnemyGenerator {
 				.filter(en -> en instanceof Enemy)
 				.map(en -> (Enemy) en)
 				.collect(Collectors.toSet());*/
-		final Set<Entity> enemies = GameController.getInstance().getGameModel().getEntities();
+		final Set<Platform> enemies = GameController.getInstance().getGameModel().getPlatformSet();
 		while (enemies.size() < MAX_ENEMIES) {
 			final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
 			generateEnemy(platforms);
@@ -75,7 +76,7 @@ public class EnemyGenerator {
 		} while (platform.getViewPosition().getY() < 0);
 		final Point2D pos = EntityCreationUtils.getPositionOnPlatform(platform, levelEnemy.getWidth(), levelEnemy.getHeight());
 		final Enemy enemy = AbstractFactory.createEnemy(levelEnemy, pos);
-		GameController.getInstance().addEntityToCollection(enemy);
+		GameController.getInstance().addEntityToCollection(enemy, enemy.getBody());
 		Log.add("generated enemy on " + pos.getX() + "-" + pos.getY());
 	}
 }

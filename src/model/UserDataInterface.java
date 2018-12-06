@@ -67,6 +67,12 @@ public interface UserDataInterface {
 	public void addCoin(double coin);
 	
 	/**
+	 * Subtrat coin to the actual coin owned
+	 * @param coin : the new coin value, must be not negative
+	 */
+	public void subtractCoin(double coin);
+	
+	/**
 	 * Set PlayerCharacters
 	 * @param character : Set of characters
 	 */

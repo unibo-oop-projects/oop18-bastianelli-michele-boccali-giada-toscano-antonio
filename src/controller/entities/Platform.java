@@ -5,22 +5,21 @@ package controller.entities;
  */
 
 import common.events.CollisionEvent;
-import controller.GameController;
 import model.entities.EntityModel;
 import view.entities.EntityView;
 
 public class Platform extends AbstractEntity {
-	
+
 	/**
-	 * Creates a new platform and adds it to the view
+	 * Creates a new platform and adds it to the view.
 	 * @param the platformType
 	 */
-	public Platform(EntityModel model, EntityView view) {
+	public Platform(final EntityModel model, final EntityView view) {
 		super(model, view);
 	}
 
 	@Override
-	protected void handleCollisionEvent(CollisionEvent collisionEvent) {
+	protected void handleCollisionEvent(final CollisionEvent collisionEvent) {
 		// TODO Auto-generated method stub
 	}
 

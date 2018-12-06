@@ -22,7 +22,7 @@ public class StatisticsView extends GenericView {
 	public StatisticsView(final Controller c) {
 		super(c);
 		final VBox box = new VBox();
-		super.init(box);
+		super.init(box, 40.0, 40.0, 0.0, 0.0);
 		
 		final List<Label> listStat = new ArrayList<Label>(getStat());
 		

@@ -18,20 +18,6 @@ public interface EntityModel {
 	 */
 	EntityType getEntityType();
 	
-//	/**
-//	 * Set the image name
-//	 * @param imageName
-//	 * 			is the image name associated to this entity
-//	 */
-//	@Deprecated
-//	void setImageName(String imageName);
-//
-//	/**
-//	 * @return the image name
-//	 */
-//	@Deprecated
-//	String getImageName();
-	
 	/**
 	 * @return the {@link PhysicEntity}
 	 */
@@ -51,6 +37,15 @@ public interface EntityModel {
 	 * @return the requested component
 	 */
 	<C extends Component> C getComponent(Class<C> component);
+	
+	
+	/**
+	 * Check if the entity model contain this component.
+	 * @param component
+	 * 			the component class to check
+	 * @return true if contained, false otherwise
+	 */
+	<C extends Component> boolean contain(Class<C> component);
 	
 	/**
 	 * Update all entity components
