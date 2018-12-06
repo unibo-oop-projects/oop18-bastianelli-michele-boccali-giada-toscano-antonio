@@ -1,15 +1,15 @@
 package model.components;
 
-import javafx.geometry.Point2D;
+import org.jbox2d.common.Vec2;
 
 /**
- * Interface to represents a movement component
+ * Interface to represents a movement component.
  */
 public interface Movement {
 
-	/** Move the entity to the desired direction
+	/** Move the entity to the desired direction.
 	 * @param direction
 	 * 			the direction of the movement to be applied.
 	 */
-	void move(Point2D movementValue);
+	void move(Vec2 movementValue);
 }

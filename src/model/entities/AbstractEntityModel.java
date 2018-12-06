@@ -17,17 +17,8 @@ public abstract class AbstractEntityModel implements EntityModel {
 	
 	private EntityType entityType;
 	private Type specificType;
-	private String imageName;
 	private PhysicEntity physicEntity;
 	private ComponentSetImpl<Component> myComponents;
-	
-	
-//	public AbstractEntityModel(EntityType entityType, PhysicEntity physicEntity, String imageName) {
-//		this.physicEntity = physicEntity;
-//		this.entityType = entityType;
-//		this.imageName = imageName;
-//		this.myComponents = new ComponentSetImpl<>();
-//	}
 	
 	public AbstractEntityModel(final EntityType entityType, final Type type, final PhysicEntity physicEntity) {
 		this.physicEntity = physicEntity;
@@ -68,7 +59,13 @@ public abstract class AbstractEntityModel implements EntityModel {
 	
 	@Override
 	public final <C extends Component> C getComponent(final Class<C> component) {
+		myComponents.stream().forEach(System.out::println);
 		return myComponents.getComponent(component);
+	}
+
+	@Override
+	public final <C extends Component> boolean contain(final Class<C> component) {
+		return myComponents.isPresent(component);
 	}
 
 	@Override
@@ -83,7 +80,7 @@ public abstract class AbstractEntityModel implements EntityModel {
 			.stream()
 			.filter(c -> (c instanceof UpdableComponent))
 			.map(UpdableComponent.class::cast)
-			.forEach(c->update());
+			.forEach(c -> update());
 	}
 
 }

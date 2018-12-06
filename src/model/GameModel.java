@@ -1,12 +1,16 @@
 package model;
 
+import java.util.Map;
 import java.util.Set;
 
 import org.jbox2d.common.Vec2;
+import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.World;
 
+import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 
+import controller.CollisionHandler;
 import controller.entities.Entity;
 import controller.entities.Platform;
 import controller.entities.Player;
@@ -16,33 +20,42 @@ import factories.AbstractFactory;
 import javafx.geometry.Point2D;
 
 public final class GameModel {
-	
-	private static final float TIME_STEP = 1.0f / 20.f;
-	private static final int VELOCITY_ITERATION = 8;
-	private static final int POSITION_ITERATIONS = 3;
+
+	private static final int VELOCITY_ITERATION = 10;
+	private static final int POSITION_ITERATIONS = 10;
+	private float framerate;
 	
 	private World world;
 	private Set<Platform> platformSet;
-	private Set<Entity> entities;
+	private Map<Body, Entity> entitiesMap;
 	private Player player;
 	
 	private static final Vec2 GRAVITY = new Vec2(0, 9.8f);
 
 	/**
 	 * Instantiates the game entities and the JBox2D world
+	 * @param framerate
 	 * @param level
 	 */
-	public GameModel(Level level) {
+	public GameModel(final float framerate, final Level level) {
+		this.framerate = framerate;
 		world = new World(GRAVITY.mul((float) level.getDifficulty()));
+		world.setContactListener(new CollisionHandler());
 		platformSet = Sets.newConcurrentHashSet();
-		entities = Sets.newConcurrentHashSet();
+		entitiesMap = Maps.newConcurrentMap();
 	}
 	
 	/**
 	 *	Does a JBox2D step and updates the model.
 	 */
 	public void updateWorld() {
-		world.step(TIME_STEP, VELOCITY_ITERATION, POSITION_ITERATIONS);
+		world.step(framerate, VELOCITY_ITERATION, POSITION_ITERATIONS);
+	}
+	
+	public void updateEntities() {
+		if (!entitiesMap.isEmpty()) {
+			entitiesMap.values().stream().forEach(Entity::updateEntity);
+		}
 	}
 	
 	/**
@@ -61,14 +74,36 @@ public final class GameModel {
 		return platformSet;
 	}
 
-	/**
-	 * Returns the set with all entities, except platforms.
-	 * @return the entities set
-	 */
-	public Set<Entity> getEntities() {
-		return entities;
+//	/**
+//	 * Returns the set with all entities, except platforms.
+//	 * @return the entities set
+//	 */
+//	public Set<Entity> getEntities() {
+//		return entities;
+//	}
+//	
+	
+	public void removeEntityFromMap(final Entity entity) {
+		if (!entitiesMap.isEmpty() && entitiesMap.containsKey(entity.getBody())) {
+			entitiesMap.remove(entity.getBody());
+		}
 	}
-
+	
+	public void addEntityToMap(final Entity entity, final Body body) {
+		entitiesMap.put(body, entity);
+	}
+	
+	public Entity getEntityFromBody(final Body body) {
+		if (!entitiesMap.isEmpty()) {
+			if (entitiesMap.containsKey(body)) {
+				return entitiesMap.get(body);
+			}
+			throw new IllegalArgumentException("This body doesn't exist inside the entity collection!");
+		} else {
+			throw new IllegalArgumentException("Entity collection is empty");
+		}
+	}
+	
 	/**
 	 * Returns the player entity.
 	 * @return player entity.
@@ -84,9 +119,9 @@ public final class GameModel {
 	 * @param position
 	 * 			the position where to create the player
 	 */
-	public void createPlayer(PlayerCharacter character, Point2D position) {
+	public void createPlayer(final PlayerCharacter character, final Point2D position) {
 		player = AbstractFactory.createPlayer(character, position);
-		entities.add(player);
+		addEntityToMap(player, player.getBody());
 	}
 
 }

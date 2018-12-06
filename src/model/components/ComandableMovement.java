@@ -1,7 +1,9 @@
 package model.components;
 
-import javafx.geometry.Point2D;
+import org.jbox2d.common.Vec2;
+
 import model.entities.EntityModel;
+import model.physics.Box2DUtils;
 
 public class ComandableMovement extends AbstractMovement {
 
@@ -9,8 +11,8 @@ public class ComandableMovement extends AbstractMovement {
 		super(owner, speed);
 	}
 	
-	public void move(Point2D point) {
-		final Point2D movement = point.multiply(this.getSpeed());
-		this.getOwner().getPhysicEntity().applyImpulse(movement);
+	public void move(Vec2 point) {
+		final Vec2 moVec2 = point.mul(this.getSpeed());
+		this.getOwner().getPhysicEntity().applyImpulse(Box2DUtils.vecToPoint(moVec2));
 	}
 }
