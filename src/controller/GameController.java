@@ -18,6 +18,7 @@ import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import model.CurrentUser;
 import model.GameModel;
 import view.GameView;
 import view.PlayerInputManager;
@@ -33,13 +34,19 @@ public final class GameController extends EventBusConnection implements GameCont
 	private PlatformGenerator platformGenerator;
 	private EnemyGenerator enemyGenerator;
 	private PlayerInputManager input;
-	
+	private HUD hud;
 	private GameModel model;
 	private GameView view;
 	
 	private int step;
+	private double maxHeight = STARTING_Y;
 	private Level level;
 
+	private boolean victory;
+	
+	private static final double VICTORY_HEIGHT = 30000f;
+	private static final double STARTING_X = 300;
+	private static final double STARTING_Y = 300;
 	
 	private GameController() {
 		super();
@@ -61,8 +68,9 @@ public final class GameController extends EventBusConnection implements GameCont
 			platformGenerator.initLevel();
 			enemyGenerator = new EnemyGenerator(level);
 			enemyGenerator.init();
+			victory = false;
 		} else {
-			throw new IllegalArgumentException("Level not valid");
+			throw new IllegalArgumentException("Null level exception");
 		}
 	}
 	
@@ -88,16 +96,47 @@ public final class GameController extends EventBusConnection implements GameCont
 		platformGenerator.update();
 		//remove entities out of the screen
 		deletePassedEntities();
-		
-		//TODO: complete tick implementation		
+		checkDeath(model.getPlayer().getViewPosition().getY());
+
+		double currentPhyY = model.getPlayer().getPhysicPosition().getY(); 
+		checkVictory(currentPhyY);
+
+		//check max height
+		if (currentPhyY > this.maxHeight) { 
+			this.maxHeight = currentPhyY;
+			hud.setMaxHeight(maxHeight);
+		}
+
 	}
 	
+
+	private void checkDeath(final double currentY) {
+		if (currentY > CommonStrings.WINDOW_HEIGHT) {
+			CurrentUser.getInstance().getUser().getUserData().setScore(hud.getScore());
+			CurrentUser.getInstance().getUser().getUserData().setCoin(hud.getCoins());
+			//CurrentUser.getInstance().getUser().getUserData().setMaxHeight(hud.getMaxHeight());
+
+			Log.add("Game over");
+			sendMsgEvent(new MsgEvent(MsgStrings.END_GAME));
+		}
+	}
+	
+	private void checkVictory(final double currentY) {
+		if (currentY >= VICTORY_HEIGHT) {
+			if (!victory) {
+				int unlockedLevel = CurrentUser.getInstance().getUser().getUserData().getLevel().ordinal();
+				CurrentUser.getInstance().getUser().getUserData().setLevel(Level.values()[unlockedLevel + 1]);
+				victory = true;
+			}
+		}
+	}
+
 	private void deletePassedEntities() {
 		final Iterator<Platform> iterator = GameController.getInstance().getGameModel().getPlatformSet().iterator();
 		while (iterator.hasNext()) {
 			final Platform platform = iterator.next();
-			if (platform.getViewPosition().getY() > (double) CommonStrings.WINDOW_WIDTH) {
-				Log.add("deleted");
+			if (platform.getViewPosition().getY() > (double) CommonStrings.WINDOW_HEIGHT) {
+				Log.add("deleted, " + platform.getViewPosition().getY() + " > " + CommonStrings.WINDOW_HEIGHT);
 				GameController.getInstance().getGameModel().getPlatformSet().remove(platform);
 			}
 		}
@@ -147,6 +186,22 @@ public final class GameController extends EventBusConnection implements GameCont
 	public ObservableList<Node> getViewNodes() {
 		return view.getRootNodes();
 	}
+	
+	/**
+	 * Returns the max height the player has reached.
+	 * @return max height
+	 */
+	public double getMaxHeight() {
+		return maxHeight;
+	}
+	
+	/**
+	 * Returns the height the player has to reach to win.
+	 * @return victory height
+	 */
+	public double getVictoryHeight() {
+		return VICTORY_HEIGHT;
+	}
 
 	@Override
 	public void sendMsgEvent(final MsgEvent event) {
@@ -164,4 +219,6 @@ public final class GameController extends EventBusConnection implements GameCont
 				break;
 		}
 	}
+
+
 }
