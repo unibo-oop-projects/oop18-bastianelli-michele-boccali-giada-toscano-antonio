@@ -21,22 +21,22 @@ public class EnemyGenerator {
 	private Level level;
 	private EnemyCharacter levelEnemy;
 	
-	public EnemyGenerator(Level level) {
+	public EnemyGenerator(final Level level) {
 		this.level = level;
-		levelEnemy = EnemyCharacter.PARABEETLE;
+		this.levelEnemy = EnemyCharacter.PARABEETLE;
 	}
 	
-	public void init() {
-		final Set platforms  = GameController.getInstance().getGameModel().getPlatformSet();
-		if(platforms.size() > 0) {
-			int rnd = RANDOM.nextInt(platforms.size());
-			Iterator<Platform> iterator = platforms.iterator();
+	public final void init() {
+		final Set<Platform> platforms  = GameController.getInstance().getGameModel().getPlatformSet();
+		if (!platforms.isEmpty() && platforms.size() > 0) {
+			final int rnd = RANDOM.nextInt(platforms.size());
+			final Iterator<Platform> iterator = platforms.iterator();
 			final Platform platform = Iterators.get(iterator, rnd);
 			final Point2D pos = EntityCreationUtils.getPositionOnPlatform(platform, levelEnemy.getWidth(), levelEnemy.getHeight());
-			
+
 			final Enemy enemy = AbstractFactory.createEnemy(levelEnemy, pos);
-			GameController.getInstance().addEntityToCollection(enemy);
-			
+			GameController.getInstance().addEntityToCollection(enemy, enemy.getBody());
+
 		}
 	}
 		

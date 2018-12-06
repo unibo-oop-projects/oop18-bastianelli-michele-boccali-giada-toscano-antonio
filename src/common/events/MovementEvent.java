@@ -1,12 +1,12 @@
 package common.events;
 
-import javafx.geometry.Point2D;
+import org.jbox2d.common.Vec2;
 
 public class MovementEvent implements Event {
 	
-	private final Point2D movementValue;
+	private final Vec2 movementValue;
 
-	public MovementEvent(final Point2D movementValue) {
+	public MovementEvent(final Vec2 movementValue) {
 		this.movementValue = movementValue;
 	}
 
@@ -15,7 +15,7 @@ public class MovementEvent implements Event {
 	 * @return
 	 * 		the movement value represented as a Point2D
 	 */
-	public final Point2D getMovementValue() {
+	public final Vec2 getMovementValue() {
 		return movementValue;
 	}
 

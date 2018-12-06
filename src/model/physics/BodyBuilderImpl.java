@@ -18,17 +18,17 @@ public final class BodyBuilderImpl implements BodyBuilder {
 	private Optional<Point2D> pos;
 	private Optional<Dimension2D> dimension;
 	private float frictionValue = 0;
-	private float densityValue;
+	private float densityValue = 1;
 	private float restitutionValue = 0;
 	private float gravityValue = 1;
 	private boolean isSubjectToForces = true;
     private boolean isSolid = true;
     private boolean isMoveable = true;
-    private boolean isAllowedToSleep = true;
+    private boolean isAllowedToSleep = false;
     private World world;
-    
+
     private static final BodyBuilder BUILDER = new BodyBuilderImpl(GameController.getInstance().getGameModel().getWorld());
-    
+
     private BodyBuilderImpl(final World world) {
 		this.world = world;
 	}
@@ -108,6 +108,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
 		
 		final BodyDef bodyDef = new BodyDef();
 		bodyDef.setFixedRotation(true);
+		bodyDef.setLinearDamping(0);
         bodyDef.setType(makeType());
         bodyDef.setPosition(Box2DUtils.pointToVec(pos.get()));
         
@@ -121,8 +122,9 @@ public final class BodyBuilderImpl implements BodyBuilder {
         final PolygonShape shape = new PolygonShape();
         shape.setAsBox((float) dimension.get().getWidth() / 2, (float) dimension.get().getHeight() / 2);
         fixtureDef.setShape(shape);
+        
         body.createFixture(fixtureDef);
-        body.resetMassData();
+        //body.resetMassData();
         body.setGravityScale(gravityValue);
         
         return new PhysicEntityImpl(body, dimension.get());
