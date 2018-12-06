@@ -49,7 +49,9 @@ public class FactoryPlayer extends GenericFactory {
 			super(TYPE, BodyBuilderImpl.getInstance()
 							.position(position)
 							.size(new Dimension2D(TYPE.getWidth(), TYPE.getHeight()))
-							.restitution(1)
+							.friction(0)
+							.density(1)
+							.restitution(0)
 							.build()); 
 		}
 	}
@@ -58,16 +60,17 @@ public class FactoryPlayer extends GenericFactory {
 		private static final PlayerCharacter TYPE = PlayerCharacter.TUX;
 
 		private static final float FRICTION = 0.5f;
+		private static final float JUMP = 70.0f;
 		private static final float GRAVITY = 0.9f;
 		private static final float SPEED = 2;
 
 		Tux(final Point2D position) {
-			super(TYPE, SPEED, 
+			super(TYPE, SPEED, JUMP,
 					BodyBuilderImpl.getInstance()
 							.position(position)
 							.size(new Dimension2D(TYPE.getWidth(), TYPE.getHeight()))
 							.friction(0)
-							.restitution(1)
+							.restitution(0)
 							.build());
 		}
 	}

@@ -5,6 +5,7 @@ import javafx.geometry.Point2D;
 /**
  *	Represents the allowed area, of a rectangular shape, where the autonomous bot entity are allowed to move in.
  */
+@Deprecated
 public class MovementArea {
 
 	private Point2D startingPosition;

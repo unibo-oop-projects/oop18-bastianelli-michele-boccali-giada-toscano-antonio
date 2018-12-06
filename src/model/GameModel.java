@@ -21,8 +21,8 @@ import javafx.geometry.Point2D;
 
 public final class GameModel {
 
-	private static final int VELOCITY_ITERATION = 8;
-	private static final int POSITION_ITERATIONS = 3;
+	private static final int VELOCITY_ITERATION = 10;
+	private static final int POSITION_ITERATIONS = 10;
 	private float framerate;
 	
 	private World world;

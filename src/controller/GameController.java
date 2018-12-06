@@ -29,10 +29,11 @@ import view.PlayerInputManager;
  */
 public final class GameController extends EventBusConnection implements GameControllerInterface {
 	
+	private static final GameController INSTANCE = new GameController();
+
 	private static final Point2D PLAYER_POSITION = new Point2D(300, 300);
 	private static final float FRAMERATE  = 1.0f / 60.0f;
 	
-	private static final GameController INSTANCE = new GameController();
 	private PlatformGenerator platformGenerator;
 	private EnemyGenerator enemyGenerator;
 	private PlayerInputManager input;
@@ -64,6 +65,7 @@ public final class GameController extends EventBusConnection implements GameCont
 			platformGenerator.initLevel();
 			enemyGenerator = new EnemyGenerator(level);
 			//enemyGenerator.init();
+			//CollisionHandler collisionHandler = new CollisionHandler();
 		} else {
 			throw new IllegalArgumentException("Level not valid");
 		}

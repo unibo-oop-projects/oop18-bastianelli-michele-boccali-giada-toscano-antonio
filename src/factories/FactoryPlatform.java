@@ -1,6 +1,5 @@
 package factories;
 
-import common.Log;
 import controller.entities.Entity;
 import controller.entities.Platform;
 import enumerators.PlatformType;
@@ -14,14 +13,12 @@ import view.entities.EntityView;
 
 public class FactoryPlatform  extends GenericFactory {
 
-	private static final float DEFAULT_RESTITUTION = 1.0f;
+	private static final float DEFAULT_RESTITUTION = 0;
 	
 	@Override
 	protected final Entity createEntity(final Type type, final Point2D position) {
 		final PlatformModel model = (PlatformModel) createModel(type, position);
-		Log.add("MODEL: " + model.getPhysicPosition().toString());
 		final EntityView view = createView(model);
-		Log.add("VIEW: " + view.getViewPosition().toString());
 		return new Platform(model, view);
 	}
 	

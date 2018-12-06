@@ -44,9 +44,8 @@ public class ComponentSetImpl<T> implements ComponentSet<T> {
 		if (componentSet.containsKey(type)) {
 			return type.cast(componentSet.get(type));
 		} else {
-			//throw exception
+			throw new IllegalArgumentException("This class is not included into the set: " + type.toString());
 		}
-		return null;
 	}
 
 	@Override
