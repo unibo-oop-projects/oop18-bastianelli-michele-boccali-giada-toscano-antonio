@@ -8,19 +8,16 @@ import controller.GameController;
 import javafx.geometry.Point2D;
 
 /**
- * Handles the movement of the camera in the game. It also handles conversion between JavaFX coordinates and JBox2D coordinates
+ * Handles the movement of the camera in the game. It also handles conversion between JavaFX coordinates and JBox2D coordinates.
  */
 public class Camera extends EventBusConnection {
 
 	private static Point2D cameraPosition = new Point2D(0, 0);
-		
-	private final static double CAMERA_THRESHOLD = CommonStrings.WINDOW_HEIGHT / 2;
-	private final static Point2D CAMERA_MOVEMENT = new Point2D(0, 2.0);
+
+	private static final double CAMERA_THRESHOLD = CommonStrings.WINDOW_HEIGHT / 2;
 	
 	private double yDifference = 0;
 	private double lastY = 0;
-
-	private boolean listener;
 
 	
 	/**
@@ -28,7 +25,6 @@ public class Camera extends EventBusConnection {
 	 */
 	public Camera() {
 		super();
-		
 	}
 	
 	/**
@@ -47,7 +43,6 @@ public class Camera extends EventBusConnection {
 	 */
 	public static Point2D cameraPointToView(final Point2D cameraPoint) {
 		return new Point2D(cameraPoint.getX() - cameraPosition.getX(), cameraPoint.getY() - cameraPosition.getY());	
-		
 	}
 
 	
@@ -62,27 +57,15 @@ public class Camera extends EventBusConnection {
 			yDifference = y - lastY;
 			lastY = y;
 		}
-		if (yDifference > 2) {
-			yDifference = 2;
-		}
-		if (yDifference < 0) {
+		/*if (yDifference < -2) {
+			yDifference = -2;
+		}*/
+		if (yDifference > 0) {
 			yDifference = 0;
 		}
-		
 		Log.add("Y = " + yDifference);
 		if (y < CAMERA_THRESHOLD) {
-			//Log.add("update");
-			cameraPosition = cameraPosition.add(0, yDifference);
-//			Iterator<Platform> iterator = GameController.getInstance().getGameModel().getPlatformSet().iterator();
-//			while (iterator.hasNext()) {
-//				Platform p = iterator.next();
-//				p.updateEntity();
-//			}
-//			Iterator<Entity> iterator2 = GameController.getInstance().getGameModel().get().iterator();
-//			while (iterator2.hasNext()) {
-//				Entity entity = iterator2.next();
-//				entity.updateEntity();
-//			}
+			cameraPosition = cameraPosition.add(0, -yDifference);
 		}
 	}
 
@@ -94,7 +77,6 @@ public class Camera extends EventBusConnection {
 	public Point2D getCameraPosition() {
 		return cameraPosition;
 	}
-	
 	
 }
 

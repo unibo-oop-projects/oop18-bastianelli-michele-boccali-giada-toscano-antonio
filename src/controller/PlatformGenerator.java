@@ -1,6 +1,7 @@
 package controller;
 
 import java.util.Random;
+import java.util.Set;
 
 import common.CommonStrings;
 import common.Log;
@@ -11,11 +12,11 @@ import factories.AbstractFactory;
 import javafx.geometry.Point2D;
 
 /**
- * Generates platforms based on player height and difficulty level
+ * Generates platforms based on player height and difficulty level.
  */
 public class PlatformGenerator {
-	
-	private static final int MAX_PLATFORMS = 10;
+
+	private static final int MAX_PLATFORMS = 20;
 	private static final double PLATFORM_SPACING = 70.0;
 	private static final double DELTA_HEIGHT = 250.0;
 	private static final Random RANDOM = new Random();
@@ -25,10 +26,10 @@ public class PlatformGenerator {
 	private Level level;
 	
 	/**
-	 * Generates platforms based on level
+	 * Generates platforms based on level.
 	 * @param level to generate
 	 */
-	public PlatformGenerator(Level level) {
+	public PlatformGenerator(final Level level) {
 		this.level = level;
 	}
 	
@@ -36,13 +37,13 @@ public class PlatformGenerator {
 	 * Checks if new platforms are needed, and in that case it generates some. 
 	 */
 	public void update() {
-//		//check if new platforms are needed
-//		if (GameController.getInstance().getGameModel().getPlatformSet().size() < MAX_PLATFORMS) {
-//			topPlatform = new Platform(PlatformType.NORMAL);
-//		GameController.getInstance().getGameModel().getPlatformSet().add(topPlatform);
-//		Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
-//
-//		}
+		final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
+		while (platforms.size() < MAX_PLATFORMS) {
+			final Point2D position = calculatePlatformPosition();
+			topPlatform = AbstractFactory.createPlatform(platformType, position);
+			GameController.getInstance().getGameModel().getPlatformSet().add(topPlatform);
+			Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
+		}
 	}
 
 	/**
@@ -52,7 +53,7 @@ public class PlatformGenerator {
 		double fill = 0; 
 		//stub platform to get height
 		double platformHeight = AbstractFactory.createPlatform(platformType, new Point2D(CommonStrings.WINDOW_HEIGHT, CommonStrings.WINDOW_WIDTH)).getDimension().getHeight();
-		
+
 		while (fill < CommonStrings.WINDOW_WIDTH) {
 			//final Point2D position = new Point2D(fill, CommonStrings.WINDOW_HEIGHT - platformHeight);
 			final Point2D position = new Point2D(fill, GameController.getInstance().getViewDimension().getHeight() - 55);
@@ -91,7 +92,7 @@ public class PlatformGenerator {
 		double spacing = PLATFORM_SPACING * (1 + heightFactor);
 
 		/*jumping should not be impossible, max spacing is set to maximum jump height - maximum platform height*/
-		
+
 		//temp
 		if (spacing > DELTA_HEIGHT - PLATFORM_SPACING) {
 			spacing = DELTA_HEIGHT - PLATFORM_SPACING;
@@ -100,15 +101,13 @@ public class PlatformGenerator {
 		/* x + y must not be greater than the maximum jump*/
 		/*get random y*/
 		final double rnd = RANDOM.nextDouble();
-		
-		
-		
+
 		final double platformX = rnd * (CommonStrings.WINDOW_WIDTH - PLATFORM_SPACING);
 		
 		final double platformY = topPlatform.getPhysicPosition().getY() - spacing; 
 		
 		Point2D generatedPlatform = new Point2D(platformX, platformY);
-		
+
 		if (generatedPlatform.distance(topPlatform.getPhysicPosition()) > DELTA_HEIGHT) {
 			//TODO: check max distance
 		} 
