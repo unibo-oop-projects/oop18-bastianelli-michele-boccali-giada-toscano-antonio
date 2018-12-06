@@ -41,15 +41,15 @@ public interface HUD {
 	int getCoins();
 	
 	/**
-	 * Sets the max height reached, if the passed value is greater than the max.
+	 * Sets the max height reached.
 	 * @param currentY - height reached
 	 */
-	void setMaxHeight(double currentY);
+	void setMaxHeight(double maxHeighyìt);
 	
 	/**
-	 * Returns the highest height the player has reached.
+	 * Returns the greatest height the player has reached.
 	 * @return the max height reached
 	 */
-	int getMaxHeight();
+	double getMaxHeight();
 	
 }

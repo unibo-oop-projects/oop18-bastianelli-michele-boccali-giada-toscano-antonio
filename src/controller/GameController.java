@@ -37,6 +37,7 @@ public final class GameController extends EventBusConnection implements GameCont
 	private GameView view;
 	
 	private int step;
+	private double maxHeight = STARTING_Y;
 	private Level level;
 	private boolean victory;
 	
@@ -103,13 +104,17 @@ public final class GameController extends EventBusConnection implements GameCont
 		//remove entities out of the screen
 		deletePassedEntities();
 
-
 		checkDeath(model.getPlayer().getViewPosition().getY());
 
 		double currentPhyY = model.getPlayer().getPhysicPosition().getY(); 
-		hud.setMaxHeight(currentPhyY);
 		checkVictory(currentPhyY);
-		//TODO: complete tick implementation
+
+		//check max height
+		if (currentPhyY > this.maxHeight) { 
+			this.maxHeight = currentPhyY;
+			hud.setMaxHeight(maxHeight);
+		}
+
 	}
 	
 
@@ -119,7 +124,7 @@ public final class GameController extends EventBusConnection implements GameCont
 			CurrentUser.getInstance().getUser().getUserData().setCoin(hud.getCoins());
 			//CurrentUser.getInstance().getUser().getUserData().setMaxHeight(hud.getMaxHeight());
 
-			Log.add("dead");
+			Log.add("Game over");
 			sendMsgEvent(new MsgEvent(MsgStrings.END_GAME));
 		}
 	}
@@ -189,6 +194,22 @@ public final class GameController extends EventBusConnection implements GameCont
 	public ObservableList<Node> getViewNodes() {
 		return view.getRootNodes();
 	}
+	
+	/**
+	 * Returns the max height the player has reached.
+	 * @return max height
+	 */
+	public double getMaxHeight() {
+		return maxHeight;
+	}
+	
+	/**
+	 * Returns the height the player has to reach to win.
+	 * @return victory height
+	 */
+	public double getVictoryHeight() {
+		return VICTORY_HEIGHT;
+	}
 
 	@Override
 	public void sendMsgEvent(final MsgEvent event) {
@@ -208,9 +229,6 @@ public final class GameController extends EventBusConnection implements GameCont
 		}
 	}
 
-	@Deprecated
-	public int getMaxHeight() {
-		return hud.getMaxHeight();
-	}
+
 }
 

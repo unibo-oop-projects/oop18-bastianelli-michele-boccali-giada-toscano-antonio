@@ -45,16 +45,13 @@ public class HUDImpl implements HUD {
 	}
 
 	@Override
-	public int getMaxHeight() {
-		// TODO Auto-generated method stub
-		return 0;
+	public double getMaxHeight() {
+		return maxHeight;
 	}
 
 	@Override
-	public void setMaxHeight(final double currentY) {
-		if (currentY > this.maxHeight) { 
-			this.maxHeight = currentY;
-		}
+	public void setMaxHeight(final double maxHeight) {
+		this.maxHeight = maxHeight;
 	}
 
 }

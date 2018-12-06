@@ -1,9 +1,7 @@
 package controller;
 
+import java.awt.Point;
 import java.util.Random;
-
-import javax.swing.Box.Filler;
-import javax.swing.text.Position;
 
 import common.CommonStrings;
 import common.Log;
@@ -12,21 +10,17 @@ import enumerators.Level;
 import enumerators.PlatformType;
 import factories.AbstractFactory;
 import javafx.geometry.Point2D;
-import javafx.stage.Window;
 
 /**
  * Generates platforms based on player height and difficulty level
  */
 public class PlatformGenerator {
 	
-	private static final double GENERATION_THRESHOLD = 200.0;
 	private static final int MAX_PLATFORMS = 10;
 	private static final double PLATFORM_SPACING = 70.0;
 	private static final double DELTA_HEIGHT = 250.0;
-	private static final int DIFFICULTY_CHANGE_FACTOR = 100;
 	private static final Random RANDOM = new Random();
-	private static double topPlatformY = CommonStrings.WINDOW_HEIGHT;
-	
+
 	private PlatformType platformType = PlatformType.SIMPLE;
 	private Platform topPlatform;
 	private Level level;
@@ -78,7 +72,7 @@ public class PlatformGenerator {
 	}
 
 	/**
-	 * Returns the highest platform in the scenary
+	 * Returns the highest platform in the scenary.
 	 * @return platform
 	 */
 	public Platform getTopPlatform() {
@@ -87,32 +81,40 @@ public class PlatformGenerator {
 	
 	
 	private Point2D calculatePlatformPosition() {
-		/*platform spacing is multiplied by 1,step.*/
-		final int step = GameController.getInstance().getStep();
-		final int maxHeight = GameController.getInstance().getMaxHeight();
-		Log.add(GameController.getInstance().getMaxHeight() + "");
-		double spacing = PLATFORM_SPACING * (1 + ((double) maxHeight / DIFFICULTY_CHANGE_FACTOR));
-		Log.add("Spacing: " + spacing);
+
+		final double maxHeight = GameController.getInstance().getMaxHeight();
+		final double levelDifficulty = level.getDifficulty();
+
+		final double heightFactor = (maxHeight * levelDifficulty) / GameController.getInstance().getVictoryHeight();
+
+		double spacing = PLATFORM_SPACING * (1 + heightFactor);
+
 		/*jumping should not be impossible, max spacing is set to maximum jump height - maximum platform height*/
+		
+		//temp
 		if (spacing > DELTA_HEIGHT - PLATFORM_SPACING) {
 			spacing = DELTA_HEIGHT - PLATFORM_SPACING;
 		}
-		
+
 		/* x + y must not be greater than the maximum jump*/
 		/*get random y*/
 		final double rnd = RANDOM.nextDouble();
 		
-		double totalDistance = DELTA_HEIGHT;
+		
 		
 		final double platformX = rnd * (CommonStrings.WINDOW_WIDTH - PLATFORM_SPACING);
 		
-		totalDistance -= platformX;
+		
 		
 		final double platformY;
-		platformY = topPlatformY - spacing; 
-		topPlatformY = platformY; 
+		platformY = topPlatform.getPhysicPosition().getY() - spacing; 
 		
-		return new Point2D(platformX, platformY);
+		Point2D generatedPlatform = new Point2D(platformX, platformY);
+		
+		if (generatedPlatform.distance(topPlatform.getPhysicPosition()) > DELTA_HEIGHT) {
+			//TODO: check max distance
+		} 
+		return generatedPlatform;
 	}
 	
 }
