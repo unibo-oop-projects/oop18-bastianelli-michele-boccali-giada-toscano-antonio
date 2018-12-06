@@ -1,5 +1,6 @@
 package controller.entities;
 
+import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.Body;
 
 import com.google.common.eventbus.Subscribe;
@@ -10,6 +11,7 @@ import enumerators.EntityType;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import model.entities.EntityModel;
+import model.physics.Box2DUtils;
 import view.entities.EntityView;
 
 /**
@@ -33,10 +35,16 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
 	@Subscribe
 	protected abstract void handleCollisionEvent(CollisionEvent collisionEvent);
 	
+	/**
+	 * @return the entity model
+	 */
 	protected final EntityModel getModel() {
 		return model;
 	}
 	
+	/**
+	 * @return the entity view
+	 */
 	protected final EntityView getView() {
 		return view;
 	}
@@ -83,10 +91,10 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
 	}
 
 	@Override
-	public final Point2D getCenter() {
+	public final Vec2 getCenter() {
 		final float halfH = (float) model.getDimension().getHeight() / 2;
 		final float halfW = (float) model.getDimension().getWidth() / 2;
-		return model.getPhysicPosition().add(halfW, halfH);
+		return Box2DUtils.pointToVec(getPhysicPosition().add(halfW, halfH));
 	}
 	
 	

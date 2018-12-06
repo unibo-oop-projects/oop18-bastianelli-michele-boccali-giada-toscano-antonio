@@ -1,5 +1,6 @@
 package controller.entities;
 
+import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.World;
 
@@ -8,7 +9,7 @@ import javafx.geometry.Point2D;
 import view.entities.EntityView;
 
 /**
- * Base interface implemented by the entity's controllers
+ * Base interface implemented by the entity's controllers.
  */
 public interface Entity {
 
@@ -23,23 +24,45 @@ public interface Entity {
 	 */
 	Point2D getViewPosition();
 
+	/**
+	 * Get the entity type.
+	 * @return the entity type,
+	 */
 	EntityType getEntityType();
 
+	/**
+	 * @return the physic body of the entity
+	 */
 	Body getBody();
 
+	/**
+	 * @return the top side position of the entity
+	 */
 	float getTopSide();
 	
+	/**
+	 * @return the left side position of the entity
+	 */
 	float getLeftSide();
 	
+	/**
+	 * @return the bottom side position of the entity
+	 */
 	float getBottomSide();
 	
+	/**
+	 * @return the right side position of the entity
+	 */
 	float getRightSide();
 	
-	Point2D getCenter();
+	/**
+	 * @return the center of the entity box
+	 */
+	Vec2 getCenter();
 	
 	/**
 	 * Update the entity when a tick occurs.
 	 */
-	void updateEntity(); 
+	void updateEntity();
 	
 }

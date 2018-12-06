@@ -17,7 +17,6 @@ public abstract class AbstractEntityModel implements EntityModel {
 	
 	private EntityType entityType;
 	private Type specificType;
-	private String imageName;
 	private PhysicEntity physicEntity;
 	private ComponentSetImpl<Component> myComponents;
 	
