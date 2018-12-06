@@ -22,7 +22,7 @@ public class LoginView extends GenericView {
 	public LoginView(final Controller c) {
 		super(c);
 		final BorderPane borderPane = new BorderPane();
-		super.init(borderPane,90.0,150.0,40.0,40.0);
+		super.init(borderPane, 90.0, 150.0, 40.0, 40.0);
 		
 		//title
 		final Label title = new Label("Jump Mania");
