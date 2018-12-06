@@ -1,7 +1,6 @@
 package common;
 
 import javafx.stage.Screen;
-import javafx.stage.Window;
 
 public class CommonStrings {
 

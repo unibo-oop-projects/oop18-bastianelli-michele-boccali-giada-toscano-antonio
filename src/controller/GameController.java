@@ -4,6 +4,8 @@ import java.util.Optional;
 
 import org.jbox2d.dynamics.Body;
 
+import com.google.common.eventbus.Subscribe;
+
 import common.CommonStrings;
 import common.EventBusConnection;
 import common.Log;
@@ -210,6 +212,7 @@ public final class GameController extends EventBusConnection implements GameCont
 	}
 
 	@Override
+	@Subscribe
 	public void sendMsgEvent(final MsgEvent event) {
 		final String msg = event.getMsg();
 		switch (msg) {
@@ -225,6 +228,5 @@ public final class GameController extends EventBusConnection implements GameCont
 				break;
 		}
 	}
-
 
 }

@@ -6,9 +6,13 @@ import static javafx.scene.input.KeyCode.RIGHT;
 import java.util.HashSet;
 import java.util.Set;
 
+import common.CommonStrings;
 import common.EventBusConnection;
 import common.Log;
+import common.MsgStrings;
 import common.events.MovementEvent;
+import common.events.MsgEvent;
+import controller.GameController;
 import javafx.geometry.Point2D;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -20,6 +24,7 @@ public class PlayerInputManager extends EventBusConnection {
 	private final Set<KeyCode> pressedKeys = new HashSet<>();
 	private static final KeyCode LEFT_KEY = KeyCode.A;
 	private static final KeyCode RIGHT_KEY = KeyCode.D;
+	private static final KeyCode ESC_KEY = KeyCode.ESCAPE;
 	
 	public PlayerInputManager(final Scene scene) {
 		super();
@@ -34,7 +39,12 @@ public class PlayerInputManager extends EventBusConnection {
 			pressedKeys.clear();
 			//pressedKeys.remove(event.getCode());
 		}
-		this.getBus().post(new MovementEvent(Box2DUtils.pointToVec(keyToDirection())));
+		
+		if(pressedKeys.contains(ESC_KEY)) {
+			this.getBus().post(new MsgEvent(MsgStrings.PAUSE));
+		} else {
+			this.getBus().post(new MovementEvent(Box2DUtils.pointToVec(keyToDirection())));
+		}
 	}
 
 	private Point2D keyToDirection() {
