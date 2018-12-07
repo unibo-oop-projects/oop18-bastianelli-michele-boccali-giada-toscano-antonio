@@ -1,8 +1,10 @@
 package enumerators;
 
+import common.CommonStrings;
+
 public enum FileAudio {
 
-	TRACK_1("background_01.wav");
+	TRACK_1("Fireflies.mp3");
 	
 	private String fileName;
 	
@@ -12,6 +14,10 @@ public enum FileAudio {
 	
 	public String getFileName() {
 		return fileName;
+	}
+	
+	public String getPath() {
+		return "music" + CommonStrings.FILE_SEPARATOR + fileName;
 	}
 	
 }
