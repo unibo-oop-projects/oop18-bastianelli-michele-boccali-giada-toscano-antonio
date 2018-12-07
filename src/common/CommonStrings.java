@@ -11,6 +11,8 @@ public class CommonStrings {
 	public static final char FIELD_SEPARATOR = ';';
 	public static final String FILE_SEPARATOR = System.getProperty("file.separator");
 	public static final String LOGIN_FILE = System.getProperty("user.dir") + FILE_SEPARATOR + "PlayersData.txt";
+	public static final String MUSIC_PATH = System.getProperty("user.dir") + FILE_SEPARATOR + "resources" + FILE_SEPARATOR + "music" + FILE_SEPARATOR;
+	
 	
 	public static final String KEY = "JumpManiaProject";
 }

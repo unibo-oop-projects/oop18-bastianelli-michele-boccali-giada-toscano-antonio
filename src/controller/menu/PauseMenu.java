@@ -31,7 +31,7 @@ public void sendMsgEvent(final MsgEvent event) {
 				getBus().unregister(this);
 				break;
 			case MsgStrings.SWITCH_AUDIO_MODE:
-				MusicPlayerManager.getInstance().getTrack().switchAudioMode();
+				MusicPlayerManager.getInstance().getBackgroundTrack().ifPresent(e -> e.switchAudioMode());
 				break;
 			case MsgStrings.MENU:
 				getBus().post(new SceneEvent(SceneType.MENU));

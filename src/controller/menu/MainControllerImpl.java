@@ -4,9 +4,11 @@ import common.CommonStrings;
 import common.EventBusConnection;
 import common.events.SceneEvent;
 import controller.GameController;
+import enumerators.FileAudio;
 import enumerators.SceneType;
 import javafx.stage.Stage;
 import model.CurrentUser;
+import utils.MusicPlayerManager;
 
 /**
  * MainController implementation. This class handle SceneEvent.
@@ -56,7 +58,7 @@ public class MainControllerImpl extends EventBusConnection implements MainContro
 	
 	@Override
 	public void start() {
-		//MusicPlayerManager.getInstance().getTrack().start();
+		MusicPlayerManager.getInstance().setBackgroundMusic(FileAudio.TRACK_1.getFileName());
 		getBus().post(new SceneEvent(SceneType.LOGIN));
 		stage.setWidth(CommonStrings.WINDOW_WIDTH);
 		stage.setHeight(CommonStrings.WINDOW_HEIGHT);

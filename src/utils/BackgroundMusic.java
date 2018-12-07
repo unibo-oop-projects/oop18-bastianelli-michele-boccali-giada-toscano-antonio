@@ -1,32 +1,46 @@
 package utils;
 
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
-import javafx.util.Duration;  
+import java.io.File;
+import java.io.IOException;
+import java.net.URL;
+
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.DataLine;
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 
 public class BackgroundMusic {
 	
-	private final MediaPlayer musicplayer;
 	private final String currentFileAudio;
 	private Boolean isOn = false;
+	private Clip clip;
 	
-	public BackgroundMusic(final String fileAudio) {
-		this.currentFileAudio = fileAudio;
+	public BackgroundMusic(final String urlAudio) {
+		this.currentFileAudio = urlAudio;
 		
-		
-		final Media mp3MusicFile = new Media(getClass().getClassLoader().getResource(currentFileAudio).toExternalForm()); 
-
-        musicplayer = new MediaPlayer(mp3MusicFile);
-        musicplayer.setAutoPlay(true);
-        musicplayer.setOnEndOfMedia(new Runnable() {
-        	public void run() {
-		        musicplayer.seek(Duration.ZERO); 
-        	}
-        });	
+		/*AudioInputStream stream;
+		try {
+			stream = AudioSystem.getAudioInputStream(new File(urlAudio));
+			final DataLine.Info info = new DataLine.Info(Clip.class, stream.getFormat());
+			clip = (Clip) AudioSystem.getLine(info);
+			clip.open(stream);
+			clip.start();
+		} catch (UnsupportedAudioFileException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (LineUnavailableException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}*/
 	}
 	
 	public String getFileAudio() {
-		return this.currentFileAudio;
+		return currentFileAudio;
 	}
 	
 	public void switchAudioMode() {
@@ -39,18 +53,13 @@ public class BackgroundMusic {
 	}
 	
 	public void start() {
-		musicplayer.play();
+		clip.loop(Clip.LOOP_CONTINUOUSLY);
+		clip.start();
 		isOn = true;
 	}
 	
 	public void stop() {
-		musicplayer.play();
+		clip.stop();
 		isOn = false;
-	}
-	
-	public void setVolume(final int percentage) {
-		if(percentage >= 0 && percentage <= 100) {
-			musicplayer.setVolume((double)percentage/100);
-		}
 	}
 }
