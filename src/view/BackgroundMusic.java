@@ -18,6 +18,14 @@ public final class BackgroundMusic {
 	private Optional<MediaPlayer> mediaPlayer;
 	private boolean isMusicOn;
 	
+	/**
+	 * Background music status: on or off
+	 * @return true if music is on, false otherwise
+	 */
+	public boolean isOn() {
+		return isMusicOn;
+	}
+
 	private BackgroundMusic() {}
 	
 	/**
