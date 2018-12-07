@@ -3,7 +3,6 @@ package view;
 
 import common.CommonStrings;
 import common.EventBusConnection;
-import common.Log;
 import controller.GameController;
 import javafx.geometry.Point2D;
 
@@ -93,7 +92,6 @@ public class Camera extends EventBusConnection {
 	 * @return <code>true</code> if the Y is past the screen and the player
 	 */
 	public static boolean isYPastPlayer(final float y) {
-		Log.add(-y + ">" + (cameraPosition.getY() - (double) CommonStrings.WINDOW_HEIGHT));
 		return ((double) -y < (double) cameraPosition.getY() - (double) CommonStrings.WINDOW_HEIGHT);
 	}
 	

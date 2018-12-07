@@ -96,8 +96,14 @@ public interface EntityModel {
 	Vec2 getCenter();
 	
 	/**
-	 * Destroy the entity model
+	 * Destroy the entity model.
 	 */
 	void destroyModel();
+	
+	/**
+	 * If the entity doesn't contain a Life component it means the entity can't die.
+	 * @return true if the entity is alive, false otherwise.
+	 */
+	boolean isAlive();
 	
 }

@@ -3,8 +3,12 @@ package model.entities;
 import controller.entities.Player;
 import enumerators.EntityType;
 import enumerators.PlayerCharacter;
+import model.components.Attack;
+import model.components.AttackImpl;
 import model.components.ComandableMovement;
+import model.components.Jump;
 import model.components.JumpImpl;
+import model.components.Movement;
 import model.physics.PhysicEntity;
 
 /**
@@ -16,6 +20,7 @@ public class PlayerModel extends AbstractEntityModel {
 	private static final EntityType TYPE = EntityType.PLAYER;
 	private static final float DEFAULT_SPEED = 2;
 	private static final float DEFAULT_JUMP = 60;
+	private static final int DEFAULT_ATTACK = 1;
 
 	/**
 	 * PLayer model constructor.
@@ -29,19 +34,24 @@ public class PlayerModel extends AbstractEntityModel {
 	}
 	
 	/**
-	 * Add the movement component with the default movement speed.
+	 * Add the {@link Movement} component with the default movement speed.
 	 */
 	protected void addDefaultMovement() {
 		add(new ComandableMovement(this, DEFAULT_SPEED));
 	}
 	
 	/**
-	 * Add the jump component with the default jump value.
+	 * Add the {@link Jump} component with the default jump value.
 	 */
 	protected void addDefaultJump() {
 		add(new JumpImpl(this, DEFAULT_JUMP));
 	}
 	
-	
+	/**
+	 * Add the {@link Attack} component with the default attack value
+	 */
+	protected void addDefaultAttack() {
+		this.add(new AttackImpl(DEFAULT_ATTACK));
+	}
 	
 }

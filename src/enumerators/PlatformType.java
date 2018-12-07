@@ -13,7 +13,7 @@ public enum PlatformType implements Type {
 	private int height;
 	private String imageName;
 
-	private PlatformType(final String imageName, final int width, int height) {
+	private PlatformType(final String imageName, final int width, final int height) {
 		this.imageName = imageName;
 		this.width = width;
 		this.height = height;

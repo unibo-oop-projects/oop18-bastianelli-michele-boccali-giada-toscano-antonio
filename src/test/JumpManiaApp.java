@@ -12,6 +12,7 @@ public class JumpManiaApp extends Application {
 
 	@Override
 	public final void start(final Stage primaryStage) throws Exception {
+		System.setProperty("sun.java2d.opengl", "true");
 		MainControllerImpl startController = new MainControllerImpl(primaryStage);
 		startController.start();
 	}

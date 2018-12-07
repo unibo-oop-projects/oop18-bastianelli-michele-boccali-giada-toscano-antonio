@@ -6,7 +6,6 @@ import java.util.Set;
 import org.jbox2d.common.Vec2;
 
 import common.CommonStrings;
-import common.Log;
 import controller.entities.Platform;
 import enumerators.Level;
 import enumerators.PlatformType;
@@ -45,7 +44,6 @@ public class PlatformGenerator {
 			final Point2D position = calculatePlatformPosition();
 			topPlatform = AbstractFactory.createPlatform(platformType, Box2DUtils.pointToVec(position));
 			GameController.getInstance().getGameModel().addEntityToMap(topPlatform, topPlatform.getBody());
-			Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
 		}
 	}
 
@@ -60,17 +58,14 @@ public class PlatformGenerator {
 		while (fill < CommonStrings.WINDOW_WIDTH) {
 			//final Point2D position = new Point2D(fill, CommonStrings.WINDOW_HEIGHT - platformHeight);
 			final Point2D position = new Point2D(fill, GameController.getInstance().getViewDimension().getHeight() - 55);
-			Log.add(position.getX() + " " + position.getY());
 			topPlatform = AbstractFactory.createPlatform(platformType, Box2DUtils.pointToVec(position));
 			GameController.getInstance().addEntityToCollection(topPlatform, topPlatform.getBody());
-			Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
 			fill += topPlatform.getDimension().x;
 		}
 		while (GameController.getInstance().getGameModel().getPlatformSet().size() < MAX_PLATFORMS) {
 			final Point2D position = calculatePlatformPosition();
 			topPlatform = AbstractFactory.createPlatform(platformType, Box2DUtils.pointToVec(position));
 			GameController.getInstance().addEntityToCollection(topPlatform, topPlatform.getBody());
-			Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
 		}
 	}
 
