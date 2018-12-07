@@ -95,4 +95,9 @@ public interface EntityModel {
 	 */
 	Vec2 getCenter();
 	
+	/**
+	 * Destroy the entity model
+	 */
+	void destroyModel();
+	
 }

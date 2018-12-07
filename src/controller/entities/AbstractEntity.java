@@ -55,6 +55,7 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
 		return view.getViewPosition();
 	}
 
+	@Override
 	public final Size2D getDimension() {
 		return model.getDimension();
 	}
@@ -64,8 +65,9 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
 		return model.getPhysicEntity().getBody();
 	}
 	
-
-	public void destroy() {
-		
+	@Override
+	public final void destroy() {
+		model.destroyModel();
+		view.remove();
 	}
 }

@@ -47,7 +47,8 @@ public class EntityViewImpl implements EntityView {
 		image.setY(position.getY());
 	}
 	
-	public final void hide() {
+	@Override
+	public final void remove() {
 		GameController.getInstance().getViewNodes().remove(image);
 	}
 	

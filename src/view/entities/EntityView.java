@@ -35,7 +35,7 @@ public interface EntityView {
 	/**
 	 * remove the node from the visible view.
 	 */
-	void hide();
+	void remove();
 	
 	/**
 	 * add the node into the visible view.

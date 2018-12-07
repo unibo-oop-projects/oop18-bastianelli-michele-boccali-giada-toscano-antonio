@@ -8,7 +8,7 @@ public class PlatformModel extends AbstractEntityModel {
 
 	private final static EntityType TYPE = EntityType.PLATFORM;
 	
-	public PlatformModel(PlatformType character, PhysicEntity physicEntity) {
+	public PlatformModel(final PlatformType character, final PhysicEntity physicEntity) {
 		super(TYPE, character, physicEntity);
 	}
 }

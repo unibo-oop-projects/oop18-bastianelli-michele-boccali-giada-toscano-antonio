@@ -3,6 +3,7 @@ package model.entities;
 
 import org.jbox2d.common.Vec2;
 
+import controller.GameController;
 import enumerators.EntityType;
 import enumerators.Type;
 import model.components.Component;
@@ -16,10 +17,10 @@ import model.physics.Size2D;
  */
 public abstract class AbstractEntityModel implements EntityModel {
 
-	private EntityType entityType;
-	private Type specificType;
-	private PhysicEntity physicEntity;
-	private ComponentSetImpl<Component> myComponents;
+	private final EntityType entityType;
+	private final Type specificType;
+	private final PhysicEntity physicEntity;
+	private final ComponentSetImpl<Component> myComponents;
 	
 	public AbstractEntityModel(final EntityType entityType, final Type type, final PhysicEntity physicEntity) {
 		this.physicEntity = physicEntity;
@@ -111,4 +112,9 @@ public abstract class AbstractEntityModel implements EntityModel {
 		return this.getPhysicPosition().add(new Vec2(halfW, halfH)); 
 	}
 
+	@Override
+	public final void destroyModel() {
+		GameController.getInstance().getGameModel().getWorld().destroyBody(physicEntity.getBody());
+	}
+	
 }

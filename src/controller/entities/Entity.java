@@ -6,6 +6,7 @@ import org.jbox2d.dynamics.World;
 
 import enumerators.EntityType;
 import model.entities.EntityModel;
+import model.physics.Size2D;
 import view.entities.EntityView;
 
 /**
@@ -54,5 +55,11 @@ public interface Entity {
 	 * Destroy the entity.
 	 */
 	void destroy();
+
+	/**
+	 * Get the entity dimension.
+	 * @return the entity dimension
+	 */
+	Size2D getDimension();
 	
 }
