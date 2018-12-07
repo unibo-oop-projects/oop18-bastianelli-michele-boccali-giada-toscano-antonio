@@ -4,7 +4,7 @@ import controller.entities.Player;
 import enumerators.EntityType;
 import enumerators.PlayerCharacter;
 import model.components.ComandableMovement;
-import model.components.Jump;
+import model.components.JumpImpl;
 import model.physics.PhysicEntity;
 
 /**
@@ -18,32 +18,28 @@ public class PlayerModel extends AbstractEntityModel {
 	private static final float DEFAULT_JUMP = 60;
 
 	/**
-	 * @param character
-	 * 			the specific player character
-	 * @param speed
-	 * 			the custom speed of the entity
-	 * @param physicEntity
-	 */
-	@Deprecated
-	public PlayerModel(final PlayerCharacter character, final float speed, final float jumpHeight, final PhysicEntity physicEntity) {
-		super(TYPE, character, physicEntity);
-	}
-
-	/**
+	 * PLayer model constructor.
 	 * @param character
 	 * 			the specific player character
 	 * @param physicEntity
+	 * 			the physic body of the entity
 	 */
 	public PlayerModel(final PlayerCharacter character, final PhysicEntity physicEntity) {
 		super(TYPE, character, physicEntity);
 	}
 	
+	/**
+	 * Add the movement component with the default movement speed.
+	 */
 	protected void addDefaultMovement() {
 		add(new ComandableMovement(this, DEFAULT_SPEED));
 	}
 	
+	/**
+	 * Add the jump component with the default jump value.
+	 */
 	protected void addDefaultJump() {
-		add(new Jump(this, DEFAULT_JUMP));
+		add(new JumpImpl(this, DEFAULT_JUMP));
 	}
 	
 	

@@ -5,7 +5,7 @@ import model.entities.EntityModel;
 import model.physics.Box2DUtils;
 
 public class AutoMovement extends AbstractComponent implements UpdableComponent {
-	
+
 	private Point2D speed;
 	private double surfaceWidth;
 
