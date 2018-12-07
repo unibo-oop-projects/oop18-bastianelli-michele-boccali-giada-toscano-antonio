@@ -19,21 +19,21 @@ import model.GameModel;
 public interface GameControllerInterface extends Controller {
 
 	/**
-	 * Initiates the controller
+	 * Initiates the controller.
 	 * @param current player Character
 	 * @param selected level
 	 */
-	void init(PlayerCharacter playerCharacter, Optional<Level> optionalLevel);
+	void initNewGame(PlayerCharacter playerCharacter, Optional<Level> optionalLevel);
 
 	/**
-	 * Starts the controller
+	 * Resumes (or starts) the game when paused and listens for input.
 	 */
-	void start();
+	void resumeGame();
 
 	/**
-	 * Stops the controller.
+	 * Pauses the game and stops listening for input.
 	 */
-	void stop();
+	void pauseGame();
 
 	/**
 	 * Does a game tick, updates model, platform generator, and manages events.
@@ -88,5 +88,7 @@ public interface GameControllerInterface extends Controller {
 	ObservableList<Node> getViewNodes();
 
 	void sendMsgEvent(MsgEvent event);
+
+	void stop();
 
 }

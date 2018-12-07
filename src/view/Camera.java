@@ -54,16 +54,16 @@ public class Camera extends EventBusConnection {
 		if (lastY == 0) {
 			lastY = y;
 		} else {
-			yDifference = y - lastY;
+			yDifference = Math.abs(y) - lastY;
 			lastY = y;
 		}
-		/*if (yDifference < -2) {
-			yDifference = -2;
-		}*/
+		if (yDifference < -0.5) {
+			yDifference = -0.5;
+		}
 		if (yDifference > 0) {
 			yDifference = 0;
 		}
-		Log.add("Y = " + yDifference);
+		//Log.add("Y = " + yDifference);
 		if (y < CAMERA_THRESHOLD) {
 			cameraPosition = cameraPosition.add(0, -yDifference);
 		}
@@ -76,6 +76,25 @@ public class Camera extends EventBusConnection {
 	 */
 	public Point2D getCameraPosition() {
 		return cameraPosition;
+	}
+	
+	/**
+	 * Checks if a y is visible on camera.
+	 * @param y of the point
+	 * @return <code>true</code> if the Y is on camera
+	 */
+	public static boolean isYOnCamera(final float y) {
+		return ((double) y > cameraPosition.getY() && (double) y < (CommonStrings.WINDOW_HEIGHT + cameraPosition.getY()));
+	}
+	
+	/**
+	 * Checks if a y is past the player and the screen.
+	 * @param y of the point
+	 * @return <code>true</code> if the Y is past the screen and the player
+	 */
+	public static boolean isYPastPlayer(final float y) {
+		Log.add(-y + ">" + (cameraPosition.getY() - (double) CommonStrings.WINDOW_HEIGHT));
+		return ((double) -y < (double) cameraPosition.getY() - (double) CommonStrings.WINDOW_HEIGHT);
 	}
 	
 }

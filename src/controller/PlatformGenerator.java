@@ -20,7 +20,7 @@ import utils.Box2DUtils;
 public class PlatformGenerator {
 
 	private static final int MAX_PLATFORMS = 20;
-	private static final double PLATFORM_SPACING = 70.0;
+	private static final double PLATFORM_SPACING = 100.0;
 	private static final double DELTA_HEIGHT = 250.0;
 	private static final Random RANDOM = new Random();
 
@@ -41,10 +41,10 @@ public class PlatformGenerator {
 	 */
 	public void update() {
 		final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
-		while (platforms.size() < MAX_PLATFORMS) {
+		if (platforms.size() < MAX_PLATFORMS) {
 			final Point2D position = calculatePlatformPosition();
 			topPlatform = AbstractFactory.createPlatform(platformType, Box2DUtils.pointToVec(position));
-			GameController.getInstance().getGameModel().getPlatformSet().add(topPlatform);
+			GameController.getInstance().getGameModel().addEntityToMap(topPlatform, topPlatform.getBody());
 			Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
 		}
 	}
@@ -62,15 +62,13 @@ public class PlatformGenerator {
 			final Point2D position = new Point2D(fill, GameController.getInstance().getViewDimension().getHeight() - 55);
 			Log.add(position.getX() + " " + position.getY());
 			topPlatform = AbstractFactory.createPlatform(platformType, Box2DUtils.pointToVec(position));
-			GameController.getInstance().addPlatformToCollection(topPlatform);
 			GameController.getInstance().addEntityToCollection(topPlatform, topPlatform.getBody());
 			Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
 			fill += topPlatform.getDimension().x;
 		}
-		for (int i = 0; i < MAX_PLATFORMS; i++) {
+		while (GameController.getInstance().getGameModel().getPlatformSet().size() < MAX_PLATFORMS) {
 			final Point2D position = calculatePlatformPosition();
 			topPlatform = AbstractFactory.createPlatform(platformType, Box2DUtils.pointToVec(position));
-			GameController.getInstance().getGameModel().getPlatformSet().add(topPlatform);
 			GameController.getInstance().addEntityToCollection(topPlatform, topPlatform.getBody());
 			Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
 		}
