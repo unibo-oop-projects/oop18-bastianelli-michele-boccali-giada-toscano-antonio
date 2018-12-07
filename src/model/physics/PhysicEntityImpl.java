@@ -4,16 +4,16 @@ import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.World;
 
-import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
+import utils.Box2DUtils;
 
 public final class PhysicEntityImpl implements PhysicEntity {
 
 	private final Body body;
-	private final Dimension2D dimension;
+	private final Size2D dimension;
 	
 	
-	public PhysicEntityImpl(final Body body, final Dimension2D dimension) {
+	public PhysicEntityImpl(final Body body, final Size2D dimension) {
 		this.body = body;
 		this.dimension = dimension;
 	}
@@ -24,19 +24,19 @@ public final class PhysicEntityImpl implements PhysicEntity {
 	}
 
 	@Override
-	public Point2D getPosition() {
-		return Box2DUtils.vecToPoint(body.getPosition());
+	public Vec2 getPosition() {
+		return body.getPosition();
 	}
 
 
 	@Override
-	public Dimension2D getDimension() {
+	public Size2D getDimension() {
 		return dimension;
 	}
 
 	@Override
-	public void setLinearVelocity(final Point2D velocity) {
-		body.setLinearVelocity(Box2DUtils.pointToVec(velocity));
+	public void setLinearVelocity(final Vec2 velocity) {
+		body.setLinearVelocity(velocity);
 	}
 
 	@Override
@@ -45,8 +45,8 @@ public final class PhysicEntityImpl implements PhysicEntity {
 	}
 
 	@Override
-	public void applyImpulse(final Point2D impulse) {
-		body.applyLinearImpulse(Box2DUtils.pointToVec(impulse).mul(body.getMass()), body.getWorldCenter(), true);
+	public void applyImpulse(final Vec2 impulse) {
+		body.applyLinearImpulse(impulse.mul(body.getMass()), body.getWorldCenter(), true);
 	}
 	
 	@Override

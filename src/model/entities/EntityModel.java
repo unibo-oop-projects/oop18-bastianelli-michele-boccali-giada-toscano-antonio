@@ -1,11 +1,12 @@
 package model.entities;
 
+import org.jbox2d.common.Vec2;
+
 import enumerators.EntityType;
 import enumerators.Type;
-import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
 import model.components.Component;
 import model.physics.PhysicEntity;
+import model.physics.Size2D;
 
 /**
  * Represents a base interface for each game object to be create into the game.
@@ -31,7 +32,7 @@ public interface EntityModel {
 	void add(Component component);
 	
 	/**
-	 * Get the requested component
+	 * Get the requested component.
 	 * @param component
 	 * 			the component Class
 	 * @return the requested component
@@ -48,24 +49,50 @@ public interface EntityModel {
 	<C extends Component> boolean contain(Class<C> component);
 	
 	/**
-	 * Update all entity components
+	 * Update all entity components.
 	 */
 	void update();
 
 	/**
-	 * Get the physic position of the entity
-	 * @return a {@link Point2D} of the physic position of the entity
+	 * Get the physic position of the entity.
+	 * @return a the point of the physic position of the entity
 	 */
-	Point2D getPhysicPosition();
+	Vec2 getPhysicPosition();
 	
 	/**
-	 * Get the dimension of the entity
-	 * @return the {@link Dimension2D} of the entity
+	 * Get the dimension of the entity.
+	 * @return the dimension of the entity
 	 */
-	Dimension2D getDimension();
+	Size2D getDimension();
 	
 	/**
-	 * @return
+	 * @return the specific entity type
 	 */
 	Type getSpecificType();
+	
+	/**
+	 * @return the top side position of the entity
+	 */
+	float getTopSide();
+	
+	/**
+	 * @return the left side position of the entity
+	 */
+	float getLeftSide();
+	
+	/**
+	 * @return the bottom side position of the entity
+	 */
+	float getBottomSide();
+	
+	/**
+	 * @return the right side position of the entity
+	 */
+	float getRightSide();
+	
+	/**
+	 * @return the center of the entity box
+	 */
+	Vec2 getCenter();
+	
 }

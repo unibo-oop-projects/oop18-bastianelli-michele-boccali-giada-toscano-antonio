@@ -4,7 +4,6 @@ import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.World;
 
-import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 
 /**
@@ -20,18 +19,18 @@ public interface PhysicEntity {
     /**
      * @return The position
      */
-    Point2D getPosition();
+    Vec2 getPosition();
 
     /**
      * @return The size of the body. Entity bodies are all approximated as rectangles.
      */
-    Dimension2D getDimension();
+    Size2D getDimension();
 
     /**
      * @param velocity
      *            The velocity vector
      */
-    void setLinearVelocity(Point2D velocity);
+    void setLinearVelocity(Vec2 velocity);
 
     /**
      * @return The velocity vector
@@ -42,7 +41,7 @@ public interface PhysicEntity {
      * @param impulse
      *            The impulse vector
      */
-    void applyImpulse(Point2D impulse);
+    void applyImpulse(Vec2 impulse);
     
     /**
      * @param force

@@ -1,28 +1,29 @@
 package model.components;
 
-import javafx.geometry.Point2D;
-import model.entities.EntityModel;
 
-public class Jump extends AbstractComponent {
+/**
+ * Give to the entity the possibility to jump.
+ */
+public interface Jump {
 
-	private float jumpHeight;
-	private static final double X_VALUE = 0;
+	/**
+	 * Do a jump.
+	 */
+	void jump();
 
-	public Jump(final EntityModel owner, final float jumpHeight) {
-		super(owner);
-		this.jumpHeight = jumpHeight;
-	}
-
-	public final void jump() {
-		this.getOwner().getPhysicEntity().setLinearVelocity(new Point2D(X_VALUE, -jumpHeight));
-	}
+	/**
+	 * Do a jump of a requested height.
+	 * @param requestedHeight
+	 * 			the jump height
+	 */
+	void jumpFromExternalForce(float requestedHeight);
 	
-	public final void jumpFromExternalForce(float externalForce) {
-		this.getOwner().getPhysicEntity().setLinearVelocity(new Point2D(X_VALUE, externalForce));
-	}
 	
-	public final void jumpMax(float externalForce) {
-		final float maxJump = Math.max(externalForce, jumpHeight);
-		this.getOwner().getPhysicEntity().setLinearVelocity(new Point2D(X_VALUE, -maxJump));
-	}
+	/**
+	 * Do a jump selecting the grater height between the requested one and the entity one.
+	 * @param requestedHeight
+	 * 			the requested height to jump
+	 */
+	void jumpMax(float requestedHeight);
+
 }

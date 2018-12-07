@@ -3,22 +3,17 @@ package controller;
 import java.util.Iterator;
 import java.util.Random;
 import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
-import org.omg.CORBA.PUBLIC_MEMBER;
+import org.jbox2d.common.Vec2;
 
 import com.google.common.collect.Iterators;
 
-import common.CommonStrings;
 import common.Log;
 import controller.entities.Enemy;
-import controller.entities.Entity;
 import controller.entities.Platform;
 import enumerators.EnemyCharacter;
 import enumerators.Level;
 import factories.AbstractFactory;
-import javafx.geometry.Point2D;
 import utils.EntityCreationUtils;
 
 /**
@@ -73,10 +68,10 @@ public class EnemyGenerator {
 		Platform platform;
 		do {
 			platform = Iterators.get(iterator, rnd);
-		} while (platform.getViewPosition().getY() < 0);
-		final Point2D pos = EntityCreationUtils.getPositionOnPlatform(platform, levelEnemy.getWidth(), levelEnemy.getHeight());
+		} while (platform.getViewPosition().y < 0);
+		final Vec2 pos = EntityCreationUtils.getPositionOnPlatform(platform, levelEnemy.getWidth(), levelEnemy.getHeight());
 		final Enemy enemy = AbstractFactory.createEnemy(levelEnemy, pos);
 		GameController.getInstance().addEntityToCollection(enemy, enemy.getBody());
-		Log.add("generated enemy on " + pos.getX() + "-" + pos.getY());
+		Log.add("generated enemy on " + pos.x + "-" + pos.y);
 	}
 }

@@ -1,6 +1,7 @@
 package view.entities;
 
-import javafx.geometry.Point2D;
+import org.jbox2d.common.Vec2;
+
 import javafx.scene.image.ImageView;
 
 /**
@@ -17,7 +18,7 @@ public interface EntityView {
 	/**
 	 * @return the node position
 	 */
-	Point2D getViewPosition();
+	Vec2 getViewPosition();
 	
 	/**
 	 * @param preserveRatio

@@ -48,7 +48,7 @@ public interface ComponentSet<T> {
 	 * Get the component by looking for its Class type.
 	 * @param type
 	 * 			the component Class
-	 * @return
+	 * @return true if the component class is contained, false otherwise
 	 */
 	<C extends T> boolean isPresent(Class<C> type);
 	

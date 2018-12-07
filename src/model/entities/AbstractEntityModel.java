@@ -1,20 +1,21 @@
 
 package model.entities;
 
+import org.jbox2d.common.Vec2;
+
 import enumerators.EntityType;
 import enumerators.Type;
-import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
 import model.components.Component;
 import model.components.ComponentSetImpl;
 import model.components.UpdableComponent;
 import model.physics.PhysicEntity;
+import model.physics.Size2D;
 
 /**
- *	Represents an abstract implementation of the base interface {@link EntityModel}.
+ * Represents an abstract implementation of the base interface {@link EntityModel}.
  */
 public abstract class AbstractEntityModel implements EntityModel {
-	
+
 	private EntityType entityType;
 	private Type specificType;
 	private PhysicEntity physicEntity;
@@ -43,12 +44,12 @@ public abstract class AbstractEntityModel implements EntityModel {
 	}
 	
 	@Override
-	public final Point2D getPhysicPosition() {
+	public final Vec2 getPhysicPosition() {
 		return physicEntity.getPosition();
 	}
 	
 	@Override
-	public final Dimension2D getDimension() {
+	public final Size2D getDimension() {
 		return physicEntity.getDimension();
 	}
 	
@@ -81,6 +82,33 @@ public abstract class AbstractEntityModel implements EntityModel {
 			.filter(c -> (c instanceof UpdableComponent))
 			.map(UpdableComponent.class::cast)
 			.forEach(c -> update());
+	}
+	
+	@Override
+	public final float getTopSide() {
+		return (float) physicEntity.getPosition().y;
+	}
+
+	@Override
+	public final float getLeftSide() {
+		return (float) physicEntity.getPosition().x;
+	}
+
+	@Override
+	public final float getBottomSide() {
+		return (float) (physicEntity.getPosition().y + physicEntity.getDimension().y);
+	}
+
+	@Override
+	public final float getRightSide() {
+		return (float) (physicEntity.getPosition().x + physicEntity.getDimension().x);
+	}
+
+	@Override
+	public final Vec2 getCenter() {
+		final float halfH = (float) physicEntity.getDimension().y / 2;
+		final float halfW = (float) physicEntity.getDimension().x / 2;
+		return this.getPhysicPosition().add(new Vec2(halfW, halfH)); 
 	}
 
 }

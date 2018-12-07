@@ -1,14 +1,15 @@
 package factories;
 
+import org.jbox2d.common.Vec2;
+
 import controller.entities.Enemy;
 import controller.entities.Entity;
 import enumerators.EnemyCharacter;
 import enumerators.Type;
-import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
 import model.entities.EnemyModel;
 import model.entities.EntityModel;
 import model.physics.BodyBuilderImpl;
+import model.physics.Size2D;
 import view.entities.EntityView;
 
 public class FactoryEnemy extends GenericFactory {
@@ -17,14 +18,14 @@ public class FactoryEnemy extends GenericFactory {
 	private static final float DEFAULT_ENEMY_RESTITUTION = 0;
 	
 	@Override
-	protected final Entity createEntity(Type type, Point2D position) {
+	protected final Entity createEntity(Type type, Vec2 position) {
 		final EnemyModel model = (EnemyModel) createModel(type, position);
 		final EntityView view = createView(model);
 		return new Enemy(model, view);
 	}
 	
 	@Override
-	protected EntityModel createModel(final Type type, final Point2D position) {
+	protected EntityModel createModel(final Type type, final Vec2 position) {
 		if (type instanceof EnemyCharacter) {
 			final EnemyCharacter c = EnemyCharacter.class.cast(type);
 			switch (c) {
@@ -53,10 +54,10 @@ public class FactoryEnemy extends GenericFactory {
 		
 		private static final EnemyCharacter E_TYPE = EnemyCharacter.GOOMBA;
 		
-		Goomba(final Point2D position) {
+		Goomba(final Vec2 position) {
 			super(E_TYPE, BodyBuilderImpl.getInstance()
 							.position(position)
-							.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+							.size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
 							.gravity(DEFAULT_ENEMY_GRAVITY)
 							.moveable(true)
 							.solid(true)
@@ -72,10 +73,10 @@ public class FactoryEnemy extends GenericFactory {
 		
 		private static final EnemyCharacter E_TYPE = EnemyCharacter.FROSTY;
 		
-		Frosty(final Point2D position) {
+		Frosty(final Vec2 position) {
 			super(E_TYPE, BodyBuilderImpl.getInstance()
 							.position(position)
-							.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+							.size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
 							.moveable(false)
 							.solid(true)
 							.restitution(DEFAULT_ENEMY_RESTITUTION)
@@ -88,10 +89,10 @@ public class FactoryEnemy extends GenericFactory {
 		
 		private static final EnemyCharacter E_TYPE = EnemyCharacter.BOMB;
 		
-		Bomb(final Point2D position) {
+		Bomb(final Vec2 position) {
 			super(E_TYPE, BodyBuilderImpl.getInstance()
 						.position(position)
-						.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+						.size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
 						.moveable(false)
 						.solid(true)
 						.restitution(DEFAULT_ENEMY_RESTITUTION)
@@ -106,10 +107,10 @@ public class FactoryEnemy extends GenericFactory {
 
 		private static final EnemyCharacter E_TYPE = EnemyCharacter.PARABEETLE;
 		
-		Parabeetle(final Point2D position) {
+		Parabeetle(final Vec2 position) {
 			super(E_TYPE, BodyBuilderImpl.getInstance()
 						.position(position)
-						.size(new Dimension2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+						.size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
 						.moveable(false)
 						.solid(true)
 						.restitution(DEFAULT_ENEMY_RESTITUTION)

@@ -50,7 +50,7 @@ public class Camera extends EventBusConnection {
 	 * Updates the camera.
 	 */
 	public void update() {
-		double y = GameController.getInstance().getGameModel().getPlayer().getViewPosition().getY();
+		double y = GameController.getInstance().getGameModel().getPlayer().getViewPosition().y;
 		if (lastY == 0) {
 			lastY = y;
 		} else {
