@@ -10,7 +10,7 @@ import enumerators.Level;
 import enumerators.SceneType;
 import javafx.scene.Scene;
 import model.CurrentUser;
-import view.Music;
+import view.BackgroundMusic;
 import view.menu.MainMenuView;
 
 /**
@@ -39,7 +39,7 @@ public class MainMenu extends EventBusConnection implements Controller {
 			
 		switch (msg) {
 			case MsgStrings.SWITCH_AUDIO_MODE:
-				Music.getInstance().switchAudioMode();
+				BackgroundMusic.getInstance().switchAudioMode();
 				break;
 			case MsgStrings.STATISTICS:
 				getBus().post(new SceneEvent(SceneType.STATISTICS));

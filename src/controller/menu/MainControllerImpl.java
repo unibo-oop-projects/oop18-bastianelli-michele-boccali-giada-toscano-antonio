@@ -1,7 +1,5 @@
 package controller.menu;
 
-import java.util.Optional;
-
 import common.CommonStrings;
 import common.EventBusConnection;
 import common.events.SceneEvent;
@@ -10,7 +8,7 @@ import enumerators.FileAudio;
 import enumerators.SceneType;
 import javafx.stage.Stage;
 import model.CurrentUser;
-import view.Music;
+import view.BackgroundMusic;
 
 /**
  * MainController implementation. This class handle SceneEvent.
@@ -60,7 +58,7 @@ public class MainControllerImpl extends EventBusConnection implements MainContro
 	
 	@Override
 	public void start() {
-		Music.getInstance().loadTune(FileAudio.TRACK_1.getPath());
+		BackgroundMusic.getInstance().loadTune(FileAudio.TRACK_1.getPath());
 		getBus().post(new SceneEvent(SceneType.LOGIN));
 		stage.setWidth(CommonStrings.WINDOW_WIDTH);
 		stage.setHeight(CommonStrings.WINDOW_HEIGHT);
