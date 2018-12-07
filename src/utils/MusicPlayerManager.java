@@ -22,7 +22,7 @@ public final class MusicPlayerManager {
 		return currentTrack;
 	}
 	
-	public void setTrack(String fileAudio) {
+	public void setTrack(final String fileAudio) {
 		this.currentTrack = new BackgroundMusic(fileAudio);
 	}
 	

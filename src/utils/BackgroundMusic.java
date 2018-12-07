@@ -6,14 +6,15 @@ import javafx.util.Duration;
 
 public class BackgroundMusic {
 	
-	private MediaPlayer musicplayer;
-	private String currentFileAudio;
+	private final MediaPlayer musicplayer;
+	private final String currentFileAudio;
+	private Boolean isOn = false;
 	
-	public BackgroundMusic(String fileAudio) {
+	public BackgroundMusic(final String fileAudio) {
 		this.currentFileAudio = fileAudio;
 		
 		
-		Media mp3MusicFile = new Media(getClass().getClassLoader().getResource(currentFileAudio).toExternalForm()); 
+		final Media mp3MusicFile = new Media(getClass().getClassLoader().getResource(currentFileAudio).toExternalForm()); 
 
         musicplayer = new MediaPlayer(mp3MusicFile);
         musicplayer.setAutoPlay(true);
@@ -29,19 +30,25 @@ public class BackgroundMusic {
 	}
 	
 	public void switchAudioMode() {
-		if(musicplayer.getStatus().equals(MediaPlayer.Status.PLAYING)) {
-			musicplayer.stop();
+		if(isOn) {
+			this.stop();
 		}
 		else {
-			musicplayer.play();
+			this.start();
 		}
 	}
 	
 	public void start() {
 		musicplayer.play();
+		isOn = true;
 	}
 	
-	public void setVolume(int percentage) {
+	public void stop() {
+		musicplayer.play();
+		isOn = false;
+	}
+	
+	public void setVolume(final int percentage) {
 		if(percentage >= 0 && percentage <= 100) {
 			musicplayer.setVolume((double)percentage/100);
 		}
