@@ -2,6 +2,7 @@ package model;
 
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.Body;
@@ -11,6 +12,7 @@ import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 
 import controller.CollisionHandler;
+import controller.entities.Enemy;
 import controller.entities.Entity;
 import controller.entities.Platform;
 import controller.entities.Player;
@@ -40,7 +42,6 @@ public final class GameModel {
 		this.framerate = framerate;
 		world = new World(GRAVITY.mul((float) level.getDifficulty()));
 		world.setContactListener(new CollisionHandler());
-		platformSet = Sets.newConcurrentHashSet();
 		entitiesMap = Maps.newConcurrentMap();
 	}
 	
@@ -66,12 +67,38 @@ public final class GameModel {
 	}
 	
 	/**
-	 * Returns the set with platforms
+	 * Returns all spawned enemies.
+	 * @return enemies set
+	 */
+	public Set<Enemy> getEnemiesSet(){
+		return entitiesMap.values().stream()
+		.filter(en -> en instanceof Enemy)
+		.map(en -> (Enemy) en)
+		.collect(Collectors.toSet());
+	}
+	
+	/**
+	 * Returns the set with platforms.
 	 * @return the platform set
 	 */
 	public Set<Platform> getPlatformSet() {
-		return platformSet;
+		return entitiesMap.values().stream()
+				.filter(pl -> pl instanceof Platform)
+				.map(pl -> (Platform) pl)
+				.collect(Collectors.toSet());
 	}
+	
+	/**
+	 * Returns all spawned entities.
+	 * @return set with all entities
+	 */
+	public Set<Entity> getAllEntities(){
+		return entitiesMap.values().stream()
+				.filter(ent -> ent instanceof Entity)
+				.map(ent -> (Entity) ent)
+				.collect(Collectors.toSet());
+	}
+	
 
 //	/**
 //	 * Returns the set with all entities, except platforms.

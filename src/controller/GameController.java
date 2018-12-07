@@ -24,6 +24,7 @@ import javafx.scene.Scene;
 import model.CurrentUser;
 import model.GameModel;
 import model.UserDataInterface;
+import view.Camera;
 import view.GameView;
 import view.PlayerInputManager;
 
@@ -67,7 +68,7 @@ public final class GameController extends EventBusConnection implements GameCont
 	}
 
 	@Override
-	public void init(final PlayerCharacter playerCharacter, final Optional<Level> optionalLevel) {
+	public void initNewGame(final PlayerCharacter playerCharacter, final Optional<Level> optionalLevel) {
 		if (optionalLevel.isPresent()) {
 			this.level = optionalLevel.get();
 			view = new GameView(FRAMERATE, this);
@@ -88,13 +89,15 @@ public final class GameController extends EventBusConnection implements GameCont
 	}
 	
 	@Override
-	public void start() {
+	public void resumeGame() {
 		view.timerStart();
+		input.addListeners(view.getScene());
 	}
 	
 	@Override
-	public void stop() {
+	public void pauseGame() {
 		view.timerStop();
+		input.removeListeners(view.getScene());
 	}
 
 	@Override
@@ -139,24 +142,16 @@ public final class GameController extends EventBusConnection implements GameCont
 	}
 
 	private void deletePassedEntities() {
-		final Iterator<Platform> platformIterator = GameController.getInstance().getGameModel().getPlatformSet().iterator();
-		while (platformIterator.hasNext()) {
-			final Platform platform = platformIterator.next();
-			if (platform.getViewPosition().y > (double) CommonStrings.WINDOW_HEIGHT) {
-				Log.add("deleted platform, " + platform.getViewPosition().y + " > " + CommonStrings.WINDOW_HEIGHT);
-				GameController.getInstance().getGameModel().getPlatformSet().remove(platform);
+		final Iterator<Entity> entitiesIterator = GameController.getInstance().getGameModel().getAllEntities().iterator();
+		while (entitiesIterator.hasNext()) {
+			final Entity entity = entitiesIterator.next();
+			if (Camera.isYPastPlayer(entity.getPhysicPosition().y)) {
+				model.getWorld().destroyBody(entity.getBody());
+				entity.getView().hide();
+				GameController.getInstance().getGameModel().removeEntityFromMap(entity);
+				Log.add("Removed");
 			}
 		}
-		/*
-		final Iterator<Entity> entityIterator = GameController.getInstance().getGameModel().getEntities().iterator();
-		while (entityIterator.hasNext()) {
-			final Entity entity = entityIterator.next();
-			if (entity.getViewPosition().getY() > (double) CommonStrings.WINDOW_HEIGHT) {
-				Log.add("deleted enemy, " + entity.getViewPosition().getY()+ " > " + CommonStrings.WINDOW_HEIGHT);
-				GameController.getInstance().getGameModel().getPlatformSet().remove(entity);
-			}
-		}
-		*/
 	}
 	
 	@Override
@@ -228,17 +223,17 @@ public final class GameController extends EventBusConnection implements GameCont
 			case MsgStrings.END_GAME:
 				getBus().post(new SceneEvent(SceneType.END_GAME));
 				getBus().unregister(this);
-				this.stop();
+				this.pauseGame();
 				FileUserManager.update(CurrentUser.getInstance().getUser());
 				break;
 			case MsgStrings.PAUSE:
 				getBus().post(new SceneEvent(SceneType.GAME_MENU));
 				getBus().unregister(this);
-				this.stop();
+				this.pauseGame();
 				FileUserManager.update(CurrentUser.getInstance().getUser());
 				break;
 			default:
-				break;				
+				break;
 		}
 	}
 

@@ -50,7 +50,7 @@ public final class GameView extends GenericView {
 	 * @param c
 	 * 		the controller
 	 */
-	public GameView(float framerate, final Controller c) {
+	public GameView(final float framerate, final Controller c) {
 		super(c);
 		Scale scale = new Scale(CommonStrings.SCALING_FACTOR, CommonStrings.SCALING_FACTOR);
 		scale.setPivotX(0);

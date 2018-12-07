@@ -26,8 +26,6 @@ public class PlayerInputManager extends EventBusConnection {
 	
 	public PlayerInputManager(final Scene scene) {
 		super();
-		scene.addEventHandler(KeyEvent.KEY_PRESSED, this::keyPressed);
-		scene.addEventHandler(KeyEvent.KEY_RELEASED, this::keyPressed);
 	}
 
 	private void keyPressed(final KeyEvent event) {
@@ -58,4 +56,17 @@ public class PlayerInputManager extends EventBusConnection {
         return direction;
 	}
 	
+	/**
+	 * Removes listeners.
+	 * @param scene - the game scene
+	 */
+	public void removeListeners(final Scene scene) {
+		scene.removeEventHandler(KeyEvent.KEY_PRESSED, this::keyPressed);
+		scene.removeEventFilter(KeyEvent.KEY_RELEASED, this::keyPressed);
+	}
+
+	public void addListeners(final Scene scene) {
+		scene.addEventHandler(KeyEvent.KEY_PRESSED, this::keyPressed);
+		scene.addEventHandler(KeyEvent.KEY_RELEASED, this::keyPressed);
+	}
 }

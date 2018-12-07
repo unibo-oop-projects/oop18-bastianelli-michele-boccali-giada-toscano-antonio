@@ -50,14 +50,12 @@ public class EnemyGenerator {
 	 * Does a tick of the enemy generator.
 	 */
 	public void update() {
-		/*final Set<Enemy> enemies = GameController.getInstance().getGameModel().getEntities().stream()
-				.filter(en -> en instanceof Enemy)
-				.map(en -> (Enemy) en)
-				.collect(Collectors.toSet());*/
-		final Set<Platform> enemies = GameController.getInstance().getGameModel().getPlatformSet();
-		while (enemies.size() < MAX_ENEMIES) {
+		final Set<Enemy> enemies = GameController.getInstance().getGameModel().getEnemiesSet();
+		
+		if (enemies.size() < MAX_ENEMIES) {
 			final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
 			generateEnemy(platforms);
+			Log.add(enemies.size() + "");
 		}
 
 	}
