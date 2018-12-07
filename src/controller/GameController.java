@@ -154,7 +154,6 @@ public final class GameController extends EventBusConnection implements GameCont
 			if (Camera.isYPastPlayer(entity.getPhysicPosition().y)) {
 				entity.destroy();
 				GameController.getInstance().getGameModel().removeEntityFromMap(entity);
-				Log.add("Removed");
 			}
 		}
 	}

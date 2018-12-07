@@ -29,6 +29,7 @@ public final class GameModel {
 	private World world;
 	private Set<Platform> platformSet;
 	private Map<Body, Entity> entitiesMap;
+	private Set<Entity> entitiesToDestroy;
 	private Player player;
 	
 	private static final Vec2 GRAVITY = new Vec2(0, 9.8f);
@@ -43,6 +44,7 @@ public final class GameModel {
 		world = new World(GRAVITY.mul((float) level.getDifficulty()));
 		world.setContactListener(new CollisionHandler());
 		entitiesMap = Maps.newConcurrentMap();
+		entitiesToDestroy = Sets.newConcurrentHashSet();
 	}
 	
 	/**
@@ -92,27 +94,16 @@ public final class GameModel {
 	 * Returns all spawned entities.
 	 * @return set with all entities
 	 */
-	public Set<Entity> getAllEntities(){
+	public Set<Entity> getAllEntities() {
 		return entitiesMap.values().stream()
 				.filter(ent -> ent instanceof Entity)
 				.map(ent -> (Entity) ent)
 				.collect(Collectors.toSet());
 	}
 	
-
-//	/**
-//	 * Returns the set with all entities, except platforms.
-//	 * @return the entities set
-//	 */
-//	public Set<Entity> getEntities() {
-//		return entities;
-//	}
-//	
-	
 	public void stop() {
 		entitiesMap.values().forEach(Entity::destroy);
 		entitiesMap.clear();
-		platformSet.clear();
 	}
 	
 	public void removeEntityFromMap(final Entity entity) {
@@ -134,6 +125,10 @@ public final class GameModel {
 		} else {
 			throw new IllegalArgumentException("Entity collection is empty");
 		}
+	}
+	
+	public void addEntityToDestroy(Entity entity) {
+		entitiesToDestroy.add(entity);
 	}
 	
 	/**
