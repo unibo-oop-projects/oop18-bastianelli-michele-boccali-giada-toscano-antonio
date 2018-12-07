@@ -23,10 +23,4 @@ public class Platform extends AbstractEntity {
 		// TODO Auto-generated method stub
 	}
 
-	@Override
-	public void updateEntity() {
-		getView().updateView();
-		
-	}
-	
 }

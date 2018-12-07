@@ -6,7 +6,6 @@ import common.events.CollisionEvent;
 import common.events.JumpEvent;
 import common.events.MovementEvent;
 import model.components.ComandableMovement;
-import model.components.JumpImpl;
 import model.entities.EntityModel;
 import view.entities.EntityView;
 
@@ -14,11 +13,6 @@ public class Player extends AbstractEntity implements Comandable, Jumper {
 
 	public Player(final EntityModel model, final EntityView view) {
 		super(model, view);
-	}
-
-	@Override
-	public final void updateEntity() {
-		this.getView().updateView();
 	}
 
 	@Override
@@ -33,7 +27,7 @@ public class Player extends AbstractEntity implements Comandable, Jumper {
 	
 	@Subscribe
 	public final void handleJumpEvent(final JumpEvent event) {
-		this.getModel().getComponent(JumpImpl.class).jump();
+		
 	}
 
 }

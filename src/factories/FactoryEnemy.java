@@ -62,6 +62,8 @@ public class FactoryEnemy extends GenericFactory {
 							.moveable(true)
 							.solid(true)
 							.build());
+			this.addDefaultLife();
+			this.addDefaultCollisionEffect();
 		}
 	}
 	
@@ -82,6 +84,8 @@ public class FactoryEnemy extends GenericFactory {
 							.restitution(DEFAULT_ENEMY_RESTITUTION)
 							.gravity(DEFAULT_ENEMY_GRAVITY)
 							.build());
+			this.addDefaultLife();
+			this.addDefaultCollisionEffect();
 		}
 	}
 	
@@ -98,7 +102,8 @@ public class FactoryEnemy extends GenericFactory {
 						.restitution(DEFAULT_ENEMY_RESTITUTION)
 						.gravity(DEFAULT_ENEMY_GRAVITY)
 						.build());
-			
+			this.addDefaultLife();
+			this.addDefaultCollisionEffect();
 		}
 		
 	}
@@ -116,7 +121,8 @@ public class FactoryEnemy extends GenericFactory {
 						.restitution(DEFAULT_ENEMY_RESTITUTION)
 						.gravity(DEFAULT_ENEMY_GRAVITY)
 						.build());
-			
+			this.addDefaultCollisionEffect();
+			this.addDefaultLife();
 		}
 		
 	}

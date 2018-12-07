@@ -2,10 +2,13 @@ package factories;
 
 import org.jbox2d.common.Vec2;
 
+import controller.CollisionHandler.CollisionSide;
 import controller.entities.Entity;
 import controller.entities.Player;
 import enumerators.PlayerCharacter;
 import enumerators.Type;
+import model.components.AttackImpl;
+import model.components.CollisionImpl;
 import model.components.ComandableMovement;
 import model.components.JumpImpl;
 import model.entities.EntityModel;
@@ -58,6 +61,12 @@ public class FactoryPlayer extends GenericFactory {
 							.build());
 			this.addDefaultJump();
 			this.addDefaultMovement();
+			this.addDefaultAttack();
+			this.add(new CollisionImpl((e, s) -> {
+				if (s.equals(CollisionSide.BOTTOM) && this.contain(AttackImpl.class)) {
+					this.getComponent(AttackImpl.class).applyDamage(e);
+				}
+			}));
 		}
 	}
 	
@@ -77,6 +86,7 @@ public class FactoryPlayer extends GenericFactory {
 							.build());
 			this.add(new ComandableMovement(this, SPEED));
 			this.add(new JumpImpl(this, JUMP));
+			this.addDefaultAttack();
 		}
 	}
 

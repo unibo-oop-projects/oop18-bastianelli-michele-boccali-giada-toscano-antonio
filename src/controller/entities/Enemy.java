@@ -12,11 +12,6 @@ public class Enemy extends AbstractEntity {
 	}
 
 	@Override
-	public final void updateEntity() {
-		this.getView().updateView();
-	}
-
-	@Override
 	protected void handleCollisionEvent(final CollisionEvent collisionEvent) {
 		// TODO Auto-generated method stub
 	}
