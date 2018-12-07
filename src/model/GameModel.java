@@ -82,6 +82,12 @@ public final class GameModel {
 //	}
 //	
 	
+	public void stop() {
+		entitiesMap.values().forEach(Entity::destroy);
+		entitiesMap.clear();
+		platformSet.clear();
+	}
+	
 	public void removeEntityFromMap(final Entity entity) {
 		if (!entitiesMap.isEmpty() && entitiesMap.containsKey(entity.getBody())) {
 			entitiesMap.remove(entity.getBody());

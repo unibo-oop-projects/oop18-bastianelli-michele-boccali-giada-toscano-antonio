@@ -1,6 +1,7 @@
 package controller;
 import java.util.Iterator;
 import java.util.Optional;
+
 import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.Body;
 
@@ -94,6 +95,7 @@ public final class GameController extends EventBusConnection implements GameCont
 	
 	@Override
 	public void stop() {
+		model.stop();
 		view.timerStop();
 	}
 

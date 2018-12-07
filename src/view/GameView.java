@@ -29,19 +29,6 @@ public final class GameView extends GenericView {
 				GameController.getInstance().tick();
 //			}
 		}
-		//controllare se funziona senza prima di eliminare
-//
-//		@Override
-//		public void start() {
-//			previousTime = 0;
-//			super.start();
-//		}
-//
-//		@Override
-//		public void stop() {
-//			previousTime = 0;
-//			super.stop();
-//		}
 	};
 
 	
@@ -50,7 +37,7 @@ public final class GameView extends GenericView {
 	 * @param c
 	 * 		the controller
 	 */
-	public GameView(float framerate, final Controller c) {
+	public GameView(final float framerate, final Controller c) {
 		super(c);
 		Scale scale = new Scale(CommonStrings.SCALING_FACTOR, CommonStrings.SCALING_FACTOR);
 		scale.setPivotX(0);

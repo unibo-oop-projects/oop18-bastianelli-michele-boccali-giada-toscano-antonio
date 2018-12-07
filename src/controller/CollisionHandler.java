@@ -46,7 +46,6 @@ public class CollisionHandler extends EventBusConnection implements ContactListe
 	@Override
 	public final void postSolve(final Contact contact, final ContactImpulse arg1) {
 		beginNeeded = true;
-
 		if (postSolveNeeded) {
 			final Entity entityA = getEntity(contact.getFixtureA().getBody());
 			final Entity entityB = getEntity(contact.getFixtureB().getBody());
@@ -129,4 +128,5 @@ public class CollisionHandler extends EventBusConnection implements ContactListe
 	private Entity getEntity(final Body body) {
 		return GameController.getInstance().getGameModel().getEntityFromBody(body);
 	}
+	
 }
