@@ -19,5 +19,5 @@ public interface MainController {
 	 * @param event
 	 */
 	@Subscribe
-	public void handleSceneEvent(final SceneEvent event);
+	void handleSceneEvent(final SceneEvent event);
 }

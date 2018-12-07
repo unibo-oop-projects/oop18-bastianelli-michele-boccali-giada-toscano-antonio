@@ -6,7 +6,7 @@ import common.events.MsgEvent;
 import common.events.SceneEvent;
 import enumerators.SceneType;
 import javafx.scene.Scene;
-import utils.MusicPlayerManager;
+import view.BackgroundMusic;
 import view.menu.PauseView;
 
 /**
@@ -31,7 +31,7 @@ public void sendMsgEvent(final MsgEvent event) {
 				getBus().unregister(this);
 				break;
 			case MsgStrings.SWITCH_AUDIO_MODE:
-				MusicPlayerManager.getInstance().getTrack().switchAudioMode();
+				BackgroundMusic.getInstance().switchAudioMode();
 				break;
 			case MsgStrings.MENU:
 				getBus().post(new SceneEvent(SceneType.MENU));

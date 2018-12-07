@@ -15,13 +15,13 @@ public interface FileManager<T> {
 	 * @param fileName - the file path and name.
 	 * @return a Set of T objects. The Set is empty in case of Exception.
 	 */
-	public Set<T> load(String fileName);
+	Set<T> load(String fileName);
 
 	/**
 	 * Write a Set of T objects on a file. If the file already exist, it will be overwritten.
 	 * @param fileName - the file path and name.
 	 * @param set - the Set of T object to be written.
 	 */
-	public void save(String fileName, Set<T> set);
+	void save(String fileName, Set<T> set);
 
 }

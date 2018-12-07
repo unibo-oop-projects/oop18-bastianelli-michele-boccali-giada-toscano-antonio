@@ -46,6 +46,7 @@ public class GenericView {
 		AnchorPane.setBottomAnchor(child, buttom);
 		AnchorPane.setLeftAnchor(child, left);
 		AnchorPane.setRightAnchor(child, right);
+		
 	}
 	
 	/**
@@ -80,6 +81,5 @@ public class GenericView {
 	public Controller getController() {
 		return controller;
 	}
-	
-	
+
 }
