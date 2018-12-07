@@ -1,0 +1,78 @@
+package controller;
+
+import java.util.Set;
+
+import common.CommonStrings;
+import model.CurrentUser;
+import model.User;
+import model.UserProfile;
+import utils.FileManager;
+import utils.FileManagerImpl;
+
+public final class FileUserManager {
+
+	private FileUserManager() {}
+	
+	/**
+	 * Load all users from the login file.
+	 * @return a set of users or an empty set if no user is present
+	 */
+	public static Set<User> load () {
+		final FileManagerImpl<User> fm = new FileManagerImpl<User>();
+		return fm.load(CommonStrings.LOGIN_FILE);
+	}
+	
+	/**
+	 * Update into the file user information or add it if User don't exist.
+	 * Then, file is saved.
+	 */
+	public static void update(final User user) {
+		final Set<User> users = FileUserManager.load();
+		if(FileUserManager.searchUsername(users, user.getUserProfile().getUsername())) {
+			users.remove(CurrentUser.getInstance().getUser());
+		}
+		users.add(user);
+		FileUserManager.save(users);
+	}
+	
+	/**
+	 * Save set of user into the file
+	 */
+	public static void save(final Set<User> users) {
+		final FileManager<User> fm = new FileManagerImpl<>();
+		fm.save(CommonStrings.LOGIN_FILE, users);
+	}
+	
+	
+	/**
+	 * Search if a profile is present in the given set of User
+	 * @param users : the set of users
+	 * @param profile : profile to be search
+	 * @return true if username and password match
+	 */
+	public static boolean searchUserProfile(final Set<User> users, final UserProfile profile) {
+		for (final User user : users) {
+			if(user.getUserProfile().getUsername().equals(profile.getUsername()) && 
+				(user.getUserProfile().getPassword().equals(profile.getPassword()))) {
+					CurrentUser.getInstance().setUser(new User(user.getUserProfile(), user.getUserData()));
+					return true;
+			}
+		}
+		return false;
+	}
+	
+	/**
+	 * Search if the username is present in the given set of User
+	 * @param users : the set of users
+	 * @param username : username to be search
+	 * @return true if the username is already present
+	 */
+	public static boolean searchUsername(final Set<User> users, final String username) {
+		for (final User user : users) {
+			if(user.getUserProfile().getUsername().equals(username)) {
+				return true;
+			}
+		}
+		return false;
+	}
+}

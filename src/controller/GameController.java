@@ -1,7 +1,6 @@
 package controller;
 import java.util.Iterator;
 import java.util.Optional;
-
 import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.Body;
 
@@ -24,6 +23,7 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import model.CurrentUser;
 import model.GameModel;
+import model.UserDataInterface;
 import view.GameView;
 import view.PlayerInputManager;
 
@@ -45,14 +45,14 @@ public final class GameController extends EventBusConnection implements GameCont
 	private GameView view;
 	
 	private int step;
-	private double maxHeight = STARTING_Y;
+	private int maxHeight = (int) Math.round(STARTING_Y);
 	private Level level;
 
 	private boolean victory;
 	
 	private static final double VICTORY_HEIGHT = 30000f;
-	private static final double STARTING_X = 300;
-	private static final double STARTING_Y = 300;
+	private static final double STARTING_X = 300.0;
+	private static final double STARTING_Y = 300.0;
 	
 	private GameController() {
 		super();
@@ -73,7 +73,8 @@ public final class GameController extends EventBusConnection implements GameCont
 			view = new GameView(FRAMERATE, this);
 			model = new GameModel(FRAMERATE, level);
 			model.createPlayer(playerCharacter, PLAYER_POSITION);
-			hud = new HUDImpl();
+			final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
+			hud = new HUDImpl(data.getMaxHeight(), data.getCoin());
 			input = new PlayerInputManager(view.getScene());
 			platformGenerator = new PlatformGenerator(level);
 			platformGenerator.initLevel();
@@ -110,8 +111,8 @@ public final class GameController extends EventBusConnection implements GameCont
 		double currentPhyY = model.getPlayer().getPhysicPosition().y; 
 		checkVictory(currentPhyY);
 
-		if (currentPhyY > this.maxHeight) { 
-			this.maxHeight = currentPhyY;
+		if (Math.round(currentPhyY) > this.maxHeight) { 
+			this.maxHeight = (int) Math.round(currentPhyY);
 			hud.setMaxHeight(maxHeight);
 		}
 	}
@@ -119,9 +120,8 @@ public final class GameController extends EventBusConnection implements GameCont
 
 	private void checkDeath(final double currentY) {
 		if (currentY > CommonStrings.WINDOW_HEIGHT) {
-			CurrentUser.getInstance().getUser().getUserData().setScore(hud.getScore());
 			CurrentUser.getInstance().getUser().getUserData().setCoin(hud.getCoins());
-			//CurrentUser.getInstance().getUser().getUserData().setMaxHeight(hud.getMaxHeight());
+			CurrentUser.getInstance().getUser().getUserData().setMaxHeight(hud.getMaxHeight());
 
 			Log.add("Game over");
 			sendMsgEvent(new MsgEvent(MsgStrings.END_GAME));
@@ -228,13 +228,17 @@ public final class GameController extends EventBusConnection implements GameCont
 			case MsgStrings.END_GAME:
 				getBus().post(new SceneEvent(SceneType.END_GAME));
 				getBus().unregister(this);
+				this.stop();
+				FileUserManager.update(CurrentUser.getInstance().getUser());
 				break;
 			case MsgStrings.PAUSE:
 				getBus().post(new SceneEvent(SceneType.GAME_MENU));
 				getBus().unregister(this);
+				this.stop();
+				FileUserManager.update(CurrentUser.getInstance().getUser());
 				break;
 			default:
-				break;
+				break;				
 		}
 	}
 

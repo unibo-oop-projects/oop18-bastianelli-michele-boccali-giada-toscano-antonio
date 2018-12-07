@@ -5,28 +5,12 @@ package controller;
  */
 public class HUDImpl implements HUD {
 	
-	private int score;
 	private int coins;
-	private double maxHeight;
+	private int maxHeight;
 	
-	public HUDImpl() {
-		this.score = 0;
-		this.coins = 0;
-	}
-
-	@Override
-	public void addScore(final int score) {
-		this.score += score;
-	}
-
-	@Override
-	public int getScore() {
-		return this.score;
-	}
-
-	@Override
-	public void resetScore() {
-		this.score = 0;
+	public HUDImpl(final int maxHeight, final int coins) {
+		this.maxHeight = maxHeight;
+		this.coins = coins;
 	}
 
 	@Override
@@ -45,12 +29,12 @@ public class HUDImpl implements HUD {
 	}
 
 	@Override
-	public double getMaxHeight() {
+	public int getMaxHeight() {
 		return maxHeight;
 	}
 
 	@Override
-	public void setMaxHeight(final double maxHeight) {
+	public void setMaxHeight(final int maxHeight) {
 		this.maxHeight = maxHeight;
 	}
 

@@ -9,6 +9,7 @@ import common.EventBusConnection;
 import common.MsgStrings;
 import common.events.MsgEvent;
 import common.events.SceneEvent;
+import controller.FileUserManager;
 import enumerators.SceneType;
 import javafx.scene.Scene;
 import model.CurrentUser;
@@ -16,7 +17,6 @@ import model.User;
 import model.UserData;
 import model.UserProfile;
 import utils.CryptDecryptString;
-import utils.FileManagerImpl;
 import view.menu.LoginView;
 
 /**
@@ -75,48 +75,15 @@ public class LoginMenu extends EventBusConnection implements Controller {
 	 */
 	private boolean isInputPresent() {
 		return ((view.getUsername().isEmpty() || view.getPassword().isEmpty()) ? false : true);
-	}
-	
-	/**
-	 * Search if the username is present in the given set of User
-	 * @param set : the set of already existing User
-	 * @param username : username to be search
-	 * @return true if the username is already present
-	 */
-	private boolean searchUsername(final Set<User> set, final String username) {
-		for (final User user : set) {
-			if(user.getUserProfile().getUsername().equals(username)) {
-				return true;
-			}
-		}
-		return false;
-	}
-	
-	/**
-	 * Search if a profile is present in the given set of User
-	 * @param set : the set of already existing User
-	 * @param profile : profile to be search
-	 * @return true if username and password match
-	 */
-	private boolean searchUserProfile(final Set<User> set, final UserProfile profile) {
-		for (final User user : set) {
-			if(user.getUserProfile().getUsername().equals(profile.getUsername()) && 
-				(user.getUserProfile().getPassword().equals(profile.getPassword()))) {
-					CurrentUser.getInstance().setUser(new User(user.getUserProfile(), user.getUserData()));
-					return true;
-			}
-		}
-		return false;
-	}
-	
+	}	
 	
 	private boolean login() {
 		if(isInputPresent()) {
 			final UserProfile user = getInputFromView();
-			final FileManagerImpl<User> fm = new FileManagerImpl<User>();
-			final Set<User> s = fm.load(CommonStrings.LOGIN_FILE);
+			final Set<User> s = FileUserManager.load();
+			
 			if(!s.isEmpty()) {
-				if(searchUserProfile(s, user)) {
+				if(FileUserManager.searchUserProfile(s, user)) {
 					return true;
 				}
 				else {
@@ -136,16 +103,14 @@ public class LoginMenu extends EventBusConnection implements Controller {
 	private boolean newProfile() {
 		if(isInputPresent()) {
 			final UserProfile profile = getInputFromView();
-			final FileManagerImpl<User> fm = new FileManagerImpl<User>();
-			final Set<User> s = fm.load(CommonStrings.LOGIN_FILE);
+			final Set<User> s = FileUserManager.load();
 			
-			if(s.isEmpty() || !searchUsername(s, profile.getUsername())) {
+			if(s.isEmpty() || !FileUserManager.searchUsername(s, profile.getUsername())) {
 				CurrentUser.getInstance().setUser(new User(profile, new UserData()));				
-				s.add(CurrentUser.getInstance().getUser());
-				fm.save(CommonStrings.LOGIN_FILE, s);
+				FileUserManager.update(CurrentUser.getInstance().getUser());
 				return true;
 			}
-			else if(searchUsername(s, profile.getUsername())) {
+			else if(FileUserManager.searchUsername(s, profile.getUsername())) {
 					view.setErrorMsg("Profile already exist!");
 			}
 		}

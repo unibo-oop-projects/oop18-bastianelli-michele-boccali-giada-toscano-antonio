@@ -6,13 +6,11 @@ import static javafx.scene.input.KeyCode.RIGHT;
 import java.util.HashSet;
 import java.util.Set;
 
-import common.CommonStrings;
 import common.EventBusConnection;
 import common.Log;
 import common.MsgStrings;
 import common.events.MovementEvent;
 import common.events.MsgEvent;
-import controller.GameController;
 import javafx.geometry.Point2D;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;

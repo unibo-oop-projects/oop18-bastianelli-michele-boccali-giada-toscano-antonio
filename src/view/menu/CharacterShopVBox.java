@@ -78,7 +78,7 @@ public abstract class CharacterShopVBox extends BorderPane {
 	}
 	
 	public void checkTooExpensive() {
-		final Double coin = CurrentUser.getInstance().getUser().getUserData().getCoin();
+		final int coin = CurrentUser.getInstance().getUser().getUserData().getCoin();
 		if(coin < this.character.getCost()) {
 			buyBtn.setDisable(true);
 		}
