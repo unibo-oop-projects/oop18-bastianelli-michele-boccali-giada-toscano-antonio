@@ -15,6 +15,7 @@ import enumerators.EnemyCharacter;
 import enumerators.Level;
 import factories.AbstractFactory;
 import utils.EntityCreationUtils;
+import view.Camera;
 
 /**
  * Class that handles the enemy generation, based on difficulty.
@@ -39,10 +40,10 @@ public class EnemyGenerator {
 	 * Initializes the enemyGenerator and generates the first enemy.
 	 */
 	public void init() {
-		final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
+		/*final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
 		if (platforms.size() > 0) {
-			this.generateEnemy(platforms);
-		}
+			this.generateEnemy();
+		}*/
 	}
 	
 	
@@ -51,25 +52,23 @@ public class EnemyGenerator {
 	 */
 	public void update() {
 		final Set<Enemy> enemies = GameController.getInstance().getGameModel().getEnemiesSet();
-		
+
 		if (enemies.size() < MAX_ENEMIES) {
-			final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
-			generateEnemy(platforms);
+			generateEnemy();
 			Log.add(enemies.size() + "");
 		}
 
 	}
 	
-	private void generateEnemy(final Set<Platform> platforms) {
-		int rnd = RANDOM.nextInt(platforms.size());
-		Iterator<Platform> iterator = platforms.iterator();
-		Platform platform;
-		do {
-			platform = Iterators.get(iterator, rnd);
-		} while (platform.getViewPosition().y < 0);
-		final Vec2 pos = EntityCreationUtils.getPositionOnPlatform(platform, levelEnemy.getWidth(), levelEnemy.getHeight());
-		final Enemy enemy = AbstractFactory.createEnemy(levelEnemy, pos);
-		GameController.getInstance().addEntityToCollection(enemy, enemy.getBody());
-		Log.add("generated enemy on " + pos.x + "-" + pos.y);
+	private void generateEnemy() { 
+		final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
+		if (platforms.size() > 0) {
+			final Iterator<Platform> iterator = platforms.iterator(); 
+			Platform platform = GameController.getInstance().getGameModel().getTopPlatform();
+			final Vec2 pos = EntityCreationUtils.getPositionOnPlatform(platform, levelEnemy.getWidth(), levelEnemy.getHeight());
+			final Enemy enemy = AbstractFactory.createEnemy(levelEnemy, pos);
+			GameController.getInstance().addEntityToCollection(enemy, enemy.getBody());
+			Log.add("generated enemy on " + pos.x + "-" + pos.y);
+		}
 	}
 }

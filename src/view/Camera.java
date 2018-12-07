@@ -79,12 +79,12 @@ public class Camera extends EventBusConnection {
 	}
 	
 	/**
-	 * Checks if a y is visible on camera.
+	 * Checks if a y is not visible yet on camera. Used to generate entities outside of the screen.
 	 * @param y of the point
-	 * @return <code>true</code> if the Y is on camera
+	 * @return <code>true</code> if the Y is not showed yet on camera
 	 */
-	public static boolean isYOnCamera(final float y) {
-		return ((double) y > cameraPosition.getY() && (double) y < (CommonStrings.WINDOW_HEIGHT + cameraPosition.getY()));
+	public static boolean isYNotShowingYet(final float y) {
+		return ((double) -y < (double) cameraPosition.getY());
 	}
 	
 	/**
@@ -93,7 +93,7 @@ public class Camera extends EventBusConnection {
 	 * @return <code>true</code> if the Y is past the screen and the player
 	 */
 	public static boolean isYPastPlayer(final float y) {
-		Log.add(-y + ">" + (cameraPosition.getY() - (double) CommonStrings.WINDOW_HEIGHT));
+		//Log.add(-y + ">" + (cameraPosition.getY() - (double) CommonStrings.WINDOW_HEIGHT));
 		return ((double) -y < (double) cameraPosition.getY() - (double) CommonStrings.WINDOW_HEIGHT);
 	}
 	

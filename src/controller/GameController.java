@@ -84,6 +84,7 @@ public final class GameController extends EventBusConnection implements GameCont
 			enemyGenerator.init();
 			CollisionHandler collisionHandler = new CollisionHandler();
 			victory = false;
+			view.timerStart();
 		} else {
 			throw new IllegalArgumentException("Null level exception");
 		}
@@ -96,7 +97,7 @@ public final class GameController extends EventBusConnection implements GameCont
 	}
 	
 	@Override
-	public void stop() {
+	public void stopGame() {
 		model.stop();
 		view.timerStop();
 	}
@@ -114,7 +115,7 @@ public final class GameController extends EventBusConnection implements GameCont
 		model.updateEntities();
 		platformGenerator.update();
 		enemyGenerator.update();
-		deletePassedEntities();
+
 		checkDeath(model.getPlayer().getViewPosition().y);
 
 		double currentPhyY = model.getPlayer().getPhysicPosition().y; 
@@ -124,6 +125,9 @@ public final class GameController extends EventBusConnection implements GameCont
 			this.maxHeight = (int) Math.round(currentPhyY);
 			hud.setMaxHeight(maxHeight);
 		}
+
+		checkEntitiesToDelete();
+		model.deleteEntities();
 	}
 	
 
@@ -147,14 +151,16 @@ public final class GameController extends EventBusConnection implements GameCont
 		}
 	}
 
-	private void deletePassedEntities() {
+	/**
+	 * Adds entities to be deleted to the deleting map.
+	 */
+	private void checkEntitiesToDelete() {
 		final Iterator<Entity> entitiesIterator = GameController.getInstance().getGameModel().getAllEntities().iterator();
 		while (entitiesIterator.hasNext()) {
 			final Entity entity = entitiesIterator.next();
 			if (Camera.isYPastPlayer(entity.getPhysicPosition().y)) {
-				entity.destroy();
-				GameController.getInstance().getGameModel().removeEntityFromMap(entity);
-				Log.add("Removed");
+				model.removeEntityFromMap(entity);
+				Log.add("removing entity");
 			}
 		}
 	}

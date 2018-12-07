@@ -89,6 +89,6 @@ public interface GameControllerInterface extends Controller {
 
 	void sendMsgEvent(MsgEvent event);
 
-	void stop();
+	void stopGame();
 
 }
