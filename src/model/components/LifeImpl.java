@@ -3,23 +3,22 @@ package model.components;
 import model.entities.EntityModel;
 
 /**
- * Implementation of {@link Life}
+ * Implementation of the life component
  */
 public class LifeImpl extends AbstractComponent implements Life {
-	
 	private int minLife;
 	private int maxLife;
 	private int currentLife;
 
 	/**
 	 * @param minLife 
-	 * 			the minimum value of life allowed to keep the entities alive
+	 * 			the minimum value of life allowed to keep the entity alive
 	 * @param maxLife
 	 * 			the max value of life allowed
 	 * @param currentLife
-	 * 			the starting value of life that the entity must keep
+	 * 			the starting value of life that the entity keeps
 	 */
-	public LifeImpl(EntityModel owner, int minLife, int maxLife, int currentLife) {
+	public LifeImpl(final EntityModel owner, final int minLife, final int maxLife, final int currentLife) {
 		super(owner);
 		this.minLife = minLife;
 		this.maxLife = maxLife;
@@ -27,32 +26,34 @@ public class LifeImpl extends AbstractComponent implements Life {
 	}
 
 	@Override
-	public int getLife() {
+	public final int getLife() {
 		return this.currentLife;
 	}
 
 	@Override
-	public void setLife(int lifeToSet) {
-		if(lifeToSet < 0) {
-			//error
-		}
-		this.currentLife = Math.min(maxLife, lifeToSet);
-	}
-
-	@Override
-	public void increaseLife(int lifeToAdd) {
-		this.currentLife = Math.min(maxLife, currentLife+lifeToAdd);
-	}
-
-	@Override
-	public boolean decreaseLife(int lifeToRemove) {
-		this.currentLife = currentLife - lifeToRemove;
-		if(currentLife < minLife) {
-			//entity is dead
-			return false;
+	public final void setLife(final int lifeToSet) {
+		if (lifeToSet < minLife) {
+			this.currentLife = Math.max(lifeToSet, minLife);
 		} else {
-			return true;
+			this.currentLife = Math.min(maxLife, lifeToSet);
 		}
+	}
+
+	@Override
+	public final void increaseLife(final int lifeToAdd) {
+		this.currentLife = Math.min(maxLife, currentLife + lifeToAdd);
+	}
+
+	@Override
+	public final void decreaseLife(final int lifeToRemove) {
+		if (currentLife >= minLife) {
+			this.currentLife = currentLife - lifeToRemove;
+		}
+	}
+	
+	@Override
+	public final boolean isAlive() {
+		return currentLife >= minLife;
 	}
 
 }

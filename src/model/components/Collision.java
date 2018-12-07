@@ -1,5 +1,6 @@
 package model.components;
 
+import controller.CollisionHandler.CollisionSide;
 import controller.entities.Entity;
 
 /**
@@ -9,7 +10,10 @@ public interface Collision extends Component {
 
 	/**
 	 * Apply the collision effect on the collided body.
-	 * @param entity
+	 * @param collidedEntity
+	 * 			the entity who collided
+	 * @param side
+	 * 			the collision side
 	 */
-	void applyCollisionEffect(Entity entity);
+	void applyCollisionEffect(Entity collidedEntity, CollisionSide side);
 }

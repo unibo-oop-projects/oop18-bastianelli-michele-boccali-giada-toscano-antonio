@@ -16,7 +16,7 @@ public interface AdvancedComponent extends Component {
 	void setOwner(EntityModel owner);
 	
 	/**
-	 * Remove the actually owner
+	 * Remove the actually owner.
 	 */
 	void removeOwner();
 	
