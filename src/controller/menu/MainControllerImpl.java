@@ -11,7 +11,7 @@ import model.CurrentUser;
 /**
  * MainController implementation. This class handle SceneEvent.
  */
-public class MainControllerImpl extends EventBusConnection implements SceneEventHandler, MainController {
+public class MainControllerImpl extends EventBusConnection implements MainController {
 
 	private final Stage stage;
 	private Controller menu;

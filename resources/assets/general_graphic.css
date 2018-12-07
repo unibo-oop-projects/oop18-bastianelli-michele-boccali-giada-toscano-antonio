@@ -7,7 +7,7 @@
 	-fx-text-fill: black;
 }
 
-HBox, VBox {
+HBox, VBox, GridPane {
     -fx-alignment: CENTER;
 	-fx-spacing : 20px;
 }
