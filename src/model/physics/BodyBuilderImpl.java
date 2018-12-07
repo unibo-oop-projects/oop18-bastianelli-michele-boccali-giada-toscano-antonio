@@ -3,6 +3,7 @@ package model.physics;
 import java.util.Optional;
 
 import org.jbox2d.collision.shapes.PolygonShape;
+import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.BodyDef;
 import org.jbox2d.dynamics.BodyType;
@@ -10,13 +11,11 @@ import org.jbox2d.dynamics.FixtureDef;
 import org.jbox2d.dynamics.World;
 
 import controller.GameController;
-import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
 
 public final class BodyBuilderImpl implements BodyBuilder {
 
-	private Optional<Point2D> pos;
-	private Optional<Dimension2D> dimension;
+	private Optional<Vec2> pos;
+	private Optional<Size2D> dimension;
 	private float frictionValue = 0;
 	private float densityValue = 1;
 	private float restitutionValue = 0;
@@ -43,13 +42,13 @@ public final class BodyBuilderImpl implements BodyBuilder {
     }
 
 	@Override
-	public BodyBuilder position(final Point2D position) {
+	public BodyBuilder position(final Vec2 position) {
 		this.pos = Optional.of(position);
         return this;
 	}
 
 	@Override
-	public BodyBuilder size(final Dimension2D size) {
+	public BodyBuilder size(final Size2D size) {
 		 this.dimension = Optional.of(size);
 	     return this;
 	}
@@ -110,8 +109,8 @@ public final class BodyBuilderImpl implements BodyBuilder {
 		bodyDef.setFixedRotation(true);
 		bodyDef.setLinearDamping(0);
         bodyDef.setType(makeType());
-        bodyDef.setPosition(Box2DUtils.pointToVec(pos.get()));
-        
+        bodyDef.setPosition(pos.get());
+
         final Body body = world.createBody(bodyDef);
         body.setSleepingAllowed(isAllowedToSleep);
         final FixtureDef fixtureDef = new FixtureDef();
@@ -120,7 +119,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
         fixtureDef.setDensity(densityValue);
         fixtureDef.setRestitution(restitutionValue);
         final PolygonShape shape = new PolygonShape();
-        shape.setAsBox((float) dimension.get().getWidth() / 2, (float) dimension.get().getHeight() / 2);
+        shape.setAsBox((float) dimension.get().x / 2, (float) dimension.get().y / 2);
         fixtureDef.setShape(shape);
         
         body.createFixture(fixtureDef);

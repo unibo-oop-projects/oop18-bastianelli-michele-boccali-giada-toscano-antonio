@@ -1,15 +1,23 @@
 package model.components;
 
-import javafx.geometry.Point2D;
+import org.jbox2d.common.Vec2;
+
 import model.entities.EntityModel;
-import model.physics.Box2DUtils;
 
 public class AutoMovement extends AbstractComponent implements UpdableComponent {
 
-	private Point2D speed;
+	private Vec2 speed;
 	private double surfaceWidth;
 
-	public AutoMovement(final EntityModel owner, final Point2D speed, final double surfaceWidth) {
+	/**
+	 * @param owner
+	 * 			owner entity of the component
+	 * @param speed
+	 * 			speed of the movement
+	 * @param surfaceWidth
+	 * 		the width of the surface where to walk
+	 */
+	public AutoMovement(final EntityModel owner, final Vec2 speed, final double surfaceWidth) {
 		super(owner);
 		this.speed = speed;
 		this.surfaceWidth = surfaceWidth;
@@ -17,7 +25,7 @@ public class AutoMovement extends AbstractComponent implements UpdableComponent 
 
 	@Override
 	public void update() {
-		this.getOwner().getPhysicEntity().applyForce(Box2DUtils.pointToVec(speed), Box2DUtils.pointToVec(new Point2D(1, 0)));
+
 	}
 
 }

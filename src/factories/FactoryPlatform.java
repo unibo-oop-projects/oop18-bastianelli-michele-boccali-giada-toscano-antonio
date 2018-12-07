@@ -1,17 +1,18 @@
 package factories;
 
+import org.jbox2d.common.Vec2;
+
 import controller.entities.Entity;
 import controller.entities.Platform;
 import enumerators.EntityType;
 import enumerators.PlatformType;
 import enumerators.Type;
-import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
 import model.components.CollisionImpl;
 import model.components.JumpImpl;
 import model.entities.EntityModel;
 import model.entities.PlatformModel;
 import model.physics.BodyBuilderImpl;
+import model.physics.Size2D;
 import view.entities.EntityView;
 
 public class FactoryPlatform  extends GenericFactory {
@@ -19,14 +20,14 @@ public class FactoryPlatform  extends GenericFactory {
 	private static final float DEFAULT_RESTITUTION = 0;
 	
 	@Override
-	protected final Entity createEntity(final Type type, final Point2D position) {
+	protected final Entity createEntity(final Type type, final Vec2 position) {
 		final PlatformModel model = (PlatformModel) createModel(type, position);
 		final EntityView view = createView(model);
 		return new Platform(model, view);
 	}
 	
 	@Override
-	protected final EntityModel createModel(final Type type, final Point2D position) {
+	protected final EntityModel createModel(final Type type, final Vec2 position) {
 		if (type instanceof PlatformType) {
 			final PlatformType c  = PlatformType.class.cast(type);
 			switch (c) {
@@ -52,9 +53,9 @@ public class FactoryPlatform  extends GenericFactory {
 
 		private static final PlatformType P_TYPE = PlatformType.SIMPLE;
 		
-		SimplePlatform(final Point2D position) {
+		SimplePlatform(final Vec2 position) {
 			super(P_TYPE, BodyBuilderImpl.getInstance()
-							.size(new Dimension2D(P_TYPE.getWidth(), P_TYPE.getHeight()))
+							.size(new Size2D(P_TYPE.getWidth(), P_TYPE.getHeight()))
 							.position(position)
 							.allowedToSleep(true)
 							.friction(0)
@@ -77,9 +78,9 @@ public class FactoryPlatform  extends GenericFactory {
 
 		private static final PlatformType P_TYPE = PlatformType.SUPERJUMP;
 
-		SuperJumpPlatform(final Point2D position) {
+		SuperJumpPlatform(final Vec2 position) {
 			super(P_TYPE, BodyBuilderImpl.getInstance()
-							.size(new Dimension2D(P_TYPE.getWidth(), P_TYPE.getHeight()))
+							.size(new Size2D(P_TYPE.getWidth(), P_TYPE.getHeight()))
 							.position(position)
 							.allowedToSleep(true)
 							.moveable(false)
@@ -95,9 +96,9 @@ public class FactoryPlatform  extends GenericFactory {
 
 		private static final PlatformType P_TYPE = PlatformType.ONEJUMP;
 
-		OneJumpPlatform(final Point2D position) {
+		OneJumpPlatform(final Vec2 position) {
 			super(P_TYPE, BodyBuilderImpl.getInstance()
-							.size(new Dimension2D(P_TYPE.getWidth(), P_TYPE.getHeight()))
+							.size(new Size2D(P_TYPE.getWidth(), P_TYPE.getHeight()))
 							.position(position)
 							.allowedToSleep(true)
 							.moveable(false)

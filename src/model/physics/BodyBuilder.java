@@ -1,7 +1,6 @@
 package model.physics;
 
-import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
+import org.jbox2d.common.Vec2;
 
 /**
  * Builder for {@link IPhysicEntity}.
@@ -12,14 +11,14 @@ public interface BodyBuilder {
      *            The position of the center of the body
      * @return The {@link BodyBuilder} instance.
      */
-    BodyBuilder position(Point2D position);
+    BodyBuilder position(Vec2 position);
 
     /**
      * @param size
      *            Size of the body bounding box.
      * @return The {@link BodyBuilder} instance.
      */
-    BodyBuilder size(Dimension2D size);
+    BodyBuilder size(Size2D size);
 
     /**
      * A body not subject to forces will not respond to forces nor impulses and won't be pushed by other bodies.
@@ -91,4 +90,5 @@ public interface BodyBuilder {
      * @return The built {@link IPhysicEntity} instance.
      */
     PhysicEntity build();
+
 }

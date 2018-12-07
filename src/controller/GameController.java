@@ -2,6 +2,7 @@ package controller;
 import java.util.Iterator;
 import java.util.Optional;
 
+import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.Body;
 
 import common.CommonStrings;
@@ -17,7 +18,6 @@ import enumerators.PlayerCharacter;
 import enumerators.SceneType;
 import javafx.collections.ObservableList;
 import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import model.CurrentUser;
@@ -32,7 +32,7 @@ public final class GameController extends EventBusConnection implements GameCont
 	
 	private static final GameController INSTANCE = new GameController();
 
-	private static final Point2D PLAYER_POSITION = new Point2D(300, 300);
+	private static final Vec2 PLAYER_POSITION = new Vec2(300, 300);
 	private static final float FRAMERATE  = 1.0f / 60.0f;
 	
 	private PlatformGenerator platformGenerator;
@@ -103,9 +103,9 @@ public final class GameController extends EventBusConnection implements GameCont
 		platformGenerator.update();
 		enemyGenerator.update();
 		deletePassedEntities();
-		checkDeath(model.getPlayer().getViewPosition().getY());
+		checkDeath(model.getPlayer().getViewPosition().y);
 
-		double currentPhyY = model.getPlayer().getPhysicPosition().getY(); 
+		double currentPhyY = model.getPlayer().getPhysicPosition().y; 
 		checkVictory(currentPhyY);
 
 		if (currentPhyY > this.maxHeight) { 
@@ -140,8 +140,8 @@ public final class GameController extends EventBusConnection implements GameCont
 		final Iterator<Platform> platformIterator = GameController.getInstance().getGameModel().getPlatformSet().iterator();
 		while (platformIterator.hasNext()) {
 			final Platform platform = platformIterator.next();
-			if (platform.getViewPosition().getY() > (double) CommonStrings.WINDOW_HEIGHT) {
-				Log.add("deleted platform, " + platform.getViewPosition().getY() + " > " + CommonStrings.WINDOW_HEIGHT);
+			if (platform.getViewPosition().y > (double) CommonStrings.WINDOW_HEIGHT) {
+				Log.add("deleted platform, " + platform.getViewPosition().y + " > " + CommonStrings.WINDOW_HEIGHT);
 				GameController.getInstance().getGameModel().getPlatformSet().remove(platform);
 			}
 		}

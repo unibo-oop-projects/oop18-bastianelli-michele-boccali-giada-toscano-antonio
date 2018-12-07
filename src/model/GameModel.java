@@ -17,7 +17,6 @@ import controller.entities.Player;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import factories.AbstractFactory;
-import javafx.geometry.Point2D;
 
 public final class GameModel {
 
@@ -119,7 +118,7 @@ public final class GameModel {
 	 * @param position
 	 * 			the position where to create the player
 	 */
-	public void createPlayer(final PlayerCharacter character, final Point2D position) {
+	public void createPlayer(final PlayerCharacter character, final Vec2 position) {
 		player = AbstractFactory.createPlayer(character, position);
 		addEntityToMap(player, player.getBody());
 	}

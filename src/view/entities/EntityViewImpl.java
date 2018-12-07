@@ -1,11 +1,14 @@
 package view.entities;
 
+import org.jbox2d.common.Vec2;
+
 import controller.GameController;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import model.entities.EntityModel;
+import utils.Box2DUtils;
 import view.Camera;
 
 public class EntityViewImpl implements EntityView {
@@ -17,7 +20,7 @@ public class EntityViewImpl implements EntityView {
 	
 	public EntityViewImpl(final EntityModel entityModel) {
 		this.entityModel = entityModel;
-		this.dimension = entityModel.getDimension();
+		this.dimension = Box2DUtils.vecToDim(entityModel.getDimension());
 		this.image = new ImageView(new Image(IMAGE_PATH + entityModel.getSpecificType().getImageName()));
 		initView();
 	}
@@ -28,7 +31,7 @@ public class EntityViewImpl implements EntityView {
 	}
 
 	private void initView() {
-		final Point2D position = entityModel.getPhysicEntity().getPosition();
+		final Point2D position = Box2DUtils.vecToPoint(entityModel.getPhysicPosition());
 		if (position != null) {
 			image.setX(position.getX());
 			image.setY(position.getY());
@@ -38,9 +41,8 @@ public class EntityViewImpl implements EntityView {
 	
 	@Override
 	public final void updateView() {
-		// test
-		//final Point2D position = entityModel.getPhysicEntity().getPosition();
-		Point2D position =  Camera.viewPointToCamera(entityModel.getPhysicEntity().getPosition());
+		//final Point2D position = entityModel.getPhysicPosition();
+		final Point2D position =  Camera.viewPointToCamera(Box2DUtils.vecToPoint(entityModel.getPhysicPosition()));
 		image.setX(position.getX());
 		image.setY(position.getY());
 	}
@@ -55,8 +57,8 @@ public class EntityViewImpl implements EntityView {
 	}
 
 	@Override
-	public final Point2D getViewPosition() {
-		return new Point2D(image.getX(), image.getY());
+	public final Vec2 getViewPosition() {
+		return new Vec2((float) image.getX(), (float) image.getY());
 	}
 
 	@Override

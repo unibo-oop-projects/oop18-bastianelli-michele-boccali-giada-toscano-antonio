@@ -1,14 +1,15 @@
 package utils;
 
+import org.jbox2d.common.Vec2;
+
 import controller.entities.Platform;
-import javafx.geometry.Point2D;
 
 /**
- *	Utility class used to help the creation of an entity.
+ * Utility class used to help the creation of an entity.
  */
 public final class EntityCreationUtils {
-	
-	private EntityCreationUtils() {}
+
+	private EntityCreationUtils() { }
 	
 	/**
 	 * @param platform
@@ -19,26 +20,11 @@ public final class EntityCreationUtils {
 	 * 				the entity physic height dimension
 	 * @return the right position at the center of the platform where to place the entity
 	 */
-	public static Point2D getPositionOnPlatform(final Platform platform, final int entityWidth, final int entityHeight) {
-		final double pWidth = platform.getDimension().getWidth() / 2;
-		final double eWidth = entityWidth / 2;
-		return platform.getPhysicPosition().add((pWidth - eWidth), -entityHeight);
+	public static Vec2 getPositionOnPlatform(final Platform platform, final int entityWidth, final int entityHeight) {
+		final float pWidth = platform.getDimension().x / 2;
+		final float eWidth = entityWidth / 2;
+		return platform.getPhysicPosition().add(new Vec2((pWidth - eWidth), (float) -entityHeight));
 	}
-	
-//	public static Point2D getPlatformPositionUnderEntity(final Entity entity, final Dimension2D platformDimension) {
-//		return null;
-//	}
-//	
-	/*
-	 * work in progess
-	 */
-//	public static MovementArea calculateAreaToMoveIn(Platform platform, Dimension2D entityDimension) {
-//		//top-left angle of the platform
-//		Point2D startPos = platform.getPhysicPosition();
-//		//top-right angle of the platform
-//		Point2D finalPos = new Point2D(startPos.getX() + platform.getDimension().getWidth(), startPos.getY());
-//		return new MovementArea(startPos, finalPos);
-//	}
 	
 	/**
 	 * @param platform
@@ -46,6 +32,6 @@ public final class EntityCreationUtils {
 	 * @return	the platform width where the enemy can walk on
 	 */
 	public static double calculateSurfaceToWalkOn(final Platform platform) {
-		return platform.getDimension().getWidth();
+		return platform.getDimension().x;
 	}
 }

@@ -1,10 +1,10 @@
 package controller.entities;
 
+import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.World;
 
 import enumerators.EntityType;
-import javafx.geometry.Point2D;
 import model.entities.EntityModel;
 import view.entities.EntityView;
 
@@ -16,13 +16,13 @@ public interface Entity {
 	/**
 	 * @return the physic position of the entity got by the {@link World}.
 	 */
-	Point2D getPhysicPosition();
+	Vec2 getPhysicPosition();
 	
 	/**
 	 * @return the node position of the entity got by his view {@link EntityView}.
 	 * The node position depends on the camera position and the physic position.
 	 */
-	Point2D getViewPosition();
+	Vec2 getViewPosition();
 
 	/**
 	 * Get the entity type.

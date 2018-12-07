@@ -1,12 +1,13 @@
 package factories;
 
+import org.jbox2d.common.Vec2;
+
 import controller.entities.Enemy;
 import controller.entities.Platform;
 import controller.entities.Player;
 import enumerators.EnemyCharacter;
 import enumerators.PlatformType;
 import enumerators.PlayerCharacter;
-import javafx.geometry.Point2D;
 
 /**
  * Abstract Factory to create all entities by calling the appropriate method.
@@ -23,7 +24,7 @@ public final class AbstractFactory {
 	 * 			where to create
 	 * @return a {@link Player} entity
 	 */
-	public static Player createPlayer(final PlayerCharacter playerCharacter, final Point2D position) {
+	public static Player createPlayer(final PlayerCharacter playerCharacter, final Vec2 position) {
 		final FactoryPlayer fPlayer = new FactoryPlayer();
 		return (Player) fPlayer.createEntity(playerCharacter, position);
 	}
@@ -36,7 +37,7 @@ public final class AbstractFactory {
 	 * 			where to create
 	 * @return a {@link Enemy} entity
 	 */
-	public static Enemy createEnemy(final EnemyCharacter enemyCharacter, final Point2D position) {
+	public static Enemy createEnemy(final EnemyCharacter enemyCharacter, final Vec2 position) {
 		final FactoryEnemy fEnemy = new FactoryEnemy();
 		return (Enemy) fEnemy.createEntity(enemyCharacter, position);
 	}
@@ -49,9 +50,8 @@ public final class AbstractFactory {
 	 * 			where to create
 	 * @return a {@link Platform} entity
 	 */
-	public static Platform createPlatform(final PlatformType platformType, final Point2D position) {
+	public static Platform createPlatform(final PlatformType platformType, final Vec2 position) {
 		final FactoryPlatform fPlatform = new FactoryPlatform();
 		return (Platform) fPlatform.createEntity(platformType, position);
 	}
-	
 }

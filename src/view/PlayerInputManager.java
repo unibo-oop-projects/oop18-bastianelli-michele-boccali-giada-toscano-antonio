@@ -13,7 +13,7 @@ import javafx.geometry.Point2D;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import model.physics.Box2DUtils;
+import utils.Box2DUtils;
 
 public class PlayerInputManager extends EventBusConnection {
 	

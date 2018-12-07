@@ -1,5 +1,6 @@
 package controller.entities;
 
+import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.Body;
 
 import com.google.common.eventbus.Subscribe;
@@ -7,9 +8,8 @@ import com.google.common.eventbus.Subscribe;
 import common.EventBusConnection;
 import common.events.CollisionEvent;
 import enumerators.EntityType;
-import javafx.geometry.Dimension2D;
-import javafx.geometry.Point2D;
 import model.entities.EntityModel;
+import model.physics.Size2D;
 import view.entities.EntityView;
 
 /**
@@ -47,15 +47,15 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
 		return model.getEntityType();
 	}
 	@Override
-	public final Point2D getPhysicPosition() {
+	public final Vec2 getPhysicPosition() {
 		return model.getPhysicPosition();
 	}
 	@Override
-	public final Point2D getViewPosition() {
+	public final Vec2 getViewPosition() {
 		return view.getViewPosition();
 	}
 
-	public final Dimension2D getDimension() {
+	public final Size2D getDimension() {
 		return model.getDimension();
 	}
 	

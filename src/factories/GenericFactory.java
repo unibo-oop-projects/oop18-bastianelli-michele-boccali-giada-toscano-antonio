@@ -1,8 +1,10 @@
 package factories;
 
+
+import org.jbox2d.common.Vec2;
+
 import controller.entities.Entity;
 import enumerators.Type;
-import javafx.geometry.Point2D;
 import model.entities.EntityModel;
 import view.entities.EntityView;
 import view.entities.EntityViewImpl;
@@ -12,9 +14,9 @@ import view.entities.EntityViewImpl;
  */
 abstract class GenericFactory {
 
-	protected abstract Entity createEntity(Type type, Point2D position);
+	protected abstract Entity createEntity(Type type, Vec2 position);
 	
-	protected abstract EntityModel createModel(Type type, Point2D position);
+	protected abstract EntityModel createModel(Type type, Vec2 position);
 	
 	/**
 	 * @param eModel

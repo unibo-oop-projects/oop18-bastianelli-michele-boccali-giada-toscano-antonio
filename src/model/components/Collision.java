@@ -3,7 +3,7 @@ package model.components;
 import controller.entities.Entity;
 
 /**
- *	Component to be used when a collision on the owner occurs.
+ * Component to be used when a collision on the owner occurs.
  */
 public interface Collision extends Component {
 
