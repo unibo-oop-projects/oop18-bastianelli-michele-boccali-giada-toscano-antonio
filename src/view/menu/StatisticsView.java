@@ -13,7 +13,7 @@ import view.GenericView;
 public class StatisticsView extends GenericView {
 
 	private static final String COIN = "Coin: ";
-	private static final String SCORE = "Score: ";
+	private static final String MAX_HEIGHT = "Max Height: ";
 	private static final String LEVELS = "Max level unlocked: ";
 	private static final String USERNAME = "Username: ";	
 	private static final String CHARACTERS = "Characters unlocked: ";
@@ -40,7 +40,7 @@ public class StatisticsView extends GenericView {
 		final List<Label> list = new ArrayList<>();
 		list.add(new Label(USERNAME + CurrentUser.getInstance().getUser().getUserProfile().getUsername()));
 		list.add(new Label(COIN + data.getCoin()));
-		list.add(new Label(SCORE + data.getScore()));
+		list.add(new Label(MAX_HEIGHT + data.getMaxHeight()));
 		list.add(new Label(LEVELS + data.getLevel()));
 		list.add(new Label(CHARACTERS + data.getCharacters().toString()));
 		list.add(new Label(CURRENT_CHARACTERS + data.getCurrentCharacter().name()));

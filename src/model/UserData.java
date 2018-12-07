@@ -16,14 +16,14 @@ public class UserData implements Serializable, UserDataInterface {
 	private static final transient long serialVersionUID = -884046000480293330L;
 	
 	private Level level;
-	private double score;
-	private double coin;
+	private int maxHeight;
+	private int coin;
 	private Set<PlayerCharacter> characters;
 	private PlayerCharacter currentCharacter;
 	
 	public UserData() {
 		this.level = Level.LEVEL_1;
-		this.score = 0;
+		this.maxHeight = 0;
 		this.coin = 0;
 		this.characters = new HashSet<PlayerCharacter>();
 		characters.add(PlayerCharacter.BIRD);
@@ -39,13 +39,13 @@ public class UserData implements Serializable, UserDataInterface {
 	}
 
 	@Override
-	public double getScore() {
-		return score;
+	public int getMaxHeight() {
+		return maxHeight;
 	}
 
 	@Override
-	public void setScore(final double score) {
-		this.score = score;
+	public void setMaxHeight(final int MaxHeight) {
+		this.maxHeight = MaxHeight;
 	}
 
 	@Override
@@ -64,24 +64,24 @@ public class UserData implements Serializable, UserDataInterface {
 	}
 
 	@Override
-	public double getCoin() {
+	public int getCoin() {
 		return coin;
 	}
 
 	@Override
-	public void setCoin(final double coin) {
+	public void setCoin(final int coin) {
 		this.coin = coin;
 	}
 
 	@Override
-	public void subtractCoin(final double coin) {
+	public void subtractCoin(final int coin) {
 		if(coin >= 0 && coin <= this.coin) {
 			this.coin -= coin;
 		}
 	}
 	
 	@Override
-	public void addCoin(final double coin) {
+	public void addCoin(final int coin) {
 		if(coin >= 0) {
 			this.coin += coin;
 		}
@@ -98,13 +98,13 @@ public class UserData implements Serializable, UserDataInterface {
 	}
 
 	@Override
-	public void deleteCharacter(PlayerCharacter character) {
+	public void deleteCharacter(final PlayerCharacter character) {
 		this.characters.remove(character);
 	}
 	
 	@Override
 	public String toString() {
-		return "level=" + level + ", score=" + score + ", coin=" + coin + ", sprites=" + characters;
+		return "level=" + level + ", MaxHeight=" + maxHeight + ", coin=" + coin + ", sprites=" + characters;
 	}
 	
 }
