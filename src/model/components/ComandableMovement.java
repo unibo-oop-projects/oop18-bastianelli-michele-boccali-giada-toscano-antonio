@@ -5,6 +5,9 @@ import org.jbox2d.common.Vec2;
 import model.entities.EntityModel;
 import model.physics.Box2DUtils;
 
+/**
+ *	Move when requested.
+ */
 public class ComandableMovement extends AbstractMovement {
 
 	public ComandableMovement(EntityModel owner, float speed) {

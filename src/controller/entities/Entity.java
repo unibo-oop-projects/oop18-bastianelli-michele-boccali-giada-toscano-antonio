@@ -1,6 +1,5 @@
 package controller.entities;
 
-import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.World;
 
@@ -35,31 +34,6 @@ public interface Entity {
 	 * @return the physic body of the entity
 	 */
 	Body getBody();
-
-	/**
-	 * @return the top side position of the entity
-	 */
-	float getTopSide();
-	
-	/**
-	 * @return the left side position of the entity
-	 */
-	float getLeftSide();
-	
-	/**
-	 * @return the bottom side position of the entity
-	 */
-	float getBottomSide();
-	
-	/**
-	 * @return the right side position of the entity
-	 */
-	float getRightSide();
-	
-	/**
-	 * @return the center of the entity box
-	 */
-	Vec2 getCenter();
 	
 	/**
 	 * Update the entity when a tick occurs.
@@ -75,5 +49,10 @@ public interface Entity {
 	 * @return the entity view
 	 */
 	EntityView getView();
+	
+	/**
+	 * Destroy the entity.
+	 */
+	void destroy();
 	
 }

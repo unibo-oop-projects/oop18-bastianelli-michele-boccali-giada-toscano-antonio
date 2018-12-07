@@ -1,13 +1,13 @@
 package factories;
 
-import common.Log;
 import controller.entities.Entity;
 import controller.entities.Player;
 import enumerators.PlayerCharacter;
 import enumerators.Type;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
-import model.components.AbstractCollisionEffect;
+import model.components.ComandableMovement;
+import model.components.JumpImpl;
 import model.entities.EntityModel;
 import model.entities.PlayerModel;
 import model.physics.BodyBuilderImpl;
@@ -57,23 +57,14 @@ public class FactoryPlayer extends GenericFactory {
 							.build());
 			this.addDefaultJump();
 			this.addDefaultMovement();
-			this.add(new AbstractCollisionEffect(this) {
-				
-				@Override
-				public void applyCollisionEffect(Entity entity) {
-					Log.add("GHGHGHGHGH");
-				}
-			});
 		}
 	}
 	
 	private static final class Tux extends PlayerModel {
 		private static final PlayerCharacter TYPE = PlayerCharacter.TUX;
 
-		private static final float FRICTION = 0.5f;
 		private static final float JUMP = 70.0f;
-		private static final float GRAVITY = 0.9f;
-		private static final float SPEED = 2;
+		private static final float SPEED = 2.1f;
 
 		Tux(final Point2D position) {
 			super(TYPE, BodyBuilderImpl.getInstance()
@@ -83,6 +74,8 @@ public class FactoryPlayer extends GenericFactory {
 							.friction(0)
 							.restitution(0)
 							.build());
+			this.add(new ComandableMovement(this, SPEED));
+			this.add(new JumpImpl(this, JUMP));
 		}
 	}
 

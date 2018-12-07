@@ -1,6 +1,8 @@
 
 package model.entities;
 
+import org.jbox2d.common.Vec2;
+
 import enumerators.EntityType;
 import enumerators.Type;
 import javafx.geometry.Dimension2D;
@@ -8,13 +10,14 @@ import javafx.geometry.Point2D;
 import model.components.Component;
 import model.components.ComponentSetImpl;
 import model.components.UpdableComponent;
+import model.physics.Box2DUtils;
 import model.physics.PhysicEntity;
 
 /**
- *	Represents an abstract implementation of the base interface {@link EntityModel}.
+ * Represents an abstract implementation of the base interface {@link EntityModel}.
  */
 public abstract class AbstractEntityModel implements EntityModel {
-	
+
 	private EntityType entityType;
 	private Type specificType;
 	private PhysicEntity physicEntity;
@@ -81,6 +84,33 @@ public abstract class AbstractEntityModel implements EntityModel {
 			.filter(c -> (c instanceof UpdableComponent))
 			.map(UpdableComponent.class::cast)
 			.forEach(c -> update());
+	}
+	
+	@Override
+	public final float getTopSide() {
+		return (float) physicEntity.getPosition().getY();
+	}
+
+	@Override
+	public final float getLeftSide() {
+		return (float) physicEntity.getPosition().getX();
+	}
+
+	@Override
+	public final float getBottomSide() {
+		return (float) (physicEntity.getPosition().getY() + physicEntity.getDimension().getHeight());
+	}
+
+	@Override
+	public final float getRightSide() {
+		return (float) (physicEntity.getPosition().getX() + physicEntity.getDimension().getWidth());
+	}
+
+	@Override
+	public final Vec2 getCenter() {
+		final float halfH = (float) physicEntity.getDimension().getHeight() / 2;
+		final float halfW = (float) physicEntity.getDimension().getWidth() / 2;
+		return Box2DUtils.pointToVec(getPhysicPosition().add(halfW, halfH));
 	}
 
 }

@@ -1,5 +1,7 @@
 package model.entities;
 
+import org.jbox2d.common.Vec2;
+
 import enumerators.EntityType;
 import enumerators.Type;
 import javafx.geometry.Dimension2D;
@@ -68,4 +70,30 @@ public interface EntityModel {
 	 * @return
 	 */
 	Type getSpecificType();
+	
+	/**
+	 * @return the top side position of the entity
+	 */
+	float getTopSide();
+	
+	/**
+	 * @return the left side position of the entity
+	 */
+	float getLeftSide();
+	
+	/**
+	 * @return the bottom side position of the entity
+	 */
+	float getBottomSide();
+	
+	/**
+	 * @return the right side position of the entity
+	 */
+	float getRightSide();
+	
+	/**
+	 * @return the center of the entity box
+	 */
+	Vec2 getCenter();
+	
 }
