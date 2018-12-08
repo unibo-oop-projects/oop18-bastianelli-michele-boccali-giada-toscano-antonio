@@ -88,7 +88,7 @@ public abstract class CharacterShopBorderPane extends BorderPane {
 	}
 	
 	private Button createButton(final String msg) {
-		final Button b = new AbstractEventBusButton(view, msg) {
+		final Button b = new AbstractEventButton(view, msg) {
 			@Override
 			public void setAction() {
 				selectCharacter();

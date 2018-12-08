@@ -6,7 +6,12 @@ import javafx.scene.image.ImageView;
 import view.BackgroundMusic;
 import view.GenericView;
 
-public class AudioEventButton extends AbstractEventBusButton{
+/**
+ *This class create a contrete AudioEventBusButton that send a MsgEvent on the given view controller
+ * when is pressed.
+ * When is pressed, the button image is changed.
+*/
+public class AudioEventButton extends AbstractEventButton{
 
 	private final Image FIRST = new Image("images/sound.png", 25, 25, true, true);
 	private final Image SECOND = new Image("images/mute.png", 25, 25, true, true);
