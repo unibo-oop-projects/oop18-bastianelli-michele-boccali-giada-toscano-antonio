@@ -36,6 +36,11 @@ public final class GameView extends GenericView {
 	 */
 	public GameView(final long fps, final Controller c) {
 		super(c);
+		
+		//then you set to your node
+		super.getAnchorPane().setStyle(" -fx-background-image : url(" +
+				GameController.getInstance().getLevel().getBackgroundPath() +");");
+		
 		Scale scale = new Scale(CommonStrings.SCALING_FACTOR, CommonStrings.SCALING_FACTOR);
 		scale.setPivotX(0);
 		scale.setPivotY(0);
