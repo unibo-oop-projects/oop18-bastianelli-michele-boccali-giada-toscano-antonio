@@ -39,6 +39,8 @@ public final class GameController extends EventBusConnection implements GameCont
 	private static final Vec2 PLAYER_POSITION = new Vec2(300, 300);
 	private static final double STARTING_Y = 300f;
 	private static final long FPS = 60;
+
+	private static final double VICTORY_HEIGHT = 30000f;
 	
 	private PlatformGenerator platformGenerator;
 	private EnemyGenerator enemyGenerator;
@@ -55,7 +57,6 @@ public final class GameController extends EventBusConnection implements GameCont
 	private boolean victory;
 	private boolean gameOver;
 	
-	private static final double VICTORY_HEIGHT = 30000f;
 	
 	private GameController() {
 		super();
@@ -151,7 +152,12 @@ public final class GameController extends EventBusConnection implements GameCont
 		if (currentY >= VICTORY_HEIGHT) {
 			if (!victory) {
 				int unlockedLevel = CurrentUser.getInstance().getUser().getUserData().getLevel().ordinal();
-				CurrentUser.getInstance().getUser().getUserData().setLevel(Level.values()[unlockedLevel + 1]);
+				try {
+					CurrentUser.getInstance().getUser().getUserData().setLevel(Level.values()[unlockedLevel + 1]);
+				}
+				catch (ArrayIndexOutOfBoundsException ex) {
+					Log.add("All levels are unlocked");
+				}
 				victory = true;
 			}
 		}
