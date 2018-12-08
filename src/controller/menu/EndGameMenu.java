@@ -29,7 +29,7 @@ public class EndGameMenu extends EventBusConnection implements Controller  {
 			getBus().unregister(this);
 			break;		
 		case MsgStrings.RESTART:
-			getBus().post(new SceneEvent(SceneType.GAME));
+			getBus().post(new SceneEvent(SceneType.NEW_GAME));
 			GameController.getInstance().initNewGame(CurrentUser.getInstance().getUser().getUserData().getCurrentCharacter(), CurrentUser.getInstance().getCurrentLevel());
 			getBus().unregister(this);
 			break;

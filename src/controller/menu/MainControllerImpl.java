@@ -32,7 +32,7 @@ public class MainControllerImpl extends EventBusConnection implements MainContro
 			case MENU:
 				this.setMenu(new MainMenu());
 				break;
-			case GAME:
+			case NEW_GAME:
 				GameController.getInstance().initNewGame(CurrentUser.getInstance().getUser().getUserData().getCurrentCharacter(), 
 						CurrentUser.getInstance().getCurrentLevel());
 				this.setMenu(GameController.getInstance());

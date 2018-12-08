@@ -35,8 +35,8 @@ public class PlayerInputManager extends EventBusConnection {
 			pressedKeys.clear();
 			//pressedKeys.remove(event.getCode());
 		}
-		
-		if(pressedKeys.contains(ESC_KEY)) {
+
+		if (pressedKeys.contains(ESC_KEY)) {
 			this.getBus().post(new MsgEvent(MsgStrings.PAUSE));
 		} else {
 			this.getBus().post(new MovementEvent(Box2DUtils.pointToVec(keyToDirection())));
@@ -63,10 +63,16 @@ public class PlayerInputManager extends EventBusConnection {
 	public void removeListeners(final Scene scene) {
 		scene.removeEventHandler(KeyEvent.KEY_PRESSED, this::keyPressed);
 		scene.removeEventFilter(KeyEvent.KEY_RELEASED, this::keyPressed);
+		pressedKeys.clear();
 	}
-
+	
+	/**
+	 * Adds listeners.
+	 * @param scene - the game scene
+	 */
 	public void addListeners(final Scene scene) {
 		scene.addEventHandler(KeyEvent.KEY_PRESSED, this::keyPressed);
 		scene.addEventHandler(KeyEvent.KEY_RELEASED, this::keyPressed);
+		pressedKeys.clear();
 	}
 }

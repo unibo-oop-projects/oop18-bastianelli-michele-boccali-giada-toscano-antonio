@@ -88,7 +88,6 @@ public final class GameController extends EventBusConnection implements GameCont
 			CollisionHandler collisionHandler = new CollisionHandler();
 			victory = false;
 			gameOver = false;
-			view.timerStart();
 		} else {
 			throw new IllegalArgumentException("Null level exception");
 		}
@@ -98,6 +97,7 @@ public final class GameController extends EventBusConnection implements GameCont
 	public void resumeGame() {
 		view.timerStart();
 		input.addListeners(view.getScene());
+		this.registerOnBus();
 	}
 	
 	@Override
@@ -107,7 +107,9 @@ public final class GameController extends EventBusConnection implements GameCont
 		input.removeListeners(view.getScene());
 	}
 	
-	
+	/**
+	 * Pauses the game.
+	 */
 	public void pauseGame() {
 		view.timerStop();
 		input.removeListeners(view.getScene());

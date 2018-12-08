@@ -4,7 +4,7 @@ public enum SceneType {
 	
 	LOGIN,
 	MENU,
-	GAME,
+	NEW_GAME,
 	GAME_MENU,
 	STATISTICS,
 	SHOP,
