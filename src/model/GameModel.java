@@ -9,7 +9,6 @@ import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.World;
 
 import com.google.common.collect.Maps;
-import com.google.common.collect.Sets;
 
 import common.Log;
 import controller.CollisionHandler;
@@ -27,8 +26,8 @@ import factories.AbstractFactory;
 public final class GameModel {
 
 	private static final int VELOCITY_ITERATION = 10;
-	private static final int POSITION_ITERATIONS = 10;
-	private float framerate;
+	private static final int POSITION_ITERATIONS = 4;
+	private float fps;
 	
 	private World world;
 	private Map<Body, Entity> entitiesMap;
@@ -40,11 +39,11 @@ public final class GameModel {
 
 	/**
 	 * Instantiates the game entities and the JBox2D world.
-	 * @param framerate - the framerate the game should update
+	 * @param fps - the framerate the game should update
 	 * @param level - the level to generate
 	 */
-	public GameModel(final float framerate, final Level level) {
-		this.framerate = framerate;
+	public GameModel(final long fps, final Level level) {
+		this.fps = fps;
 		world = new World(GRAVITY.mul((float) level.getDifficulty()));
 		world.setContactListener(new CollisionHandler());
 		entitiesMap = Maps.newConcurrentMap();
@@ -55,7 +54,7 @@ public final class GameModel {
 	 *	Does a JBox2D step and updates the model.
 	 */
 	public void updateWorld() {
-		world.step(framerate, VELOCITY_ITERATION, POSITION_ITERATIONS);
+		world.step(1/fps, VELOCITY_ITERATION, POSITION_ITERATIONS);
 		Log.add("Bodies = " + world.getBodyCount());
 	}
 	

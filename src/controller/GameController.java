@@ -7,7 +7,6 @@ import org.jbox2d.dynamics.Body;
 
 import com.google.common.eventbus.Subscribe;
 
-import common.CommonStrings;
 import common.EventBusConnection;
 import common.Log;
 import common.MsgStrings;
@@ -26,7 +25,6 @@ import javafx.scene.Scene;
 import model.CurrentUser;
 import model.GameModel;
 import model.UserDataInterface;
-import model.entities.PlayerModel;
 import view.Camera;
 import view.GameView;
 import view.PlayerInputManager;
@@ -40,7 +38,7 @@ public final class GameController extends EventBusConnection implements GameCont
 
 	private static final Vec2 PLAYER_POSITION = new Vec2(300, 300);
 	private static final double STARTING_Y = 300f;
-	private static final float FRAMERATE  = 1.0f / 12.0f;
+	private static final long FPS  = 60;
 	
 	private PlatformGenerator platformGenerator;
 	private EnemyGenerator enemyGenerator;
@@ -75,8 +73,8 @@ public final class GameController extends EventBusConnection implements GameCont
 	public void initNewGame(final PlayerCharacter playerCharacter, final Optional<Level> optionalLevel) {
 		if (optionalLevel.isPresent()) {
 			this.level = optionalLevel.get();
-			view = new GameView(FRAMERATE, this);
-			model = new GameModel(FRAMERATE, level);
+			view = new GameView(FPS, this);
+			model = new GameModel(FPS, level);
 			model.createPlayer(playerCharacter, PLAYER_POSITION);
 			final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
 			hud = new HUDImpl(data.getMaxHeight(), data.getCoin());
