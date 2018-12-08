@@ -11,7 +11,6 @@ import org.jbox2d.dynamics.World;
 import com.google.common.collect.Maps;
 
 import common.Log;
-import controller.CollisionHandler;
 import controller.entities.Enemy;
 import controller.entities.Entity;
 import controller.entities.Platform;
@@ -104,7 +103,7 @@ public final class GameModel {
 	/**
 	 * @param topPlatform the topPlatform to set
 	 */
-	public void setTopPlatform(Platform topPlatform) {
+	public void setTopPlatform(final Platform topPlatform) {
 		this.topPlatform = topPlatform;
 	}
 
@@ -154,7 +153,7 @@ public final class GameModel {
 		}
 	}
 	
-	public void addEntityToDestroy(Entity entity) {
+    public void addEntityToDestroy(Entity entity) {
 		toBeDeletedMap.put(entity.getBody(), entity);
 	}
 	

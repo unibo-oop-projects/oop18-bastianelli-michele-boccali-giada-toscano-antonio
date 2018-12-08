@@ -11,99 +11,103 @@ import org.jbox2d.dynamics.FixtureDef;
 
 import controller.GameController;
 
+/**
+ *  BodyBuilder implementation to create the physic entities.
+ */
 public final class BodyBuilderImpl implements BodyBuilder {
 
-	private Optional<Vec2> pos;
-	private Optional<Size2D> dimension;
-	private float frictionValue = 0;
-	private float densityValue = 1;
-	private float restitutionValue = 0;
-	private float gravityValue = 1;
-	private boolean isSubjectToForces = true;
+    private Optional<Vec2> pos;
+    private Optional<Size2D> dimension;
+    private float frictionValue;
+    private float densityValue = 1;
+    private float restitutionValue;
+    private float gravityValue = 1;
+    private boolean isSubjectToForces = true;
     private boolean isSolid = true;
     private boolean isMoveable = true;
-    private boolean isAllowedToSleep = false;
+    private boolean isAllowedToSleep;
 
     private static final BodyBuilder BUILDER = new BodyBuilderImpl();
 
-    private BodyBuilderImpl() { }
+    private BodyBuilderImpl() {
+    }
 
     /**
      * Get the BodyBuider unique instance.
-     * @return
-     * 		the body builder
+     * 
+     * @return the body builder
      */
     public static BodyBuilder getInstance() {
-    	return BUILDER;
+        return BUILDER;
     }
 
-	@Override
-	public BodyBuilder position(final Vec2 position) {
-		this.pos = Optional.of(position);
+    @Override
+    public BodyBuilder position(final Vec2 position) {
+        this.pos = Optional.of(position);
         return this;
-	}
+    }
 
-	@Override
-	public BodyBuilder size(final Size2D size) {
-		 this.dimension = Optional.of(size);
-	     return this;
-	}
-
-	@Override
-	public BodyBuilder subjectToForces(final boolean isSubjectToForces) {
-		this.isSubjectToForces = isSubjectToForces;
+    @Override
+    public BodyBuilder size(final Size2D size) {
+        this.dimension = Optional.of(size);
         return this;
-	}
+    }
 
-	@Override
-	public BodyBuilder solid(final boolean isSolid) {
-		this.isSolid = isSolid;
+    @Override
+    public BodyBuilder subjectToForces(final boolean isSubjectToForces) {
+        this.isSubjectToForces = isSubjectToForces;
         return this;
-	}
+    }
 
-	@Override
-	public BodyBuilder moveable(final boolean moveable) {
-		this.isMoveable = moveable;
-		return this;
-	}
+    @Override
+    public BodyBuilder solid(final boolean isSolid) {
+        this.isSolid = isSolid;
+        return this;
+    }
 
-	@Override
-	public BodyBuilder friction(final float friction) {
-		this.frictionValue = friction;
-		return this;
-	}
+    @Override
+    public BodyBuilder moveable(final boolean moveable) {
+        this.isMoveable = moveable;
+        return this;
+    }
 
-	@Override
-	public BodyBuilder restitution(final float restitution) {
-		this.restitutionValue = restitution;
-		return this;
-	}
-	
-	@Override
-	public BodyBuilder density(final float density) {
-		this.densityValue = density;
-		return this;
-	}
-		
-	@Override
-	public BodyBuilder gravity(final float gravity) {
-		this.gravityValue = gravity;
-		return this;
-	}
+    @Override
+    public BodyBuilder friction(final float friction) {
+        this.frictionValue = friction;
+        return this;
+    }
 
-	@Override
-	public BodyBuilder allowedToSleep(final boolean allowedToSleep) {
-		this.isAllowedToSleep = allowedToSleep;
-		return this;
-	}
+    @Override
+    public BodyBuilder restitution(final float restitution) {
+        this.restitutionValue = restitution;
+        return this;
+    }
 
-	@Override
-	public PhysicEntity build() {
-		checkDataValidity();
-		
-		final BodyDef bodyDef = new BodyDef();
-		bodyDef.setFixedRotation(true);
-		bodyDef.setLinearDamping(0);
+    @Override
+    public BodyBuilder density(final float density) {
+        this.densityValue = density;
+        return this;
+    }
+
+    @Override
+    public BodyBuilder gravity(final float gravity) {
+        this.gravityValue = gravity;
+        return this;
+    }
+
+    @Override
+    public BodyBuilder allowedToSleep(final boolean allowedToSleep) {
+        this.isAllowedToSleep = allowedToSleep;
+        return this;
+    }
+
+    @Override
+    public PhysicEntity build() {
+        checkDataValidity();
+
+        final BodyDef bodyDef = new BodyDef();
+        bodyDef.setFixedRotation(true);
+        bodyDef.setLinearDamping(0);
         bodyDef.setType(makeType());
         bodyDef.setPosition(pos.get());
 
@@ -117,15 +121,15 @@ public final class BodyBuilderImpl implements BodyBuilder {
         final PolygonShape shape = new PolygonShape();
         shape.setAsBox((float) dimension.get().x / 2, (float) dimension.get().y / 2);
         fixtureDef.setShape(shape);
-        
+
         body.createFixture(fixtureDef);
-        //body.resetMassData();
+        // body.resetMassData();
         body.setGravityScale(gravityValue);
-        
+
         return new PhysicEntityImpl(body, dimension.get());
-	}
-	
-	private BodyType makeType() {
+    }
+
+    private BodyType makeType() {
         if (!isMoveable) {
             return BodyType.STATIC;
         }
@@ -134,13 +138,13 @@ public final class BodyBuilderImpl implements BodyBuilder {
         }
         return BodyType.DYNAMIC;
     }
-	
-	private void checkDataValidity() {
-		assertPresent(pos, "Position");
+
+    private void checkDataValidity() {
+        assertPresent(pos, "Position");
         assertPresent(dimension, "Size");
     }
-	
-	private void assertPresent(final Optional<?> opt, final String varName) {
+
+    private void assertPresent(final Optional<?> opt, final String varName) {
         if (!opt.isPresent()) {
             throw new IllegalArgumentException(varName + "not specified");
         }

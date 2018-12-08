@@ -9,18 +9,19 @@ import view.entities.EntityView;
  */
 public class Coin extends AbstractEntity {
 
-	/**
-	 * Creates a new coin and adds it to the view.
-	 * @param the coinType
-	 */
-	public Coin(final EntityModel model, final EntityView view) {
-		super(model, view);
-	}
+    /**
+     * Creates a new coin and adds it to the view.
+     * 
+     * @param the coinType
+     */
+    public Coin(final EntityModel model, final EntityView view) {
+        super(model, view);
+    }
 
-	@Override
-	protected void handleCollisionEvent(final CollisionEvent collisionEvent) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    protected void handleCollisionEvent(final CollisionEvent collisionEvent) {
+        
+
+    }
 
 }

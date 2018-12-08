@@ -4,7 +4,7 @@ package enumerators;
  * Contain all the platform those can be found in the game.
  * A platform type has to contain at least its width and height
  */
-public enum PlatformType implements Type {
+public enum PlatformType implements SpecificType {
 	SIMPLE("brick.png", 70, 10),
 	SUPERJUMP("brick.png", 70, 10),
 	ONEJUMP("brick.png", 70, 10);

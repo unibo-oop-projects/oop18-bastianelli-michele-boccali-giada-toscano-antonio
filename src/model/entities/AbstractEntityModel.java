@@ -5,7 +5,7 @@ import org.jbox2d.common.Vec2;
 
 import controller.GameController;
 import enumerators.EntityType;
-import enumerators.Type;
+import enumerators.SpecificType;
 import model.components.Component;
 import model.components.ComponentSetImpl;
 import model.components.LifeImpl;
@@ -18,11 +18,11 @@ import model.physics.Size2D;
 public abstract class AbstractEntityModel implements EntityModel {
 
 	private final EntityType entityType;
-	private final Type specificType;
+	private final SpecificType specificType;
 	private final PhysicEntity physicEntity;
 	private final ComponentSetImpl<Component> myComponents;
 	
-	public AbstractEntityModel(final EntityType entityType, final Type type, final PhysicEntity physicEntity) {
+	public AbstractEntityModel(final EntityType entityType, final SpecificType type, final PhysicEntity physicEntity) {
 		this.physicEntity = physicEntity;
 		this.entityType = entityType;
 		this.specificType = type;
@@ -35,7 +35,7 @@ public abstract class AbstractEntityModel implements EntityModel {
 	}
 	
 	@Override
-	public final Type getSpecificType() {
+	public final SpecificType getSpecificType() {
 		return specificType;
 	}
 	

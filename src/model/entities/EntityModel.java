@@ -3,7 +3,7 @@ package model.entities;
 import org.jbox2d.common.Vec2;
 
 import enumerators.EntityType;
-import enumerators.Type;
+import enumerators.SpecificType;
 import model.components.Component;
 import model.physics.PhysicEntity;
 import model.physics.Size2D;
@@ -68,7 +68,7 @@ public interface EntityModel {
 	/**
 	 * @return the specific entity type
 	 */
-	Type getSpecificType();
+	SpecificType getSpecificType();
 	
 	/**
 	 * @return the top side position of the entity

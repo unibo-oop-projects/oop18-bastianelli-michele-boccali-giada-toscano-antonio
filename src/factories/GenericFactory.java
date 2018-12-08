@@ -4,7 +4,7 @@ package factories;
 import org.jbox2d.common.Vec2;
 
 import controller.entities.Entity;
-import enumerators.Type;
+import enumerators.SpecificType;
 import model.entities.EntityModel;
 import view.entities.EntityView;
 import view.entities.EntityViewImpl;
@@ -14,9 +14,9 @@ import view.entities.EntityViewImpl;
  */
 abstract class GenericFactory {
 
-	protected abstract Entity createEntity(Type type, Vec2 position);
+	protected abstract Entity createEntity(SpecificType type, Vec2 position);
 	
-	protected abstract EntityModel createModel(Type type, Vec2 position);
+	protected abstract EntityModel createModel(SpecificType type, Vec2 position);
 	
 	/**
 	 * @param eModel

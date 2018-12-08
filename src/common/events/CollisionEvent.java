@@ -1,8 +1,8 @@
 package common.events;
 
-import controller.CollisionHandler.CollisionSide;
 import controller.entities.Entity;
 import controller.entities.Player;
+import model.CollisionHandler.CollisionSide;
 
 public class CollisionEvent implements Event {
 

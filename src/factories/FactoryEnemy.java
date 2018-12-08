@@ -5,7 +5,7 @@ import org.jbox2d.common.Vec2;
 import controller.entities.Enemy;
 import controller.entities.Entity;
 import enumerators.EnemyCharacter;
-import enumerators.Type;
+import enumerators.SpecificType;
 import model.entities.EnemyModel;
 import model.entities.EntityModel;
 import model.physics.BodyBuilderImpl;
@@ -14,18 +14,18 @@ import view.entities.EntityView;
 
 public class FactoryEnemy extends GenericFactory {
 
-	private static final float DEFAULT_ENEMY_GRAVITY = 0;
-	private static final float DEFAULT_ENEMY_RESTITUTION = 0;
-	
-	@Override
-	protected final Entity createEntity(final Type type, final Vec2 position) {
-		final EnemyModel model = (EnemyModel) createModel(type, position);
-		final EntityView view = createView(model);
-		return new Enemy(model, view);
-	}
-	
-	@Override
-	protected final EntityModel createModel(final Type type, final Vec2 position) {
+    private static final float DEFAULT_ENEMY_GRAVITY = 0;
+    private static final float DEFAULT_ENEMY_RESTITUTION = 0;
+
+    @Override
+    protected final Entity createEntity(final SpecificType type, final Vec2 position) {
+        final EnemyModel model = (EnemyModel) createModel(type, position);
+        final EntityView view = createView(model);
+        return new Enemy(model, view);
+    }
+
+    @Override
+	protected final EntityModel createModel(final SpecificType type, final Vec2 position) {
 		if (type instanceof EnemyCharacter) {
 			final EnemyCharacter c = EnemyCharacter.class.cast(type);
 			switch (c) {
@@ -51,9 +51,9 @@ public class FactoryEnemy extends GenericFactory {
 	 *	Specialization of the EnemyModel class
 	 */
 	private static final class Goomba extends EnemyModel {
-		
-		private static final EnemyCharacter E_TYPE = EnemyCharacter.GOOMBA;
-		
+
+        private static final EnemyCharacter E_TYPE = EnemyCharacter.GOOMBA;
+
 		Goomba(final Vec2 position) {
 			super(E_TYPE, BodyBuilderImpl.getInstance()
 							.position(position)
@@ -90,9 +90,9 @@ public class FactoryEnemy extends GenericFactory {
 	}
 	
 	private static final class Bomb extends EnemyModel {
-		
-		private static final EnemyCharacter E_TYPE = EnemyCharacter.BOMB;
-		
+
+        private static final EnemyCharacter E_TYPE = EnemyCharacter.BOMB;
+
 		Bomb(final Vec2 position) {
 			super(E_TYPE, BodyBuilderImpl.getInstance()
 						.position(position)
@@ -105,13 +105,13 @@ public class FactoryEnemy extends GenericFactory {
 			this.addDefaultLife();
 			this.addDefaultCollisionEffect();
 		}
-		
-	}
+
+    }
 	
 	private static final class Parabeetle extends EnemyModel {
 
-		private static final EnemyCharacter E_TYPE = EnemyCharacter.PARABEETLE;
-		
+        private static final EnemyCharacter E_TYPE = EnemyCharacter.PARABEETLE;
+
 		Parabeetle(final Vec2 position) {
 			super(E_TYPE, BodyBuilderImpl.getInstance()
 						.position(position)
@@ -123,7 +123,7 @@ public class FactoryEnemy extends GenericFactory {
 						.build());
 			this.addDefaultLife();
 			this.addDefaultCollisionEffect();
-		}
-		
-	}
+        }
+
+    }
 }

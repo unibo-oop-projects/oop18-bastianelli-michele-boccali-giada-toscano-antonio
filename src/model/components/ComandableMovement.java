@@ -9,12 +9,12 @@ import model.entities.EntityModel;
  */
 public class ComandableMovement extends AbstractMovement {
 
-	public ComandableMovement(final EntityModel owner, final float speed) {
-		super(owner, speed);
-	}
-	
-	public final void move(Vec2 point) {
-		final Vec2 moVec2 = point.mul(this.getSpeed());
-		this.getOwner().getPhysicEntity().applyImpulse(moVec2);
-	}
+    public ComandableMovement(final EntityModel owner, final float speed) {
+        super(owner, speed);
+    }
+
+    public final void move(final Vec2 point) {
+        final Vec2 moVec2 = point.mul(this.getSpeed());
+        this.getOwner().getPhysicEntity().applyImpulse(moVec2);
+    }
 }
