@@ -45,7 +45,7 @@ public class ShopView extends GenericView {
 		charactersBox.getChildren().addAll(charactersList);
 		
 		//buttom
-		final BackButton backBtn = new BackButton(this);
+		final MenuButton backBtn = new MenuButton(this);
 		final HBox buttonBox = new HBox();
 		buttonBox.getChildren().add(backBtn.getButton());
 		

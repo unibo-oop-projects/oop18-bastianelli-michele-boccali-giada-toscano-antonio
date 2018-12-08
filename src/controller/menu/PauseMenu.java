@@ -4,7 +4,6 @@ import common.EventBusConnection;
 import common.MsgStrings;
 import common.events.MsgEvent;
 import common.events.SceneEvent;
-import controller.GameController;
 import enumerators.SceneType;
 import javafx.scene.Scene;
 import view.BackgroundMusic;

@@ -26,7 +26,7 @@ public class StatisticsView extends GenericView {
 		
 		final List<Label> listStat = new ArrayList<Label>(getStat());
 		
-		final BackButton back = new BackButton(this);
+		final MenuButton back = new MenuButton(this);
 
 		
 		box.getChildren().addAll(listStat);

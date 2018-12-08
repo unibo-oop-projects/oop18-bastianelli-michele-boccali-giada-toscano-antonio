@@ -5,12 +5,12 @@ import common.events.MsgEvent;
 import javafx.scene.control.Button;
 import view.GenericView;
 
-public class BackButton {
+public class MenuButton {
 
 	private final Button b;
 	
-	public BackButton(final GenericView view) {
-		b = new Button(MsgStrings.BACK.toString()); 
+	public MenuButton(final GenericView view) {
+		b = new Button(MsgStrings.MENU.toString()); 
 		b.setOnAction(e ->	view.getController().sendMsgEvent(this.getMsgEvent()));
 	}
 
@@ -19,7 +19,7 @@ public class BackButton {
 	}
 
 	public MsgEvent getMsgEvent() {
-		return new MsgEvent(MsgStrings.BACK);
+		return new MsgEvent(MsgStrings.MENU);
 	}
 	
 	

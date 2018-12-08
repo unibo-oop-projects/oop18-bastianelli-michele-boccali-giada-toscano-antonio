@@ -236,7 +236,7 @@ public final class GameController extends EventBusConnection implements GameCont
 	public double getVictoryHeight() {
 		return VICTORY_HEIGHT;
 	}
-
+	
 	@Override
 	@Subscribe
 	public void sendMsgEvent(final MsgEvent event) {

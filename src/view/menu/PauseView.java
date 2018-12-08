@@ -31,13 +31,12 @@ public class PauseView extends GenericView {
         
         final VBox optionBtn = new VBox();
         
-        final Button menuBtn = new Button(MsgStrings.RESUME);
-        menuBtn.setOnAction(e -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.MENU)));
-        final Button resumeBtn = new Button(MsgStrings.MENU);
+        final MenuButton menuBtn = new MenuButton(this);
+        final Button resumeBtn = new Button(MsgStrings.RESUME);
         resumeBtn.setOnAction(e -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.RESUME)));
         final AudioButton audioBtn = new AudioButton(this);
 		
-        optionBtn.getChildren().addAll(menuBtn, resumeBtn, audioBtn.getButton());
+        optionBtn.getChildren().addAll(menuBtn.getButton(), resumeBtn, audioBtn.getButton());
         
         int i = 0;
         pane.add(titleLabel, 0, i++);

@@ -33,7 +33,7 @@ public class ShopMenu extends EventBusConnection implements Controller {
 				CurrentUser.getInstance().getUser().getUserData().setCurrentCharacter(view.getSelectedPlayer());
 				view.updateActivation();
 				break;
-			case MsgStrings.BACK:
+			case MsgStrings.MENU:
 				getBus().post(new SceneEvent(SceneType.MENU));
 				getBus().unregister(this);
 				break;

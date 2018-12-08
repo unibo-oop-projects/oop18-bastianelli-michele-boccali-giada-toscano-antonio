@@ -1,7 +1,5 @@
 package common;
 
-import javafx.stage.Screen;
-
 public class CommonStrings {
 
 	public static final int WINDOW_WIDTH = 600;

@@ -30,7 +30,7 @@ public class EndGameView extends GenericView {
         
         final Label endLabel = new Label(MsgStrings.END_GAME);
         endLabel.setId("title");
-        final BackButton backBtn = new BackButton(this);
+        final MenuButton backBtn = new MenuButton(this);
         final Button restartBtn = new Button(MsgStrings.RESTART);
         restartBtn.setOnAction(e ->	this.getController().sendMsgEvent(new MsgEvent(MsgStrings.RESTART)));
         

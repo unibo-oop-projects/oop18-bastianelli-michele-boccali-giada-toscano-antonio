@@ -24,7 +24,7 @@ public class EndGameMenu extends EventBusConnection implements Controller  {
 		final String msg = event.getMsg();
 		
 		switch (msg) {
-		case MsgStrings.BACK:
+		case MsgStrings.MENU:
 			getBus().post(new SceneEvent(SceneType.MENU));
 			getBus().unregister(this);
 			break;		
