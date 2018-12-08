@@ -62,6 +62,7 @@ public class FactoryPlayer extends GenericFactory {
 			this.addDefaultJump();
 			this.addDefaultMovement();
 			this.addDefaultAttack();
+			this.addDefaultLife();
 			this.add(new CollisionImpl((e, s) -> {
 				if (s.equals(CollisionSide.BOTTOM) && this.contain(AttackImpl.class)) {
 					this.getComponent(AttackImpl.class).applyDamage(e);
@@ -73,8 +74,8 @@ public class FactoryPlayer extends GenericFactory {
 	private static final class Tux extends PlayerModel {
 		private static final PlayerCharacter TYPE = PlayerCharacter.TUX;
 
-		private static final float JUMP = 70.0f;
-		private static final float SPEED = 2.1f;
+		private static final float JUMP = 80.0f;
+		private static final float SPEED = 2.2f;
 
 		Tux(final Vec2 position) {
 			super(TYPE, BodyBuilderImpl.getInstance()
@@ -87,6 +88,12 @@ public class FactoryPlayer extends GenericFactory {
 			this.add(new ComandableMovement(this, SPEED));
 			this.add(new JumpImpl(this, JUMP));
 			this.addDefaultAttack();
+			this.addDefaultLife();
+			this.add(new CollisionImpl((e, s) -> {
+				if (s.equals(CollisionSide.BOTTOM) && this.contain(AttackImpl.class)) {
+					this.getComponent(AttackImpl.class).applyDamage(e);
+				}
+			}));
 		}
 	}
 

@@ -8,6 +8,7 @@ import model.components.AttackImpl;
 import model.components.ComandableMovement;
 import model.components.Jump;
 import model.components.JumpImpl;
+import model.components.LifeImpl;
 import model.components.Movement;
 import model.physics.PhysicEntity;
 
@@ -19,8 +20,9 @@ public class PlayerModel extends AbstractEntityModel {
 
 	private static final EntityType TYPE = EntityType.PLAYER;
 	private static final float DEFAULT_SPEED = 2;
-	private static final float DEFAULT_JUMP = 60;
+	private static final float DEFAULT_JUMP = 70;
 	private static final int DEFAULT_ATTACK = 1;
+	private static final int DEFAULT_LIFE = 1;
 
 	/**
 	 * PLayer model constructor.
@@ -52,6 +54,10 @@ public class PlayerModel extends AbstractEntityModel {
 	 */
 	protected void addDefaultAttack() {
 		this.add(new AttackImpl(DEFAULT_ATTACK));
+	}
+	
+	protected void addDefaultLife() {
+		this.add(new LifeImpl(this, DEFAULT_LIFE, DEFAULT_LIFE, DEFAULT_LIFE));
 	}
 	
 }

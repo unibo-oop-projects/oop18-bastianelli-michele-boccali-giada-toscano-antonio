@@ -18,14 +18,14 @@ public class FactoryEnemy extends GenericFactory {
 	private static final float DEFAULT_ENEMY_RESTITUTION = 0;
 	
 	@Override
-	protected final Entity createEntity(Type type, Vec2 position) {
+	protected final Entity createEntity(final Type type, final Vec2 position) {
 		final EnemyModel model = (EnemyModel) createModel(type, position);
 		final EntityView view = createView(model);
 		return new Enemy(model, view);
 	}
 	
 	@Override
-	protected EntityModel createModel(final Type type, final Vec2 position) {
+	protected final EntityModel createModel(final Type type, final Vec2 position) {
 		if (type instanceof EnemyCharacter) {
 			final EnemyCharacter c = EnemyCharacter.class.cast(type);
 			switch (c) {
@@ -72,9 +72,9 @@ public class FactoryEnemy extends GenericFactory {
 	 *	Specialization of the EnemyModel class
 	 */
 	private static final class Frosty extends EnemyModel {
-		
+
 		private static final EnemyCharacter E_TYPE = EnemyCharacter.FROSTY;
-		
+
 		Frosty(final Vec2 position) {
 			super(E_TYPE, BodyBuilderImpl.getInstance()
 							.position(position)
@@ -121,8 +121,8 @@ public class FactoryEnemy extends GenericFactory {
 						.restitution(DEFAULT_ENEMY_RESTITUTION)
 						.gravity(DEFAULT_ENEMY_GRAVITY)
 						.build());
-			this.addDefaultCollisionEffect();
 			this.addDefaultLife();
+			this.addDefaultCollisionEffect();
 		}
 		
 	}
