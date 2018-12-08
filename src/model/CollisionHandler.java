@@ -23,7 +23,7 @@ import model.components.CollisionImpl;
 public class CollisionHandler extends EventBusConnection implements ContactListener {
 
     // use to better calculate the collision side
-    private static final float DELTA_COLLISION = 10.0f;
+    //private static final float DELTA_COLLISION = 10.0f;
 
     /**
      * Represents the collision sides based on the player position.

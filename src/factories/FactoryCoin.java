@@ -1,0 +1,62 @@
+package factories;
+
+import org.jbox2d.common.Vec2;
+
+import controller.entities.Enemy;
+import controller.entities.Entity;
+import enumerators.CoinType;
+import enumerators.SpecificType;
+import model.components.CoinValueImpl;
+import model.components.LifeImpl;
+import model.entities.CoinModel;
+import model.entities.EntityModel;
+import model.physics.BodyBuilderImpl;
+import model.physics.Size2D;
+import view.entities.EntityView;
+
+/**
+ * Factory to generate all the coins.
+ */
+public class FactoryCoin extends GenericFactory {
+
+    @Override
+    protected final Entity createEntity(final SpecificType type, final Vec2 position) {
+        final CoinModel model = (CoinModel) createModel(type, position);
+        final EntityView view = createView(model);
+        return new Enemy(model, view);
+    }
+
+    @Override
+    protected final EntityModel createModel(final SpecificType type, final Vec2 position) {
+        if (type instanceof CoinType) {
+            final CoinType c = CoinType.class.cast(type);
+            if (c.equals(CoinType.SIMPLE)) {
+                return new SimpleCoin(position);
+            } else {
+                throwErrorBadCharacter(c.toString());
+            }
+        } else {
+            throwErrorBadClass(type.getClass());
+        }
+        return null;
+    }
+
+    private static final class SimpleCoin extends CoinModel {
+
+        private static final CoinType C_TYPE = CoinType.SIMPLE;
+
+        SimpleCoin(final Vec2 position) {
+            super(C_TYPE, BodyBuilderImpl.getInstance()
+                            .allowedToSleep(true)
+                            .size(new Size2D(C_TYPE.getWidth(), C_TYPE.getHeight()))
+                            .position(position)
+                            .moveable(false)
+                            .gravity(0)
+                            .solid(true)
+                            .build());
+            this.add(new LifeImpl(this, 1, 1, 1));
+            this.add(new CoinValueImpl(1));
+        }
+    }
+
+}
