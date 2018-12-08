@@ -1,26 +1,16 @@
 package view.menu;
 
 import common.MsgStrings;
-import common.events.MsgEvent;
-import javafx.scene.control.Button;
+import view.AbstractEventBusButton;
 import view.GenericView;
 
-public class MenuButton {
+public class MenuButton extends AbstractEventBusButton {
 
-	private final Button b;
-	
 	public MenuButton(final GenericView view) {
-		b = new Button(MsgStrings.MENU.toString()); 
-		b.setOnAction(e ->	view.getController().sendMsgEvent(this.getMsgEvent()));
+		super(view, MsgStrings.MENU);
 	}
 
-	public Button getButton() {
-		return b;
-	}
+	@Override
+	public void setAction() {}
 
-	public MsgEvent getMsgEvent() {
-		return new MsgEvent(MsgStrings.MENU);
-	}
-	
-	
 }
