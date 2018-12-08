@@ -35,7 +35,7 @@ public final class GameModel {
 	private Player player;
 	private Platform topPlatform;
 	
-	private static final Vec2 GRAVITY = new Vec2(0, 9.8f);
+	private static final Vec2 GRAVITY = new Vec2(0, 10f);
 
 	/**
 	 * Instantiates the game entities and the JBox2D world.

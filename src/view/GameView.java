@@ -17,7 +17,7 @@ public final class GameView extends GenericView {
 	private final Camera camera;
 	private long fps;
 	public static final long ONE_SECOND_NS = 1000000000;
-	private int maxUpdates = 10;
+	private int maxUpdates = 20;
 	private long lastTime = System.nanoTime();
 	
 	private final AnimationTimer animationTimer = new AnimationTimer() {
@@ -82,49 +82,24 @@ public final class GameView extends GenericView {
 		return camera.getCameraPosition();
 	}
 	
-//	
-//	/**
-//	 * Keep the framerate stable.
-//	 * @param time
-//	 * 		actual nanoseconds time from AnimationTimer
-//	 * @return
-//	 * 		true if the animation timer has to update, false otherwise
-//	 */
-//	private boolean handleTick(final long time) {
-//		if (previousTime == 0) {
-//	        previousTime = time;
-//	        return true;
-//	    }
-//		Log.add("time: " + String.valueOf(time));
-//		Log.add("Prev: " + String.valueOf(previousTime));
-//		Log.add("STEP: " + String.valueOf(nanoStep));
-//		if (time >= (previousTime + nanoStep))	{
-//			previousTime = time;
-//			return true;
-//		} else {
-//			return false;
-//		}
-//	}
-	
 	public void render(final long time) {
-		long timeDelta = time - lastTime;
-//		float timeDeltaSeconds = timeDelta / (float) ONE_SECOND_NS;
-		lastTime = time;
+	      long timeDelta = time - lastTime;
+//	      float timeDeltaSeconds = timeDelta / (float) ONE_SECOND_NS;
+	      lastTime = time;
 
-		int updateCount = 0;
-		while (timeDelta > 0 && (maxUpdates <= 0 || updateCount < maxUpdates)) {
-			long updateTimeStep = Math.min(timeDelta, ONE_SECOND_NS / fps);
-//			float updateTimeStepSeconds = updateTimeStep / (float) ONE_SECOND_NS;
+	      GameController.getInstance().tick();
+	      int updateCount = 0;
+	      while (timeDelta > 0 && (maxUpdates <= 0 || updateCount < maxUpdates)) {
+	         long updateTimeStep = Math.min(timeDelta, ONE_SECOND_NS / fps);
+//	         float updateTimeStepSeconds = updateTimeStep / (float) ONE_SECOND_NS;
 
-			GameController.getInstance().tick();
-			timeDelta -= updateTimeStep;
-			updateCount++;
-		}
-
-		final long sleepTime = (ONE_SECOND_NS / fps) - (time - lastTime);
-	      if (sleepTime <= 0) {
-	    	  return;
+	         GameController.getInstance().tick();
+	         timeDelta -= updateTimeStep;
+	         updateCount++;
 	      }
+	      long sleepTime = (ONE_SECOND_NS / fps) - (System.nanoTime() - lastTime);
+	      if (sleepTime <= 0)
+	         return;
 	      long prevTime = System.nanoTime();
 	      while (System.nanoTime() - prevTime <= sleepTime) {
 	         try {
