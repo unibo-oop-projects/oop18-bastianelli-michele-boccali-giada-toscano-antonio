@@ -28,7 +28,11 @@ public interface Life extends Component {
 	 * Decrease the entity's life.
 	 * @param lifeToRemove
 	 * 			how much life to remove
-	 * @return true if the entity is still alive, false otherwise
 	 */
-	boolean decreaseLife(int lifeToRemove);
+	void decreaseLife(int lifeToRemove);
+
+	/**
+	 * @return
+	 */
+	boolean isAlive();
 }

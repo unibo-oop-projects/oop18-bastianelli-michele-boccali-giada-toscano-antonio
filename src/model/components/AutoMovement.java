@@ -6,8 +6,8 @@ import model.entities.EntityModel;
 
 public class AutoMovement extends AbstractComponent implements UpdableComponent {
 
-	private Vec2 speed;
-	private double surfaceWidth;
+	private final Vec2 speed;
+	private final double surfaceWidth;
 
 	/**
 	 * @param owner

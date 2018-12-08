@@ -70,8 +70,6 @@ public class Camera extends EventBusConnection {
 		if (lastMaxHeight == 0) {
 			lastMaxHeight = currentMaxHeight;
 		}
-		
-		
 		//Log.add("Y = " + yDifference);
 		if (y < CAMERA_THRESHOLD) {
 			Log.add("camera " + lastMaxHeight + " " + currentMaxHeight);
@@ -106,7 +104,6 @@ public class Camera extends EventBusConnection {
 	 * @return <code>true</code> if the Y is past the screen and the player
 	 */
 	public static boolean isYPastPlayer(final float y) {
-		//Log.add(-y + ">" + (cameraPosition.getY() - (double) CommonStrings.WINDOW_HEIGHT));
 		return ((double) -y < (double) cameraPosition.getY() - (double) CommonStrings.WINDOW_HEIGHT);
 	}
 	

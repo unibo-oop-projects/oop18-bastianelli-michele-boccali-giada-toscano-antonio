@@ -21,7 +21,7 @@ public class JumpImpl extends AbstractComponent implements Jump {
 	
 	@Override
 	public final void jumpFromExternalForce(final float externalForce) {
-		this.getOwner().getPhysicEntity().setLinearVelocity(new Vec2(X_VALUE, externalForce));
+		this.getOwner().getPhysicEntity().setLinearVelocity(new Vec2(X_VALUE, -externalForce));
 	}
 	
 	@Override

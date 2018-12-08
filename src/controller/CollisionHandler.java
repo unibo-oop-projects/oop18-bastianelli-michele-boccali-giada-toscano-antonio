@@ -11,50 +11,48 @@ import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.contacts.Contact;
 
 import common.EventBusConnection;
-import common.Log;
 import controller.entities.Entity;
 import controller.entities.Player;
 import enumerators.EntityType;
 import model.components.CollisionImpl;
 
 /**
- *	Handle the collisions inside the game.
+ * Handle the collisions inside the game.
  */
 public class CollisionHandler extends EventBusConnection implements ContactListener {
 
 	// use to better calculate the collision side
 	private static final float DELTA_COLLISION = 10.0f;
-	private boolean beginNeeded = false;
-	private boolean postSolveNeeded = false;
 	
 	/**
-	 *	Represents the collision sides
+	 *	Represents the collision sides based on the player position
 	 */
 	public enum CollisionSide {
 		BOTTOM, OTHERS;
 	}
 	
 	@Override
-	public void beginContact(final Contact contact) {
+	public final void beginContact(final Contact contact) {
 		//gestire collisioni coi nemici
+//		Log.add("BEGIN CONTACT");
 	}
 
 	@Override
-	public void endContact(final Contact arg0) {
+	public final void endContact(final Contact arg0) {
+//		Log.add("END CONTACT");
 	}
 
 	@Override
 	public final void postSolve(final Contact contact, final ContactImpulse arg1) {
-		beginNeeded = true;
-		if (postSolveNeeded) {
-			final Entity entityA = getEntity(contact.getFixtureA().getBody());
-			final Entity entityB = getEntity(contact.getFixtureB().getBody());
-			if (entityA.getModel().contain(CollisionImpl.class)) {
-				entityA.getModel().getComponent(CollisionImpl.class).applyCollisionEffect(entityB);
-			}
-			if (entityB.getModel().contain(CollisionImpl.class)) {
-				entityB.getModel().getComponent(CollisionImpl.class).applyCollisionEffect(entityA);
-			}
+
+		final Entity entityA = getEntity(contact.getFixtureA().getBody());
+		final Entity entityB = getEntity(contact.getFixtureB().getBody());
+		final CollisionSide collisionSide = checkCollisionSide(contact, recognizePlayer(entityA, entityB));
+		if (entityA.getModel().contain(CollisionImpl.class)) {
+			entityA.getModel().getComponent(CollisionImpl.class).applyCollisionEffect(entityB, collisionSide);
+		}
+		if (entityB.getModel().contain(CollisionImpl.class)) {
+			entityB.getModel().getComponent(CollisionImpl.class).applyCollisionEffect(entityA, collisionSide);
 		}
 	}
 
@@ -66,12 +64,11 @@ public class CollisionHandler extends EventBusConnection implements ContactListe
 		if (types.containsKey(EntityType.PLAYER)) {
 			final Player player = (Player) types.get(EntityType.PLAYER);
 			if (types.containsKey(EntityType.PLATFORM)) {
-				Log.add("PLAYER + PLATFORM");
-				postSolveNeeded = true;
-				beginNeeded = false;
+//				Log.add("PLAYER + PLATFORM");
 				playerAndPlatform(contact, checkCollisionSide(contact, player));
 			}
 		}
+		types.clear();
 	}
 
 	
@@ -108,7 +105,7 @@ public class CollisionHandler extends EventBusConnection implements ContactListe
 			return CollisionSide.OTHERS;
 		}
 	}
-
+	
 	/**
 	 * @param collisionY
 	 * @param entity
@@ -127,6 +124,23 @@ public class CollisionHandler extends EventBusConnection implements ContactListe
 	
 	private Entity getEntity(final Body body) {
 		return GameController.getInstance().getGameModel().getEntityFromBody(body);
+	}
+	
+	private Entity recognizePlayer(Contact contact) {
+		final Entity entityA = getEntity(contact.getFixtureA().getBody());
+		if (entityA.getEntityType().equals(EntityType.PLAYER)) {
+			return entityA;
+		} else {
+			return getEntity(contact.getFixtureB().getBody());
+		}
+	}
+	
+	private Entity recognizePlayer(Entity entityA, Entity entityB) {
+		if (entityA.getEntityType().equals(EntityType.PLAYER)) {
+			return entityA;
+		} else {
+			return entityB;
+		}
 	}
 	
 }

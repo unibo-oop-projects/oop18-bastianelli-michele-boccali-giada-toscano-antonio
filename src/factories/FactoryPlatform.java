@@ -9,6 +9,7 @@ import enumerators.PlatformType;
 import enumerators.Type;
 import model.components.CollisionImpl;
 import model.components.JumpImpl;
+import model.components.LifeImpl;
 import model.entities.EntityModel;
 import model.entities.PlatformModel;
 import model.physics.BodyBuilderImpl;
@@ -62,8 +63,8 @@ public class FactoryPlatform  extends GenericFactory {
 							.moveable(false)
 							.restitution(DEFAULT_RESTITUTION)
 							.build());
-			
-			this.add(new CollisionImpl(e ->  {
+
+			this.add(new CollisionImpl((e, s) ->  {
 				if(e.getEntityType().equals(EntityType.PLAYER)) {
 					e.getModel().getComponent(JumpImpl.class).jump();
 				}
@@ -86,6 +87,11 @@ public class FactoryPlatform  extends GenericFactory {
 							.moveable(false)
 							.restitution(DEFAULT_RESTITUTION)
 							.build());
+			this.add(new CollisionImpl((e, s) ->  {
+				if(e.getEntityType().equals(EntityType.PLAYER)) {
+					e.getModel().getComponent(JumpImpl.class).jumpFromExternalForce(100);
+				}
+			}));
 		}
 	}
 	
@@ -95,6 +101,7 @@ public class FactoryPlatform  extends GenericFactory {
 	private static final class OneJumpPlatform extends PlatformModel {
 
 		private static final PlatformType P_TYPE = PlatformType.ONEJUMP;
+		private static final int LIFE = 1;
 
 		OneJumpPlatform(final Vec2 position) {
 			super(P_TYPE, BodyBuilderImpl.getInstance()
@@ -104,6 +111,12 @@ public class FactoryPlatform  extends GenericFactory {
 							.moveable(false)
 							.restitution(DEFAULT_RESTITUTION)
 							.build());
+			this.add(new LifeImpl(this, LIFE, LIFE, LIFE));
+			this.add(new CollisionImpl((e, s) ->  {
+				if(e.getEntityType().equals(EntityType.PLAYER)) {
+					e.getModel().getComponent(JumpImpl.class).jump();
+				}
+			}));
 		}
 	}
 	

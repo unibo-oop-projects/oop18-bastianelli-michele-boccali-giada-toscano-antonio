@@ -6,16 +6,16 @@ public abstract class AbstractMovement extends AbstractComponent implements Move
 
 	private float speed;
 	
-	public AbstractMovement(EntityModel owner, float speed) {
+	public AbstractMovement(final EntityModel owner, final float speed) {
 		super(owner);
 		this.speed = speed;
 	}
 
-	protected float getSpeed() {
+	protected final float getSpeed() {
 		return speed;
 	}
 
-	protected void setSpeed(float speed) {
+	protected final void setSpeed(final float speed) {
 		this.speed = speed;
 	}
 	

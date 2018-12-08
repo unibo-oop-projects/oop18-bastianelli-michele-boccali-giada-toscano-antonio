@@ -6,9 +6,9 @@ import controller.entities.Player;
 
 public class CollisionEvent implements Event {
 
-	private CollisionSide collisionSide;
-	private Player player;
-	private Entity entityB;
+	private final CollisionSide collisionSide;
+	private final Player player;
+	private final Entity entityB;
 
 	public CollisionEvent(final Player player, final Entity entityB, final CollisionSide collisionSide) {
 		this.player = player;

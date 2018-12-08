@@ -7,7 +7,6 @@ import org.jbox2d.dynamics.Body;
 
 import com.google.common.eventbus.Subscribe;
 
-import common.CommonStrings;
 import common.EventBusConnection;
 import common.Log;
 import common.MsgStrings;
@@ -15,7 +14,7 @@ import common.events.MsgEvent;
 import common.events.SceneEvent;
 import controller.entities.Entity;
 import controller.entities.Platform;
-import controller.entities.Player;
+import enumerators.EntityType;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import enumerators.SceneType;
@@ -26,7 +25,6 @@ import javafx.scene.Scene;
 import model.CurrentUser;
 import model.GameModel;
 import model.UserDataInterface;
-import model.entities.PlayerModel;
 import view.Camera;
 import view.GameView;
 import view.PlayerInputManager;
@@ -169,7 +167,7 @@ public final class GameController extends EventBusConnection implements GameCont
 			if (Camera.isYPastPlayer(entity.getPhysicPosition().y)) {
 				model.removeEntityFromMap(entity);
 				Log.add("removing entity");
-				if (entity.getClass().equals(Player.class)) {
+				if (entity.getEntityType().equals(EntityType.PLAYER)) {
 					gameOver = true;
 				}
 			}

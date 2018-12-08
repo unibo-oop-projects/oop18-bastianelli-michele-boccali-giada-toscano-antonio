@@ -9,7 +9,6 @@ import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.World;
 
 import com.google.common.collect.Maps;
-import com.google.common.collect.Sets;
 
 import common.Log;
 import controller.CollisionHandler;
@@ -120,8 +119,6 @@ public final class GameModel {
 				.collect(Collectors.toSet());
 	}
 	
-
-	
 	/**
 	 * Removes the entity at the end of the GameController tick.
 	 * @param entity to be removed
@@ -155,6 +152,10 @@ public final class GameModel {
 		} else {
 			throw new IllegalArgumentException("Entity collection is empty");
 		}
+	}
+	
+	public void addEntityToDestroy(Entity entity) {
+		toBeDeletedMap.put(entity.getBody(), entity);
 	}
 	
 	/**
