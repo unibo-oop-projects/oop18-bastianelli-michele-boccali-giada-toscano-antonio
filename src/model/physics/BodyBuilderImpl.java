@@ -8,7 +8,6 @@ import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.BodyDef;
 import org.jbox2d.dynamics.BodyType;
 import org.jbox2d.dynamics.FixtureDef;
-import org.jbox2d.dynamics.World;
 
 import controller.GameController;
 
@@ -24,13 +23,10 @@ public final class BodyBuilderImpl implements BodyBuilder {
     private boolean isSolid = true;
     private boolean isMoveable = true;
     private boolean isAllowedToSleep = false;
-    private World world;
 
-    private static final BodyBuilder BUILDER = new BodyBuilderImpl(GameController.getInstance().getGameModel().getWorld());
+    private static final BodyBuilder BUILDER = new BodyBuilderImpl();
 
-    private BodyBuilderImpl(final World world) {
-		this.world = world;
-	}
+    private BodyBuilderImpl() { }
 
     /**
      * Get the BodyBuider unique instance.
@@ -111,7 +107,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
         bodyDef.setType(makeType());
         bodyDef.setPosition(pos.get());
 
-        final Body body = world.createBody(bodyDef);
+        final Body body = GameController.getInstance().getGameModel().getWorld().createBody(bodyDef);
         body.setSleepingAllowed(isAllowedToSleep);
         final FixtureDef fixtureDef = new FixtureDef();
         fixtureDef.setFriction(frictionValue);
