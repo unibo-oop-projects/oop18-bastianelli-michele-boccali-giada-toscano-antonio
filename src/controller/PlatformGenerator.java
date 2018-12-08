@@ -83,7 +83,7 @@ public class PlatformGenerator {
 		final double levelDifficulty = level.getDifficulty();
 		final double heightFactor = (maxHeight * levelDifficulty) / GameController.getInstance().getVictoryHeight();
 		final Platform topPlatform = GameController.getInstance().getGameModel().getTopPlatform();
-		
+
 		double spacing = PLATFORM_SPACING * (1 + heightFactor);
 
 		/*jumping should not be impossible, max spacing is set to maximum jump height - maximum platform height*/

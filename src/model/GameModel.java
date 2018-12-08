@@ -11,6 +11,7 @@ import org.jbox2d.dynamics.World;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 
+import common.Log;
 import controller.CollisionHandler;
 import controller.entities.Enemy;
 import controller.entities.Entity;
@@ -20,6 +21,9 @@ import enumerators.Level;
 import enumerators.PlayerCharacter;
 import factories.AbstractFactory;
 
+/**
+ * Contains all the world entities and the JBox2D world and bodies. It handles the world steps.
+ */
 public final class GameModel {
 
 	private static final int VELOCITY_ITERATION = 10;
@@ -52,6 +56,7 @@ public final class GameModel {
 	 */
 	public void updateWorld() {
 		world.step(framerate, VELOCITY_ITERATION, POSITION_ITERATIONS);
+		Log.add("Bodies = " + world.getBodyCount());
 	}
 	
 	public void updateEntities() {
@@ -186,7 +191,7 @@ public final class GameModel {
 	 * Clears all the entities maps.
 	 */
 	public void stop() {
-		toBeDeletedMap.putAll(entitiesMap);
+		this.toBeDeletedMap.putAll(entitiesMap);
 		this.deleteEntities();
 	}
 

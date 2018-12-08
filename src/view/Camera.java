@@ -12,12 +12,13 @@ import javafx.geometry.Point2D;
  */
 public class Camera extends EventBusConnection {
 
-	private static Point2D cameraPosition = new Point2D(0, 0);
+	private static Point2D cameraPosition;
 
 	private static final double CAMERA_THRESHOLD = CommonStrings.WINDOW_HEIGHT / 2;
 	
 	private double yDifference = 0;
 	private double lastY = 0;
+	private double lastMaxHeight = 0;
 
 	
 	/**
@@ -25,6 +26,7 @@ public class Camera extends EventBusConnection {
 	 */
 	public Camera() {
 		super();
+		Camera.cameraPosition = new Point2D(0, 0);
 	}
 	
 	/**
@@ -63,9 +65,20 @@ public class Camera extends EventBusConnection {
 		if (yDifference > 0) {
 			yDifference = 0;
 		}
+		double currentMaxHeight = GameController.getInstance().getMaxHeight();
+		
+		if (lastMaxHeight == 0) {
+			lastMaxHeight = currentMaxHeight;
+		}
+		
+		
 		//Log.add("Y = " + yDifference);
 		if (y < CAMERA_THRESHOLD) {
-			cameraPosition = cameraPosition.add(0, -yDifference);
+			Log.add("camera " + lastMaxHeight + " " + currentMaxHeight);
+			if (lastMaxHeight < currentMaxHeight) {
+				lastMaxHeight = GameController.getInstance().getMaxHeight();
+				cameraPosition = cameraPosition.add(0, -yDifference);
+			}
 		}
 	}
 

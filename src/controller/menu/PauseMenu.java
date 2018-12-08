@@ -4,6 +4,7 @@ import common.EventBusConnection;
 import common.MsgStrings;
 import common.events.MsgEvent;
 import common.events.SceneEvent;
+import controller.GameController;
 import enumerators.SceneType;
 import javafx.scene.Scene;
 import view.BackgroundMusic;
@@ -24,10 +25,10 @@ public class PauseMenu extends EventBusConnection implements Controller {
 	@Override
 public void sendMsgEvent(final MsgEvent event) {
 		final String msg = event.getMsg();
-		
+
 		switch (msg) {
 			case MsgStrings.RESUME:
-				getBus().post(new SceneEvent(SceneType.GAME));
+				getBus().post(new SceneEvent(SceneType.RESUME_GAME));
 				getBus().unregister(this);
 				break;
 			case MsgStrings.SWITCH_AUDIO_MODE:

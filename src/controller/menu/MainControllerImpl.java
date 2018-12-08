@@ -25,7 +25,7 @@ public class MainControllerImpl extends EventBusConnection implements MainContro
 
 	@Override
 	public void handleSceneEvent(final SceneEvent event) {
-		switch(event.getSceneType()) {
+		switch (event.getSceneType()) {
 			case LOGIN:
 				this.setMenu(new LoginMenu());
 				break;
@@ -35,7 +35,11 @@ public class MainControllerImpl extends EventBusConnection implements MainContro
 			case GAME:
 				GameController.getInstance().initNewGame(CurrentUser.getInstance().getUser().getUserData().getCurrentCharacter(), 
 						CurrentUser.getInstance().getCurrentLevel());
-				this.setMenu(GameController.getInstance());		
+				this.setMenu(GameController.getInstance());
+				GameController.getInstance().resumeGame();
+				break;
+			case RESUME_GAME:
+				this.setMenu(GameController.getInstance());
 				GameController.getInstance().resumeGame();
 				break;
 			case GAME_MENU:
@@ -51,7 +55,7 @@ public class MainControllerImpl extends EventBusConnection implements MainContro
 				this.setMenu(new EndGameMenu());
 				break;
 			default:
-				throw new IllegalAccessError("Scene not present");			
+				throw new IllegalAccessError("Scene not present");
 		}
 		stage.setScene(this.getMenu().getScene());
 	}

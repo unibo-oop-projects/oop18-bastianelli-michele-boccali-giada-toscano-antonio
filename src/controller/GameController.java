@@ -15,6 +15,7 @@ import common.events.MsgEvent;
 import common.events.SceneEvent;
 import controller.entities.Entity;
 import controller.entities.Platform;
+import controller.entities.Player;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import enumerators.SceneType;
@@ -25,6 +26,7 @@ import javafx.scene.Scene;
 import model.CurrentUser;
 import model.GameModel;
 import model.UserDataInterface;
+import model.entities.PlayerModel;
 import view.Camera;
 import view.GameView;
 import view.PlayerInputManager;
@@ -37,7 +39,8 @@ public final class GameController extends EventBusConnection implements GameCont
 	private static final GameController INSTANCE = new GameController();
 
 	private static final Vec2 PLAYER_POSITION = new Vec2(300, 300);
-	private static final float FRAMERATE  = 1.0f / 60.0f;
+	private static final double STARTING_Y = 300f;
+	private static final float FRAMERATE  = 1.0f / 12.0f;
 	
 	private PlatformGenerator platformGenerator;
 	private EnemyGenerator enemyGenerator;
@@ -47,14 +50,14 @@ public final class GameController extends EventBusConnection implements GameCont
 	private GameView view;
 	
 	private int step;
-	private int maxHeight = (int) Math.round(STARTING_Y);
+	private int maxHeight = (int) -Math.round(STARTING_Y);
+	
 	private Level level;
 
 	private boolean victory;
+	private boolean gameOver;
 	
 	private static final double VICTORY_HEIGHT = 30000f;
-	private static final double STARTING_X = 300.0;
-	private static final double STARTING_Y = 300.0;
 	
 	private GameController() {
 		super();
@@ -84,6 +87,7 @@ public final class GameController extends EventBusConnection implements GameCont
 			enemyGenerator.init();
 			CollisionHandler collisionHandler = new CollisionHandler();
 			victory = false;
+			gameOver = false;
 			view.timerStart();
 		} else {
 			throw new IllegalArgumentException("Null level exception");
@@ -100,7 +104,9 @@ public final class GameController extends EventBusConnection implements GameCont
 	public void stopGame() {
 		model.stop();
 		view.timerStop();
+		input.removeListeners(view.getScene());
 	}
+	
 	
 	public void pauseGame() {
 		view.timerStop();
@@ -116,29 +122,29 @@ public final class GameController extends EventBusConnection implements GameCont
 		platformGenerator.update();
 		enemyGenerator.update();
 
-		checkDeath(model.getPlayer().getViewPosition().y);
-
 		double currentPhyY = model.getPlayer().getPhysicPosition().y; 
 		checkVictory(currentPhyY);
 
 		if (Math.round(currentPhyY) > this.maxHeight) { 
-			this.maxHeight = (int) Math.round(currentPhyY);
+			this.maxHeight = (int) -Math.round(currentPhyY);
 			hud.setMaxHeight(maxHeight);
 		}
 
 		checkEntitiesToDelete();
 		model.deleteEntities();
+		
+		if (gameOver) {
+			gameOver();
+		}
 	}
 	
 
-	private void checkDeath(final double currentY) {
-		if (currentY > CommonStrings.WINDOW_HEIGHT) {
-			CurrentUser.getInstance().getUser().getUserData().setCoin(hud.getCoins());
-			CurrentUser.getInstance().getUser().getUserData().setMaxHeight(hud.getMaxHeight());
+	private void gameOver() {
+		CurrentUser.getInstance().getUser().getUserData().setCoin(hud.getCoins());
+		CurrentUser.getInstance().getUser().getUserData().setMaxHeight(hud.getMaxHeight());
 
-			Log.add("Game over");
-			sendMsgEvent(new MsgEvent(MsgStrings.END_GAME));
-		}
+		Log.add("Game over");
+		sendMsgEvent(new MsgEvent(MsgStrings.END_GAME));
 	}
 	
 	private void checkVictory(final double currentY) {
@@ -161,6 +167,9 @@ public final class GameController extends EventBusConnection implements GameCont
 			if (Camera.isYPastPlayer(entity.getPhysicPosition().y)) {
 				model.removeEntityFromMap(entity);
 				Log.add("removing entity");
+				if (entity.getClass().equals(Player.class)) {
+					gameOver = true;
+				}
 			}
 		}
 	}

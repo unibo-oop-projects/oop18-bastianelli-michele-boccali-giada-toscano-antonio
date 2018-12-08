@@ -8,5 +8,6 @@ public enum SceneType {
 	GAME_MENU,
 	STATISTICS,
 	SHOP,
-	END_GAME;
+	END_GAME, 
+	RESUME_GAME;
 }
