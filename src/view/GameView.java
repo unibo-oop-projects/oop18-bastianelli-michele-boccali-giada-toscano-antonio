@@ -17,14 +17,14 @@ public final class GameView extends GenericView {
 	private final Camera camera;
 	private long fps;
 	public static final long ONE_SECOND_NS = 1000000000;
-	private int maxUpdates = 5;
+	private int maxUpdates = 10;
 	private long lastTime = System.nanoTime();
 	
 	private final AnimationTimer animationTimer = new AnimationTimer() {
 
 		@Override
 		public void handle(final long time) {
-			GameController.getInstance().tick();
+			render(time);
 		}
 	};
 

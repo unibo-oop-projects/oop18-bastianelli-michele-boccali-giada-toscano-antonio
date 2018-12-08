@@ -26,7 +26,7 @@ import factories.AbstractFactory;
 public final class GameModel {
 
 	private static final int VELOCITY_ITERATION = 10;
-	private static final int POSITION_ITERATIONS = 4;
+	private static final int POSITION_ITERATIONS = 3;
 	private float fps;
 	
 	private World world;
@@ -43,7 +43,7 @@ public final class GameModel {
 	 * @param level - the level to generate
 	 */
 	public GameModel(final long fps, final Level level) {
-		this.fps = fps;
+		this.fps = (float) fps;
 		world = new World(GRAVITY.mul((float) level.getDifficulty()));
 		world.setContactListener(new CollisionHandler());
 		entitiesMap = Maps.newConcurrentMap();

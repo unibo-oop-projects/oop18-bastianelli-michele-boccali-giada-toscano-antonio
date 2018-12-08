@@ -38,7 +38,7 @@ public final class GameController extends EventBusConnection implements GameCont
 
 	private static final Vec2 PLAYER_POSITION = new Vec2(300, 300);
 	private static final double STARTING_Y = 300f;
-	private static final long FPS  = 60;
+	private static final long FPS  = 30;
 	
 	private PlatformGenerator platformGenerator;
 	private EnemyGenerator enemyGenerator;
