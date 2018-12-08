@@ -7,6 +7,7 @@ import java.util.List;
 import common.MsgStrings;
 import controller.menu.Controller;
 import enumerators.PlayerCharacter;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
@@ -16,7 +17,7 @@ import view.GenericView;
 public class ShopView extends GenericView {
 	
 	private PlayerCharacter characterSelected;
-	private final List<CharacterShopVBox> charactersList;
+	private final List<CharacterShopBorderPane> charactersList;
 	
 	public ShopView(final Controller c) {
 		super(c);
@@ -33,7 +34,7 @@ public class ShopView extends GenericView {
 		final TilePane charactersBox = new TilePane();
 		charactersList = new ArrayList<>();
 		Arrays.asList(PlayerCharacter.values()).forEach(player -> {
-			charactersList.add(new CharacterShopVBox(player, this) {
+			charactersList.add(new CharacterShopBorderPane(player, this) {
 				@Override
 				public void selectCharacter() {
 					setCharacterSelected(player);
@@ -45,9 +46,9 @@ public class ShopView extends GenericView {
 		charactersBox.getChildren().addAll(charactersList);
 		
 		//buttom
-		final MenuButton backBtn = new MenuButton(this);
+		final Button menuBtn = new MsgEventButton(this, MsgStrings.MENU).getButton();
 		final HBox buttonBox = new HBox();
-		buttonBox.getChildren().add(backBtn.getButton());
+		buttonBox.getChildren().add(menuBtn);
 		
 		box.setTop(titleBox);
 		box.setCenter(charactersBox);
@@ -58,7 +59,7 @@ public class ShopView extends GenericView {
 	 * Set buttons enable od disable foreach player character
 	 */
 	public void updateActivation() {
-		for (final CharacterShopVBox characterShop : charactersList) {
+		for (final CharacterShopBorderPane characterShop : charactersList) {
 			characterShop.setButtonActivation();
 			characterShop.checkTooExpensive();
 		}

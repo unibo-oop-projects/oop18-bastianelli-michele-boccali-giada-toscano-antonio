@@ -1,7 +1,8 @@
-package view;
+package view.menu;
 
 import common.events.MsgEvent;
 import javafx.scene.control.Button;
+import view.GenericView;
 
 public abstract class AbstractEventBusButton {
 
