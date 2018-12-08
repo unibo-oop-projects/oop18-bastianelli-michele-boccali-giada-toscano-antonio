@@ -1,7 +1,6 @@
 package view.menu;
 
 import common.MsgStrings;
-import common.events.MsgEvent;
 import enumerators.PlayerCharacter;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -13,33 +12,27 @@ import model.CurrentUser;
 import model.UserDataInterface;
 import view.GenericView;
 
-public abstract class CharacterShopVBox extends BorderPane {
+public abstract class CharacterShopBorderPane extends BorderPane {
 	
 	private final Button buyBtn;
 	private final Button selectBtn;
 	private final PlayerCharacter character;
+	private final GenericView view;
 	
-	public CharacterShopVBox(final PlayerCharacter character, final GenericView view) {
+	public CharacterShopBorderPane(final PlayerCharacter character, final GenericView view) {
 		super();
 		this.character = character;
+		this.view = view;
 		
 		final ImageView img = new ImageView(new Image("images/" + character.getImageName()));
 		
 		final HBox infoBox = new HBox();
 		final Label coinLabel = new Label(String.valueOf(character.getCost()));
-		
-		buyBtn = new Button(MsgStrings.BUY_CHARACTER);
-		buyBtn.setOnAction(e -> {
-			this.selectCharacter();
-			view.getController().sendMsgEvent(new MsgEvent(MsgStrings.BUY_CHARACTER));
-		});
-		
-		selectBtn = new Button(MsgStrings.SET_CHARACTER);
+	
+		buyBtn = createButton(MsgStrings.BUY_CHARACTER);
+	
+		selectBtn = createButton(MsgStrings.SET_CHARACTER);
 		selectBtn.setDisable(true);
-		selectBtn.setOnAction(e -> {
-				this.selectCharacter();
-				view.getController().sendMsgEvent(new MsgEvent(MsgStrings.SET_CHARACTER));
-		});
 		
 		infoBox.getChildren().addAll(coinLabel, buyBtn, selectBtn);
 		this.setCenter(img);
@@ -84,9 +77,24 @@ public abstract class CharacterShopVBox extends BorderPane {
 		}
 	}
 	
+	/**
+	 * Abstract method to be implemented to get character before button event is send to the EventBus
+	 */
 	public abstract void selectCharacter();
 
 	public PlayerCharacter getCharacter() {
 		return character;
+		
+	}
+	
+	private Button createButton(final String msg) {
+		final Button b = new AbstractEventBusButton(view, msg) {
+			@Override
+			public void setAction() {
+				selectCharacter();
+			}
+		}.getButton();
+		b.setText(msg);
+		return b;
 	}
 }

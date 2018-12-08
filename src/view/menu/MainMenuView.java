@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.List;
 
 import common.MsgStrings;
-import common.events.MsgEvent;
 import controller.menu.Controller;
 import enumerators.Level;
 import javafx.scene.control.Button;
@@ -50,15 +49,11 @@ public class MainMenuView extends GenericView {
 		
 		final TilePane optionsPane = new TilePane();
 		
-		final Button statisticBtn = new Button(MsgStrings.STATISTICS.toString());
-		statisticBtn.setOnAction(ev -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.STATISTICS)));
+		final Button statisticBtn = new MsgEventButton(this, MsgStrings.STATISTICS).getButton();
+		final Button shopBtn = new MsgEventButton(this, MsgStrings.SHOP).getButton();
+		final Button audioBtn = new AudioEventButton(this).getButton();		
 		
-		final Button shopBtn = new Button(MsgStrings.SHOP.toString());
-		shopBtn.setOnAction(ev -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.SHOP)));
-		
-		final AudioButton audioBtn = new AudioButton(this);		
-		
-		optionsPane.getChildren().addAll(statisticBtn, shopBtn, audioBtn.getButton());
+		optionsPane.getChildren().addAll(statisticBtn, shopBtn, audioBtn);
 		
 		levelBox.getChildren().addAll(levelBtns);
 		
@@ -69,11 +64,8 @@ public class MainMenuView extends GenericView {
 	private List<Button> createLevelButtons(final int unlocked) {
 		final List<Button> buttons = new ArrayList<Button>();
 		Arrays.asList(Level.values()).forEach(e -> {
-			final Button b = new Button(e.toString());
+			final Button b = new MsgEventButton(this, e.toString()).getButton();
 			buttons.add(b);
-			b.setOnAction(ev -> {
-				super.getController().sendMsgEvent(new MsgEvent(e.toString()));
-			});
 			if(e.ordinal() > unlocked) {
 				b.setDisable(true);
 			}

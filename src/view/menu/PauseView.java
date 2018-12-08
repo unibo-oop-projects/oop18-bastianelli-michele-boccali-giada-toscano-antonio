@@ -1,7 +1,6 @@
 package view.menu;
 
 import common.MsgStrings;
-import common.events.MsgEvent;
 import controller.menu.Controller;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -31,19 +30,15 @@ public class PauseView extends GenericView {
         
         final VBox optionBtn = new VBox();
         
-        final MenuButton menuBtn = new MenuButton(this);
-        final Button resumeBtn = new Button(MsgStrings.RESUME);
-        resumeBtn.setOnAction(e -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.RESUME)));
-        final AudioButton audioBtn = new AudioButton(this);
+        final Button menuBtn = new MsgEventButton(this, MsgStrings.MENU).getButton();
+        final Button resumeBtn = new MsgEventButton(this, MsgStrings.RESUME).getButton();
+        final Button audioBtn = new AudioEventButton(this).getButton();
 		
-        optionBtn.getChildren().addAll(menuBtn.getButton(), resumeBtn, audioBtn.getButton());
+        optionBtn.getChildren().addAll(menuBtn, resumeBtn, audioBtn);
         
         int i = 0;
         pane.add(titleLabel, 0, i++);
         pane.add(optionBtn, 0, i++);
-		
-		
-		
 	}
 
 }

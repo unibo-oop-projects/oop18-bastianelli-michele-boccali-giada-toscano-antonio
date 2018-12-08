@@ -1,7 +1,6 @@
 package view.menu;
 
 import common.MsgStrings;
-import common.events.MsgEvent;
 import controller.menu.Controller;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -30,11 +29,10 @@ public class EndGameView extends GenericView {
         
         final Label endLabel = new Label(MsgStrings.END_GAME);
         endLabel.setId("title");
-        final MenuButton backBtn = new MenuButton(this);
-        final Button restartBtn = new Button(MsgStrings.RESTART);
-        restartBtn.setOnAction(e ->	this.getController().sendMsgEvent(new MsgEvent(MsgStrings.RESTART)));
+        final Button menuButton = new MsgEventButton(this, MsgStrings.MENU).getButton();
+        final Button restartBtn = new MsgEventButton(this, MsgStrings.RESTART).getButton();
         
-        optionBtn.getChildren().addAll(restartBtn, backBtn.getButton());
+        optionBtn.getChildren().addAll(restartBtn, menuButton);
         
         int i = 0;
         pane.add(endLabel, 0, i++);

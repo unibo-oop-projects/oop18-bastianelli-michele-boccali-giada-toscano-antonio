@@ -3,9 +3,11 @@ package view.menu;
 import java.util.ArrayList;
 import java.util.List;
 
+import common.MsgStrings;
 import controller.menu.Controller;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.TilePane;
 import model.CurrentUser;
 import model.UserDataInterface;
 import view.GenericView;
@@ -21,16 +23,15 @@ public class StatisticsView extends GenericView {
 	
 	public StatisticsView(final Controller c) {
 		super(c);
-		final VBox box = new VBox();
+		final TilePane box = new TilePane();
 		super.init(box, 40.0, 40.0, 0.0, 0.0);
 		
 		final List<Label> listStat = new ArrayList<Label>(getStat());
 		
-		final MenuButton back = new MenuButton(this);
+		final Button menuBtn = new MsgEventButton(this, MsgStrings.MENU).getButton();
 
-		
 		box.getChildren().addAll(listStat);
-		box.getChildren().add(back.getButton());
+		box.getChildren().add(menuBtn);
 	}
 	
 	

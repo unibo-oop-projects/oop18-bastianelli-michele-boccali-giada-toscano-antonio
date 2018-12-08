@@ -1,7 +1,6 @@
 package view.menu;
 
 import common.MsgStrings;
-import common.events.MsgEvent;
 import controller.menu.Controller;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -50,10 +49,8 @@ public class LoginView extends GenericView {
 		//bottom
 		final HBox buttonBox = new HBox();
 		
-		final Button loginBtn = new Button("Login");
-		loginBtn.setOnAction(e -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.LOGIN)));
-		final Button newProfileBtn = new Button("New Profile");
-		newProfileBtn.setOnAction(e -> super.getController().sendMsgEvent(new MsgEvent(MsgStrings.REGISTER)));
+		final Button loginBtn = new MsgEventButton(this, MsgStrings.LOGIN).getButton();
+		final Button newProfileBtn = new MsgEventButton(this, MsgStrings.REGISTER).getButton();
 		
 		buttonBox.getChildren().addAll(loginBtn, newProfileBtn);
 		borderPane.setBottom(buttonBox);
