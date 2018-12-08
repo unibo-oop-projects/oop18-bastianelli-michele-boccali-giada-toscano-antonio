@@ -243,7 +243,6 @@ public final class GameController extends EventBusConnection implements GameCont
 	}
 	
 	@Override
-	@Subscribe
 	public void sendMsgEvent(final MsgEvent event) {
 		final String msg = event.getMsg();
 		switch (msg) {
