@@ -6,7 +6,7 @@ import controller.entities.Entity;
 import controller.entities.Platform;
 import enumerators.EntityType;
 import enumerators.PlatformType;
-import enumerators.Type;
+import enumerators.SpecificType;
 import model.components.CollisionImpl;
 import model.components.JumpImpl;
 import model.components.LifeImpl;
@@ -21,14 +21,14 @@ public class FactoryPlatform  extends GenericFactory {
 	private static final float DEFAULT_RESTITUTION = 0;
 	
 	@Override
-	protected final Entity createEntity(final Type type, final Vec2 position) {
+	protected final Entity createEntity(final SpecificType type, final Vec2 position) {
 		final PlatformModel model = (PlatformModel) createModel(type, position);
 		final EntityView view = createView(model);
 		return new Platform(model, view);
 	}
 	
 	@Override
-	protected final EntityModel createModel(final Type type, final Vec2 position) {
+	protected final EntityModel createModel(final SpecificType type, final Vec2 position) {
 		if (type instanceof PlatformType) {
 			final PlatformType c  = PlatformType.class.cast(type);
 			switch (c) {

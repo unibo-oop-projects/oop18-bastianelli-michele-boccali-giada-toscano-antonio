@@ -2,11 +2,11 @@ package factories;
 
 import org.jbox2d.common.Vec2;
 
-import controller.CollisionHandler.CollisionSide;
 import controller.entities.Entity;
 import controller.entities.Player;
 import enumerators.PlayerCharacter;
-import enumerators.Type;
+import enumerators.SpecificType;
+import model.CollisionHandler.CollisionSide;
 import model.components.AttackImpl;
 import model.components.CollisionImpl;
 import model.components.ComandableMovement;
@@ -22,79 +22,78 @@ import view.entities.EntityView;
  */
 public class FactoryPlayer extends GenericFactory {
 
-	@Override
-	protected final Entity createEntity(final Type type, final Vec2 position) {
-		final PlayerModel model = (PlayerModel) createModel(type, position);
-		final EntityView view = createView(model);
-		return new Player(model, view);
-	}
+    @Override
+    protected final Entity createEntity(final SpecificType type, final Vec2 position) {
+        final PlayerModel model = (PlayerModel) createModel(type, position);
+        final EntityView view = createView(model);
+        return new Player(model, view);
+    }
 
-	@Override
-	protected final EntityModel createModel(final Type type, final Vec2 position) {
-		if (type instanceof PlayerCharacter) {
-			final PlayerCharacter c = PlayerCharacter.class.cast(type);
-			switch (c) {
-			case BIRD:
-				return new Bird(position);
-			case TUX:
-				return new Tux(position);
-			default:
-				throwErrorBadCharacter(c.toString());
-			}
-		} else {
-			throwErrorBadClass(type.getClass());
-		}
-		return null;
-	}
-	
-	
-	private static final class Bird extends PlayerModel {
-		private static final PlayerCharacter TYPE = PlayerCharacter.BIRD;
+    @Override
+    protected final EntityModel createModel(final SpecificType type, final Vec2 position) {
+        if (type instanceof PlayerCharacter) {
+            final PlayerCharacter c = PlayerCharacter.class.cast(type);
+            switch (c) {
+            case BIRD:
+                return new Bird(position);
+            case TUX:
+                return new Tux(position);
+            default:
+                throwErrorBadCharacter(c.toString());
+            }
+        } else {
+            throwErrorBadClass(type.getClass());
+        }
+        return null;
+    }
 
-		Bird(final Vec2 position) {
-			super(TYPE, BodyBuilderImpl.getInstance()
-							.position(position)
-							.size(new Size2D(TYPE.getWidth(), TYPE.getHeight()))
-							.friction(0)
-							.density(1)
-							.restitution(0)
-							.build());
-			this.addDefaultJump();
-			this.addDefaultMovement();
-			this.addDefaultAttack();
-			this.addDefaultLife();
-			this.add(new CollisionImpl((e, s) -> {
-				if (s.equals(CollisionSide.BOTTOM) && this.contain(AttackImpl.class)) {
-					this.getComponent(AttackImpl.class).applyDamage(e);
-				}
-			}));
-		}
-	}
-	
-	private static final class Tux extends PlayerModel {
-		private static final PlayerCharacter TYPE = PlayerCharacter.TUX;
+    private static final class Bird extends PlayerModel {
+        private static final PlayerCharacter TYPE = PlayerCharacter.BIRD;
 
-		private static final float JUMP = 80.0f;
-		private static final float SPEED = 2.2f;
+        Bird(final Vec2 position) {
+            super(TYPE, BodyBuilderImpl.getInstance()
+                    .position(position)
+                    .size(new Size2D(TYPE.getWidth(), TYPE.getHeight()))
+                    .friction(0)
+                    .density(1)
+                    .restitution(0)
+                    .build());
+            this.addDefaultJump();
+            this.addDefaultMovement();
+            this.addDefaultAttack();
+            this.addDefaultLife();
+            this.add(new CollisionImpl((e, s) -> {
+                if (s.equals(CollisionSide.BOTTOM) && this.contain(AttackImpl.class)) {
+                    this.getComponent(AttackImpl.class).applyDamage(e);
+                }
+            }));
+        }
+    }
 
-		Tux(final Vec2 position) {
-			super(TYPE, BodyBuilderImpl.getInstance()
-							.position(position)
-							.size(new Size2D(TYPE.getWidth(), TYPE.getHeight()))
-							.density(1)
-							.friction(0)
-							.restitution(0)
-							.build());
-			this.add(new ComandableMovement(this, SPEED));
-			this.add(new JumpImpl(this, JUMP));
-			this.addDefaultAttack();
-			this.addDefaultLife();
-			this.add(new CollisionImpl((e, s) -> {
-				if (s.equals(CollisionSide.BOTTOM) && this.contain(AttackImpl.class)) {
-					this.getComponent(AttackImpl.class).applyDamage(e);
-				}
-			}));
-		}
-	}
+    private static final class Tux extends PlayerModel {
+        private static final PlayerCharacter TYPE = PlayerCharacter.TUX;
+
+        private static final float JUMP = 80.0f;
+        private static final float SPEED = 2.2f;
+
+        Tux(final Vec2 position) {
+            super(TYPE, BodyBuilderImpl.getInstance()
+                    .position(position)
+                    .size(new Size2D(TYPE.getWidth(), TYPE.getHeight()))
+                    .density(1)
+                    .friction(0)
+                    .restitution(0)
+                    .build());
+            this.add(new ComandableMovement(this, SPEED));
+            this.add(new JumpImpl(this, JUMP));
+            this.addDefaultAttack();
+            this.addDefaultLife();
+            this.add(new CollisionImpl((e, s) -> {
+                if (s.equals(CollisionSide.BOTTOM) && this.contain(AttackImpl.class)) {
+                    this.getComponent(AttackImpl.class).applyDamage(e);
+                }
+            }));
+        }
+    }
 
 }

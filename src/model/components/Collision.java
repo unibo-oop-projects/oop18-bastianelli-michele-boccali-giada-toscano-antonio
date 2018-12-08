@@ -1,7 +1,7 @@
 package model.components;
 
-import controller.CollisionHandler.CollisionSide;
 import controller.entities.Entity;
+import model.CollisionHandler.CollisionSide;
 
 /**
  * Component to be used when a collision on the owner occurs.

@@ -5,7 +5,7 @@ package enumerators;
  * Be sure that the linked image has the same width and height.
  * A new enemy has to contain at least the character dimension.
  */
-public enum EnemyCharacter implements Type {
+public enum EnemyCharacter implements SpecificType {
 	GOOMBA("goomba.png", 40, 40),
 	FROSTY("frosty.png", 30, 30),
 	BOMB("bomb.png", 30, 30),

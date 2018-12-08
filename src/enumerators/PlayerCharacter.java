@@ -6,7 +6,7 @@ package enumerators;
  * Be sure that the linked image has the same width and height.
  * A player character has to contain at least its with, height, image name and money cost to be unlocked.
  */
-public enum PlayerCharacter implements Type {
+public enum PlayerCharacter implements SpecificType {
 
 	BIRD(60, 44, "bird.png", 0),
 	SHEEP(58, 60, "sheep.png", 50),

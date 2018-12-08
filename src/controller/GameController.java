@@ -22,6 +22,7 @@ import javafx.collections.ObservableList;
 import javafx.geometry.Dimension2D;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import model.CollisionHandler;
 import model.CurrentUser;
 import model.GameModel;
 import model.UserDataInterface;
