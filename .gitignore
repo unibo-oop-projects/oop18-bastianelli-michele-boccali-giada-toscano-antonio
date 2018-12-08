@@ -1,4 +1,7 @@
 /bin/
 .eclipse-pmd
 /PlayersData.txt
+<<<<<<< HEAD
 PlayersData.txt
+=======
+>>>>>>> fix_fps

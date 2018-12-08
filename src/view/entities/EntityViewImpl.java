@@ -1,10 +1,12 @@
 package view.entities;
 
+
 import org.jbox2d.common.Vec2;
 
 import controller.GameController;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
+import javafx.scene.CacheHint;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import model.entities.EntityModel;
@@ -17,6 +19,7 @@ public class EntityViewImpl implements EntityView {
 	private final ImageView image;
 	private final Dimension2D dimension;
 	private static final String IMAGE_PATH = "images/";
+	private Point2D prevPosition;
 	
 	public EntityViewImpl(final EntityModel entityModel) {
 		this.entityModel = entityModel;
@@ -31,10 +34,12 @@ public class EntityViewImpl implements EntityView {
 	}
 
 	private void initView() {
-		final Point2D position = Box2DUtils.vecToPoint(entityModel.getPhysicPosition());
-		if (position != null) {
-			image.setX(position.getX());
-			image.setY(position.getY());
+		prevPosition = Box2DUtils.vecToPoint(entityModel.getPhysicPosition());
+		if (prevPosition != null) {
+			image.setCache(true);
+			image.setCacheHint(CacheHint.SPEED);
+			image.setX(prevPosition.getX());
+			image.setY(prevPosition.getY());
 			GameController.getInstance().getViewNodes().add(image);
 		}
 	}
@@ -43,8 +48,8 @@ public class EntityViewImpl implements EntityView {
 	public final void updateView() {
 		//final Point2D position = entityModel.getPhysicPosition();
 		final Point2D position =  Camera.viewPointToCamera(Box2DUtils.vecToPoint(entityModel.getPhysicPosition()));
-		image.setX(position.getX());
-		image.setY(position.getY());
+		image.setTranslateX(position.getX() - prevPosition.getX());
+		image.setTranslateY(position.getY() - prevPosition.getY());
 	}
 	
 	@Override
