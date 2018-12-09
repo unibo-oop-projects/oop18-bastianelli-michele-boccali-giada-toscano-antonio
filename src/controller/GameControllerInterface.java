@@ -14,6 +14,7 @@ import javafx.geometry.Dimension2D;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import model.GameModel;
+import view.GameView;
 
 public interface GameControllerInterface extends Controller {
 
@@ -43,21 +44,6 @@ public interface GameControllerInterface extends Controller {
     void tick();
 
     /**
-     * Add an entity to the collection.
-     * 
-     * @param entity : the entity to be add
-     * @param body   : the body to be add
-     */
-    void addEntityToCollection(Entity entity, Body body);
-
-    /**
-     * Add an platform to the collection.
-     * 
-     * @param platform : the platform to be add
-     */
-    void addPlatformToCollection(Platform platform);
-
-    /**
      * Returns the current step.
      * 
      * @return current step.
@@ -70,6 +56,12 @@ public interface GameControllerInterface extends Controller {
      * @return game model
      */
     GameModel getGameModel();
+    
+    /**
+     * Returns the game view.
+     * @return game view
+     */
+    GameView getGameView();
 
     /**
      * Returns the actual level.
@@ -92,13 +84,6 @@ public interface GameControllerInterface extends Controller {
      */
     Scene getScene();
 
-    Dimension2D getViewDimension();
-
-    /**
-     * Returns the children of the root of the scene.
-     * 
-     * @return the ObservableList of the root nodes.
-     */
-    ObservableList<Node> getViewNodes();
+    
 
 }

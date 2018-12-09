@@ -1,12 +1,22 @@
 package view;
 
 import common.CommonStrings;
+import common.Log;
 import controller.GameController;
 import controller.menu.Controller;
+import enumerators.Level;
 import javafx.animation.AnimationTimer;
 import javafx.collections.ObservableList;
+import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BackgroundPosition;
+import javafx.scene.layout.BackgroundRepeat;
+import javafx.scene.layout.BackgroundSize;
 import javafx.scene.transform.Scale;
 
 /**
@@ -36,6 +46,7 @@ public final class GameView extends GenericView {
     public GameView(final long fps, final Controller c) {
         super(c);
 
+        Level currentLevel = GameController.getInstance().getLevel();
         // then you set to your node
         super.getAnchorPane().setStyle(
                 " -fx-background-image : url(" + GameController.getInstance().getLevel().getBackgroundPath() + ");");
@@ -49,14 +60,21 @@ public final class GameView extends GenericView {
     }
 
     /**
-     * Returns the children of the root of the scene.
-     * 
-     * @return the ObservableList of the root nodes.
-     */
-    public ObservableList<Node> getRootNodes() {
-        return super.getAnchorPane().getChildren();
-    }
+	 * Returns the children of the root of the scene.
+	 * @return the ObservableList of the root nodes.
+	 */
+	public ObservableList<Node> getViewNodes() {
+		return super.getAnchorPane().getChildren();
+	}
 
+	/**
+	 * Returns the view Dimension2D.
+	 * @return view Dimension2D
+	 */
+	public Dimension2D getViewDimension() {
+		return super.getDimension();
+	}
+	
     /**
      * Returns the game camera.
      * 
@@ -66,6 +84,14 @@ public final class GameView extends GenericView {
         return camera;
     }
 
+    /**
+	 * Returns the game JavaFX Scene.
+	 * @return Scene
+	 */
+	public Scene getScene() {
+		return super.getScene();
+	}
+    
     /**
      * Starts the animationTimer.
      */

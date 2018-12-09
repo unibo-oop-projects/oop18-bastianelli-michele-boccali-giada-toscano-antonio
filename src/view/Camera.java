@@ -28,12 +28,11 @@ public class Camera extends EventBusConnection {
         Camera.cameraPosition = new Point2D(0, 0);
     }
 
-    /**
-     * Returns the position in the view from the view position.
-     * 
-     * @param viewPoint - point in physics
-     * @return point in view
-     */
+	/**
+	 * Returns the position in the camera from the view position.
+	 * @param viewPoint - point in view
+	 * @return point in view
+	 */
     public static Point2D viewPointToCamera(final Point2D viewPoint) {
         return new Point2D(viewPoint.getX() + cameraPosition.getX(), viewPoint.getY() + cameraPosition.getY());
     }
@@ -49,36 +48,14 @@ public class Camera extends EventBusConnection {
     }
 
     /**
-     * Updates the camera.
-     */
-    public void update() {
-        double y = GameController.getInstance().getGameModel().getPlayer().getViewPosition().y;
-        if (lastY == 0) {
-            lastY = y;
-        } else {
-            yDifference = Math.abs(y) - lastY;
-            lastY = y;
-        }
-        if (yDifference < -0.5) {
-            yDifference = -0.5;
-        }
-        if (yDifference > 0) {
-            yDifference = 0;
-        }
-        double currentMaxHeight = GameController.getInstance().getMaxHeight();
-
-        if (lastMaxHeight == 0) {
-            lastMaxHeight = currentMaxHeight;
-        }
-        // Log.add("Y = " + yDifference);
-        if (y < CAMERA_THRESHOLD) {
-            Log.add("camera " + lastMaxHeight + " " + currentMaxHeight);
-            if (lastMaxHeight < currentMaxHeight) {
-                lastMaxHeight = GameController.getInstance().getMaxHeight();
-                cameraPosition = cameraPosition.add(0, -yDifference);
-            }
-        }
-    }
+	 * Updates the camera.
+	 */
+	public void update() {
+		final double y = GameController.getInstance().getGameModel().getPlayer().getViewPosition().y;
+		if (y < CAMERA_THRESHOLD) {	
+			cameraPosition = cameraPosition.add(0, CAMERA_THRESHOLD - y);
+		}
+	}
 
     /**
      * Returns the actual camera position.

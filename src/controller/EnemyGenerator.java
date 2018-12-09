@@ -66,11 +66,10 @@ public class EnemyGenerator {
         if (platforms.size() > 0) {
             final Iterator<Platform> iterator = platforms.iterator();
             Platform platform = GameController.getInstance().getGameModel().getTopPlatform();
-            final Vec2 pos = EntityCreationUtils.getPositionOnPlatform(platform, levelEnemy.getWidth(),
-                    levelEnemy.getHeight());
-            final Enemy enemy = AbstractFactory.createEnemy(levelEnemy, pos);
-            GameController.getInstance().addEntityToCollection(enemy, enemy.getBody());
-            Log.add("generated enemy on " + pos.x + "-" + pos.y);
+			final Vec2 pos = EntityCreationUtils.getPositionOnPlatform(platform, levelEnemy.getWidth(), levelEnemy.getHeight());
+			final Enemy enemy = AbstractFactory.createEnemy(levelEnemy, pos);
+			GameController.getInstance().getGameModel().addEntityToMap(enemy, enemy.getBody());
+			Log.add("generated enemy on " + pos.x + "-" + pos.y);
         }
     }
 }

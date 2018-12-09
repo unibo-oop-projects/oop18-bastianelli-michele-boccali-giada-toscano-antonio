@@ -1,5 +1,11 @@
 package controller;
 
+import common.CommonStrings;
+import common.Log;
+import javafx.geometry.Point2D;
+import utils.Box2DUtils;
+import view.Camera;
+
 /**
  * HUD implementation.
  */
@@ -33,9 +39,11 @@ public class HUDImpl implements HUD {
         return maxHeight;
     }
 
-    @Override
-    public void setMaxHeight(final int maxHeight) {
-        this.maxHeight = maxHeight;
-    }
+	@Override
+	public void setMaxHeight(final int maxHeight) {
+		if (maxHeight + CommonStrings.WINDOW_HEIGHT > this.maxHeight) {
+			this.maxHeight = maxHeight + CommonStrings.WINDOW_HEIGHT;
+		}
+	}
 
 }

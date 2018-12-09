@@ -6,7 +6,7 @@
 		</attributes>
 	</classpathentry>
 	<classpathentry kind="src" path="src"/>
-	<classpathentry kind="lib" path="lib/jbox2d-library-2.3.1-SNAPSHOT.jar"/>
+	<classpathentry kind="lib" path="lib/jbox2d-library-2.3.1-SNAPSHOT.jar" sourcepath="lib/jbox2d-sources.zip"/>
 	<classpathentry kind="lib" path="lib/guava-27.0-jre.jar"/>
 	<classpathentry kind="lib" path="lib/jbox2d-sources.zip"/>
 	<classpathentry kind="lib" path="lib/guava-27-sources.zip"/>

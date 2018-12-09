@@ -1,7 +1,10 @@
 package view.entities;
 
+import javax.swing.text.Position;
+
 import org.jbox2d.common.Vec2;
 
+import common.Log;
 import controller.GameController;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
@@ -39,7 +42,7 @@ public class EntityViewImpl implements EntityView {
             image.setCacheHint(CacheHint.SPEED);
             image.setX(prevPosition.getX());
             image.setY(prevPosition.getY());
-            GameController.getInstance().getViewNodes().add(image);
+            GameController.getInstance().getGameView().getViewNodes().add(image);
         }
     }
 
@@ -47,18 +50,18 @@ public class EntityViewImpl implements EntityView {
     public final void updateView() {
         // final Point2D position = entityModel.getPhysicPosition();
         final Point2D position = Camera.viewPointToCamera(Box2DUtils.vecToPoint(entityModel.getPhysicPosition()));
-        image.setTranslateX(position.getX() - prevPosition.getX());
-        image.setTranslateY(position.getY() - prevPosition.getY());
+        image.setX(position.getX());
+	image.setY(position.getY());
     }
 
     @Override
     public final void remove() {
-        GameController.getInstance().getViewNodes().remove(image);
+        GameController.getInstance().getGameView().getViewNodes().remove(image);
     }
 
     @Override
     public final void show() {
-        GameController.getInstance().getViewNodes().add(image);
+        GameController.getInstance().getGameView().getViewNodes().add(image);
     }
 
     @Override
