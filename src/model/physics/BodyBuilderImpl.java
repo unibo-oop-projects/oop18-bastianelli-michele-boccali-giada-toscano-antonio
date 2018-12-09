@@ -12,7 +12,7 @@ import org.jbox2d.dynamics.FixtureDef;
 import controller.GameController;
 
 /**
- *  BodyBuilder implementation to create the physic entities.
+ * BodyBuilder implementation to create the physic entities.
  */
 public final class BodyBuilderImpl implements BodyBuilder {
 

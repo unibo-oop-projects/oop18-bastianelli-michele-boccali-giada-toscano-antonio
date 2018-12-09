@@ -14,37 +14,37 @@ import view.menu.PauseView;
  */
 public class PauseMenu extends EventBusConnection implements Controller {
 
-	private final PauseView view;
-	
-	public PauseMenu() {
-		super();
-		view = new PauseView(this);
-	}
+    private final PauseView view;
 
-	@Override
-public void sendMsgEvent(final MsgEvent event) {
-		final String msg = event.getMsg();
+    public PauseMenu() {
+        super();
+        view = new PauseView(this);
+    }
 
-		switch (msg) {
-			case MsgStrings.RESUME:
-				getBus().post(new SceneEvent(SceneType.RESUME_GAME));
-				getBus().unregister(this);
-				break;
-			case MsgStrings.SWITCH_AUDIO_MODE:
-				BackgroundMusic.getInstance().switchAudioMode();
-				break;
-			case MsgStrings.MENU:
-				getBus().post(new SceneEvent(SceneType.MENU));
-				getBus().unregister(this);
-				break;
-			default:
-				break;
-		}
-	}
+    @Override
+    public void sendMsgEvent(final MsgEvent event) {
+        final String msg = event.getMsg();
 
-	@Override
-	public Scene getScene() {
-		return view.getScene();
-	}
+        switch (msg) {
+        case MsgStrings.RESUME:
+            getBus().post(new SceneEvent(SceneType.RESUME_GAME));
+            getBus().unregister(this);
+            break;
+        case MsgStrings.SWITCH_AUDIO_MODE:
+            BackgroundMusic.getInstance().switchAudioMode();
+            break;
+        case MsgStrings.MENU:
+            getBus().post(new SceneEvent(SceneType.MENU));
+            getBus().unregister(this);
+            break;
+        default:
+            break;
+        }
+    }
+
+    @Override
+    public Scene getScene() {
+        return view.getScene();
+    }
 
 }

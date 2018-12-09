@@ -11,40 +11,40 @@ import view.menu.ShopView;
 
 public class ShopMenu extends EventBusConnection implements Controller {
 
-	private final ShopView view;
-	
-	public ShopMenu() {
-		super();
-		this.view = new ShopView(this);
-	}
+    private final ShopView view;
 
-	@Override
-	public void sendMsgEvent(final MsgEvent event) {
-		final String msg = event.getMsg();
-		
-		switch (msg) {
-			case MsgStrings.BUY_CHARACTER:
-				CurrentUser.getInstance().getUser().getUserData().addCharacter(view.getSelectedPlayer());
-				CurrentUser.getInstance().getUser().getUserData().subtractCoin(view.getSelectedPlayer().getCost());
-				System.out.println(CurrentUser.getInstance().getUser().getUserData().getCharacters());
-				view.updateActivation();
-				break;
-			case MsgStrings.SET_CHARACTER:
-				CurrentUser.getInstance().getUser().getUserData().setCurrentCharacter(view.getSelectedPlayer());
-				view.updateActivation();
-				break;
-			case MsgStrings.MENU:
-				getBus().post(new SceneEvent(SceneType.MENU));
-				getBus().unregister(this);
-				break;
-			default:
-				break;
-		}
-	}
+    public ShopMenu() {
+        super();
+        this.view = new ShopView(this);
+    }
 
-	@Override
-	public Scene getScene() {
-		return view.getScene();
-	}
+    @Override
+    public void sendMsgEvent(final MsgEvent event) {
+        final String msg = event.getMsg();
+
+        switch (msg) {
+        case MsgStrings.BUY_CHARACTER:
+            CurrentUser.getInstance().getUser().getUserData().addCharacter(view.getSelectedPlayer());
+            CurrentUser.getInstance().getUser().getUserData().subtractCoin(view.getSelectedPlayer().getCost());
+            System.out.println(CurrentUser.getInstance().getUser().getUserData().getCharacters());
+            view.updateActivation();
+            break;
+        case MsgStrings.SET_CHARACTER:
+            CurrentUser.getInstance().getUser().getUserData().setCurrentCharacter(view.getSelectedPlayer());
+            view.updateActivation();
+            break;
+        case MsgStrings.MENU:
+            getBus().post(new SceneEvent(SceneType.MENU));
+            getBus().unregister(this);
+            break;
+        default:
+            break;
+        }
+    }
+
+    @Override
+    public Scene getScene() {
+        return view.getScene();
+    }
 
 }

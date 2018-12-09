@@ -15,67 +15,67 @@ import view.BackgroundMusic;
  */
 public class MainControllerImpl extends EventBusConnection implements MainController {
 
-	private final Stage stage;
-	private Controller menu;
+    private final Stage stage;
+    private Controller menu;
 
-	public MainControllerImpl(final Stage stage) {
-		super();
-		this.stage = stage;
-	}
+    public MainControllerImpl(final Stage stage) {
+        super();
+        this.stage = stage;
+    }
 
-	@Override
-	public void handleSceneEvent(final SceneEvent event) {
-		switch (event.getSceneType()) {
-			case LOGIN:
-				this.setMenu(new LoginMenu());
-				break;
-			case MENU:
-				this.setMenu(new MainMenu());
-				break;
-			case NEW_GAME:
-				GameController.getInstance().initNewGame(CurrentUser.getInstance().getUser().getUserData().getCurrentCharacter(), 
-						CurrentUser.getInstance().getCurrentLevel());
-				this.setMenu(GameController.getInstance());
-				GameController.getInstance().resumeGame();
-				break;
-			case RESUME_GAME:
-				this.setMenu(GameController.getInstance());
-				GameController.getInstance().resumeGame();
-				break;
-			case GAME_MENU:
-				this.setMenu(new PauseMenu());
-				break;
-			case STATISTICS:
-				this.setMenu(new StatisticMenu());
-				break;
-			case SHOP:
-				this.setMenu(new ShopMenu());
-				break;
-			case END_GAME:
-				this.setMenu(new EndGameMenu());
-				break;
-			default:
-				throw new IllegalAccessError("Scene not present");
-		}
-		stage.setScene(this.getMenu().getScene());
-	}
-	
-	@Override
-	public void start() {
-		BackgroundMusic.getInstance().loadTune(FileAudio.TRACK_1.getPath());
-		getBus().post(new SceneEvent(SceneType.LOGIN));
-		stage.setWidth(CommonStrings.WINDOW_WIDTH);
-		stage.setHeight(CommonStrings.WINDOW_HEIGHT);
-		stage.show();
-	}
-	
-	
-	private Controller getMenu() {
-		return menu;
-	}
+    @Override
+    public void handleSceneEvent(final SceneEvent event) {
+        switch (event.getSceneType()) {
+        case LOGIN:
+            this.setMenu(new LoginMenu());
+            break;
+        case MENU:
+            this.setMenu(new MainMenu());
+            break;
+        case NEW_GAME:
+            GameController.getInstance().initNewGame(
+                    CurrentUser.getInstance().getUser().getUserData().getCurrentCharacter(),
+                    CurrentUser.getInstance().getCurrentLevel());
+            this.setMenu(GameController.getInstance());
+            GameController.getInstance().resumeGame();
+            break;
+        case RESUME_GAME:
+            this.setMenu(GameController.getInstance());
+            GameController.getInstance().resumeGame();
+            break;
+        case GAME_MENU:
+            this.setMenu(new PauseMenu());
+            break;
+        case STATISTICS:
+            this.setMenu(new StatisticMenu());
+            break;
+        case SHOP:
+            this.setMenu(new ShopMenu());
+            break;
+        case END_GAME:
+            this.setMenu(new EndGameMenu());
+            break;
+        default:
+            throw new IllegalAccessError("Scene not present");
+        }
+        stage.setScene(this.getMenu().getScene());
+    }
 
-	private void setMenu(final Controller menu) {
-		this.menu = menu;
-	}
-	
+    @Override
+    public void start() {
+        BackgroundMusic.getInstance().loadTune(FileAudio.TRACK_1.getPath());
+        getBus().post(new SceneEvent(SceneType.LOGIN));
+        stage.setWidth(CommonStrings.WINDOW_WIDTH);
+        stage.setHeight(CommonStrings.WINDOW_HEIGHT);
+        stage.show();
+    }
+
+    private Controller getMenu() {
+        return menu;
+    }
+
+    private void setMenu(final Controller menu) {
+        this.menu = menu;
+    }
+
 }

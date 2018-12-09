@@ -5,9 +5,15 @@ package common;
  */
 public final class Log {
 
-	private Log() { }
+    private Log() {
+    }
 
-	public static void add(final String s){
-		 System.out.println(s);
-	}
+    /**
+     * Manage the log of the string.
+     * 
+     * @param s : string to be logged
+     */
+    public static void add(final String s) {
+        System.out.println(s);
+    }
 }

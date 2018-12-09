@@ -6,9 +6,9 @@ import model.physics.PhysicEntity;
 
 public class PlatformModel extends AbstractEntityModel {
 
-	private final static EntityType TYPE = EntityType.PLATFORM;
-	
-	public PlatformModel(final PlatformType character, final PhysicEntity physicEntity) {
-		super(TYPE, character, physicEntity);
-	}
+    private final static EntityType TYPE = EntityType.PLATFORM;
+
+    public PlatformModel(final PlatformType character, final PhysicEntity physicEntity) {
+        super(TYPE, character, physicEntity);
+    }
 }

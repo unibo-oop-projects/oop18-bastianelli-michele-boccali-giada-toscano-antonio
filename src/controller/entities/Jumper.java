@@ -7,5 +7,5 @@ import common.events.JumpEvent;
  */
 public interface Jumper {
 
-	void handleJumpEvent(JumpEvent event);
+    void handleJumpEvent(JumpEvent event);
 }

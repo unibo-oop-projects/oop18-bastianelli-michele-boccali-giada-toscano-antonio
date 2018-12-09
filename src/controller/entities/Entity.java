@@ -14,52 +14,55 @@ import view.entities.EntityView;
  */
 public interface Entity {
 
-	/**
-	 * @return the physic position of the entity got by the {@link World}.
-	 */
-	Vec2 getPhysicPosition();
-	
-	/**
-	 * @return the node position of the entity got by his view {@link EntityView}.
-	 * The node position depends on the camera position and the physic position.
-	 */
-	Vec2 getViewPosition();
+    /**
+     * @return the physic position of the entity got by the {@link World}.
+     */
+    Vec2 getPhysicPosition();
 
-	/**
-	 * Get the entity type.
-	 * @return the entity type,
-	 */
-	EntityType getEntityType();
+    /**
+     * @return the node position of the entity got by his view {@link EntityView}.
+     *         The node position depends on the camera position and the physic
+     *         position.
+     */
+    Vec2 getViewPosition();
 
-	/**
-	 * @return the physic body of the entity
-	 */
-	Body getBody();
-	
-	/**
-	 * Update the entity when a tick occurs.
-	 */
-	void updateEntity();
-	
-	/**
-	 * @return the entity model
-	 */
-	EntityModel getModel();
-	
-	/**
-	 * @return the entity view
-	 */
-	EntityView getView();
-	
-	/**
-	 * Destroy the entity.
-	 */
-	void destroy();
+    /**
+     * Get the entity type.
+     * 
+     * @return the entity type,
+     */
+    EntityType getEntityType();
 
-	/**
-	 * Get the entity dimension.
-	 * @return the entity dimension
-	 */
-	Size2D getDimension();
-	
+    /**
+     * @return the physic body of the entity
+     */
+    Body getBody();
+
+    /**
+     * Update the entity when a tick occurs.
+     */
+    void updateEntity();
+
+    /**
+     * @return the entity model
+     */
+    EntityModel getModel();
+
+    /**
+     * @return the entity view
+     */
+    EntityView getView();
+
+    /**
+     * Destroy the entity.
+     */
+    void destroy();
+
+    /**
+     * Get the entity dimension.
+     * 
+     * @return the entity dimension
+     */
+    Size2D getDimension();
+
 }

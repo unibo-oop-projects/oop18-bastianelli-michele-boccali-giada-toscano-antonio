@@ -23,7 +23,7 @@ public final class AbstractFactory {
      * Create a Player.
      * 
      * @param playerCharacter type of the player to create
-     * @param position where to create
+     * @param position        where to create
      * @return a {@link Player} entity
      */
     public static Player createPlayer(final PlayerCharacter playerCharacter, final Vec2 position) {
@@ -35,7 +35,7 @@ public final class AbstractFactory {
      * Create an Enemy.
      * 
      * @param enemyCharacter type of the enemy to create
-     * @param position where to create
+     * @param position       where to create
      * @return a {@link Enemy} entity
      */
     public static Enemy createEnemy(final EnemyCharacter enemyCharacter, final Vec2 position) {
@@ -47,7 +47,7 @@ public final class AbstractFactory {
      * Create a Platform.
      * 
      * @param platformType type of the platform to create
-     * @param position where to create
+     * @param position     where to create
      * @return a {@link Platform} entity
      */
     public static Platform createPlatform(final PlatformType platformType, final Vec2 position) {

@@ -7,9 +7,10 @@ import org.jbox2d.common.Vec2;
  */
 public interface Movement {
 
-	/** Move the entity to the desired direction.
-	 * @param direction
-	 * 			the direction of the movement to be applied.
-	 */
-	void move(Vec2 movementValue);
+    /**
+     * Move the entity to the desired direction.
+     * 
+     * @param direction the direction of the movement to be applied.
+     */
+    void move(Vec2 movementValue);
 }

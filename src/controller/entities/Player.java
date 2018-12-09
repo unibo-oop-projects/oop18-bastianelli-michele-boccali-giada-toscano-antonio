@@ -11,23 +11,23 @@ import view.entities.EntityView;
 
 public class Player extends AbstractEntity implements Comandable, Jumper {
 
-	public Player(final EntityModel model, final EntityView view) {
-		super(model, view);
-	}
+    public Player(final EntityModel model, final EntityView view) {
+        super(model, view);
+    }
 
-	@Override
-	protected void handleCollisionEvent(final CollisionEvent event) {
+    @Override
+    protected void handleCollisionEvent(final CollisionEvent event) {
 
-	}
+    }
 
-	@Subscribe
-	public final void handleInputEvent(final MovementEvent event) {
-		this.getModel().getComponent(ComandableMovement.class).move(event.getMovementValue());
-	}
-	
-	@Subscribe
-	public final void handleJumpEvent(final JumpEvent event) {
-		
-	}
+    @Subscribe
+    public final void handleInputEvent(final MovementEvent event) {
+        this.getModel().getComponent(ComandableMovement.class).move(event.getMovementValue());
+    }
+
+    @Subscribe
+    public final void handleJumpEvent(final JumpEvent event) {
+
+    }
 
 }

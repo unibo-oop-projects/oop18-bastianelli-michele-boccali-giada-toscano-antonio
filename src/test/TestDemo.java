@@ -14,22 +14,22 @@ import javafx.stage.Stage;
  */
 public class TestDemo extends Application {
 
-	@Override
-	public final void start(final Stage stage) {
-		stage.setWidth(CommonStrings.WINDOW_WIDTH * CommonStrings.SCALING_FACTOR);
-		stage.setHeight(CommonStrings.WINDOW_HEIGHT * CommonStrings.SCALING_FACTOR);
-		stage.setResizable(false);
-		
-		GameController.getInstance().setLevel(Level.LEVEL_1);
-		GameController.getInstance().initNewGame(PlayerCharacter.TUX, Optional.of(Level.LEVEL_1));
-		stage.setScene(GameController.getInstance().getScene());
+    @Override
+    public final void start(final Stage stage) {
+        stage.setWidth(CommonStrings.WINDOW_WIDTH * CommonStrings.SCALING_FACTOR);
+        stage.setHeight(CommonStrings.WINDOW_HEIGHT * CommonStrings.SCALING_FACTOR);
+        stage.setResizable(false);
 
-		GameController.getInstance().resumeGame();
-		
-		stage.show();
-	}
+        GameController.getInstance().setLevel(Level.LEVEL_1);
+        GameController.getInstance().initNewGame(PlayerCharacter.TUX, Optional.of(Level.LEVEL_1));
+        stage.setScene(GameController.getInstance().getScene());
 
-	public static void main(final String[] args) {
-		launch(args);
-	}
+        GameController.getInstance().resumeGame();
+
+        stage.show();
+    }
+
+    public static void main(final String[] args) {
+        launch(args);
+    }
 }

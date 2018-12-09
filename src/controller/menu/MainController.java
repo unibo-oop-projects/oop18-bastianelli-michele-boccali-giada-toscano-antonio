@@ -9,15 +9,16 @@ import common.events.SceneEvent;
  */
 public interface MainController {
 
-	/**
-	 * Method with the starting logic.
-	 */
-	void start();
-	
-	/**
-	 * Method to handle SceneEvent from an EventBus.
-	 * @param event
-	 */
-	@Subscribe
-	void handleSceneEvent(final SceneEvent event);
+    /**
+     * Method with the starting logic.
+     */
+    void start();
+
+    /**
+     * Method to handle SceneEvent from an EventBus.
+     * 
+     * @param event
+     */
+    @Subscribe
+    void handleSceneEvent(final SceneEvent event);
 }

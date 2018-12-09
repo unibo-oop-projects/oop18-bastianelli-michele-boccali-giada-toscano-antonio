@@ -1,6 +1,5 @@
 package view.entities;
 
-
 import org.jbox2d.common.Vec2;
 
 import controller.GameController;
@@ -15,64 +14,63 @@ import view.Camera;
 
 public class EntityViewImpl implements EntityView {
 
-	private final EntityModel entityModel;
-	private final ImageView image;
-	private final Dimension2D dimension;
-	private static final String IMAGE_PATH = "images/";
-	private Point2D prevPosition;
-	
-	public EntityViewImpl(final EntityModel entityModel) {
-		this.entityModel = entityModel;
-		this.dimension = Box2DUtils.vecToDim(entityModel.getDimension());
-		this.image = new ImageView(new Image(IMAGE_PATH + entityModel.getSpecificType().getImageName()));
-		initView();
-	}
-	
-	@Override
-	public final ImageView getImage() {
-		return this.image;
-	}
+    private final EntityModel entityModel;
+    private final ImageView image;
+    private final Dimension2D dimension;
+    private static final String IMAGE_PATH = "images/";
+    private Point2D prevPosition;
 
-	private void initView() {
-		prevPosition = Box2DUtils.vecToPoint(entityModel.getPhysicPosition());
-		if (prevPosition != null) {
-			image.setCache(true);
-			image.setCacheHint(CacheHint.SPEED);
-			image.setX(prevPosition.getX());
-			image.setY(prevPosition.getY());
-			GameController.getInstance().getViewNodes().add(image);
-		}
-	}
-	
-	@Override
-	public final void updateView() {
-		//final Point2D position = entityModel.getPhysicPosition();
-		final Point2D position =  Camera.viewPointToCamera(Box2DUtils.vecToPoint(entityModel.getPhysicPosition()));
-		image.setTranslateX(position.getX() - prevPosition.getX());
-		image.setTranslateY(position.getY() - prevPosition.getY());
-	}
-	
-	@Override
-	public final void remove() {
-		GameController.getInstance().getViewNodes().remove(image);
-	}
-	
-	@Override
-	public final void show() {
-		GameController.getInstance().getViewNodes().add(image);
-	}
+    public EntityViewImpl(final EntityModel entityModel) {
+        this.entityModel = entityModel;
+        this.dimension = Box2DUtils.vecToDim(entityModel.getDimension());
+        this.image = new ImageView(new Image(IMAGE_PATH + entityModel.getSpecificType().getImageName()));
+        initView();
+    }
 
-	@Override
-	public final Vec2 getViewPosition() {
-		return new Vec2((float) image.getX(), (float) image.getY());
-	}
+    @Override
+    public final ImageView getImage() {
+        return this.image;
+    }
 
-	@Override
-	public final void fitViewToDimension(final boolean preserveRatio) {
-		image.setPreserveRatio(preserveRatio);
-		image.setFitWidth(dimension.getWidth());
-		image.setFitHeight(dimension.getHeight());
-	}
-	
+    private void initView() {
+        prevPosition = Box2DUtils.vecToPoint(entityModel.getPhysicPosition());
+        if (prevPosition != null) {
+            image.setCache(true);
+            image.setCacheHint(CacheHint.SPEED);
+            image.setX(prevPosition.getX());
+            image.setY(prevPosition.getY());
+            GameController.getInstance().getViewNodes().add(image);
+        }
+    }
+
+    @Override
+    public final void updateView() {
+        // final Point2D position = entityModel.getPhysicPosition();
+        final Point2D position = Camera.viewPointToCamera(Box2DUtils.vecToPoint(entityModel.getPhysicPosition()));
+        image.setTranslateX(position.getX() - prevPosition.getX());
+        image.setTranslateY(position.getY() - prevPosition.getY());
+    }
+
+    @Override
+    public final void remove() {
+        GameController.getInstance().getViewNodes().remove(image);
+    }
+
+    @Override
+    public final void show() {
+        GameController.getInstance().getViewNodes().add(image);
+    }
+
+    @Override
+    public final Vec2 getViewPosition() {
+        return new Vec2((float) image.getX(), (float) image.getY());
+    }
+
+    @Override
+    public final void fitViewToDimension(final boolean preserveRatio) {
+        image.setPreserveRatio(preserveRatio);
+        image.setFitWidth(dimension.getWidth());
+        image.setFitHeight(dimension.getHeight());
+    }
 
 }

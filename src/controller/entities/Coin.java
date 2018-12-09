@@ -20,7 +20,6 @@ public class Coin extends AbstractEntity {
 
     @Override
     protected void handleCollisionEvent(final CollisionEvent collisionEvent) {
-        
 
     }
 

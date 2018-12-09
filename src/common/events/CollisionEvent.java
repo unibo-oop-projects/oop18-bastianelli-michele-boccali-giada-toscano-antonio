@@ -6,26 +6,26 @@ import model.CollisionHandler.CollisionSide;
 
 public class CollisionEvent implements Event {
 
-	private final CollisionSide collisionSide;
-	private final Player player;
-	private final Entity entityB;
+    private final CollisionSide collisionSide;
+    private final Player player;
+    private final Entity entityB;
 
-	public CollisionEvent(final Player player, final Entity entityB, final CollisionSide collisionSide) {
-		this.player = player;
-		this.entityB = entityB;
-		this.collisionSide = collisionSide;
-	}
+    public CollisionEvent(final Player player, final Entity entityB, final CollisionSide collisionSide) {
+        this.player = player;
+        this.entityB = entityB;
+        this.collisionSide = collisionSide;
+    }
 
-	public CollisionSide getCollisionSide() {
-		return collisionSide;
-	}
+    public CollisionSide getCollisionSide() {
+        return collisionSide;
+    }
 
-	public Player getPlayer() {
-		return player;
-	}
+    public Player getPlayer() {
+        return player;
+    }
 
-	public Entity getEntityB() {
-		return entityB;
-	}
-	
+    public Entity getEntityB() {
+        return entityB;
+    }
+
 }

@@ -1,34 +1,32 @@
 package enumerators;
 
 /**
- * Contain all the platform those can be found in the game.
- * A platform type has to contain at least its width and height
+ * Contain all the platform those can be found in the game. A platform type has
+ * to contain at least its width and height
  */
 public enum PlatformType implements SpecificType {
-	SIMPLE("brick.png", 70, 10),
-	SUPERJUMP("brick.png", 70, 10),
-	ONEJUMP("brick.png", 70, 10);
-	
-	private int width;
-	private int height;
-	private String imageName;
+    SIMPLE("brick.png", 70, 10), SUPERJUMP("brick.png", 70, 10), ONEJUMP("brick.png", 70, 10);
 
-	private PlatformType(final String imageName, final int width, final int height) {
-		this.imageName = imageName;
-		this.width = width;
-		this.height = height;
-	}
+    private int width;
+    private int height;
+    private String imageName;
 
-	public int getWidth() {
-		return width;
-	}
+    private PlatformType(final String imageName, final int width, final int height) {
+        this.imageName = imageName;
+        this.width = width;
+        this.height = height;
+    }
 
-	public int getHeight() {
-		return height;
-	}
+    public int getWidth() {
+        return width;
+    }
 
-	@Override
-	public String getImageName() {
-		return imageName;
-	}
+    public int getHeight() {
+        return height;
+    }
+
+    @Override
+    public String getImageName() {
+        return imageName;
+    }
 }

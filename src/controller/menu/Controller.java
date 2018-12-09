@@ -8,14 +8,14 @@ import javafx.scene.Scene;
  */
 public interface Controller {
 
-	/**
-	 * Send a MsgEvent to the controller. This message are used to implements communication
-	 * between view and controller 
-	 */
-	void sendMsgEvent(MsgEvent event);
-	
-	/**
-	 * @return scene from the view
-	 */
-	Scene getScene();
+    /**
+     * Send a MsgEvent to the controller. This message are used to implements
+     * communication between view and controller
+     */
+    void sendMsgEvent(MsgEvent event);
+
+    /**
+     * @return scene from the view
+     */
+    Scene getScene();
 }

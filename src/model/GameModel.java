@@ -20,179 +20,182 @@ import enumerators.PlayerCharacter;
 import factories.AbstractFactory;
 
 /**
- * Contains all the world entities and the JBox2D world and bodies. It handles the world steps.
+ * Contains all the world entities and the JBox2D world and bodies. It handles
+ * the world steps.
  */
 public final class GameModel {
 
-	private static final int VELOCITY_ITERATION = 10;
-	private static final int POSITION_ITERATIONS = 3;
-	private float fps;
-	
-	private World world;
-	private Map<Body, Entity> entitiesMap;
-	private Map<Body, Entity> toBeDeletedMap;
-	private Player player;
-	private Platform topPlatform;
-	
-	private static final Vec2 GRAVITY = new Vec2(0, 10f);
+    private static final int VELOCITY_ITERATION = 10;
+    private static final int POSITION_ITERATIONS = 3;
+    private float fps;
 
-	/**
-	 * Instantiates the game entities and the JBox2D world.
-	 * @param fps - the framerate the game should update
-	 * @param level - the level to generate
-	 */
-	public GameModel(final long fps, final Level level) {
-		this.fps = (float) fps;
-		world = new World(GRAVITY.mul((float) level.getDifficulty()));
-		world.setContactListener(new CollisionHandler());
-		entitiesMap = Maps.newConcurrentMap();
-		toBeDeletedMap = Maps.newConcurrentMap();
-	}
-	
-	/**
-	 *	Does a JBox2D step and updates the model.
-	 */
-	public void updateWorld() {
-		world.step(1/fps, VELOCITY_ITERATION, POSITION_ITERATIONS);
-		Log.add("Bodies = " + world.getBodyCount());
-	}
-	
-	public void updateEntities() {
-		if (!entitiesMap.isEmpty()) {
-			entitiesMap.values().stream().forEach(Entity::updateEntity);
-		}
-	}
-	
-	/**
-	 * Returns the JBox2D world.
-	 * @return the JBox2D world.
-	 */
-	public World getWorld() {
-		return world;
-	}
-	
-	/**
-	 * Returns all spawned enemies.
-	 * @return enemies set
-	 */
-	public Set<Enemy> getEnemiesSet() {
-		return entitiesMap.values().stream()
-		.filter(en -> en instanceof Enemy)
-		.map(en -> (Enemy) en)
-		.collect(Collectors.toSet());
-	}
-	
-	/**
-	 * Returns the set with platforms.
-	 * @return the platform set
-	 */
-	public Set<Platform> getPlatformSet() {
-		return entitiesMap.values().stream()
-				.filter(pl -> pl instanceof Platform)
-				.map(pl -> (Platform) pl)
-				.collect(Collectors.toSet());
-	}
-	
-	/**
-	 * @return the topPlatform
-	 */
-	public Platform getTopPlatform() {
-		return topPlatform;
-	}
+    private World world;
+    private Map<Body, Entity> entitiesMap;
+    private Map<Body, Entity> toBeDeletedMap;
+    private Player player;
+    private Platform topPlatform;
 
-	/**
-	 * @param topPlatform the topPlatform to set
-	 */
-	public void setTopPlatform(final Platform topPlatform) {
-		this.topPlatform = topPlatform;
-	}
+    private static final Vec2 GRAVITY = new Vec2(0, 10f);
 
-	/**
-	 * Returns all spawned entities.
-	 * @return set with all entities
-	 */
-	public Set<Entity> getAllEntities() {
-		return entitiesMap.values().stream()
-				.filter(ent -> ent instanceof Entity)
-				.map(ent -> (Entity) ent)
-				.collect(Collectors.toSet());
-	}
-	
-	/**
-	 * Removes the entity at the end of the GameController tick.
-	 * @param entity to be removed
-	 */
-	public void removeEntityFromMap(final Entity entity) {
-		if (!entitiesMap.isEmpty() && entitiesMap.containsKey(entity.getBody())) {
-			entitiesMap.remove(entity.getBody());
-		}
-	}
-	
-	/**
-	 * Add the entity to the entities map.
-	 * @param entity to be added
-	 * @param body of the entity
-	 */
-	public void addEntityToMap(final Entity entity, final Body body) {
-		entitiesMap.put(body, entity);
-	}
-	
-	/**
-	 * Returns the entity, given the body.
-	 * @param body to get the entity from
-	 * @return the entity's body
-	 */
-	public Entity getEntityFromBody(final Body body) {
-		if (!entitiesMap.isEmpty()) {
-			if (entitiesMap.containsKey(body)) {
-				return entitiesMap.get(body);
-			}
-			throw new IllegalArgumentException("This body doesn't exist inside the entity collection!");
-		} else {
-			throw new IllegalArgumentException("Entity collection is empty");
-		}
-	}
-	
+    /**
+     * Instantiates the game entities and the JBox2D world.
+     * 
+     * @param fps   - the framerate the game should update
+     * @param level - the level to generate
+     */
+    public GameModel(final long fps, final Level level) {
+        this.fps = (float) fps;
+        world = new World(GRAVITY.mul((float) level.getDifficulty()));
+        world.setContactListener(new CollisionHandler());
+        entitiesMap = Maps.newConcurrentMap();
+        toBeDeletedMap = Maps.newConcurrentMap();
+    }
+
+    /**
+     * Does a JBox2D step and updates the model.
+     */
+    public void updateWorld() {
+        world.step(1 / fps, VELOCITY_ITERATION, POSITION_ITERATIONS);
+        Log.add("Bodies = " + world.getBodyCount());
+    }
+
+    public void updateEntities() {
+        if (!entitiesMap.isEmpty()) {
+            entitiesMap.values().stream().forEach(Entity::updateEntity);
+        }
+    }
+
+    /**
+     * Returns the JBox2D world.
+     * 
+     * @return the JBox2D world.
+     */
+    public World getWorld() {
+        return world;
+    }
+
+    /**
+     * Returns all spawned enemies.
+     * 
+     * @return enemies set
+     */
+    public Set<Enemy> getEnemiesSet() {
+        return entitiesMap.values().stream().filter(en -> en instanceof Enemy).map(en -> (Enemy) en)
+                .collect(Collectors.toSet());
+    }
+
+    /**
+     * Returns the set with platforms.
+     * 
+     * @return the platform set
+     */
+    public Set<Platform> getPlatformSet() {
+        return entitiesMap.values().stream().filter(pl -> pl instanceof Platform).map(pl -> (Platform) pl)
+                .collect(Collectors.toSet());
+    }
+
+    /**
+     * @return the topPlatform
+     */
+    public Platform getTopPlatform() {
+        return topPlatform;
+    }
+
+    /**
+     * @param topPlatform the topPlatform to set
+     */
+    public void setTopPlatform(final Platform topPlatform) {
+        this.topPlatform = topPlatform;
+    }
+
+    /**
+     * Returns all spawned entities.
+     * 
+     * @return set with all entities
+     */
+    public Set<Entity> getAllEntities() {
+        return entitiesMap.values().stream().filter(ent -> ent instanceof Entity).map(ent -> (Entity) ent)
+                .collect(Collectors.toSet());
+    }
+
+    /**
+     * Removes the entity at the end of the GameController tick.
+     * 
+     * @param entity to be removed
+     */
+    public void removeEntityFromMap(final Entity entity) {
+        if (!entitiesMap.isEmpty() && entitiesMap.containsKey(entity.getBody())) {
+            entitiesMap.remove(entity.getBody());
+        }
+    }
+
+    /**
+     * Add the entity to the entities map.
+     * 
+     * @param entity to be added
+     * @param body   of the entity
+     */
+    public void addEntityToMap(final Entity entity, final Body body) {
+        entitiesMap.put(body, entity);
+    }
+
+    /**
+     * Returns the entity, given the body.
+     * 
+     * @param body to get the entity from
+     * @return the entity's body
+     */
+    public Entity getEntityFromBody(final Body body) {
+        if (!entitiesMap.isEmpty()) {
+            if (entitiesMap.containsKey(body)) {
+                return entitiesMap.get(body);
+            }
+            throw new IllegalArgumentException("This body doesn't exist inside the entity collection!");
+        } else {
+            throw new IllegalArgumentException("Entity collection is empty");
+        }
+    }
+
     public void addEntityToDestroy(Entity entity) {
-		toBeDeletedMap.put(entity.getBody(), entity);
-	}
-	
-	/**
-	 * Returns the player entity.
-	 * @return player entity.
-	 */
-	public Player getPlayer() {
-		return player;
-	}
-	
-	/**
-	 * Create the player entity and put it into the entities set.
-	 * @param character
-	 * 			the player character to create
-	 * @param position
-	 * 			the position where to create the player
-	 */
-	public void createPlayer(final PlayerCharacter character, final Vec2 position) {
-		player = AbstractFactory.createPlayer(character, position);
-		addEntityToMap(player, player.getBody());
-	}
+        toBeDeletedMap.put(entity.getBody(), entity);
+    }
 
-	/**
-	 * Deletes all the entities that are set to be deleted.
-	 */
-	public void deleteEntities() {
-		if (!toBeDeletedMap.isEmpty()) {
-			toBeDeletedMap.values().forEach(en -> en.destroy());
-			toBeDeletedMap.clear();
-		}
-	}
-	
-	/**
-	 * Clears all the entities maps.
-	 */
-	public void stop() {
-		this.toBeDeletedMap.putAll(entitiesMap);
-		this.deleteEntities();
-	}
+    /**
+     * Returns the player entity.
+     * 
+     * @return player entity.
+     */
+    public Player getPlayer() {
+        return player;
+    }
+
+    /**
+     * Create the player entity and put it into the entities set.
+     * 
+     * @param character the player character to create
+     * @param position  the position where to create the player
+     */
+    public void createPlayer(final PlayerCharacter character, final Vec2 position) {
+        player = AbstractFactory.createPlayer(character, position);
+        addEntityToMap(player, player.getBody());
+    }
+
+    /**
+     * Deletes all the entities that are set to be deleted.
+     */
+    public void deleteEntities() {
+        if (!toBeDeletedMap.isEmpty()) {
+            toBeDeletedMap.values().forEach(en -> en.destroy());
+            toBeDeletedMap.clear();
+        }
+    }
+
+    /**
+     * Clears all the entities maps.
+     */
+    public void stop() {
+        this.toBeDeletedMap.putAll(entitiesMap);
+        this.deleteEntities();
+    }
 
 }

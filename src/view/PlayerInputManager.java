@@ -19,32 +19,32 @@ import javafx.scene.input.KeyEvent;
 import utils.Box2DUtils;
 
 public class PlayerInputManager extends EventBusConnection {
-	
-	private final Set<KeyCode> pressedKeys = new HashSet<>();
-	private static final KeyCode LEFT_KEY = KeyCode.A;
-	private static final KeyCode RIGHT_KEY = KeyCode.D;
-	private static final KeyCode ESC_KEY = KeyCode.ESCAPE;
-	
-	public PlayerInputManager(final Scene scene) {
-		super();
-	}
 
-	private void keyPressed(final KeyEvent event) {
-		if (event.getEventType().equals(KeyEvent.KEY_PRESSED)) {
-			pressedKeys.add(event.getCode());
-		} else if (event.getEventType().equals(KeyEvent.KEY_RELEASED)) {
-			pressedKeys.clear();
-			//pressedKeys.remove(event.getCode());
-		}
+    private final Set<KeyCode> pressedKeys = new HashSet<>();
+    private static final KeyCode LEFT_KEY = KeyCode.A;
+    private static final KeyCode RIGHT_KEY = KeyCode.D;
+    private static final KeyCode ESC_KEY = KeyCode.ESCAPE;
 
-		if (pressedKeys.contains(ESC_KEY)) {
-			GameController.getInstance().sendMsgEvent(new MsgEvent(MsgStrings.PAUSE));
-		} else {
-			this.getBus().post(new MovementEvent(Box2DUtils.pointToVec(keyToDirection())));
-		}
-	}
+    public PlayerInputManager(final Scene scene) {
+        super();
+    }
 
-	private Point2D keyToDirection() {
+    private void keyPressed(final KeyEvent event) {
+        if (event.getEventType().equals(KeyEvent.KEY_PRESSED)) {
+            pressedKeys.add(event.getCode());
+        } else if (event.getEventType().equals(KeyEvent.KEY_RELEASED)) {
+            pressedKeys.clear();
+            // pressedKeys.remove(event.getCode());
+        }
+
+        if (pressedKeys.contains(ESC_KEY)) {
+            GameController.getInstance().sendMsgEvent(new MsgEvent(MsgStrings.PAUSE));
+        } else {
+            this.getBus().post(new MovementEvent(Box2DUtils.pointToVec(keyToDirection())));
+        }
+    }
+
+    private Point2D keyToDirection() {
         Point2D direction = Point2D.ZERO;
         if (pressedKeys.contains(RIGHT_KEY) || pressedKeys.contains(RIGHT)) {
             direction = direction.add(1, 0);
@@ -55,25 +55,27 @@ public class PlayerInputManager extends EventBusConnection {
             Log.add("sx");
         }
         return direction;
-	}
-	
-	/**
-	 * Removes listeners.
-	 * @param scene - the game scene
-	 */
-	public void removeListeners(final Scene scene) {
-		scene.removeEventHandler(KeyEvent.KEY_PRESSED, this::keyPressed);
-		scene.removeEventFilter(KeyEvent.KEY_RELEASED, this::keyPressed);
-		pressedKeys.clear();
-	}
-	
-	/**
-	 * Adds listeners.
-	 * @param scene - the game scene
-	 */
-	public void addListeners(final Scene scene) {
-		scene.addEventHandler(KeyEvent.KEY_PRESSED, this::keyPressed);
-		scene.addEventHandler(KeyEvent.KEY_RELEASED, this::keyPressed);
-		pressedKeys.clear();
-	}
+    }
+
+    /**
+     * Removes listeners.
+     * 
+     * @param scene - the game scene
+     */
+    public void removeListeners(final Scene scene) {
+        scene.removeEventHandler(KeyEvent.KEY_PRESSED, this::keyPressed);
+        scene.removeEventFilter(KeyEvent.KEY_RELEASED, this::keyPressed);
+        pressedKeys.clear();
+    }
+
+    /**
+     * Adds listeners.
+     * 
+     * @param scene - the game scene
+     */
+    public void addListeners(final Scene scene) {
+        scene.addEventHandler(KeyEvent.KEY_PRESSED, this::keyPressed);
+        scene.addEventHandler(KeyEvent.KEY_RELEASED, this::keyPressed);
+        pressedKeys.clear();
+    }
 }

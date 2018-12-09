@@ -10,25 +10,25 @@ import javafx.geometry.Point2D;
  * Models the entity model
  */
 public interface PhysicEntity {
-	
-	/**
-	 * @return the physic body of the entity
-	 */
-	Body getBody();
-	
+
+    /**
+     * @return the physic body of the entity
+     */
+    Body getBody();
+
     /**
      * @return The position
      */
     Vec2 getPosition();
 
     /**
-     * @return The size of the body. Entity bodies are all approximated as rectangles.
+     * @return The size of the body. Entity bodies are all approximated as
+     *         rectangles.
      */
     Size2D getDimension();
 
     /**
-     * @param velocity
-     *            The velocity vector
+     * @param velocity The velocity vector
      */
     void setLinearVelocity(Vec2 velocity);
 
@@ -38,20 +38,17 @@ public interface PhysicEntity {
     Point2D getLinearVelocity();
 
     /**
-     * @param impulse
-     *            The impulse vector
+     * @param impulse The impulse vector
      */
     void applyImpulse(Vec2 impulse);
-    
+
     /**
-     * @param force
-     * 			The force vector to be applied
+     * @param force The force vector to be applied
      */
     void applyForce(Vec2 force, Vec2 point);
 
     /**
-     * @param scale
-     *            The scale factor
+     * @param scale The scale factor
      */
     void setGravityScale(double scale);
 
@@ -59,19 +56,21 @@ public interface PhysicEntity {
      * @return true if the body is solid, rigid, cannot be passed through
      */
     boolean isSolid();
-    
+
     /**
-     * @param allowSleep
-     * 			Define is the entity can sleep and not updated by the physic world
+     * @param allowSleep Define is the entity can sleep and not updated by the
+     *                   physic world
      */
     void setToSleep(boolean allowSleep);
-    
+
     /**
      * @return true if the physic entity is actually sleeping
      */
     boolean isSleeping();
 
-    /**	Remove the body from the physic world
+    /**
+     * Remove the body from the physic world
+     * 
      * @param world
      */
     void removeBodyFromWorld(World world);

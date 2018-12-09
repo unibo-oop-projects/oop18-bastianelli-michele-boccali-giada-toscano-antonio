@@ -11,9 +11,9 @@ public class LifeImpl extends AbstractComponent implements Life {
     private int currentLife;
 
     /**
-     * @param owner the component owner
-     * @param minLife the minimum value of life allowed to keep the entity alive
-     * @param maxLife the max value of life allowed
+     * @param owner       the component owner
+     * @param minLife     the minimum value of life allowed to keep the entity alive
+     * @param maxLife     the max value of life allowed
      * @param currentLife the starting value of life that the entity keeps
      */
     public LifeImpl(final EntityModel owner, final int minLife, final int maxLife, final int currentLife) {

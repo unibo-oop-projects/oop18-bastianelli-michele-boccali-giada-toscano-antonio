@@ -22,53 +22,55 @@ import view.Camera;
  */
 public class EnemyGenerator {
 
-	private static final int MAX_ENEMIES = 2;
-	private static final Random RANDOM = new Random();
-	private Level level;
-	private EnemyCharacter levelEnemy;
-	
-	/**
-	 * Create an enemy generator.
-	 * @param level - current level
-	 */
-	public EnemyGenerator(final Level level) {
-		this.level = level;
-		this.levelEnemy = EnemyCharacter.PARABEETLE;
-	}
-	
-	/**
-	 * Initializes the enemyGenerator and generates the first enemy.
-	 */
-	public void init() {
-		/*final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
-		if (platforms.size() > 0) {
-			this.generateEnemy();
-		}*/
-	}
-	
-	
-	/**
-	 * Does a tick of the enemy generator.
-	 */
-	public void update() {
-		final Set<Enemy> enemies = GameController.getInstance().getGameModel().getEnemiesSet();
+    private static final int MAX_ENEMIES = 2;
+    private static final Random RANDOM = new Random();
+    private Level level;
+    private EnemyCharacter levelEnemy;
 
-		if (enemies.size() < MAX_ENEMIES) {
-			generateEnemy();
-			Log.add(enemies.size() + "");
-		}
+    /**
+     * Create an enemy generator.
+     * 
+     * @param level - current level
+     */
+    public EnemyGenerator(final Level level) {
+        this.level = level;
+        this.levelEnemy = EnemyCharacter.PARABEETLE;
+    }
 
-	}
-	
-	private void generateEnemy() { 
-		final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
-		if (platforms.size() > 0) {
-			final Iterator<Platform> iterator = platforms.iterator(); 
-			Platform platform = GameController.getInstance().getGameModel().getTopPlatform();
-			final Vec2 pos = EntityCreationUtils.getPositionOnPlatform(platform, levelEnemy.getWidth(), levelEnemy.getHeight());
-			final Enemy enemy = AbstractFactory.createEnemy(levelEnemy, pos);
-			GameController.getInstance().addEntityToCollection(enemy, enemy.getBody());
-			Log.add("generated enemy on " + pos.x + "-" + pos.y);
-		}
-	}
+    /**
+     * Initializes the enemyGenerator and generates the first enemy.
+     */
+    public void init() {
+        /*
+         * final Set<Platform> platforms =
+         * GameController.getInstance().getGameModel().getPlatformSet(); if
+         * (platforms.size() > 0) { this.generateEnemy(); }
+         */
+    }
+
+    /**
+     * Does a tick of the enemy generator.
+     */
+    public void update() {
+        final Set<Enemy> enemies = GameController.getInstance().getGameModel().getEnemiesSet();
+
+        if (enemies.size() < MAX_ENEMIES) {
+            generateEnemy();
+            Log.add(enemies.size() + "");
+        }
+
+    }
+
+    private void generateEnemy() {
+        final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
+        if (platforms.size() > 0) {
+            final Iterator<Platform> iterator = platforms.iterator();
+            Platform platform = GameController.getInstance().getGameModel().getTopPlatform();
+            final Vec2 pos = EntityCreationUtils.getPositionOnPlatform(platform, levelEnemy.getWidth(),
+                    levelEnemy.getHeight());
+            final Enemy enemy = AbstractFactory.createEnemy(levelEnemy, pos);
+            GameController.getInstance().addEntityToCollection(enemy, enemy.getBody());
+            Log.add("generated enemy on " + pos.x + "-" + pos.y);
+        }
+    }
 }

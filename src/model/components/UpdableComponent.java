@@ -5,8 +5,8 @@ package model.components;
  */
 public interface UpdableComponent extends Component {
 
-	/**
-	 * Update the component according to its behavior.
-	 */
-	void update();
+    /**
+     * Update the component according to its behavior.
+     */
+    void update();
 }
