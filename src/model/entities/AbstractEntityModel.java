@@ -8,6 +8,7 @@ import enumerators.SpecificType;
 import model.components.Component;
 import model.components.ComponentSetImpl;
 import model.components.LifeImpl;
+import model.components.UpdableComponent;
 import model.physics.PhysicEntity;
 import model.physics.Size2D;
 
@@ -61,8 +62,6 @@ public abstract class AbstractEntityModel implements EntityModel {
 
     @Override
     public final <C extends Component> C getComponent(final Class<C> component) {
-//		Log.add(this.toString());
-//		myComponents.stream().forEach(System.out::println);
         return myComponents.getComponent(component);
     }
 
@@ -73,11 +72,10 @@ public abstract class AbstractEntityModel implements EntityModel {
 
     @Override
     public final void update() {
-//		myComponents
-//			.stream()
-//			.filter(c -> (c instanceof UpdableComponent))
-//			.map(UpdableComponent.class::cast)
-//			.forEach(c -> update());
+        myComponents.stream()
+                    .filter(c -> (c instanceof UpdableComponent))
+                    .map(UpdableComponent.class::cast)
+                    .forEach(c -> update());
     }
 
     @Override

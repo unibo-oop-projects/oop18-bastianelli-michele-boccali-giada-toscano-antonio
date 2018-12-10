@@ -97,7 +97,6 @@ public final class GameController extends EventBusConnection implements GameCont
 
         model.checkEntitiesToDelete();
         //model.deleteEntities();
-
         if (model.isPlayerDead()) {
             gameOver();
         }

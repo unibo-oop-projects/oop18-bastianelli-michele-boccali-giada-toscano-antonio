@@ -119,7 +119,7 @@ public final class GameView extends GenericView {
 //	float timeDeltaSeconds = timeDelta / (float) ONE_SECOND_NS;
         lastTime = time;
 
-        //GameController.getInstance().tick();
+        GameController.getInstance().tick();
         int updateCount = 0;
         while (timeDelta > 0 && (maxUpdates <= 0 || updateCount < maxUpdates && !endGame)) {
             long updateTimeStep = Math.min(timeDelta, ONE_SECOND_NS / fps);

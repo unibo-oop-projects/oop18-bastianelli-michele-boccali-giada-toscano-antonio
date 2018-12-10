@@ -39,10 +39,7 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
     public void updateEntity() {
         model.update();
 //
-//        if (!model.isAlive() && alive) {
-//            Log.add("I AM DEAD");
-//            alive = false;
-//            GameController.getInstance().getGameModel().addEntityToDestroy(this);
+//        if (!model.isAlive()) {
 //        }
         view.updateView();
     }

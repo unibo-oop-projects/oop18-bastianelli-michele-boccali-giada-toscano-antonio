@@ -7,11 +7,15 @@ public class CoinEvent implements Event {
 
     private int coinValue;
 
-    public CoinEvent(int coinValue) {
+    public CoinEvent(final int coinValue) {
         this.coinValue = coinValue;
     }
 
-    public int getCoinValue() {
+    /**
+     * Get the coin value.
+     * @return the coin value
+     */
+    public final int getCoinValue() {
         return coinValue;
     }
 }

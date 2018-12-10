@@ -33,7 +33,6 @@ public class EnemyModel extends AbstractEntityModel {
                 if (s.equals(CollisionSide.BOTTOM) && e.getModel().contain(JumpImpl.class)) {
                     e.getModel().getComponent(JumpImpl.class).jumpFromExternalForce(DEFAULT_BOUNCE);
                 } else {
-                    //
                     if (this.contain(AttackImpl.class)) {
                         this.getComponent(AttackImpl.class).applyDamage(e);
                     }

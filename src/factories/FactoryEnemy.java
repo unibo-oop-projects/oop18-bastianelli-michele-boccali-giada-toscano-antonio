@@ -6,6 +6,7 @@ import controller.entities.Enemy;
 import controller.entities.Entity;
 import enumerators.EnemyCharacter;
 import enumerators.SpecificType;
+import model.components.AttackImpl;
 import model.entities.EnemyModel;
 import model.entities.EntityModel;
 import model.physics.BodyBuilderImpl;
@@ -60,6 +61,7 @@ public class FactoryEnemy extends GenericFactory {
                             .moveable(true).solid(true).build());
             this.addDefaultLife();
             this.addDefaultCollisionEffect();
+            this.add(new AttackImpl(1));
         }
     }
 
@@ -77,6 +79,7 @@ public class FactoryEnemy extends GenericFactory {
                             .restitution(DEFAULT_ENEMY_RESTITUTION).gravity(DEFAULT_ENEMY_GRAVITY).build());
             this.addDefaultLife();
             this.addDefaultCollisionEffect();
+            this.add(new AttackImpl(2));
         }
     }
 
@@ -91,6 +94,7 @@ public class FactoryEnemy extends GenericFactory {
                             .restitution(DEFAULT_ENEMY_RESTITUTION).gravity(DEFAULT_ENEMY_GRAVITY).build());
             this.addDefaultLife();
             this.addDefaultCollisionEffect();
+            this.add(new AttackImpl(1));
         }
 
     }
@@ -106,6 +110,7 @@ public class FactoryEnemy extends GenericFactory {
                             .restitution(DEFAULT_ENEMY_RESTITUTION).gravity(DEFAULT_ENEMY_GRAVITY).build());
             this.addDefaultLife();
             this.addDefaultCollisionEffect();
+            this.add(new AttackImpl(1));
         }
 
     }

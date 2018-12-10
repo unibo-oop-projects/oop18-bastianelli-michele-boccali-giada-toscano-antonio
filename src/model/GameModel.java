@@ -225,7 +225,7 @@ public final class GameModel {
                     .filter(e -> (!e.isAlive() || Camera.isYPastPlayer(e.getPhysicPosition().y)))
                     .forEach(Entity::destroy);
         if (toBeDeletedMap.containsValue(player)) {
-            this.playerDead = true;
+            playerDead = true;
         }
         deleteEntities();
     }
