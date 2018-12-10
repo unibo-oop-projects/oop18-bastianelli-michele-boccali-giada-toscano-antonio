@@ -1,6 +1,4 @@
-package common;
-
-import common.events.Event;
+package common.events;
 
 /**
  * Event generated when a coin is got by the player.

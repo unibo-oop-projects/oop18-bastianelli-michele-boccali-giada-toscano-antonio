@@ -1,6 +1,6 @@
 package controller.entities;
 
-import common.CoinEvent;
+import common.events.CoinEvent;
 import common.events.CollisionEvent;
 import model.components.CoinValueImpl;
 import model.entities.EntityModel;
