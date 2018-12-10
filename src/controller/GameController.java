@@ -72,21 +72,23 @@ public final class GameController extends EventBusConnection implements GameCont
             if (firstTime) {
                 Log.add("FIRST TIME LEVEL");
                 view = new GameView(FPS, this);
-                model = new GameModel(FPS, level);
+                model = new GameModel(FPS);
                 hud = new HUDImpl();
                 input = new PlayerInputManager();
-                platformGenerator = new PlatformGenerator(level);
-                enemyGenerator = new EnemyGenerator(level);
-                coinGenerator = new CoinGenerator(level, CoinType.SIMPLE);
+                platformGenerator = new PlatformGenerator();
+                enemyGenerator = new EnemyGenerator();
+                coinGenerator = new CoinGenerator();
                 firstTime = false;
             }
-            view.init();
+            view.init(level);
+            model.init(level);
             model.createPlayer(playerCharacter, PLAYER_POSITION);
             final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
             hud.init(data.getMaxHeight(), data.getCoin());
             input.addListeners(view.getScene());
-            platformGenerator.initLevel();
-            enemyGenerator.init();
+            platformGenerator.initLevel(this.level);
+            enemyGenerator.init(this.level);
+            coinGenerator.init(this.level, CoinType.SIMPLE);
             victory = false;
             view.timerStart();
         } else {

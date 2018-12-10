@@ -32,20 +32,15 @@ public class EnemyGenerator {
      * 
      * @param level - current level
      */
-    public EnemyGenerator(final Level level) {
-        this.level = level;
-        this.levelEnemy = level.getEnemyCharacter();
+    public EnemyGenerator() {
     }
 
     /**
      * Initializes the enemyGenerator and generates the first enemy.
      */
-    public void init() {
-        /*
-         * final Set<Platform> platforms =
-         * GameController.getInstance().getGameModel().getPlatformSet(); if
-         * (platforms.size() > 0) { this.generateEnemy(); }
-         */
+    public void init(final Level level) {
+        this.level = level;
+        this.levelEnemy = level.getEnemyCharacter();
     }
 
     /**

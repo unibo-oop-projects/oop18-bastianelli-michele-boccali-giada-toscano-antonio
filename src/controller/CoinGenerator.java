@@ -22,9 +22,7 @@ public class CoinGenerator {
     private Level level;
     private CoinType coinType;
 
-    public CoinGenerator(final Level level, CoinType coinType) {
-        this.level = level;
-        this.coinType = coinType;
+    public CoinGenerator() {
     }
     
     public void update() {
@@ -45,5 +43,10 @@ public class CoinGenerator {
         final Coin coin = AbstractFactory.createCoin(this.coinType, pos);
         GameController.getInstance().getGameModel().addEntityToMap(coin, coin.getBody());
         Log.add("generated coin on " + pos.x + "-" + pos.y);
+    }
+
+    public void init(final Level level, final CoinType coinType) {
+        this.level = level;
+        this.coinType = coinType;
     }
 }

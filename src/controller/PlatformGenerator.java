@@ -32,8 +32,7 @@ public class PlatformGenerator {
      * 
      * @param level to generate
      */
-    public PlatformGenerator(final Level level) {
-        this.level = level;
+    public PlatformGenerator() {
     }
 
     /**
@@ -53,7 +52,8 @@ public class PlatformGenerator {
     /**
      * Generates the starting platforms.
      */
-    public void initLevel() {
+    public void initLevel(Level level) {
+        this.level = level;
         double fill = 0;
         // stub platform to get height
         double platformHeight = AbstractFactory

@@ -47,12 +47,16 @@ public final class GameModel {
      * @param fps   - the framerate the game should update
      * @param level - the level to generate
      */
-    public GameModel(final long fps, final Level level) {
+    public GameModel(final long fps) {
         this.fps = (float) fps;
-        world = new World(GRAVITY.mul((float) level.getDifficulty()));
+        world = new World(GRAVITY);
         world.setContactListener(new CollisionHandler());
         entitiesMap = Maps.newConcurrentMap();
         toBeDeletedMap = Maps.newConcurrentMap();
+    }
+
+    public void init(final Level level) {
+        this.world.setGravity(GRAVITY.mul((float) level.getDifficulty()));
     }
 
     /**
