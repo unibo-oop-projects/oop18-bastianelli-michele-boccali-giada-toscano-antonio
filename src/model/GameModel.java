@@ -11,6 +11,7 @@ import org.jbox2d.dynamics.World;
 import com.google.common.collect.Maps;
 
 import common.Log;
+import controller.entities.Coin;
 import controller.entities.Enemy;
 import controller.entities.Entity;
 import controller.entities.Platform;
@@ -90,6 +91,11 @@ public final class GameModel {
      */
     public Set<Enemy> getEnemiesSet() {
         return entitiesMap.values().stream().filter(en -> en instanceof Enemy).map(en -> (Enemy) en)
+                .collect(Collectors.toSet());
+    }
+    
+    public Set<Coin> getCoinSet() {
+        return entitiesMap.values().stream().filter(co -> co instanceof Coin).map(co -> (Coin) co)
                 .collect(Collectors.toSet());
     }
 

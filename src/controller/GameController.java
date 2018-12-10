@@ -13,6 +13,8 @@ import common.MsgStrings;
 import common.events.CoinEvent;
 import common.events.EscEvent;
 import common.events.SceneEvent;
+import controller.entities.Coin;
+import enumerators.CoinType;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import enumerators.SceneType;
@@ -37,6 +39,7 @@ public final class GameController extends EventBusConnection implements GameCont
 
     private PlatformGenerator platformGenerator;
     private EnemyGenerator enemyGenerator;
+    private CoinGenerator coinGenerator;
     private PlayerInputManager input;
     private HUD hud;
     private GameModel model;
@@ -77,6 +80,7 @@ public final class GameController extends EventBusConnection implements GameCont
                 platformGenerator.initLevel();
                 enemyGenerator = new EnemyGenerator(level);
                 enemyGenerator.init();
+                coinGenerator = new CoinGenerator(level, CoinType.SIMPLE);
                 victory = false;
             } else {
                 Log.add("new game");
@@ -104,6 +108,7 @@ public final class GameController extends EventBusConnection implements GameCont
         model.updateEntities();
         platformGenerator.update();
         enemyGenerator.update();
+        coinGenerator.update();
 
         double currentPhyY = model.getPlayer().getPhysicPosition().y;
         checkVictory(currentPhyY);
