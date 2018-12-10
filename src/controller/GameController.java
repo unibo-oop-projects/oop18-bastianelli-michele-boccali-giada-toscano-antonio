@@ -48,12 +48,10 @@ public final class GameController extends EventBusConnection implements GameCont
     private Level level;
     private boolean victory;
     private boolean firstTime;
-    private boolean paused;
 
     private GameController() {
         super();
         firstTime = true;
-        paused = false;
     }
 
     /**
@@ -112,7 +110,6 @@ public final class GameController extends EventBusConnection implements GameCont
         hud.setMaxHeight((int) Math.round(model.getMaxHeight()));
 
         model.checkEntitiesToDelete();
-        //model.deleteEntities();
         if (model.isPlayerDead()) {
             gameOver();
             getBus().post(new SceneEvent(SceneType.END_GAME));
@@ -122,7 +119,6 @@ public final class GameController extends EventBusConnection implements GameCont
     @Override
     public void resumeGame() {
         view.timerStart();
-        paused = false;
         input.addListeners(view.getScene());
     }
 
@@ -136,7 +132,6 @@ public final class GameController extends EventBusConnection implements GameCont
     public void pauseGame() {
         view.timerStop();
         input.removeListeners(view.getScene());
-        paused = true;
     }
 
     public void gameOver() {

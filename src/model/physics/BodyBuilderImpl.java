@@ -25,7 +25,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
     private boolean isSubjectToForces = true;
     private boolean isSolid = true;
     private boolean isMoveable = true;
-    private boolean isAllowedToSleep;
+    private boolean isAllowedToSleep = false;
 
     private static final BodyBuilder BUILDER = new BodyBuilderImpl();
 
@@ -110,6 +110,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
         bodyDef.setLinearDamping(0);
         bodyDef.setType(makeType());
         bodyDef.setPosition(pos.get());
+        bodyDef.setAllowSleep(isAllowedToSleep);
 
         final Body body = GameController.getInstance().getGameModel().getWorld().createBody(bodyDef);
         body.setSleepingAllowed(isAllowedToSleep);
@@ -123,7 +124,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
         fixtureDef.setShape(shape);
 
         body.createFixture(fixtureDef);
-        // body.resetMassData();
+        body.resetMassData();
         body.setGravityScale(gravityValue);
 
         return new PhysicEntityImpl(body, dimension.get());
