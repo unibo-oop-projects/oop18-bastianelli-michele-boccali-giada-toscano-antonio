@@ -92,4 +92,11 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
         view.remove();
         GameController.getInstance().getGameModel().addEntityToDestroy(this);
     }
+
+    @Override
+    public boolean isAlive() {
+        return model.isAlive();
+    }
+    
+    
 }

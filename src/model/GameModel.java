@@ -1,6 +1,5 @@
 package model;
 
-import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -12,12 +11,10 @@ import org.jbox2d.dynamics.World;
 import com.google.common.collect.Maps;
 
 import common.Log;
-import controller.GameController;
 import controller.entities.Enemy;
 import controller.entities.Entity;
 import controller.entities.Platform;
 import controller.entities.Player;
-import enumerators.EntityType;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import factories.AbstractFactory;
@@ -129,7 +126,7 @@ public final class GameModel {
         return entitiesMap.values().stream().filter(ent -> ent instanceof Entity).map(ent -> (Entity) ent)
                 .collect(Collectors.toSet());
     }
-
+    
     /**
      * Removes the entity at the end of the GameController tick.
      * 
@@ -207,36 +204,65 @@ public final class GameModel {
     }
 
     /**
-     * Check the entities position and set them to be deleted. Also checks if the
+     * Check the entities position and remove them. Also checks if the
      * player is dead.
      */
     public void checkEntitiesToDelete() {
-        final Iterator<Entity> entitiesIterator = GameController.getInstance().getGameModel().getAllEntities()
-                .iterator();
-        while (entitiesIterator.hasNext()) {
-            final Entity entity = entitiesIterator.next();
-            if (Camera.isYPastPlayer(entity.getPhysicPosition().y)) {
-                this.addEntityToDestroy(entity);
-                if (entity.getEntityType().equals(EntityType.PLAYER)) {
-                    this.playerDead = true;
-                }
-            }
+//        final Iterator<Entity> entitiesIterator = GameController.getInstance().getGameModel().getAllEntities()
+//                .iterator();
+//        while (entitiesIterator.hasNext()) {
+//            final Entity entity = entitiesIterator.next();
+//            if (Camera.isYPastPlayer(entity.getPhysicPosition().y)) {
+//                this.addEntityToDestroy(entity);
+//                if (entity.getEntityType().equals(EntityType.PLAYER)) {
+//                    this.playerDead = true;
+//                }
+//            }
+//        }
+//    }
+        entitiesMap.values()
+                    .stream()
+                    .filter(e -> (!e.isAlive() || Camera.isYPastPlayer(e.getPhysicPosition().y)))
+                    .forEach(e -> addEntityToDestroy(e));
+        if (toBeDeletedMap.containsValue(player)) {
+            this.playerDead = true;
         }
+        deleteEntities();
     }
 
     /**
-     * Deletes all the entities that are set to be deleted.
+     * Put all entities to the collection to be destroyed.
+     */
+    public void cleanAllEntities() {
+        entitiesMap.values()
+                    .stream()
+                    .forEach(Entity::destroy);
+        deleteEntities();
+    }
+
+    /**
+     * Destroy all the entities that are set to be deleted.
      */
     public void deleteEntities() {
         if (!world.isLocked()) {
             if (!toBeDeletedMap.isEmpty()) {
-                for (Map.Entry<Body, Entity> entry : toBeDeletedMap.entrySet()) {
-                    if (entitiesMap.containsKey(entry.getKey())) {
-                        entitiesMap.get(entry.getKey()).destroy();
-                        entitiesMap.remove(entry.getKey());
-                        // Log.add("removed entity, left " + entitiesMap.size());
-                    }
-                }
+//                for (Map.Entry<Body, Entity> entry : toBeDeletedMap.entrySet()) {
+//                    if (entitiesMap.containsKey(entry.getKey())) {
+//                        entitiesMap.get(entry.getKey()).destroy();
+//                        entitiesMap.remove(entry.getKey());
+//                        // Log.add("removed entity, left " + entitiesMap.size());
+//                    }
+//                }
+//                toBeDeletedMap.clear();
+
+                toBeDeletedMap.keySet()
+                                .stream()
+                                .forEach(b -> {
+                                    world.destroyBody(b);
+                                    if (entitiesMap.containsKey(b)) {
+                                        entitiesMap.remove(b);
+                                    }
+                                });
                 toBeDeletedMap.clear();
             }
         } else {
@@ -248,10 +274,10 @@ public final class GameModel {
      * Clears all the entities maps.
      */
     public void stop() {
-        this.toBeDeletedMap.putAll(entitiesMap);
-        this.deleteEntities();
+//        this.toBeDeletedMap.putAll(entitiesMap);
+        this.cleanAllEntities();
         Log.add("ENTITIES MAP: " + String.valueOf(entitiesMap.size()));
-        Log.add("DELETE MAP: " + String.valueOf(entitiesMap.size()));
+        Log.add("DELETE MAP: " + String.valueOf(toBeDeletedMap.size()));
     }
 
     /**

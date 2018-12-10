@@ -1,6 +1,5 @@
 package controller;
 
-import java.util.Iterator;
 import java.util.Optional;
 
 import org.jbox2d.common.Vec2;
@@ -11,7 +10,6 @@ import common.Log;
 import common.MsgStrings;
 import common.events.EscEvent;
 import common.events.SceneEvent;
-import controller.entities.Entity;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import enumerators.SceneType;
@@ -19,7 +17,6 @@ import javafx.scene.Scene;
 import model.CurrentUser;
 import model.GameModel;
 import model.UserDataInterface;
-import view.Camera;
 import view.GameView;
 import view.PlayerInputManager;
 
@@ -96,7 +93,7 @@ public final class GameController extends EventBusConnection implements GameCont
         hud.setMaxHeight((int) Math.round(model.getMaxHeight()));
 
         model.checkEntitiesToDelete();
-        model.deleteEntities();
+        //model.deleteEntities();
 
         if (model.isPlayerDead()) {
             gameOver();
@@ -153,20 +150,6 @@ public final class GameController extends EventBusConnection implements GameCont
         }
     }
 
-    /**
-     * Adds entities to be deleted to the deleting map.
-     */
-    private void checkEntitiesToDelete() {
-        final Iterator<Entity> entitiesIterator = GameController.getInstance().getGameModel().getAllEntities()
-                .iterator();
-        while (entitiesIterator.hasNext()) {
-            final Entity entity = entitiesIterator.next();
-            if (Camera.isYPastPlayer(entity.getPhysicPosition().y)) {
-                model.removeEntityFromMap(entity);
-                Log.add("removing entity");
-            }
-        }
-    }
 
     @Override
     public int getStep() {
