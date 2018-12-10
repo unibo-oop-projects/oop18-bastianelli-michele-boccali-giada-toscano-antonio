@@ -223,7 +223,7 @@ public final class GameModel {
         entitiesMap.values()
                     .stream()
                     .filter(e -> (!e.isAlive() || Camera.isYPastPlayer(e.getPhysicPosition().y)))
-                    .forEach(e -> addEntityToDestroy(e));
+                    .forEach(Entity::destroy);
         if (toBeDeletedMap.containsValue(player)) {
             this.playerDead = true;
         }
@@ -241,7 +241,7 @@ public final class GameModel {
     }
 
     /**
-     * Destroy all the entities that are set to be deleted.
+     * Effectively destroy all the entities that are set to be deleted.
      */
     public void deleteEntities() {
         if (!world.isLocked()) {
@@ -274,7 +274,7 @@ public final class GameModel {
      * Clears all the entities maps.
      */
     public void stop() {
-//        this.toBeDeletedMap.putAll(entitiesMap);
+//      this.toBeDeletedMap.putAll(entitiesMap);
         this.cleanAllEntities();
         Log.add("ENTITIES MAP: " + String.valueOf(entitiesMap.size()));
         Log.add("DELETE MAP: " + String.valueOf(toBeDeletedMap.size()));

@@ -40,12 +40,12 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
     @Override
     public final void updateEntity() {
         model.update();
-
-        if (!model.isAlive() && alive) {
-            Log.add("I AM DEAD");
-            alive = false;
-            GameController.getInstance().getGameModel().addEntityToDestroy(this);
-        }
+//
+//        if (!model.isAlive() && alive) {
+//            Log.add("I AM DEAD");
+//            alive = false;
+//            GameController.getInstance().getGameModel().addEntityToDestroy(this);
+//        }
         view.updateView();
     }
 
@@ -94,9 +94,7 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
     }
 
     @Override
-    public boolean isAlive() {
+    public final boolean isAlive() {
         return model.isAlive();
     }
-    
-    
 }
