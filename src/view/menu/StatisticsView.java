@@ -8,8 +8,8 @@ import controller.menu.Controller;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.TilePane;
-import model.CurrentUser;
-import model.UserDataInterface;
+import model.user.CurrentUser;
+import model.user.UserDataInterface;
 import view.GenericView;
 
 public class StatisticsView extends GenericView {

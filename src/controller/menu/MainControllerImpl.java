@@ -7,7 +7,7 @@ import controller.GameController;
 import enumerators.FileAudio;
 import enumerators.SceneType;
 import javafx.stage.Stage;
-import model.CurrentUser;
+import model.user.CurrentUser;
 import view.BackgroundMusic;
 
 /**
@@ -42,7 +42,6 @@ public class MainControllerImpl extends EventBusConnection implements MainContro
                     CurrentUser.getInstance().getUser().getUserData().getCurrentCharacter(),
                     CurrentUser.getInstance().getCurrentLevel());
             this.setMenu(GameController.getInstance());
-            GameController.getInstance().resumeGame();
             break;
         case RESUME_GAME:
             this.setMenu(GameController.getInstance());

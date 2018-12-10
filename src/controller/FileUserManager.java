@@ -3,9 +3,9 @@ package controller;
 import java.util.Set;
 
 import common.CommonStrings;
-import model.CurrentUser;
-import model.User;
-import model.UserProfile;
+import model.user.CurrentUser;
+import model.user.User;
+import model.user.UserProfile;
 import utils.FileManager;
 import utils.FileManagerImpl;
 

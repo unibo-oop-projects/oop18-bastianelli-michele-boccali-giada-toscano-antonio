@@ -59,11 +59,11 @@ public final class GameModel {
      * Does a JBox2D step and updates the model.
      */
     public void updateWorld() {
-        this.world.step(1 / fps, VELOCITY_ITERATION, POSITION_ITERATIONS);
+        this.world.step(1.0f / fps, VELOCITY_ITERATION, POSITION_ITERATIONS);
         if (Math.round(player.getPhysicPosition().y) > maxHeight) {
             maxHeight = player.getPhysicPosition().y;
         }
-        //Log.add("entsize = " + entitiesMap.values().size() + " bodies = " + world.getBodyCount() + " y = " + player.getPhysicPosition().x);
+        Log.add("entsize = " + entitiesMap.values().size() + " bodies = " + world.getBodyCount() + " y = " + player.getPhysicPosition().x);
     }
 
     /**
@@ -280,9 +280,7 @@ public final class GameModel {
      * Clears all the entities maps.
      */
     public void resetWorld() {
-        this.toBeDeletedMap.putAll(entitiesMap);
-        this.entitiesMap.clear();
-        this.deleteEntities();
+        this.cleanAllEntities();
         Log.add("ENTITIES MAP: " + String.valueOf(entitiesMap.size()));
         Log.add("DELETE MAP: " + String.valueOf(toBeDeletedMap.size()));
     }

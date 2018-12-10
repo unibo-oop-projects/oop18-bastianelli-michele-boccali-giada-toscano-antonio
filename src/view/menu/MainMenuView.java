@@ -13,7 +13,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
-import model.CurrentUser;
+import model.user.CurrentUser;
 import view.GenericView;
 
 public class MainMenuView extends GenericView {

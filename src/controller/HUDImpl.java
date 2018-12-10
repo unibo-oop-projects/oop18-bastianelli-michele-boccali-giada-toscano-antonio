@@ -10,11 +10,15 @@ public class HUDImpl implements HUD {
     private int coins;
     private int maxHeight;
 
-    public HUDImpl(final int maxHeight, final int coins) {
+    public HUDImpl() {
+    }
+
+    @Override
+    public void init(final int maxHeight, final int coins) {
         this.maxHeight = maxHeight;
         this.coins = coins;
     }
-
+    
     @Override
     public void addCoins(final int coins) {
         this.coins += coins;

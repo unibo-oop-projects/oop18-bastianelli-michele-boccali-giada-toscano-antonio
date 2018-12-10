@@ -13,15 +13,14 @@ import common.MsgStrings;
 import common.events.CoinEvent;
 import common.events.EscEvent;
 import common.events.SceneEvent;
-import controller.entities.Coin;
 import enumerators.CoinType;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import enumerators.SceneType;
 import javafx.scene.Scene;
-import model.CurrentUser;
 import model.GameModel;
-import model.UserDataInterface;
+import model.user.CurrentUser;
+import model.user.UserDataInterface;
 import view.GameView;
 import view.PlayerInputManager;
 
@@ -48,9 +47,13 @@ public final class GameController extends EventBusConnection implements GameCont
     private int step;
     private Level level;
     private boolean victory;
+    private boolean firstTime;
+    private boolean paused;
 
     private GameController() {
         super();
+        firstTime = true;
+        paused = false;
     }
 
     /**
@@ -65,36 +68,27 @@ public final class GameController extends EventBusConnection implements GameCont
     @Override
     public void initNewGame(final PlayerCharacter playerCharacter, final Optional<Level> optionalLevel) {
         if (optionalLevel.isPresent()) {
-            if (model == null) {
-                Log.add("NEW LEVEL");
-                this.level = optionalLevel.get();
+            this.level = optionalLevel.get();
+            if (firstTime) {
+                Log.add("FIRST TIME LEVEL");
                 view = new GameView(FPS, this);
-                view.init();
                 model = new GameModel(FPS, level);
-                model.createPlayer(playerCharacter, PLAYER_POSITION);
-                final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
-                hud = new HUDImpl(data.getMaxHeight(), data.getCoin());
-                input = new PlayerInputManager(view.getScene());
-                input.addListeners(view.getScene());
+                hud = new HUDImpl();
+                input = new PlayerInputManager();
                 platformGenerator = new PlatformGenerator(level);
-                platformGenerator.initLevel();
                 enemyGenerator = new EnemyGenerator(level);
-                enemyGenerator.init();
                 coinGenerator = new CoinGenerator(level, CoinType.SIMPLE);
-                victory = false;
-            } else {
-                Log.add("new game");
-                this.level = optionalLevel.get();
-                view.init();
-                model.resetWorld();
-                model.createPlayer(playerCharacter, PLAYER_POSITION);
-                final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
-                hud = new HUDImpl(data.getMaxHeight(), data.getCoin());
-                input.addListeners(view.getScene());
-                platformGenerator.initLevel();
-                enemyGenerator.init();
-                victory = false;
+                firstTime = false;
             }
+            view.init();
+            model.createPlayer(playerCharacter, PLAYER_POSITION);
+            final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
+            hud.init(data.getMaxHeight(), data.getCoin());
+            input.addListeners(view.getScene());
+            platformGenerator.initLevel();
+            enemyGenerator.init();
+            victory = false;
+            view.timerStart();
         } else {
             throw new IllegalArgumentException("Null level exception");
         }
@@ -119,20 +113,19 @@ public final class GameController extends EventBusConnection implements GameCont
         //model.deleteEntities();
         if (model.isPlayerDead()) {
             gameOver();
+            getBus().post(new SceneEvent(SceneType.END_GAME));
         }
     }
 
     @Override
     public void resumeGame() {
         view.timerStart();
+        paused = false;
         input.addListeners(view.getScene());
     }
 
     @Override
     public void stopGame() {
-        view.timerStop();
-        model.resetWorld();
-        input.removeListeners(view.getScene());
     }
 
     /**
@@ -141,19 +134,18 @@ public final class GameController extends EventBusConnection implements GameCont
     public void pauseGame() {
         view.timerStop();
         input.removeListeners(view.getScene());
+        paused = true;
     }
 
-    private void gameOver() {
+    public void gameOver() {
+        view.timerStop();
+        model.resetWorld();
+        input.removeListeners(view.getScene());
         CurrentUser.getInstance().getUser().getUserData().setCoin(hud.getCoins());
-        Log.add("Max = " + hud.getMaxHeight());
         CurrentUser.getInstance().getUser().getUserData().setMaxHeight(hud.getMaxHeight());
-        //getBus().unregister(this);
+        Log.add("Max = " + hud.getMaxHeight());
         FileUserManager.update(CurrentUser.getInstance().getUser());
-        this.stopGame();
-        //model.stop();
         Log.add("Game over");
-        sendMsg(MsgStrings.END_GAME);
-        
     }
 
     private void checkVictory(final double currentY) {
@@ -204,18 +196,10 @@ public final class GameController extends EventBusConnection implements GameCont
     public void sendMsg(final String msg) {
         switch (msg) {
         case MsgStrings.END_GAME:
-            Log.add("END_GAME");
-            this.stopGame();
+            gameOver();
             getBus().post(new SceneEvent(SceneType.END_GAME));
-            //getBus().unregister(this);
-            FileUserManager.update(CurrentUser.getInstance().getUser());
             break;
         case MsgStrings.PAUSE:
-            Log.add("PAUSE");
-            getBus().post(new SceneEvent(SceneType.GAME_MENU));
-            getBus().unregister(this);
-            this.pauseGame();
-            FileUserManager.update(CurrentUser.getInstance().getUser());
             break;
         default:
             break;
@@ -223,8 +207,16 @@ public final class GameController extends EventBusConnection implements GameCont
     }
 
     @Override
+    @Subscribe
     public void handleKeyEvent(final EscEvent event) {
-        this.sendMsg(MsgStrings.PAUSE);
+        Log.add("PAUSE");
+        this.pauseGame();
+        //this.sendMsg(MsgStrings.PAUSE);
+        getBus().post(new SceneEvent(SceneType.GAME_MENU));
     }
 
+    @Subscribe
+    public void handleCoinEvent(final CoinEvent event) {
+        this.hud.addCoins(event.getCoinValue());
+    }
 }

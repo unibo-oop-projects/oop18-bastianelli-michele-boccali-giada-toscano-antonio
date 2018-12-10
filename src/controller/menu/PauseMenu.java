@@ -3,6 +3,7 @@ package controller.menu;
 import common.EventBusConnection;
 import common.MsgStrings;
 import common.events.SceneEvent;
+import controller.GameController;
 import enumerators.SceneType;
 import javafx.scene.Scene;
 import view.BackgroundMusic;
@@ -32,6 +33,7 @@ public class PauseMenu extends EventBusConnection implements Controller {
             break;
         case MsgStrings.MENU:
             getBus().post(new SceneEvent(SceneType.MENU));
+            GameController.getInstance().gameOver();
             getBus().unregister(this);
             break;
         default:

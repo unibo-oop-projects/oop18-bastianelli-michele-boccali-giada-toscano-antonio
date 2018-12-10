@@ -23,7 +23,7 @@ public class PlayerInputManager extends EventBusConnection {
     private static final KeyCode RIGHT_KEY = KeyCode.D;
     private static final KeyCode ESC_KEY = KeyCode.ESCAPE;
 
-    public PlayerInputManager(final Scene scene) {
+    public PlayerInputManager() {
         super();
     }
 

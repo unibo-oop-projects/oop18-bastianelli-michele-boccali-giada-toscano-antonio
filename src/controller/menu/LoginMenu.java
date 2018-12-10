@@ -11,10 +11,10 @@ import common.events.SceneEvent;
 import controller.FileUserManager;
 import enumerators.SceneType;
 import javafx.scene.Scene;
-import model.CurrentUser;
-import model.User;
-import model.UserData;
-import model.UserProfile;
+import model.user.CurrentUser;
+import model.user.User;
+import model.user.UserData;
+import model.user.UserProfile;
 import utils.CryptDecryptString;
 import view.menu.LoginView;
 

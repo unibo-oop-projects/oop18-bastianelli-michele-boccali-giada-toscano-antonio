@@ -8,8 +8,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
-import model.CurrentUser;
-import model.UserDataInterface;
+import model.user.CurrentUser;
+import model.user.UserDataInterface;
 import view.GenericView;
 
 public abstract class CharacterShopBorderPane extends BorderPane {

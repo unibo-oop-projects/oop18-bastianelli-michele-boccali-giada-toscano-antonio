@@ -8,7 +8,7 @@ import common.events.SceneEvent;
 import enumerators.Level;
 import enumerators.SceneType;
 import javafx.scene.Scene;
-import model.CurrentUser;
+import model.user.CurrentUser;
 import view.BackgroundMusic;
 import view.menu.MainMenuView;
 

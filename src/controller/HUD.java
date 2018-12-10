@@ -5,6 +5,8 @@ package controller;
  */
 public interface HUD {
 
+    void init(int maxHeight, int coins);
+
     /**
      * Add coins to the actual value.
      * 
@@ -39,5 +41,6 @@ public interface HUD {
      * @return the max height reached
      */
     int getMaxHeight();
+
 
 }

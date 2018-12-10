@@ -5,7 +5,7 @@ import common.MsgStrings;
 import common.events.SceneEvent;
 import enumerators.SceneType;
 import javafx.scene.Scene;
-import model.CurrentUser;
+import model.user.CurrentUser;
 import view.menu.ShopView;
 
 public class ShopMenu extends EventBusConnection implements Controller {
