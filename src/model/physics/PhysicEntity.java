@@ -4,8 +4,6 @@ import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.World;
 
-import javafx.geometry.Point2D;
-
 /**
  * Models the entity model
  */
@@ -35,7 +33,7 @@ public interface PhysicEntity {
     /**
      * @return The velocity vector
      */
-    Point2D getLinearVelocity();
+    Vec2 getLinearVelocity();
 
     /**
      * @param impulse The impulse vector

@@ -4,9 +4,6 @@ import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.World;
 
-import javafx.geometry.Point2D;
-import utils.Box2DUtils;
-
 public final class PhysicEntityImpl implements PhysicEntity {
 
     private final Body body;
@@ -38,8 +35,8 @@ public final class PhysicEntityImpl implements PhysicEntity {
     }
 
     @Override
-    public Point2D getLinearVelocity() {
-        return Box2DUtils.vecToPoint(body.getLinearVelocity());
+    public Vec2 getLinearVelocity() {
+        return body.getLinearVelocity();
     }
 
     @Override
