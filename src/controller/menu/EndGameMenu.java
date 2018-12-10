@@ -4,10 +4,8 @@ import common.EventBusConnection;
 import common.MsgStrings;
 import common.events.MsgEvent;
 import common.events.SceneEvent;
-import controller.GameController;
 import enumerators.SceneType;
 import javafx.scene.Scene;
-import model.CurrentUser;
 import view.menu.EndGameView;
 
 public class EndGameMenu extends EventBusConnection implements Controller {
@@ -30,9 +28,9 @@ public class EndGameMenu extends EventBusConnection implements Controller {
             break;
         case MsgStrings.RESTART:
             getBus().post(new SceneEvent(SceneType.NEW_GAME));
-            GameController.getInstance().initNewGame(
-                    CurrentUser.getInstance().getUser().getUserData().getCurrentCharacter(),
-                    CurrentUser.getInstance().getCurrentLevel());
+//            GameController.getInstance().initNewGame(
+//                    CurrentUser.getInstance().getUser().getUserData().getCurrentCharacter(),
+//                    CurrentUser.getInstance().getCurrentLevel());
             getBus().unregister(this);
             break;
         default:

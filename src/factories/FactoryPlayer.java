@@ -51,8 +51,13 @@ public class FactoryPlayer extends GenericFactory {
         private static final PlayerCharacter TYPE = PlayerCharacter.BIRD;
 
         Bird(final Vec2 position) {
-            super(TYPE, BodyBuilderImpl.getInstance().position(position)
-                    .size(new Size2D(TYPE.getWidth(), TYPE.getHeight())).friction(0).density(1).restitution(0).build());
+            super(TYPE, BodyBuilderImpl.getInstance()
+                    .position(position)
+                    .size(new Size2D(TYPE.getWidth(), TYPE.getHeight()))
+                    .friction(0)
+                    .density(1)
+                    .restitution(0)
+                    .build());
             this.addDefaultJump();
             this.addDefaultMovement();
             this.addDefaultAttack();
@@ -72,8 +77,13 @@ public class FactoryPlayer extends GenericFactory {
         private static final float SPEED = 2.2f;
 
         Tux(final Vec2 position) {
-            super(TYPE, BodyBuilderImpl.getInstance().position(position)
-                    .size(new Size2D(TYPE.getWidth(), TYPE.getHeight())).density(1).friction(0).restitution(0).build());
+            super(TYPE, BodyBuilderImpl.getInstance()
+                    .position(position)
+                    .size(new Size2D(TYPE.getWidth(), TYPE.getHeight()))
+                    .density(1)
+                    .friction(0)
+                    .restitution(0)
+                    .build());
             this.add(new ComandableMovement(this, SPEED));
             this.add(new JumpImpl(this, JUMP));
             this.addDefaultAttack();

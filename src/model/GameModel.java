@@ -22,6 +22,7 @@ import enumerators.Level;
 import enumerators.PlayerCharacter;
 import factories.AbstractFactory;
 import view.Camera;
+
 /**
  * Contains all the world entities and the JBox2D world and bodies. It handles
  * the world steps.
@@ -34,17 +35,16 @@ public final class GameModel {
 
     private World world;
     private Map<Body, Entity> entitiesMap;
-	private Map<Body, Entity> toBeDeletedMap;
-	private Player player;
-	private Platform topPlatform;
-	private boolean playerDead;
-	private double maxHeight; 
-	
-	private static final Vec2 GRAVITY = new Vec2(0, 10f);
-	
+    private Map<Body, Entity> toBeDeletedMap;
+    private Player player;
+    private Platform topPlatform;
+    private boolean playerDead;
+    private double maxHeight;
 
-	/**
-	 * Instantiates the game entities and the JBox2D world.
+    private static final Vec2 GRAVITY = new Vec2(0, 10f);
+
+    /**
+     * Instantiates the game entities and the JBox2D world.
      * 
      * @param fps   - the framerate the game should update
      * @param level - the level to generate
@@ -52,28 +52,28 @@ public final class GameModel {
     public GameModel(final long fps, final Level level) {
         this.fps = (float) fps;
         world = new World(GRAVITY.mul((float) level.getDifficulty()));
-		world.setContactListener(new CollisionHandler());
-		entitiesMap = Maps.newConcurrentMap();
-		toBeDeletedMap = Maps.newConcurrentMap();
-		playerDead = false;
-	}
+        world.setContactListener(new CollisionHandler());
+        entitiesMap = Maps.newConcurrentMap();
+        toBeDeletedMap = Maps.newConcurrentMap();
+        playerDead = false;
+    }
 
     /**
      * Does a JBox2D step and updates the model.
      */
     public void updateWorld() {
-		this.world.step(1 / fps, VELOCITY_ITERATION, POSITION_ITERATIONS);
-		if (Math.round(player.getPhysicPosition().y) > maxHeight) { 
-			maxHeight = player.getPhysicPosition().y;
-		}
-	}
+        this.world.step(1 / fps, VELOCITY_ITERATION, POSITION_ITERATIONS);
+        if (Math.round(player.getPhysicPosition().y) > maxHeight) {
+            maxHeight = player.getPhysicPosition().y;
+        }
+    }
 
     /**
-	 * Updates all entities.
-	 */
-	public void updateEntities() {
-		if (!entitiesMap.isEmpty()) {
-			entitiesMap.values().stream().forEach(Entity::updateEntity);
+     * Updates all entities.
+     */
+    public void updateEntities() {
+        if (!entitiesMap.isEmpty()) {
+            entitiesMap.values().stream().forEach(Entity::updateEntity);
         }
     }
 
@@ -134,12 +134,12 @@ public final class GameModel {
      * Removes the entity at the end of the GameController tick.
      * 
      * @param entity to be removed
-	 */
-	public void removeEntityFromMap(final Entity entity) {
-		if (!entitiesMap.isEmpty() && entitiesMap.containsKey(entity.getBody())) {
-			toBeDeletedMap.put(entity.getBody(), entity);
-		}
-	}
+     */
+    public void removeEntityFromMap(final Entity entity) {
+        if (!entitiesMap.isEmpty() && entitiesMap.containsKey(entity.getBody())) {
+            toBeDeletedMap.put(entity.getBody(), entity);
+        }
+    }
 
     /**
      * Add the entity to the entities map.
@@ -165,16 +165,17 @@ public final class GameModel {
             throw new IllegalArgumentException("This body doesn't exist inside the entity collection!");
         } else {
             throw new IllegalArgumentException("Entity collection is empty");
-		}
-	}
-	
-	/**
-	 * Sets an entity to be destroyed.
-	 * @param entity to be destroyed
-	 */
+        }
+    }
+
+    /**
+     * Sets an entity to be destroyed.
+     * 
+     * @param entity to be destroyed
+     */
     public void addEntityToDestroy(final Entity entity) {
-		toBeDeletedMap.put(entity.getBody(), entity);
-	}
+        toBeDeletedMap.put(entity.getBody(), entity);
+    }
 
     /**
      * Returns the player entity.
@@ -184,13 +185,13 @@ public final class GameModel {
     public Player getPlayer() {
         return player;
     }
-    
-	/**
-	 * @return <code>true</code> if the player is dead
-	 */
-	public boolean isPlayerDead() {
-		return playerDead;
-	}
+
+    /**
+     * @return <code>true</code> if the player is dead
+     */
+    public boolean isPlayerDead() {
+        return playerDead;
+    }
 
     /**
      * Create the player entity and put it into the entities set.
@@ -198,64 +199,67 @@ public final class GameModel {
      * @param character the player character to create
      * @param position  the position where to create the player
      */
-	public void createPlayer(final PlayerCharacter character, final Vec2 position) {
-		player = AbstractFactory.createPlayer(character, position);
-		addEntityToMap(player, player.getBody());
-		this.maxHeight = position.y;
+    public void createPlayer(final PlayerCharacter character, final Vec2 position) {
+        player = AbstractFactory.createPlayer(character, position);
+        addEntityToMap(player, player.getBody());
+        this.maxHeight = position.y;
 
-	}
+    }
 
-	/**
-	 * Check the entities position and set them to be deleted. Also checks if the player is dead.
-	 */
-	public void checkEntitiesToDelete() {
-		final Iterator<Entity> entitiesIterator = GameController.getInstance().getGameModel().getAllEntities().iterator();
-		while (entitiesIterator.hasNext()) {
-			final Entity entity = entitiesIterator.next();
-			if (Camera.isYPastPlayer(entity.getPhysicPosition().y)) {
-				this.addEntityToDestroy(entity);
-				if (entity.getEntityType().equals(EntityType.PLAYER)) {
-		    		this.playerDead = true;
-		    	}
-			}
-		}
-	}
+    /**
+     * Check the entities position and set them to be deleted. Also checks if the
+     * player is dead.
+     */
+    public void checkEntitiesToDelete() {
+        final Iterator<Entity> entitiesIterator = GameController.getInstance().getGameModel().getAllEntities()
+                .iterator();
+        while (entitiesIterator.hasNext()) {
+            final Entity entity = entitiesIterator.next();
+            if (Camera.isYPastPlayer(entity.getPhysicPosition().y)) {
+                this.addEntityToDestroy(entity);
+                if (entity.getEntityType().equals(EntityType.PLAYER)) {
+                    this.playerDead = true;
+                }
+            }
+        }
+    }
+
     /**
      * Deletes all the entities that are set to be deleted.
      */
-	/**
-	 * Deletes all the entities that are set to be deleted.
-	 */
-	public void deleteEntities() {
-		if (!world.isLocked()) {
-			if (!toBeDeletedMap.isEmpty()) {
-				for (Map.Entry<Body, Entity> entry : toBeDeletedMap.entrySet()) {
-					if (entitiesMap.containsKey(entry.getKey())) {
-						entitiesMap.get(entry.getKey()).destroy();
-						entitiesMap.remove(entry.getKey());
-						//Log.add("removed entity, left " + entitiesMap.size());
-					}
-				}
-				toBeDeletedMap.clear();
-			}
-		} else {
-			Log.add("World is locked");
-		}
-	}
+    public void deleteEntities() {
+        if (!world.isLocked()) {
+            if (!toBeDeletedMap.isEmpty()) {
+                for (Map.Entry<Body, Entity> entry : toBeDeletedMap.entrySet()) {
+                    if (entitiesMap.containsKey(entry.getKey())) {
+                        entitiesMap.get(entry.getKey()).destroy();
+                        entitiesMap.remove(entry.getKey());
+                        // Log.add("removed entity, left " + entitiesMap.size());
+                    }
+                }
+                toBeDeletedMap.clear();
+            }
+        } else {
+            Log.add("World is locked");
+        }
+    }
 
     /**
      * Clears all the entities maps.
      */
     public void stop() {
         this.toBeDeletedMap.putAll(entitiesMap);
-		this.deleteEntities();
-	}
+        this.deleteEntities();
+        Log.add("ENTITIES MAP: " + String.valueOf(entitiesMap.size()));
+        Log.add("DELETE MAP: " + String.valueOf(entitiesMap.size()));
+    }
 
-	/**
-	 * Returns the max height the player has reached.
-	 * @return max height
-	 */
-	public double getMaxHeight() {
-		return maxHeight;
-	}
+    /**
+     * Returns the max height the player has reached.
+     * 
+     * @return max height
+     */
+    public double getMaxHeight() {
+        return maxHeight;
+    }
 }

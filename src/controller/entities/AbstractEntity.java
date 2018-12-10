@@ -86,7 +86,10 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
 
     @Override
     public final void destroy() {
+        Log.add(this.getClass() + " destroyed");
+        this.unregister();
         model.destroyModel();
         view.remove();
+        GameController.getInstance().getGameModel().addEntityToDestroy(this);
     }
 }

@@ -3,7 +3,6 @@ package model.entities;
 
 import org.jbox2d.common.Vec2;
 
-import controller.GameController;
 import enumerators.EntityType;
 import enumerators.SpecificType;
 import model.components.Component;
@@ -111,7 +110,6 @@ public abstract class AbstractEntityModel implements EntityModel {
     @Override
     public final void destroyModel() {
         myComponents.clear();
-        GameController.getInstance().getGameModel().getWorld().destroyBody(physicEntity.getBody());
     }
 
     @Override

@@ -2,7 +2,6 @@ package view;
 
 import common.CommonStrings;
 import common.EventBusConnection;
-import common.Log;
 import controller.GameController;
 import javafx.geometry.Point2D;
 
