@@ -55,7 +55,6 @@ public final class GameModel {
         world.setContactListener(new CollisionHandler());
         entitiesMap = Maps.newConcurrentMap();
         toBeDeletedMap = Maps.newConcurrentMap();
-        playerDead = false;
     }
 
     /**
@@ -66,6 +65,7 @@ public final class GameModel {
         if (Math.round(player.getPhysicPosition().y) > maxHeight) {
             maxHeight = player.getPhysicPosition().y;
         }
+        Log.add("entsize = " + entitiesMap.values().size() + " bodies = " + world.getBodyCount() + " y = " + player.getPhysicPosition().x);
     }
 
     /**
@@ -192,7 +192,6 @@ public final class GameModel {
     public boolean isPlayerDead() {
         return playerDead;
     }
-
     /**
      * Create the player entity and put it into the entities set.
      * 
@@ -203,6 +202,7 @@ public final class GameModel {
         player = AbstractFactory.createPlayer(character, position);
         addEntityToMap(player, player.getBody());
         this.maxHeight = position.y;
+        this.playerDead = false;
 
     }
 
@@ -230,15 +230,15 @@ public final class GameModel {
     public void deleteEntities() {
         if (!world.isLocked()) {
             if (!toBeDeletedMap.isEmpty()) {
-                for (Map.Entry<Body, Entity> entry : toBeDeletedMap.entrySet()) {
-                    if (entitiesMap.containsKey(entry.getKey())) {
-                        entitiesMap.get(entry.getKey()).destroy();
-                        entitiesMap.remove(entry.getKey());
-                        // Log.add("removed entity, left " + entitiesMap.size());
-                    }
+                entitiesMap.keySet().removeAll(toBeDeletedMap.keySet());
+                Iterator<Entity> iterator = toBeDeletedMap.values().iterator(); 
+                while (iterator.hasNext()) {
+                    Entity entity = iterator.next();
+                    world.destroyBody(entity.getBody());
+                    entity.destroy();
                 }
-                toBeDeletedMap.clear();
             }
+            toBeDeletedMap.clear();
         } else {
             Log.add("World is locked");
         }
@@ -247,8 +247,9 @@ public final class GameModel {
     /**
      * Clears all the entities maps.
      */
-    public void stop() {
+    public void resetWorld() {
         this.toBeDeletedMap.putAll(entitiesMap);
+        this.entitiesMap.clear();
         this.deleteEntities();
         Log.add("ENTITIES MAP: " + String.valueOf(entitiesMap.size()));
         Log.add("DELETE MAP: " + String.valueOf(entitiesMap.size()));

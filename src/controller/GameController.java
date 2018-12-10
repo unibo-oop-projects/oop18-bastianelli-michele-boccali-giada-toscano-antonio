@@ -30,7 +30,7 @@ public final class GameController extends EventBusConnection implements GameCont
 
     private static final GameController INSTANCE = new GameController();
 
-    private static final Vec2 PLAYER_POSITION = new Vec2(CommonStrings.WINDOW_WIDTH / 2, 50);
+    private static final Vec2 PLAYER_POSITION = new Vec2(CommonStrings.WINDOW_WIDTH / 2, (float) (CommonStrings.WINDOW_HEIGHT * 0.1));
     private static final long FPS = 60;
 
     public static final double VICTORY_HEIGHT = 3000f;
@@ -62,20 +62,34 @@ public final class GameController extends EventBusConnection implements GameCont
     @Override
     public void initNewGame(final PlayerCharacter playerCharacter, final Optional<Level> optionalLevel) {
         if (optionalLevel.isPresent()) {
-            Log.add("NEW LEVEL");
-            this.level = optionalLevel.get();
-            view = new GameView(FPS, this);
-            model = new GameModel(FPS, level);
-            model.createPlayer(playerCharacter, PLAYER_POSITION);
-            final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
-            hud = new HUDImpl(data.getMaxHeight(), data.getCoin());
-            input = new PlayerInputManager(view.getScene());
-            input.addListeners(view.getScene());
-            platformGenerator = new PlatformGenerator(level);
-            platformGenerator.initLevel();
-            enemyGenerator = new EnemyGenerator(level);
-            enemyGenerator.init();
-            victory = false;
+            if (model == null) {
+                Log.add("NEW LEVEL");
+                this.level = optionalLevel.get();
+                view = new GameView(FPS, this);
+                view.init();
+                model = new GameModel(FPS, level);
+                model.createPlayer(playerCharacter, PLAYER_POSITION);
+                final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
+                hud = new HUDImpl(data.getMaxHeight(), data.getCoin());
+                input = new PlayerInputManager(view.getScene());
+                input.addListeners(view.getScene());
+                platformGenerator = new PlatformGenerator(level);
+                platformGenerator.initLevel();
+                enemyGenerator = new EnemyGenerator(level);
+                enemyGenerator.init();
+                victory = false;
+            } else {
+                Log.add("new game");
+                this.level = optionalLevel.get();
+                view.init();
+                model.createPlayer(playerCharacter, PLAYER_POSITION);
+                final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
+                hud = new HUDImpl(data.getMaxHeight(), data.getCoin());
+                input.addListeners(view.getScene());
+                platformGenerator.initLevel();
+                enemyGenerator.init();
+                victory = false;
+            }
         } else {
             throw new IllegalArgumentException("Null level exception");
         }
@@ -96,24 +110,24 @@ public final class GameController extends EventBusConnection implements GameCont
         hud.setMaxHeight((int) Math.round(model.getMaxHeight()));
 
         model.checkEntitiesToDelete();
-        model.deleteEntities();
-
         if (model.isPlayerDead()) {
             gameOver();
+        } else {
+            model.deleteEntities();
         }
+
     }
 
     @Override
     public void resumeGame() {
         view.timerStart();
         input.addListeners(view.getScene());
-        this.registerOnBus();
     }
 
     @Override
     public void stopGame() {
         view.timerStop();
-        model.stop();
+        model.resetWorld();
         input.removeListeners(view.getScene());
     }
 
@@ -136,7 +150,7 @@ public final class GameController extends EventBusConnection implements GameCont
         Log.add("Game over");
         //sendMsgEvent(new MsgEvent(MsgStrings.END_GAME));
         getBus().post(new SceneEvent(SceneType.END_GAME));
-        getBus().unregister(this);
+        
     }
 
     private void checkVictory(final double currentY) {
@@ -149,21 +163,6 @@ public final class GameController extends EventBusConnection implements GameCont
                     Log.add("All levels are unlocked");
                 }
                 victory = true;
-            }
-        }
-    }
-
-    /**
-     * Adds entities to be deleted to the deleting map.
-     */
-    private void checkEntitiesToDelete() {
-        final Iterator<Entity> entitiesIterator = GameController.getInstance().getGameModel().getAllEntities()
-                .iterator();
-        while (entitiesIterator.hasNext()) {
-            final Entity entity = entitiesIterator.next();
-            if (Camera.isYPastPlayer(entity.getPhysicPosition().y)) {
-                model.removeEntityFromMap(entity);
-                Log.add("removing entity");
             }
         }
     }
@@ -203,10 +202,10 @@ public final class GameController extends EventBusConnection implements GameCont
         switch (msg) {
         case MsgStrings.END_GAME:
             Log.add("END_GAME");
-//            this.stopGame();
-//            getBus().post(new SceneEvent(SceneType.END_GAME));
-//            getBus().unregister(this);
-//            FileUserManager.update(CurrentUser.getInstance().getUser());
+            this.stopGame();
+            getBus().post(new SceneEvent(SceneType.END_GAME));
+            //getBus().unregister(this);
+            FileUserManager.update(CurrentUser.getInstance().getUser());
             break;
         case MsgStrings.PAUSE:
             Log.add("PAUSE");

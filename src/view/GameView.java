@@ -1,6 +1,7 @@
 package view;
 
 import common.CommonStrings;
+import common.Log;
 import controller.GameController;
 import controller.menu.Controller;
 import enumerators.Level;
@@ -17,7 +18,7 @@ import javafx.scene.transform.Scale;
  */
 public final class GameView extends GenericView {
 
-    private final Camera camera;
+    private Camera camera;
     private long fps;
     public static final long ONE_SECOND_NS = 1000000000;
     private int maxUpdates = 2;
@@ -39,9 +40,12 @@ public final class GameView extends GenericView {
      */
     public GameView(final long fps, final Controller c) {
         super(c);
-
+        this.fps = fps;
+    }
+    
+    public void init() {
         Level currentLevel = GameController.getInstance().getLevel();
-        // then you set to your node
+
         super.getAnchorPane().setStyle(
                 " -fx-background-image : url(" + GameController.getInstance().getLevel().getBackgroundPath() + ");");
 
@@ -50,7 +54,6 @@ public final class GameView extends GenericView {
         scale.setPivotY(0);
         getScene().getRoot().getTransforms().setAll(scale);
         this.camera = new Camera();
-        this.fps = fps;
     }
 
     /**

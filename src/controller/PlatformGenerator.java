@@ -109,15 +109,15 @@ private Point2D calculatePlatformPosition() {
 
         final double xDistanceFactor = 0.50 + rnd * (1.50 - 0.50);
         double platformX = topPlatform.getViewPosition().x * xDistanceFactor * levelDifficulty;
-        Log.add("px " + platformX);
-        Log.add(GameController.getInstance().getGameView().getViewDimension().getWidth() + " w");
+        //Log.add("px " + platformX);
+        //Log.add(GameController.getInstance().getGameView().getViewDimension().getWidth() + " w");
         final double screenWidth = GameController.getInstance().getGameView().getViewDimension().getWidth();
         if (platformX > (screenWidth - topPlatform.getDimension().x)) {
             double deviation;
             deviation = platformX > screenWidth ? platformX - screenWidth - topPlatform.getDimension().x : platformX - topPlatform.getDimension().x;
-            Log.add("dev = " + deviation);
+            //Log.add("dev = " + deviation);
             platformX -= deviation;
-            Log.add("newx = " + platformX);
+            //Log.add("newx = " + platformX);
         }
         if (platformX < 0) {
             platformX = 0;
