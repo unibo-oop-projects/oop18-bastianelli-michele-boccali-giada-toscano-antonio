@@ -2,6 +2,7 @@ package factories;
 
 import org.jbox2d.common.Vec2;
 
+import controller.entities.Coin;
 import controller.entities.Enemy;
 import controller.entities.Entity;
 import enumerators.CoinType;
@@ -23,7 +24,7 @@ public class FactoryCoin extends GenericFactory {
     protected final Entity createEntity(final SpecificType type, final Vec2 position) {
         final CoinModel model = (CoinModel) createModel(type, position);
         final EntityView view = createView(model);
-        return new Enemy(model, view);
+        return new Coin(model, view);
     }
 
     @Override

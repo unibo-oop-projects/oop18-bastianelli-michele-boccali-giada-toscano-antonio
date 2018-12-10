@@ -11,6 +11,7 @@ import org.jbox2d.dynamics.World;
 import com.google.common.collect.Maps;
 
 import common.Log;
+import controller.entities.Coin;
 import controller.entities.Enemy;
 import controller.entities.Entity;
 import controller.entities.Platform;
@@ -52,7 +53,6 @@ public final class GameModel {
         world.setContactListener(new CollisionHandler());
         entitiesMap = Maps.newConcurrentMap();
         toBeDeletedMap = Maps.newConcurrentMap();
-        playerDead = false;
     }
 
     /**
@@ -63,6 +63,7 @@ public final class GameModel {
         if (Math.round(player.getPhysicPosition().y) > maxHeight) {
             maxHeight = player.getPhysicPosition().y;
         }
+        //Log.add("entsize = " + entitiesMap.values().size() + " bodies = " + world.getBodyCount() + " y = " + player.getPhysicPosition().x);
     }
 
     /**
@@ -90,6 +91,11 @@ public final class GameModel {
      */
     public Set<Enemy> getEnemiesSet() {
         return entitiesMap.values().stream().filter(en -> en instanceof Enemy).map(en -> (Enemy) en)
+                .collect(Collectors.toSet());
+    }
+    
+    public Set<Coin> getCoinSet() {
+        return entitiesMap.values().stream().filter(co -> co instanceof Coin).map(co -> (Coin) co)
                 .collect(Collectors.toSet());
     }
 
@@ -189,7 +195,6 @@ public final class GameModel {
     public boolean isPlayerDead() {
         return playerDead;
     }
-
     /**
      * Create the player entity and put it into the entities set.
      * 
@@ -200,6 +205,7 @@ public final class GameModel {
         player = AbstractFactory.createPlayer(character, position);
         addEntityToMap(player, player.getBody());
         this.maxHeight = position.y;
+        this.playerDead = false;
 
     }
 
@@ -273,9 +279,10 @@ public final class GameModel {
     /**
      * Clears all the entities maps.
      */
-    public void stop() {
-//      this.toBeDeletedMap.putAll(entitiesMap);
-        this.cleanAllEntities();
+    public void resetWorld() {
+        this.toBeDeletedMap.putAll(entitiesMap);
+        this.entitiesMap.clear();
+        this.deleteEntities();
         Log.add("ENTITIES MAP: " + String.valueOf(entitiesMap.size()));
         Log.add("DELETE MAP: " + String.valueOf(toBeDeletedMap.size()));
     }

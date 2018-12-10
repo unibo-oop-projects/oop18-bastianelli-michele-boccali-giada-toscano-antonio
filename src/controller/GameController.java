@@ -13,6 +13,8 @@ import common.MsgStrings;
 import common.events.CoinEvent;
 import common.events.EscEvent;
 import common.events.SceneEvent;
+import controller.entities.Coin;
+import enumerators.CoinType;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import enumerators.SceneType;
@@ -30,13 +32,14 @@ public final class GameController extends EventBusConnection implements GameCont
 
     private static final GameController INSTANCE = new GameController();
 
-    private static final Vec2 PLAYER_POSITION = new Vec2(CommonStrings.WINDOW_WIDTH / 2, 50);
+    private static final Vec2 PLAYER_POSITION = new Vec2(CommonStrings.WINDOW_WIDTH / 2, (float) (CommonStrings.WINDOW_HEIGHT * 0.1));
     private static final long FPS = 60;
 
     public static final double VICTORY_HEIGHT = 3000f;
 
     private PlatformGenerator platformGenerator;
     private EnemyGenerator enemyGenerator;
+    private CoinGenerator coinGenerator;
     private PlayerInputManager input;
     private HUD hud;
     private GameModel model;
@@ -62,20 +65,36 @@ public final class GameController extends EventBusConnection implements GameCont
     @Override
     public void initNewGame(final PlayerCharacter playerCharacter, final Optional<Level> optionalLevel) {
         if (optionalLevel.isPresent()) {
-            Log.add("NEW LEVEL");
-            this.level = optionalLevel.get();
-            view = new GameView(FPS, this);
-            model = new GameModel(FPS, level);
-            model.createPlayer(playerCharacter, PLAYER_POSITION);
-            final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
-            hud = new HUDImpl(data.getMaxHeight(), data.getCoin());
-            input = new PlayerInputManager(view.getScene());
-            input.addListeners(view.getScene());
-            platformGenerator = new PlatformGenerator(level);
-            platformGenerator.initLevel();
-            enemyGenerator = new EnemyGenerator(level);
-            enemyGenerator.init();
-            victory = false;
+            if (model == null) {
+                Log.add("NEW LEVEL");
+                this.level = optionalLevel.get();
+                view = new GameView(FPS, this);
+                view.init();
+                model = new GameModel(FPS, level);
+                model.createPlayer(playerCharacter, PLAYER_POSITION);
+                final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
+                hud = new HUDImpl(data.getMaxHeight(), data.getCoin());
+                input = new PlayerInputManager(view.getScene());
+                input.addListeners(view.getScene());
+                platformGenerator = new PlatformGenerator(level);
+                platformGenerator.initLevel();
+                enemyGenerator = new EnemyGenerator(level);
+                enemyGenerator.init();
+                coinGenerator = new CoinGenerator(level, CoinType.SIMPLE);
+                victory = false;
+            } else {
+                Log.add("new game");
+                this.level = optionalLevel.get();
+                view.init();
+                model.resetWorld();
+                model.createPlayer(playerCharacter, PLAYER_POSITION);
+                final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
+                hud = new HUDImpl(data.getMaxHeight(), data.getCoin());
+                input.addListeners(view.getScene());
+                platformGenerator.initLevel();
+                enemyGenerator.init();
+                victory = false;
+            }
         } else {
             throw new IllegalArgumentException("Null level exception");
         }
@@ -89,6 +108,7 @@ public final class GameController extends EventBusConnection implements GameCont
         model.updateEntities();
         platformGenerator.update();
         enemyGenerator.update();
+        coinGenerator.update();
 
         double currentPhyY = model.getPlayer().getPhysicPosition().y;
         checkVictory(currentPhyY);
@@ -106,13 +126,12 @@ public final class GameController extends EventBusConnection implements GameCont
     public void resumeGame() {
         view.timerStart();
         input.addListeners(view.getScene());
-        this.registerOnBus();
     }
 
     @Override
     public void stopGame() {
         view.timerStop();
-        model.stop();
+        model.resetWorld();
         input.removeListeners(view.getScene());
     }
 
@@ -133,9 +152,8 @@ public final class GameController extends EventBusConnection implements GameCont
         this.stopGame();
         //model.stop();
         Log.add("Game over");
-        //sendMsgEvent(new MsgEvent(MsgStrings.END_GAME));
-        getBus().post(new SceneEvent(SceneType.END_GAME));
-        getBus().unregister(this);
+        sendMsg(MsgStrings.END_GAME);
+        
     }
 
     private void checkVictory(final double currentY) {
@@ -151,7 +169,6 @@ public final class GameController extends EventBusConnection implements GameCont
             }
         }
     }
-
 
     @Override
     public int getStep() {
@@ -188,10 +205,10 @@ public final class GameController extends EventBusConnection implements GameCont
         switch (msg) {
         case MsgStrings.END_GAME:
             Log.add("END_GAME");
-//            this.stopGame();
-//            getBus().post(new SceneEvent(SceneType.END_GAME));
-//            getBus().unregister(this);
-//            FileUserManager.update(CurrentUser.getInstance().getUser());
+            this.stopGame();
+            getBus().post(new SceneEvent(SceneType.END_GAME));
+            //getBus().unregister(this);
+            FileUserManager.update(CurrentUser.getInstance().getUser());
             break;
         case MsgStrings.PAUSE:
             Log.add("PAUSE");
@@ -206,15 +223,8 @@ public final class GameController extends EventBusConnection implements GameCont
     }
 
     @Override
-    @Subscribe
     public void handleKeyEvent(final EscEvent event) {
         this.sendMsg(MsgStrings.PAUSE);
-    }
-    
-    
-    @Subscribe
-    public void handleCoinEvent(final CoinEvent event) {
-        this.hud.addCoins(event.getCoinValue());
     }
 
 }
