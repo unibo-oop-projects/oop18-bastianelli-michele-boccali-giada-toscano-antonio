@@ -21,6 +21,10 @@ public class StatisticsView extends GenericView {
     private static final String CHARACTERS = "Characters unlocked: ";
     private static final String CURRENT_CHARACTERS = "Current character: ";
 
+    /**
+     * StatisticView constructor.
+     * @param c : View controller.
+     */
     public StatisticsView(final Controller c) {
         super(c);
         final TilePane box = new TilePane();

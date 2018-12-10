@@ -1,10 +1,6 @@
 package controller;
 
 import common.CommonStrings;
-import common.Log;
-import javafx.geometry.Point2D;
-import utils.Box2DUtils;
-import view.Camera;
 
 /**
  * HUD implementation.

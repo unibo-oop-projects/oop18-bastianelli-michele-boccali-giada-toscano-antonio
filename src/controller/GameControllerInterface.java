@@ -2,16 +2,12 @@ package controller;
 
 import java.util.Optional;
 
-import org.jbox2d.dynamics.Body;
+import com.google.common.eventbus.Subscribe;
 
-import controller.entities.Entity;
-import controller.entities.Platform;
+import common.events.EscEvent;
 import controller.menu.Controller;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
-import javafx.collections.ObservableList;
-import javafx.geometry.Dimension2D;
-import javafx.scene.Node;
 import javafx.scene.Scene;
 import model.GameModel;
 import view.GameView;
@@ -84,6 +80,12 @@ public interface GameControllerInterface extends Controller {
      */
     Scene getScene();
 
-    
+    /**
+     * Method to handle an esc event.
+     * 
+     * @param event : the event to handle
+     */
+    @Subscribe
+    void handleKeyEvent(EscEvent event);
 
 }

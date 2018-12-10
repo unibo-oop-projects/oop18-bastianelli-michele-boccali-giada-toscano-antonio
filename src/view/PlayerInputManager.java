@@ -8,10 +8,8 @@ import java.util.Set;
 
 import common.EventBusConnection;
 import common.Log;
-import common.MsgStrings;
+import common.events.EscEvent;
 import common.events.MovementEvent;
-import common.events.MsgEvent;
-import controller.GameController;
 import javafx.geometry.Point2D;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -38,7 +36,7 @@ public class PlayerInputManager extends EventBusConnection {
         }
 
         if (pressedKeys.contains(ESC_KEY)) {
-            GameController.getInstance().sendMsgEvent(new MsgEvent(MsgStrings.PAUSE));
+            this.getBus().post(new EscEvent());
         } else {
             this.getBus().post(new MovementEvent(Box2DUtils.pointToVec(keyToDirection())));
         }

@@ -9,7 +9,7 @@ import common.CommonStrings;
 import common.EventBusConnection;
 import common.Log;
 import common.MsgStrings;
-import common.events.MsgEvent;
+import common.events.EscEvent;
 import common.events.SceneEvent;
 import controller.entities.Entity;
 import enumerators.Level;
@@ -199,8 +199,7 @@ public final class GameController extends EventBusConnection implements GameCont
     }
 
     @Override
-    public void sendMsgEvent(final MsgEvent event) {
-        final String msg = event.getMsg();
+    public void sendMsg(final String msg) {
         switch (msg) {
         case MsgStrings.END_GAME:
             Log.add("END_GAME");
@@ -219,6 +218,11 @@ public final class GameController extends EventBusConnection implements GameCont
         default:
             break;
         }
+    }
+
+    @Override
+    public void handleKeyEvent(final EscEvent event) {
+        this.sendMsg(MsgStrings.PAUSE);
     }
 
 }

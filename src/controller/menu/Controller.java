@@ -1,6 +1,5 @@
 package controller.menu;
 
-import common.events.MsgEvent;
 import javafx.scene.Scene;
 
 /**
@@ -12,7 +11,7 @@ public interface Controller {
      * Send a MsgEvent to the controller. This message are used to implements
      * communication between view and controller
      */
-    void sendMsgEvent(MsgEvent event);
+    void sendMsg(String msg);
 
     /**
      * @return scene from the view

@@ -15,7 +15,6 @@ public class MsgEventButton extends AbstractEventButton {
     }
 
     @Override
-    public void setAction() {
-    }
+    public void setAction() { }
 
 }

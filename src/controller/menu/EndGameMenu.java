@@ -2,7 +2,6 @@ package controller.menu;
 
 import common.EventBusConnection;
 import common.MsgStrings;
-import common.events.MsgEvent;
 import common.events.SceneEvent;
 import enumerators.SceneType;
 import javafx.scene.Scene;
@@ -18,9 +17,7 @@ public class EndGameMenu extends EventBusConnection implements Controller {
     }
 
     @Override
-    public void sendMsgEvent(final MsgEvent event) {
-        final String msg = event.getMsg();
-
+    public final void sendMsg(final String msg) {
         switch (msg) {
         case MsgStrings.MENU:
             getBus().post(new SceneEvent(SceneType.MENU));

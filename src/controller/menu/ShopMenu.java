@@ -2,7 +2,6 @@ package controller.menu;
 
 import common.EventBusConnection;
 import common.MsgStrings;
-import common.events.MsgEvent;
 import common.events.SceneEvent;
 import enumerators.SceneType;
 import javafx.scene.Scene;
@@ -19,9 +18,7 @@ public class ShopMenu extends EventBusConnection implements Controller {
     }
 
     @Override
-    public void sendMsgEvent(final MsgEvent event) {
-        final String msg = event.getMsg();
-
+    public final void sendMsg(final String msg) {
         switch (msg) {
         case MsgStrings.BUY_CHARACTER:
             CurrentUser.getInstance().getUser().getUserData().addCharacter(view.getSelectedPlayer());

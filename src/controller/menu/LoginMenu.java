@@ -7,7 +7,6 @@ import javax.crypto.Cipher;
 import common.CommonStrings;
 import common.EventBusConnection;
 import common.MsgStrings;
-import common.events.MsgEvent;
 import common.events.SceneEvent;
 import controller.FileUserManager;
 import enumerators.SceneType;
@@ -27,15 +26,16 @@ public class LoginMenu extends EventBusConnection implements Controller {
 
     private final LoginView view;
 
+    /**
+     * LoginMenu constructor. Create the LoginView view
+     */
     public LoginMenu() {
         super();
         this.view = new LoginView(this);
     }
 
     @Override
-    public void sendMsgEvent(final MsgEvent event) {
-        final String msg = event.getMsg();
-
+    public final void sendMsg(final String msg) {
         switch (msg) {
         case MsgStrings.LOGIN:
             if (login()) {
@@ -55,7 +55,7 @@ public class LoginMenu extends EventBusConnection implements Controller {
     }
 
     @Override
-    public Scene getScene() {
+    public final Scene getScene() {
         return this.view.getScene();
     }
 
@@ -72,8 +72,7 @@ public class LoginMenu extends EventBusConnection implements Controller {
     }
 
     /**
-     * Check if fields in LoginView are filled
-     * 
+     * Check if fields in LoginView are filled. 
      * @return true if username and password are present
      */
     private boolean isInputPresent() {

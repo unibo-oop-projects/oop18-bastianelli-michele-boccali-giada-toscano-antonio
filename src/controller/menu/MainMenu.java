@@ -4,7 +4,6 @@ import java.util.Arrays;
 
 import common.EventBusConnection;
 import common.MsgStrings;
-import common.events.MsgEvent;
 import common.events.SceneEvent;
 import enumerators.Level;
 import enumerators.SceneType;
@@ -29,14 +28,12 @@ public class MainMenu extends EventBusConnection implements Controller {
     }
 
     @Override
-    public Scene getScene() {
+    public final Scene getScene() {
         return view.getScene();
     }
 
     @Override
-    public void sendMsgEvent(final MsgEvent event) {
-        final String msg = event.getMsg();
-
+    public final void sendMsg(final String msg) {
         switch (msg) {
         case MsgStrings.SWITCH_AUDIO_MODE:
             BackgroundMusic.getInstance().switchAudioMode();

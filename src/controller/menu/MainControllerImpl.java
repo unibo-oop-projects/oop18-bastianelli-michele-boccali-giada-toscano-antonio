@@ -12,19 +12,24 @@ import view.BackgroundMusic;
 
 /**
  * MainController implementation. This class handle SceneEvent.
+ * Set the correct scene as Stage scene
  */
 public class MainControllerImpl extends EventBusConnection implements MainController {
 
     private final Stage stage;
     private Controller menu;
 
+    /**
+     * Create the mail controller and call EventBusConnection constructor.
+     * @param stage : the application stage
+     */
     public MainControllerImpl(final Stage stage) {
         super();
         this.stage = stage;
     }
 
     @Override
-    public void handleSceneEvent(final SceneEvent event) {
+    public final void handleSceneEvent(final SceneEvent event) {
         switch (event.getSceneType()) {
         case LOGIN:
             this.setMenu(new LoginMenu());
@@ -62,7 +67,7 @@ public class MainControllerImpl extends EventBusConnection implements MainContro
     }
 
     @Override
-    public void start() {
+    public final void start() {
         BackgroundMusic.getInstance().loadTune(FileAudio.TRACK_1.getPath());
         getBus().post(new SceneEvent(SceneType.LOGIN));
         stage.setWidth(CommonStrings.WINDOW_WIDTH);

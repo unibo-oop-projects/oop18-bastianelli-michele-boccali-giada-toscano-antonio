@@ -1,6 +1,5 @@
 package view.menu;
 
-import common.events.MsgEvent;
 import javafx.scene.control.Button;
 import view.GenericView;
 
@@ -19,7 +18,7 @@ public abstract class AbstractEventButton {
         b = new Button();
         b.setOnAction(e -> {
             this.setAction();
-            view.getController().sendMsgEvent(this.getMsgEvent());
+            view.getController().sendMsg(this.getMsg());
         });
     }
 
@@ -29,7 +28,7 @@ public abstract class AbstractEventButton {
         return b;
     }
 
-    public MsgEvent getMsgEvent() {
-        return new MsgEvent(msgString);
+    public String getMsg() {
+        return msgString;
     }
 }
