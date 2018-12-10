@@ -22,13 +22,11 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
 
     private final EntityModel model;
     private final EntityView view;
-    private boolean alive;
 
     public AbstractEntity(final EntityModel model, final EntityView view) {
         super();
         this.model = model;
         this.view = view;
-        this.alive = true;
     }
 
     /**
@@ -38,14 +36,14 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
     protected abstract void handleCollisionEvent(CollisionEvent collisionEvent);
 
     @Override
-    public final void updateEntity() {
+    public void updateEntity() {
         model.update();
-
-        if (!model.isAlive() && alive) {
-            Log.add("I AM DEAD");
-            alive = false;
-            GameController.getInstance().getGameModel().addEntityToDestroy(this);
-        }
+//
+//        if (!model.isAlive() && alive) {
+//            Log.add("I AM DEAD");
+//            alive = false;
+//            GameController.getInstance().getGameModel().addEntityToDestroy(this);
+//        }
         view.updateView();
     }
 
@@ -91,5 +89,10 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
         model.destroyModel();
         view.remove();
         GameController.getInstance().getGameModel().addEntityToDestroy(this);
+    }
+
+    @Override
+    public final boolean isAlive() {
+        return model.isAlive();
     }
 }

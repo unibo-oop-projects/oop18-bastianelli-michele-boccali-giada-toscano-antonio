@@ -1,17 +1,18 @@
 package controller;
 
-import java.util.Iterator;
 import java.util.Optional;
 
 import org.jbox2d.common.Vec2;
+
+import com.google.common.eventbus.Subscribe;
 
 import common.CommonStrings;
 import common.EventBusConnection;
 import common.Log;
 import common.MsgStrings;
+import common.events.CoinEvent;
 import common.events.EscEvent;
 import common.events.SceneEvent;
-import controller.entities.Entity;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import enumerators.SceneType;
@@ -19,7 +20,6 @@ import javafx.scene.Scene;
 import model.CurrentUser;
 import model.GameModel;
 import model.UserDataInterface;
-import view.Camera;
 import view.GameView;
 import view.PlayerInputManager;
 
@@ -111,12 +111,11 @@ public final class GameController extends EventBusConnection implements GameCont
         hud.setMaxHeight((int) Math.round(model.getMaxHeight()));
 
         model.checkEntitiesToDelete();
+        //model.deleteEntities();
+
         if (model.isPlayerDead()) {
             gameOver();
-        } else {
-            model.deleteEntities();
         }
-
     }
 
     @Override
