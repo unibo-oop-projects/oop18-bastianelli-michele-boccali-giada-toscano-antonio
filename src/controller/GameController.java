@@ -4,6 +4,9 @@ import java.util.Optional;
 
 import org.jbox2d.common.Vec2;
 
+import com.google.common.eventbus.Subscribe;
+
+import common.CoinEvent;
 import common.CommonStrings;
 import common.EventBusConnection;
 import common.Log;
@@ -204,8 +207,14 @@ public final class GameController extends EventBusConnection implements GameCont
     }
 
     @Override
+    @Subscribe
     public void handleKeyEvent(final EscEvent event) {
         this.sendMsg(MsgStrings.PAUSE);
+    }
+
+    @Subscribe
+    public void handleCoinEvent(final CoinEvent event) {
+        this.hud.addCoins(event.getCoinValue());
     }
 
 }
