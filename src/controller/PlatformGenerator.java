@@ -62,7 +62,7 @@ public class PlatformGenerator {
 
         while (fill < CommonStrings.WINDOW_WIDTH) {
                         //final Point2D position = new Point2D(fill, CommonStrings.WINDOW_HEIGHT - platformHeight);
-                        final Point2D position = new Point2D(fill, GameController.getInstance().getGameView().getViewDimension().getHeight() - 55);
+                        final Point2D position = new Point2D(fill, GameController.getInstance().getGameView().getViewDimension().getHeight() - 100);
                         //Log.add(position.getX() + " " + position.getY());
                         Platform newPlatform = AbstractFactory.createPlatform(platformType, Box2DUtils.pointToVec(position));
                         GameController.getInstance().getGameModel().addEntityToMap(newPlatform, newPlatform.getBody());

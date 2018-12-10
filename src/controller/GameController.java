@@ -82,6 +82,7 @@ public final class GameController extends EventBusConnection implements GameCont
                 Log.add("new game");
                 this.level = optionalLevel.get();
                 view.init();
+                model.resetWorld();
                 model.createPlayer(playerCharacter, PLAYER_POSITION);
                 final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
                 hud = new HUDImpl(data.getMaxHeight(), data.getCoin());
@@ -148,8 +149,7 @@ public final class GameController extends EventBusConnection implements GameCont
         this.stopGame();
         //model.stop();
         Log.add("Game over");
-        //sendMsgEvent(new MsgEvent(MsgStrings.END_GAME));
-        getBus().post(new SceneEvent(SceneType.END_GAME));
+        sendMsg(MsgStrings.END_GAME);
         
     }
 
