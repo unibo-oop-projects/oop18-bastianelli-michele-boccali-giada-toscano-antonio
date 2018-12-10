@@ -126,7 +126,7 @@ public final class GameModel {
         return entitiesMap.values().stream().filter(ent -> ent instanceof Entity).map(ent -> (Entity) ent)
                 .collect(Collectors.toSet());
     }
-    
+
     /**
      * Removes the entity at the end of the GameController tick.
      * 

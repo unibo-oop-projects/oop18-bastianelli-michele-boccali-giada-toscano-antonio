@@ -211,7 +211,8 @@ public final class GameController extends EventBusConnection implements GameCont
     public void handleKeyEvent(final EscEvent event) {
         this.sendMsg(MsgStrings.PAUSE);
     }
-
+    
+    
     @Subscribe
     public void handleCoinEvent(final CoinEvent event) {
         this.hud.addCoins(event.getCoinValue());
