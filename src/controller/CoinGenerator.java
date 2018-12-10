@@ -31,7 +31,7 @@ public class CoinGenerator {
         final Set<Coin> coins = GameController.getInstance().getGameModel().getCoinSet();
 
         final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
-        if (coins.size() <= MAX_COINS) {
+        if (coins.size() < MAX_COINS) {
             if (platforms.size() > 0) {
                  Platform platform = GameController.getInstance().getGameModel().getTopPlatform();
                  generateCoin(platform);

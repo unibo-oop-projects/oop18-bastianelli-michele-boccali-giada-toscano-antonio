@@ -55,7 +55,7 @@ public class EnemyGenerator {
         final Set<Enemy> enemies = GameController.getInstance().getGameModel().getEnemiesSet();
 
         final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
-        if (enemies.size() <= MAX_ENEMIES) {
+        if (enemies.size() < MAX_ENEMIES) {
             if (platforms.size() > 0) {
                  Platform platform = GameController.getInstance().getGameModel().getTopPlatform();
                  generateEnemy(platform);
