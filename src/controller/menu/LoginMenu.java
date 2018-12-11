@@ -10,12 +10,12 @@ import common.MsgStrings;
 import common.events.SceneEvent;
 import controller.FileUserManager;
 import enumerators.SceneType;
-import javafx.scene.Scene;
 import model.user.CurrentUser;
 import model.user.User;
 import model.user.UserData;
 import model.user.UserProfile;
 import utils.CryptDecryptString;
+import view.GenericView;
 import view.menu.LoginView;
 
 /**
@@ -55,8 +55,8 @@ public class LoginMenu extends EventBusConnection implements Controller {
     }
 
     @Override
-    public final Scene getScene() {
-        return this.view.getScene();
+    public final GenericView getView() {
+        return view;
     }
 
     /**

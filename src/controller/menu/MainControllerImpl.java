@@ -1,14 +1,13 @@
 package controller.menu;
 
-import common.CommonStrings;
 import common.EventBusConnection;
 import common.events.SceneEvent;
 import controller.GameController;
 import enumerators.FileAudio;
 import enumerators.SceneType;
-import javafx.stage.Stage;
 import model.user.CurrentUser;
 import view.BackgroundMusic;
+import view.SceneSwitcher;
 
 /**
  * MainController implementation. This class handle SceneEvent.
@@ -16,16 +15,16 @@ import view.BackgroundMusic;
  */
 public class MainControllerImpl extends EventBusConnection implements MainController {
 
-    private final Stage stage;
+    private final SceneSwitcher sceneSwitcher;
     private Controller menu;
 
     /**
      * Create the mail controller and call EventBusConnection constructor.
-     * @param stage : the application stage
+     * @param sceneSwitcher : the application stage
      */
-    public MainControllerImpl(final Stage stage) {
+    public MainControllerImpl(final SceneSwitcher switcher) {
         super();
-        this.stage = stage;
+        this.sceneSwitcher = switcher;
     }
 
     @Override
@@ -62,16 +61,14 @@ public class MainControllerImpl extends EventBusConnection implements MainContro
         default:
             throw new IllegalAccessError("Scene not present");
         }
-        stage.setScene(this.getMenu().getScene());
+        sceneSwitcher.setScene(this.getMenu().getView());
     }
 
     @Override
     public final void start() {
         BackgroundMusic.getInstance().loadTune(FileAudio.TRACK_1.getPath());
+        sceneSwitcher.init();
         getBus().post(new SceneEvent(SceneType.LOGIN));
-        stage.setWidth(CommonStrings.WINDOW_WIDTH);
-        stage.setHeight(CommonStrings.WINDOW_HEIGHT);
-        stage.show();
     }
 
     private Controller getMenu() {

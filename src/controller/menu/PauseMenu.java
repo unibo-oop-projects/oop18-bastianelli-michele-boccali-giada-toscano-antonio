@@ -5,8 +5,8 @@ import common.MsgStrings;
 import common.events.SceneEvent;
 import controller.GameController;
 import enumerators.SceneType;
-import javafx.scene.Scene;
 import view.BackgroundMusic;
+import view.GenericView;
 import view.menu.PauseView;
 
 /**
@@ -42,8 +42,8 @@ public class PauseMenu extends EventBusConnection implements Controller {
     }
 
     @Override
-    public Scene getScene() {
-        return view.getScene();
+    public GenericView getView() {
+        return view;
     }
 
 }

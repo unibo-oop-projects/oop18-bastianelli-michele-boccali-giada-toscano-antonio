@@ -7,9 +7,9 @@ import common.MsgStrings;
 import common.events.SceneEvent;
 import enumerators.Level;
 import enumerators.SceneType;
-import javafx.scene.Scene;
 import model.user.CurrentUser;
 import view.BackgroundMusic;
+import view.GenericView;
 import view.menu.MainMenuView;
 
 /**
@@ -28,8 +28,8 @@ public class MainMenu extends EventBusConnection implements Controller {
     }
 
     @Override
-    public final Scene getScene() {
-        return view.getScene();
+    public final GenericView getView() {
+        return view;
     }
 
     @Override

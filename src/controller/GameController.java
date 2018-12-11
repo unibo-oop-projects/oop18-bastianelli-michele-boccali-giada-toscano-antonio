@@ -18,11 +18,11 @@ import common.events.SceneEvent;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import enumerators.SceneType;
-import javafx.scene.Scene;
 import model.GameModel;
 import model.user.CurrentUser;
 import model.user.UserDataInterface;
 import view.GameView;
+import view.GenericView;
 import view.PlayerInputManager;
 
 /**
@@ -187,8 +187,8 @@ public final class GameController extends EventBusConnection implements GameCont
     }
 
     @Override
-    public Scene getScene() {
-        return view.getScene();
+    public GenericView getView() {
+        return view;
     }
 
     @Override

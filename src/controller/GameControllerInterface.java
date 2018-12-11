@@ -8,9 +8,9 @@ import common.events.EscEvent;
 import controller.menu.Controller;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
-import javafx.scene.Scene;
 import model.GameModel;
 import view.GameView;
+import view.GenericView;
 
 public interface GameControllerInterface extends Controller {
 
@@ -78,7 +78,7 @@ public interface GameControllerInterface extends Controller {
      * 
      * @return the game scene
      */
-    Scene getScene();
+    GenericView getView();
 
     /**
      * Method to handle an esc event.

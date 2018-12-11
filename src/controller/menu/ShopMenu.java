@@ -4,8 +4,8 @@ import common.EventBusConnection;
 import common.MsgStrings;
 import common.events.SceneEvent;
 import enumerators.SceneType;
-import javafx.scene.Scene;
 import model.user.CurrentUser;
+import view.GenericView;
 import view.menu.ShopView;
 
 public class ShopMenu extends EventBusConnection implements Controller {
@@ -40,8 +40,8 @@ public class ShopMenu extends EventBusConnection implements Controller {
     }
 
     @Override
-    public Scene getScene() {
-        return view.getScene();
+    public GenericView getView() {
+        return view;
     }
 
 }

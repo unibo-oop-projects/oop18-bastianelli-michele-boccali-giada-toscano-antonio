@@ -3,9 +3,17 @@ package test;
 import controller.menu.MainControllerImpl;
 import javafx.application.Application;
 import javafx.stage.Stage;
+import view.SceneSwitcher;
 
+/**
+ * Application start point.
+ */
 public class JumpManiaApp extends Application {
 
+    /**
+     * Main.
+     * @param args : args passed to the main method
+     */
     public static void main(final String[] args) {
         launch(args);
     }
@@ -13,7 +21,8 @@ public class JumpManiaApp extends Application {
     @Override
     public final void start(final Stage primaryStage) throws Exception {
         System.setProperty("sun.java2d.opengl", "true");
-        MainControllerImpl startController = new MainControllerImpl(primaryStage);
+        final SceneSwitcher switcher = new SceneSwitcher(primaryStage);
+        final MainControllerImpl startController = new MainControllerImpl(switcher);
         startController.start();
     }
 

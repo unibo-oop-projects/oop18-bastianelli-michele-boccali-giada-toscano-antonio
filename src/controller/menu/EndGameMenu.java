@@ -4,13 +4,19 @@ import common.EventBusConnection;
 import common.MsgStrings;
 import common.events.SceneEvent;
 import enumerators.SceneType;
-import javafx.scene.Scene;
+import view.GenericView;
 import view.menu.EndGameView;
 
+/**
+ * EndGame controller. It extends Controller interface and is register in the EventBus.
+ */
 public class EndGameMenu extends EventBusConnection implements Controller {
 
     private final EndGameView view;
 
+    /**
+     * EndGame constructor.
+     */
     public EndGameMenu() {
         super();
         view = new EndGameView(this);
@@ -36,7 +42,7 @@ public class EndGameMenu extends EventBusConnection implements Controller {
     }
 
     @Override
-    public Scene getScene() {
-        return view.getScene();
+    public final GenericView getView() {
+        return view;
     }
 }
