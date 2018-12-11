@@ -10,10 +10,13 @@ import view.entities.EntityView;
 
 public class Platform extends AbstractEntity {
 
+    private boolean busy;
+
     /**
-     * Creates a new platform and adds it to the view.
+     * Entity platform.
      * 
-     * @param the platformType
+     * @param model the platform model
+     * @param view  the platform view
      */
     public Platform(final EntityModel model, final EntityView view) {
         super(model, view);
@@ -21,7 +24,25 @@ public class Platform extends AbstractEntity {
 
     @Override
     protected void handleCollisionEvent(final CollisionEvent collisionEvent) {
-        // TODO Auto-generated method stub
+        // play sound
+    }
+
+    /**
+     * Check if che platform is busy by another entity.
+     * 
+     * @return true if the platform is already busy by another entity
+     */
+    public boolean isBusy() {
+        return busy;
+    }
+
+    /**
+     * Set the platform busy.
+     * 
+     * @param busy
+     */
+    public void setBusy(boolean busy) {
+        this.busy = busy;
     }
 
 }
