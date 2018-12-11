@@ -55,9 +55,11 @@ public class FactoryPlayer extends GenericFactory {
                             .position(position)
                             .size(new Size2D(TYPE.getWidth(), TYPE.getHeight()))
                             .moveable(true)
+                            .solid(true)
                             .friction(0)
                             .density(1)
                             .restitution(0)
+                            .gravity(1)
                             .build());
             this.addDefaultJump();
             this.addDefaultMovement();
@@ -85,6 +87,7 @@ public class FactoryPlayer extends GenericFactory {
                             .density(1)
                             .friction(0)
                             .restitution(0)
+                            .gravity(1)
                             .build());
             this.add(new ComandableMovement(this, SPEED));
             this.add(new JumpImpl(this, JUMP));
