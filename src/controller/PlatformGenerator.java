@@ -23,7 +23,7 @@ public class PlatformGenerator implements Generator {
     private static final double PLATFORM_SPACING = 100.0;
     private static final double MAX_JUMP = 100;
     private static final double SAFE_SPACE_FACTOR = 0.2;
-    private static final double MAX_DISTANCE_FACTOR = 2;
+    private static final double MAX_DISTANCE_FACTOR = 1.8;
     private static final double MIN_DISTANCE_FACTOR = 0.8;
 
     private static final Random RANDOM = new Random();

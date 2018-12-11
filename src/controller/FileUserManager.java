@@ -1,5 +1,6 @@
 package controller;
 
+import java.util.Optional;
 import java.util.Set;
 
 import common.CommonStrings;
@@ -35,9 +36,12 @@ public final class FileUserManager {
      */
     public static void update(final User user) {
         final Set<User> users = FileUserManager.load();
-        if (FileUserManager.searchUsername(users, user.getUserProfile().getUsername())) {
-            users.remove(CurrentUser.getInstance().getUser());
-        }
+        FileUserManager.searchUsername(users, user.getUserProfile().getUsername()).ifPresent(
+            e -> {System.out.println(users.remove(e));
+
+            System.out.println(users);
+            System.out.println(user);}
+        );
         users.add(user);
         FileUserManager.save(users);
     }
@@ -63,7 +67,7 @@ public final class FileUserManager {
         for (final User user : users) {
             if (user.getUserProfile().getUsername().equals(profile.getUsername())
                     && (user.getUserProfile().getPassword().equals(profile.getPassword()))) {
-                CurrentUser.getInstance().setUser(new User(user.getUserProfile(), user.getUserData()));
+                CurrentUser.getInstance().setUser(user);
                 return true;
             }
         }
@@ -77,12 +81,12 @@ public final class FileUserManager {
      * @param username : username to be search
      * @return true if the username is already present
      */
-    public static boolean searchUsername(final Set<User> users, final String username) {
+    public static Optional<User> searchUsername(final Set<User> users, final String username) {
         for (final User user : users) {
             if (user.getUserProfile().getUsername().equals(username)) {
-                return true;
+                return Optional.of(user);
             }
         }
-        return false;
+        return Optional.empty();
     }
 }

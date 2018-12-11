@@ -104,11 +104,11 @@ public class LoginMenu extends EventBusConnection implements Controller {
             final UserProfile profile = getInputFromView();
             final Set<User> s = FileUserManager.load();
 
-            if (s.isEmpty() || !FileUserManager.searchUsername(s, profile.getUsername())) {
+            if (s.isEmpty() || !FileUserManager.searchUsername(s, profile.getUsername()).isPresent()) {
                 CurrentUser.getInstance().setUser(new User(profile, new UserData()));
                 FileUserManager.update(CurrentUser.getInstance().getUser());
                 return true;
-            } else if (FileUserManager.searchUsername(s, profile.getUsername())) {
+            } else if (FileUserManager.searchUsername(s, profile.getUsername()).isPresent()) {
                 view.setErrorMsg("Profile already exist!");
             }
         } else {
