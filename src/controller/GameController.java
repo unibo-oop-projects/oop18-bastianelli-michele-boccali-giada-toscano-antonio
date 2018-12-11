@@ -1,5 +1,7 @@
 package controller;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import org.jbox2d.common.Vec2;
@@ -13,7 +15,6 @@ import common.MsgStrings;
 import common.events.CoinEvent;
 import common.events.EscEvent;
 import common.events.SceneEvent;
-import enumerators.CoinType;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import enumerators.SceneType;
@@ -31,14 +32,16 @@ public final class GameController extends EventBusConnection implements GameCont
 
     private static final GameController INSTANCE = new GameController();
 
-    private static final Vec2 PLAYER_POSITION = new Vec2(CommonStrings.WINDOW_WIDTH / 2, (float) (CommonStrings.WINDOW_HEIGHT * 0.1));
+    private static final Vec2 PLAYER_POSITION = new Vec2(CommonStrings.WINDOW_WIDTH / 2,
+            (float) (CommonStrings.WINDOW_HEIGHT * 0.1));
     private static final long FPS = 60;
 
+    /**
+     * Height the player has to reach to win.
+     */
     public static final double VICTORY_HEIGHT = 3000f;
 
-    private PlatformGenerator platformGenerator;
-    private EnemyGenerator enemyGenerator;
-    private CoinGenerator coinGenerator;
+    private List<Generator> generators;
     private PlayerInputManager input;
     private HUD hud;
     private GameModel model;
@@ -73,9 +76,10 @@ public final class GameController extends EventBusConnection implements GameCont
                 model = new GameModel(FPS);
                 hud = new HUDImpl();
                 input = new PlayerInputManager();
-                platformGenerator = new PlatformGenerator();
-                enemyGenerator = new EnemyGenerator();
-                coinGenerator = new CoinGenerator();
+                generators = new ArrayList<>();
+                generators.add(new PlatformGenerator());
+                generators.add(new EnemyGenerator());
+                generators.add(new CoinGenerator());
                 firstTime = false;
             }
             view.init(level);
@@ -84,9 +88,7 @@ public final class GameController extends EventBusConnection implements GameCont
             final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
             hud.init(data.getMaxHeight(), data.getCoin());
             input.addListeners(view.getScene());
-            platformGenerator.initLevel(this.level);
-            enemyGenerator.init(this.level);
-            coinGenerator.init(this.level, CoinType.SIMPLE);
+            generators.forEach(g -> g.init(level));
             victory = false;
             view.timerStart();
         } else {
@@ -100,11 +102,9 @@ public final class GameController extends EventBusConnection implements GameCont
         model.updateWorld();
         view.getCamera().update();
         model.updateEntities();
-        platformGenerator.update();
-        enemyGenerator.update();
-        coinGenerator.update();
+        generators.forEach(g -> g.update());
 
-        double currentPhyY = model.getPlayer().getPhysicPosition().y;
+        final double currentPhyY = model.getPlayer().getPhysicPosition().y;
         checkVictory(currentPhyY);
 
         hud.setMaxHeight((int) Math.round(model.getMaxHeight()));
@@ -134,6 +134,10 @@ public final class GameController extends EventBusConnection implements GameCont
         input.removeListeners(view.getScene());
     }
 
+    /**
+     * Handles game over. Resets world, stops the timer and removes the input
+     * listeners. It also saves the score.
+     */
     public void gameOver() {
         view.timerStop();
         model.resetWorld();
@@ -146,16 +150,14 @@ public final class GameController extends EventBusConnection implements GameCont
     }
 
     private void checkVictory(final double currentY) {
-        if (currentY >= VICTORY_HEIGHT) {
-            if (!victory) {
-                int unlockedLevel = CurrentUser.getInstance().getUser().getUserData().getLevel().ordinal();
-                try {
-                    CurrentUser.getInstance().getUser().getUserData().setLevel(Level.values()[unlockedLevel + 1]);
-                } catch (ArrayIndexOutOfBoundsException ex) {
-                    Log.add("All levels are unlocked");
-                }
-                victory = true;
+        if (currentY >= VICTORY_HEIGHT && !victory) {
+            int unlockedLevel = CurrentUser.getInstance().getUser().getUserData().getLevel().ordinal();
+            try {
+                CurrentUser.getInstance().getUser().getUserData().setLevel(Level.values()[unlockedLevel + 1]);
+            } catch (ArrayIndexOutOfBoundsException ex) {
+                Log.add("All levels are unlocked");
             }
+            victory = true;
         }
     }
 
@@ -208,10 +210,14 @@ public final class GameController extends EventBusConnection implements GameCont
     public void handleKeyEvent(final EscEvent event) {
         Log.add("PAUSE");
         this.pauseGame();
-        //this.sendMsg(MsgStrings.PAUSE);
+        // this.sendMsg(MsgStrings.PAUSE);
         getBus().post(new SceneEvent(SceneType.GAME_MENU));
     }
 
+    /**
+     * Handle the coin event and adds the coin value to the score.
+     * @param event - the CoinEvent
+     */
     @Subscribe
     public void handleCoinEvent(final CoinEvent event) {
         this.hud.addCoins(event.getCoinValue());
