@@ -48,6 +48,7 @@ public class EnemyGenerator implements Generator {
             final Enemy enemy = AbstractFactory.createEnemy(levelEnemy, pos);
             GameController.getInstance().getGameModel().addEntityToMap(enemy, enemy.getBody());
             Log.add("generated enemy on " + pos.x + "-" + pos.y);
+            platform.setBusy(true);
         }
     }
 }
