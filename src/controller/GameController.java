@@ -86,7 +86,7 @@ public final class GameController extends EventBusConnection implements GameCont
             model.init(level);
             model.createPlayer(playerCharacter, PLAYER_POSITION);
             final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
-            hud.init(data.getMaxHeight(), data.getCoin());
+            hud.init(data.getMaxHeight(), 0);
             input.addListeners(view.getScene());
             generators.forEach(g -> g.init(level));
             victory = false;
@@ -142,7 +142,7 @@ public final class GameController extends EventBusConnection implements GameCont
         view.timerStop();
         model.resetWorld();
         input.removeListeners(view.getScene());
-        CurrentUser.getInstance().getUser().getUserData().setCoin(hud.getCoins());
+        CurrentUser.getInstance().getUser().getUserData().addCoin(hud.getCoins());
         CurrentUser.getInstance().getUser().getUserData().setMaxHeight(hud.getMaxHeight());
         Log.add("Max = " + hud.getMaxHeight());
         FileUserManager.update(CurrentUser.getInstance().getUser());

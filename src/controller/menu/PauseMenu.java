@@ -32,8 +32,8 @@ public class PauseMenu extends EventBusConnection implements Controller {
             BackgroundMusic.getInstance().switchAudioMode();
             break;
         case MsgStrings.MENU:
-            getBus().post(new SceneEvent(SceneType.MENU));
             GameController.getInstance().gameOver();
+            getBus().post(new SceneEvent(SceneType.MENU));
             getBus().unregister(this);
             break;
         default:

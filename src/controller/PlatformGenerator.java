@@ -23,8 +23,8 @@ public class PlatformGenerator implements Generator {
     private static final double PLATFORM_SPACING = 100.0;
     private static final double MAX_JUMP = 100;
     private static final double SAFE_SPACE_FACTOR = 0.2;
-    private static final double MAX_DISTANCE_FACTOR = 1.50;
-    private static final double MIN_DISTANCE_FACTOR = 0.50;
+    private static final double MAX_DISTANCE_FACTOR = 2;
+    private static final double MIN_DISTANCE_FACTOR = 0.8;
 
     private static final Random RANDOM = new Random();
 
@@ -95,7 +95,7 @@ public class PlatformGenerator implements Generator {
     }
 
     private Vec2 calculateOneJumpPlatformPosition(final Platform basePlatform) {
-        final double side = RANDOM.nextInt(1) == 0 ? 1 : -1; 
+        final double side = RANDOM.nextInt(2) == 0 ? 1 : -1; 
         final float oneJumpPlatformX = (float) (basePlatform.getPhysicPosition().x + ((basePlatform.getDimension().x * 2) * side));
         final double yDistanceFactor = MIN_DISTANCE_FACTOR + RANDOM.nextDouble() * (MAX_DISTANCE_FACTOR - MIN_DISTANCE_FACTOR);
         return new Vec2(oneJumpPlatformX, (float) (basePlatform.getPhysicPosition().y * yDistanceFactor));
