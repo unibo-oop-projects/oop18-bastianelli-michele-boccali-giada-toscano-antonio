@@ -11,6 +11,7 @@ import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.contacts.Contact;
 
 import common.EventBusConnection;
+import common.Log;
 import controller.GameController;
 import controller.entities.Entity;
 import controller.entities.Player;
@@ -21,7 +22,9 @@ import model.components.CollisionImpl;
  * Handle the collisions inside the game.
  */
 public class CollisionHandler extends EventBusConnection implements ContactListener {
-
+    
+    private boolean postSolveNeeded = false;;
+    
     // use to better calculate the collision side
     // private static final float DELTA_COLLISION = 10.0f;
 
@@ -29,7 +32,7 @@ public class CollisionHandler extends EventBusConnection implements ContactListe
      * Represents the collision sides based on the player position.
      */
     public enum CollisionSide {
-    BOTTOM, OTHERS;
+        BOTTOM, OTHERS;
     }
 
     @Override
@@ -42,7 +45,45 @@ public class CollisionHandler extends EventBusConnection implements ContactListe
 
     @Override
     public final void postSolve(final Contact contact, final ContactImpulse arg1) {
+        if (postSolveNeeded) {
+            applyCollisionEffects(contact);
+        }
+    }
 
+    @Override
+    public final void preSolve(final Contact contact, final Manifold manfold) {
+        postSolveNeeded = false;
+        final Map<EntityType, Entity> types = extractTypes(contact);
+
+        if (types.containsKey(EntityType.PLAYER)) {
+            final Player player = (Player) types.get(EntityType.PLAYER);
+            if (types.containsKey(EntityType.PLATFORM)) {
+                //playerAndPlatform(contact, checkCollisionSide(contact, player));
+                setTraversable(contact, checkCollisionSide(contact, player));
+                postSolveNeeded = true;
+            } else if (types.containsKey(EntityType.COIN)) {
+                Log.add("PLYER AND COIN");
+                setTraversable(contact, checkCollisionSide(contact, player));
+                applyCollisionEffects(contact);
+                postSolveNeeded = false;
+            }
+        }
+        types.clear();
+    }
+
+    private void playerAndPlatform(final Contact contact, final CollisionSide side) {
+        if (side.equals(CollisionSide.BOTTOM)) {
+            contact.setEnabled(true);
+        } else {
+            contact.setEnabled(false);
+        }
+    }
+
+    private void playerAndCoin(final Contact contact, final CollisionSide side) {
+        setTraversable(contact, side);
+    }
+
+    private void applyCollisionEffects(final Contact contact) {
         final Entity entityA = getEntity(contact.getFixtureA().getBody());
         final Entity entityB = getEntity(contact.getFixtureB().getBody());
         final CollisionSide collisionSide = checkCollisionSide(contact, recognizePlayer(entityA, entityB));
@@ -53,22 +94,8 @@ public class CollisionHandler extends EventBusConnection implements ContactListe
             entityB.getModel().getComponent(CollisionImpl.class).applyCollisionEffect(entityA, collisionSide);
         }
     }
-
-    @Override
-    public final void preSolve(final Contact contact, final Manifold manfold) {
-
-        final Map<EntityType, Entity> types = extractTypes(contact);
-
-        if (types.containsKey(EntityType.PLAYER)) {
-            final Player player = (Player) types.get(EntityType.PLAYER);
-            if (types.containsKey(EntityType.PLATFORM)) {
-                playerAndPlatform(contact, checkCollisionSide(contact, player));
-            }
-        }
-        types.clear();
-    }
-
-    private void playerAndPlatform(final Contact contact, final CollisionSide side) {
+    
+    private void setTraversable(final Contact contact, final CollisionSide side) {
         if (side.equals(CollisionSide.BOTTOM)) {
             contact.setEnabled(true);
         } else {

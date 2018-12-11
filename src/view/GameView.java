@@ -1,7 +1,6 @@
 package view;
 
 import common.CommonStrings;
-import common.Log;
 import controller.GameController;
 import controller.menu.Controller;
 import enumerators.Level;
@@ -18,12 +17,13 @@ import javafx.scene.transform.Scale;
  */
 public final class GameView extends GenericView {
 
-    private Camera camera;
-    private long fps;
     public static final long ONE_SECOND_NS = 1000000000;
-    private int maxUpdates = 2;
-    private boolean endGame;
+    private long fps;
+    private int maxUpdates = 8;
     private long lastTime = System.nanoTime();
+
+    private boolean endGame;
+    private Camera camera;
 
     private final AnimationTimer animationTimer = new AnimationTimer() {
 

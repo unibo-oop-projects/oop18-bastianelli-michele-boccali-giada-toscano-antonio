@@ -6,7 +6,6 @@ import org.jbox2d.dynamics.Body;
 import com.google.common.eventbus.Subscribe;
 
 import common.EventBusConnection;
-import common.Log;
 import common.events.CollisionEvent;
 import controller.GameController;
 import enumerators.EntityType;
@@ -81,7 +80,6 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
 
     @Override
     public final void destroy() {
-        Log.add(this.getClass() + " destroyed");
         this.unregister();
         model.destroyModel();
         view.remove();

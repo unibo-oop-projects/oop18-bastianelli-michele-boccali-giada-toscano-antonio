@@ -4,6 +4,7 @@ import org.jbox2d.common.Vec2;
 
 import controller.entities.Entity;
 import controller.entities.Player;
+import enumerators.EntityType;
 import enumerators.PlayerCharacter;
 import enumerators.SpecificType;
 import model.CollisionHandler.CollisionSide;
@@ -66,7 +67,7 @@ public class FactoryPlayer extends GenericFactory {
             this.addDefaultAttack();
             this.addDefaultLife();
             this.add(new CollisionImpl((e, s) -> {
-                if (s.equals(CollisionSide.BOTTOM) && this.contain(AttackImpl.class)) {
+                if ((s.equals(CollisionSide.BOTTOM) || e.getEntityType().equals(EntityType.COIN)) && this.contain(AttackImpl.class)) {
                     this.getComponent(AttackImpl.class).applyDamage(e);
                 }
             }));

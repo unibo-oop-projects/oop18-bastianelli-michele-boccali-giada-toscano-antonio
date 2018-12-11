@@ -1,7 +1,5 @@
 package enumerators;
 
-import controller.entities.Coin;
-
 public enum Level {
 	LEVEL_1 (1.0, "fire.jpg", "plat1.png", EnemyCharacter.PARABEETLE, CoinType.SIMPLE),
 	LEVEL_2 (1.2, "sky.jpg", "plat2.png", EnemyCharacter.GOOMBA, CoinType.SIMPLE),

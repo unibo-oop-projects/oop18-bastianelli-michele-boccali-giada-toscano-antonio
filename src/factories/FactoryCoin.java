@@ -46,10 +46,14 @@ public class FactoryCoin extends GenericFactory {
         private static final CoinType C_TYPE = CoinType.SIMPLE;
 
         SimpleCoin(final Vec2 position) {
-            super(C_TYPE,
-                    BodyBuilderImpl.getInstance().allowedToSleep(true)
-                            .size(new Size2D(C_TYPE.getWidth(), C_TYPE.getHeight())).position(position).moveable(false)
-                            .gravity(0).solid(true).build());
+            super(C_TYPE, BodyBuilderImpl.getInstance()
+                            .allowedToSleep(true)
+                            .size(new Size2D(C_TYPE.getWidth(), C_TYPE.getHeight()))
+                            .position(position).moveable(false)
+                            .solid(true)
+                            .restitution(0)
+                            .gravity(0)
+                            .build());
             this.add(new LifeImpl(this, 1, 1, 1));
             this.add(new CoinValueImpl(1));
         }
