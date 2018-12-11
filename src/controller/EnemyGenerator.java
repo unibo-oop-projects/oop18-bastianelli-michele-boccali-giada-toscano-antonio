@@ -1,12 +1,9 @@
 package controller;
 
-import java.util.Iterator;
 import java.util.Random;
 import java.util.Set;
 
 import org.jbox2d.common.Vec2;
-
-import com.google.common.collect.Iterators;
 
 import common.Log;
 import controller.entities.Enemy;
@@ -15,12 +12,11 @@ import enumerators.EnemyCharacter;
 import enumerators.Level;
 import factories.AbstractFactory;
 import utils.EntityCreationUtils;
-import view.Camera;
 
 /**
  * Class that handles the enemy generation, based on difficulty.
  */
-public class EnemyGenerator {
+public class EnemyGenerator implements Generator {
 
     private static final int MAX_ENEMIES = 2;
     private static final Random RANDOM = new Random();
@@ -28,33 +24,25 @@ public class EnemyGenerator {
     private EnemyCharacter levelEnemy;
 
     /**
-     * Create an enemy generator.
-     * 
-     * @param level - current level
+     * Creates an enemy generator. Must be initialized.
      */
     public EnemyGenerator() {
     }
 
-    /**
-     * Initializes the enemyGenerator and generates the first enemy.
-     */
-    public void init(final Level level) {
+    @Override
+    public final void init(final Level level) {
         this.level = level;
-        this.levelEnemy = level.getEnemyCharacter();
+        this.levelEnemy = this.level.getEnemyCharacter();
     }
 
-    /**
-     * Does a tick of the enemy generator.
-     */
-    public void update() {
+    @Override
+    public final void update() {
         final Set<Enemy> enemies = GameController.getInstance().getGameModel().getEnemiesSet();
 
         final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
-        if (enemies.size() < MAX_ENEMIES) {
-            if (platforms.size() > 0) {
-                 Platform platform = GameController.getInstance().getGameModel().getTopPlatform();
-                 generateEnemy(platform);
-            }
+        if (enemies.size() < MAX_ENEMIES && !platforms.isEmpty()) {
+             Platform platform = GameController.getInstance().getGameModel().getTopPlatform();
+             generateEnemy(platform);
         }
     }
 

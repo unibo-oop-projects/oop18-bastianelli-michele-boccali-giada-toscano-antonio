@@ -17,7 +17,7 @@ import utils.Box2DUtils;
 /**
  * Generates platforms based on player height and difficulty level.
  */
-public class PlatformGenerator {
+public class PlatformGenerator implements Generator {
 
     private static final int MAX_PLATFORMS = 20;
     private static final double PLATFORM_SPACING = 100.0;
@@ -30,7 +30,7 @@ public class PlatformGenerator {
     /**
      * Generates platforms based on level.
      * 
-     * @param level to generate
+     *
      */
     public PlatformGenerator() {
     }
@@ -51,8 +51,10 @@ public class PlatformGenerator {
 
     /**
      * Generates the starting platforms.
+     * 
+     * @param level to generate
      */
-    public void initLevel(Level level) {
+    public void init(final Level level) {
         this.level = level;
         double fill = 0;
         // stub platform to get height
@@ -61,29 +63,23 @@ public class PlatformGenerator {
                 .getDimension().y;
 
         while (fill < CommonStrings.WINDOW_WIDTH) {
-                        //final Point2D position = new Point2D(fill, CommonStrings.WINDOW_HEIGHT - platformHeight);
-                        final Point2D position = new Point2D(fill, GameController.getInstance().getGameView().getViewDimension().getHeight() - 100);
-                        //Log.add(position.getX() + " " + position.getY());
-                        Platform newPlatform = AbstractFactory.createPlatform(platformType, Box2DUtils.pointToVec(position));
-                        GameController.getInstance().getGameModel().addEntityToMap(newPlatform, newPlatform.getBody());
-                        GameController.getInstance().getGameModel().setTopPlatform(newPlatform);
-                        //Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
-                        fill += newPlatform.getDimension().x;
-                }
-                //Platform centerPlatform = AbstractFactory.createPlatform(platformType, new Vec2((float) GameController.getInstance().getGameView().getViewDimension().getWidth() / 2, (float) (DELTA_HEIGHT - PLATFORM_SPACING)));
-                //Log.add(centerPlatform.getViewPosition() + "");
-                //GameController.getInstance().getGameModel().setTopPlatform(centerPlatform);
-                while (GameController.getInstance().getGameModel().getPlatformSet().size() < MAX_PLATFORMS) {
-                        final Point2D position = calculatePlatformPosition();
-                        Platform newPlatform = AbstractFactory.createPlatform(platformType, Box2DUtils.pointToVec(position));
-                        GameController.getInstance().getGameModel().addEntityToMap(newPlatform, newPlatform.getBody());
-                        GameController.getInstance().getGameModel().setTopPlatform(newPlatform);
-                        //Log.add("Platforms: " + GameController.getInstance().getGameModel().getPlatformSet().size());
-                }
+            final Point2D position = new Point2D(fill,
+                    GameController.getInstance().getGameView().getViewDimension().getHeight() - 100);
+
+            Platform newPlatform = AbstractFactory.createPlatform(platformType, Box2DUtils.pointToVec(position));
+            GameController.getInstance().getGameModel().addEntityToMap(newPlatform, newPlatform.getBody());
+            GameController.getInstance().getGameModel().setTopPlatform(newPlatform);
+            fill += newPlatform.getDimension().x;
         }
-        
-        
-private Point2D calculatePlatformPosition() {
+        while (GameController.getInstance().getGameModel().getPlatformSet().size() < MAX_PLATFORMS) {
+            final Point2D position = calculatePlatformPosition();
+            Platform newPlatform = AbstractFactory.createPlatform(platformType, Box2DUtils.pointToVec(position));
+            GameController.getInstance().getGameModel().addEntityToMap(newPlatform, newPlatform.getBody());
+            GameController.getInstance().getGameModel().setTopPlatform(newPlatform);
+        }
+    }
+
+    private Point2D calculatePlatformPosition() {
 
         final double maxHeight = GameController.getInstance().getGameModel().getMaxHeight();
         final double levelDifficulty = level.getDifficulty();
@@ -125,11 +121,7 @@ private Point2D calculatePlatformPosition() {
 
         final double platformY = topPlatform.getPhysicPosition().y - spacing;
 
-
         final Point2D generatedPlatform = new Point2D(platformX, platformY);
-        if (generatedPlatform.distance(Box2DUtils.vecToPoint(topPlatform.getPhysicPosition())) > DELTA_HEIGHT) {
-            // TODO: check max distance
-        }
         return generatedPlatform;
     }
 
