@@ -5,7 +5,9 @@ package enumerators;
  * to contain at least its width and height
  */
 public enum PlatformType implements SpecificType {
-    SIMPLE("brick.png", 70, 10), SUPERJUMP("brick.png", 70, 10), ONEJUMP("brick.png", 70, 10);
+    SIMPLE("platf.png", 70, 10),
+    SUPERJUMP("superplatf.png", 70, 10),
+    ONEJUMP("oneplatf.png", 70, 10);
 
     private int width;
     private int height;

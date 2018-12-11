@@ -67,7 +67,6 @@ public final class GameModel {
         if (Math.round(player.getPhysicPosition().y) > maxHeight) {
             maxHeight = player.getPhysicPosition().y;
         }
-        Log.add("entsize = " + entitiesMap.values().size() + " bodies = " + world.getBodyCount() + " y = " + player.getPhysicPosition().x);
     }
 
     /**

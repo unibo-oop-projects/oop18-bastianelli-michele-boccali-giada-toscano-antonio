@@ -14,20 +14,15 @@ import factories.AbstractFactory;
 import utils.EntityCreationUtils;
 
 /**
- * Class that handles the enemy generation, based on difficulty.
+ * Class that handles the enemy generation, based on difficulty. Must be initialized.
  */
 public class EnemyGenerator implements Generator {
 
     private static final int MAX_ENEMIES = 2;
+    private static final int DEFAULT_ENEMY_SPAWN_RATE = 5;
     private static final Random RANDOM = new Random();
     private Level level;
     private EnemyCharacter levelEnemy;
-
-    /**
-     * Creates an enemy generator. Must be initialized.
-     */
-    public EnemyGenerator() {
-    }
 
     @Override
     public final void init(final Level level) {
@@ -41,15 +36,18 @@ public class EnemyGenerator implements Generator {
 
         final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
         if (enemies.size() < MAX_ENEMIES && !platforms.isEmpty()) {
-             Platform platform = GameController.getInstance().getGameModel().getTopPlatform();
+             final Platform platform = GameController.getInstance().getGameModel().getTopPlatform();
              generateEnemy(platform);
         }
     }
 
     private void generateEnemy(final Platform platform) {
-        final Vec2 pos = EntityCreationUtils.getPositionOnPlatform(platform, levelEnemy.getWidth(), levelEnemy.getHeight());
-        final Enemy enemy = AbstractFactory.createEnemy(levelEnemy, pos);
-        GameController.getInstance().getGameModel().addEntityToMap(enemy, enemy.getBody());
-        Log.add("generated enemy on " + pos.x + "-" + pos.y);
+        final int spawnRate = (int) (DEFAULT_ENEMY_SPAWN_RATE / level.getDifficulty());
+        if (RANDOM.nextInt(spawnRate) == 0 && !platform.isBusy()) {
+            final Vec2 pos = EntityCreationUtils.getPositionOnPlatform(platform, levelEnemy.getWidth(), levelEnemy.getHeight());
+            final Enemy enemy = AbstractFactory.createEnemy(levelEnemy, pos);
+            GameController.getInstance().getGameModel().addEntityToMap(enemy, enemy.getBody());
+            Log.add("generated enemy on " + pos.x + "-" + pos.y);
+        }
     }
 }
