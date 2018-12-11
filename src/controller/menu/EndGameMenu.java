@@ -9,6 +9,7 @@ import view.menu.EndGameView;
 
 /**
  * EndGame controller. It extends Controller interface and is register in the EventBus.
+ * Create and handle the EndGameView
  */
 public class EndGameMenu extends EventBusConnection implements Controller {
 

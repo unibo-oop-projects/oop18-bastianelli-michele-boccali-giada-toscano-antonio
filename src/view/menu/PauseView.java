@@ -9,10 +9,17 @@ import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.VBox;
 import view.GenericView;
 
+/**
+ * Create a concrete pause view. Extends a GenericView.
+ */
 public class PauseView extends GenericView {
 
     private static final Double ROWS = 10.0;
 
+    /**
+     * PauseView constructor.
+     * @param c : Pause controller
+     */
     public PauseView(final Controller c) {
         super(c);
         final GridPane pane = new GridPane();

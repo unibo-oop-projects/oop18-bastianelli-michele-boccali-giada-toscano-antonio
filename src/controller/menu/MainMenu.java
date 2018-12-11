@@ -19,6 +19,9 @@ public class MainMenu extends EventBusConnection implements Controller {
 
     private final MainMenuView view;
 
+    /**
+     * MainMenu constructor.
+     */
     public MainMenu() {
         super();
         this.view = new MainMenuView(this);

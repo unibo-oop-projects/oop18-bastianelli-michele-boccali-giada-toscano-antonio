@@ -9,10 +9,17 @@ import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.VBox;
 import view.GenericView;
 
+/**
+ * Create a concrete end game view. Extends a GenericView.
+ */
 public class EndGameView extends GenericView {
 
     private static final Double ROWS = 2.0;
 
+    /**
+     * EndGameView constructor.
+     * @param c : EndGame controller
+     */
     public EndGameView(final Controller c) {
         super(c);
         final GridPane pane = new GridPane();

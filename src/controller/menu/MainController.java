@@ -5,7 +5,7 @@ import com.google.common.eventbus.Subscribe;
 import common.events.SceneEvent;
 
 /**
- * The main application controller
+ * The main application controller.
  */
 public interface MainController {
 
@@ -17,8 +17,8 @@ public interface MainController {
     /**
      * Method to handle SceneEvent from an EventBus.
      * 
-     * @param event
+     * @param event : the SceneEvent
      */
     @Subscribe
-    void handleSceneEvent(final SceneEvent event);
+    void handleSceneEvent(SceneEvent event);
 }

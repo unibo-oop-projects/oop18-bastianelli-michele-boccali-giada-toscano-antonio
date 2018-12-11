@@ -9,6 +9,11 @@ import view.GenericView;
  */
 public class MsgEventButton extends AbstractEventButton {
 
+    /**
+     * MsgEventButton constructor.
+     * @param view : the view
+     * @param msgString : button message and text
+     */
     public MsgEventButton(final GenericView view, final String msgString) {
         super(view, msgString);
         this.getButton().setText(msgString);

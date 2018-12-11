@@ -15,6 +15,9 @@ public class StatisticMenu extends EventBusConnection implements Controller {
 
     private final StatisticsView view;
 
+    /**
+     * StatisticMenu contructor.
+     */
     public StatisticMenu() {
         super();
         this.view = new StatisticsView(this);
@@ -22,18 +25,14 @@ public class StatisticMenu extends EventBusConnection implements Controller {
 
     @Override
     public final void sendMsg(final String msg) {
-        switch (msg) {
-        case MsgStrings.MENU:
+       if (msg.equals(MsgStrings.MENU)) {
             getBus().post(new SceneEvent(SceneType.MENU));
             getBus().unregister(this);
-            break;
-        default:
-            break;
         }
     }
 
     @Override
-    public GenericView getView() {
+    public final GenericView getView() {
         return view;
     }
 

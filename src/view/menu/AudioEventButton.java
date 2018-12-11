@@ -13,9 +13,13 @@ import view.GenericView;
  */
 public class AudioEventButton extends AbstractEventButton {
 
-    private final Image FIRST = new Image("images/sound.png", 25, 25, true, true);
-    private final Image SECOND = new Image("images/mute.png", 25, 25, true, true);
+    private static final Image FIRST = new Image("images/sound.png", 25, 25, true, true);
+    private static final Image SECOND = new Image("images/mute.png", 25, 25, true, true);
 
+    /**
+     * Audio Button contstructor.
+     * @param view : the view that create the concrete button
+     */
     public AudioEventButton(final GenericView view) {
         super(view, MsgStrings.SWITCH_AUDIO_MODE);
         super.getButton().setGraphic(new ImageView(BackgroundMusic.getInstance().isOn() ? FIRST : SECOND));
@@ -26,7 +30,7 @@ public class AudioEventButton extends AbstractEventButton {
     }
 
     @Override
-    public void setAction() {
+    public final void setAction() {
         this.chooseImageBtn();
     }
 }

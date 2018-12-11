@@ -11,12 +11,19 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import view.GenericView;
 
+/**
+ * Create a concrete login view. Extends a GenericView.
+ */
 public class LoginView extends GenericView {
 
     private final TextField usernameField;
     private final PasswordField passwordField;
     private final Label error;
 
+    /**
+     * LoginView constructor.
+     * @param c : Login controller
+     */
     public LoginView(final Controller c) {
         super(c);
         final BorderPane borderPane = new BorderPane();

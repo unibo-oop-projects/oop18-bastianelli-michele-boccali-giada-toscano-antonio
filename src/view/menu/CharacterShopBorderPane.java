@@ -12,6 +12,9 @@ import model.user.CurrentUser;
 import model.user.UserDataInterface;
 import view.GenericView;
 
+/**
+ * Class that create a BorderPane with the single PlayerCharacter shop logic.
+ */
 public abstract class CharacterShopBorderPane extends BorderPane {
 
     private final Button buyBtn;
@@ -19,6 +22,11 @@ public abstract class CharacterShopBorderPane extends BorderPane {
     private final PlayerCharacter character;
     private final GenericView view;
 
+    /**
+     * CharacterShopBorderPane constructor.
+     * @param character : the character
+     * @param view : the view that create the concrete instance
+     */
     public CharacterShopBorderPane(final PlayerCharacter character, final GenericView view) {
         super();
         this.character = character;
@@ -42,7 +50,7 @@ public abstract class CharacterShopBorderPane extends BorderPane {
 
     /**
      * Disable set button of current or locked characters, enable other Disable buy
-     * button if character is unlocked
+     * button if character is unlocked.
      */
     public void setButtonActivation() {
         final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
@@ -60,14 +68,25 @@ public abstract class CharacterShopBorderPane extends BorderPane {
         this.checkTooExpensive();
     }
 
+    /**
+     * Set buy button disable to active.
+     * @param active : true if button is disable, false otherwise
+     */
     public void setBuyActivation(final Boolean active) {
         buyBtn.setDisable(active);
     }
 
+    /**
+     * Set select button disable to active.
+     * @param active : true if button is disable, false otherwise
+     */
     public void setSelectActivation(final Boolean active) {
         selectBtn.setDisable(active);
     }
 
+    /**
+     * Set select button disable if there are enought coin.
+     */
     public void checkTooExpensive() {
         final int coin = CurrentUser.getInstance().getUser().getUserData().getCoin();
         if (coin < this.character.getCost()) {
@@ -76,11 +95,14 @@ public abstract class CharacterShopBorderPane extends BorderPane {
     }
 
     /**
-     * Abstract method to be implemented to get character before button event is
-     * send to the EventBus
+     * Abstract method to be implemented to get character before button event is send to the EventBus.
      */
     public abstract void selectCharacter();
 
+    /**
+     * Get the playerCharacter.
+     * @return the player
+     */
     public PlayerCharacter getCharacter() {
         return character;
 

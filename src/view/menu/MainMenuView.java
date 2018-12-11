@@ -16,6 +16,9 @@ import javafx.scene.layout.VBox;
 import model.user.CurrentUser;
 import view.GenericView;
 
+/**
+ * Create a concrete main menu view. Extends a GenericView.
+ */
 public class MainMenuView extends GenericView {
 
     private static final String WELCOME = "Welcome ";
@@ -26,6 +29,10 @@ public class MainMenuView extends GenericView {
     private final Label score;
     private final Label coin;
 
+    /**
+     * MainMenuView constructor.
+     * @param c : MainManu controller
+     */
     public MainMenuView(final Controller c) {
         super(c);
         final BorderPane borderPane = new BorderPane();
@@ -73,14 +80,26 @@ public class MainMenuView extends GenericView {
         return buttons;
     }
 
-    public void setTitle(final String title) {
-        this.title.setText(WELCOME + title);
+    /**
+     * Method to set the name of the player.
+     * @param playerName : title to add
+     */
+    public void setTitle(final String playerName) {
+        this.title.setText(WELCOME + playerName);
     }
 
+    /**
+     * Method to set player score.
+     * @param score : score to set
+     */
     public void setScore(final String score) {
         this.score.setText(SCORE + score);
     }
 
+    /**
+     * Method to set player coin.
+     * @param coin : coin to set
+     */
     public void setCoin(final String coin) {
         this.coin.setText(COIN + coin);
     }

@@ -16,6 +16,9 @@ public class PauseMenu extends EventBusConnection implements Controller {
 
     private final PauseView view;
 
+    /**
+     * PauseMenu constructor.
+     */
     public PauseMenu() {
         super();
         view = new PauseView(this);
@@ -42,7 +45,7 @@ public class PauseMenu extends EventBusConnection implements Controller {
     }
 
     @Override
-    public GenericView getView() {
+    public final GenericView getView() {
         return view;
     }
 

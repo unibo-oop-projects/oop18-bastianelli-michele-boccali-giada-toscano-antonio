@@ -15,7 +15,7 @@ import javafx.scene.layout.TilePane;
 import view.GenericView;
 
 /**
- * Create a concrete shop view that extends a GenericView.
+ * Create a concrete shop view. Extends a GenericView.
  */
 public class ShopView extends GenericView {
 
@@ -23,9 +23,8 @@ public class ShopView extends GenericView {
     private final List<CharacterShopBorderPane> charactersList;
 
     /**
-     * Shop view constructor.
-     * 
-     * @param c : View controller
+     * MainMenuView constructor.
+     * @param c : MainManu controller
      */
     public ShopView(final Controller c) {
         super(c);

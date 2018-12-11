@@ -12,6 +12,9 @@ import model.user.CurrentUser;
 import model.user.UserDataInterface;
 import view.GenericView;
 
+/**
+ * Create a concrete statistic view. Extends a GenericView.
+ */
 public class StatisticsView extends GenericView {
 
     private static final String COIN = "Coin: ";
@@ -23,7 +26,7 @@ public class StatisticsView extends GenericView {
 
     /**
      * StatisticView constructor.
-     * @param c : View controller.
+     * @param c : Statistic controller.
      */
     public StatisticsView(final Controller c) {
         super(c);

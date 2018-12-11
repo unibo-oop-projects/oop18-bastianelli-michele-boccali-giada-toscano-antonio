@@ -20,7 +20,7 @@ public class MainControllerImpl extends EventBusConnection implements MainContro
 
     /**
      * Create the mail controller and call EventBusConnection constructor.
-     * @param sceneSwitcher : the application stage
+     * @param switcher : the application stage
      */
     public MainControllerImpl(final SceneSwitcher switcher) {
         super();
