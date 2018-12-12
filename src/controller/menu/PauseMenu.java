@@ -5,6 +5,7 @@ import common.MsgStrings;
 import common.events.SceneEvent;
 import controller.GameController;
 import enumerators.SceneType;
+import model.user.CurrentUser;
 import view.BackgroundMusic;
 import view.GenericView;
 import view.menu.PauseView;
@@ -22,6 +23,9 @@ public class PauseMenu extends EventBusConnection implements Controller {
     public PauseMenu() {
         super();
         view = new PauseView(this);
+        this.view.getInfo().setCoin(String.valueOf(CurrentUser.getInstance().getUser().getUserData().getCoin()));
+        this.view.getInfo().setScore(String.valueOf(CurrentUser.getInstance().getUser().getUserData().getMaxHeight()));
+   
     }
 
     @Override

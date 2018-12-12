@@ -10,10 +10,10 @@ import enumerators.Level;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import model.user.CurrentUser;
+import view.CoinScoreInfo;
 import view.GenericView;
 
 /**
@@ -22,12 +22,9 @@ import view.GenericView;
 public class MainMenuView extends GenericView {
 
     private static final String WELCOME = "Welcome ";
-    private static final String SCORE = "Score: ";
-    private static final String COIN = "Coin: ";
 
     private final Label title;
-    private final Label score;
-    private final Label coin;
+    private final CoinScoreInfo info;
 
     /**
      * MainMenuView constructor.
@@ -41,11 +38,8 @@ public class MainMenuView extends GenericView {
         title = new Label();
         title.setId("title");
         final VBox titleBox = new VBox();
-        score = new Label("0");
-        coin = new Label("0");
-        final HBox infoBox = new HBox();
-        infoBox.getChildren().addAll(score, coin);
-        titleBox.getChildren().addAll(title, infoBox);
+         info = new CoinScoreInfo();
+        titleBox.getChildren().addAll(title, info.getHBox());
 
         borderPane.setTop(titleBox);
 
@@ -89,19 +83,10 @@ public class MainMenuView extends GenericView {
     }
 
     /**
-     * Method to set player score.
-     * @param score : score to set
+     * Method to get the instance with score and coin information.
+     * @return the coinScoreInfoView
      */
-    public void setScore(final String score) {
-        this.score.setText(SCORE + score);
+    public CoinScoreInfo getInfo() {
+        return info;
     }
-
-    /**
-     * Method to set player coin.
-     * @param coin : coin to set
-     */
-    public void setCoin(final String coin) {
-        this.coin.setText(COIN + coin);
-    }
-
 }

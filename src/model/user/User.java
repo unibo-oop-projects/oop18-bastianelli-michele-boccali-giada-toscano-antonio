@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 public final class User implements Serializable {
 
-    private static transient final long serialVersionUID = 1189272148450093523L;
+    private static final transient long serialVersionUID = 1189272148450093523L;
 
     private UserDataInterface userData;
     private UserProfile userProfile;

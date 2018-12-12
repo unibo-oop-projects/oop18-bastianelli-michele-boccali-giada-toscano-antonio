@@ -4,6 +4,7 @@ import common.EventBusConnection;
 import common.MsgStrings;
 import common.events.SceneEvent;
 import enumerators.SceneType;
+import model.user.CurrentUser;
 import view.GenericView;
 import view.menu.EndGameView;
 
@@ -21,6 +22,8 @@ public class EndGameMenu extends EventBusConnection implements Controller {
     public EndGameMenu() {
         super();
         view = new EndGameView(this);
+        this.view.getInfo().setCoin(String.valueOf(CurrentUser.getInstance().getUser().getUserData().getCoin()));
+        this.view.getInfo().setScore(String.valueOf(CurrentUser.getInstance().getUser().getUserData().getMaxHeight()));
     }
 
     @Override
@@ -32,9 +35,6 @@ public class EndGameMenu extends EventBusConnection implements Controller {
             break;
         case MsgStrings.RESTART:
             getBus().post(new SceneEvent(SceneType.NEW_GAME));
-//            GameController.getInstance().initNewGame(
-//                    CurrentUser.getInstance().getUser().getUserData().getCurrentCharacter(),
-//                    CurrentUser.getInstance().getCurrentLevel());
             getBus().unregister(this);
             break;
         default:

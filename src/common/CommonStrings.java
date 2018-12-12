@@ -6,7 +6,7 @@ package common;
 public final class CommonStrings {
 
     public static final int WINDOW_WIDTH = 600;
-    public static final int WINDOW_HEIGHT = 800;
+    public static final int WINDOW_HEIGHT = 700;
     public static final double SCALING_FACTOR = 1.0;
 
     public static final char FIELD_SEPARATOR = ';';

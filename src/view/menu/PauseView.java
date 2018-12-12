@@ -7,6 +7,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.VBox;
+import view.CoinScoreInfo;
 import view.GenericView;
 
 /**
@@ -14,8 +15,9 @@ import view.GenericView;
  */
 public class PauseView extends GenericView {
 
-    private static final Double ROWS = 10.0;
-
+    private static final Double ROWS = 3.0;
+    private final CoinScoreInfo info;
+    
     /**
      * PauseView constructor.
      * @param c : Pause controller
@@ -27,6 +29,8 @@ public class PauseView extends GenericView {
 
         final RowConstraints title = new RowConstraints();
         title.setPercentHeight(super.getDimension().getHeight() / ROWS);
+        final RowConstraints infoRow = new RowConstraints();
+        infoRow.setPercentHeight(super.getDimension().getHeight() / ROWS);
         final RowConstraints options = new RowConstraints();
         options.setPercentHeight(super.getDimension().getHeight() / ROWS * 2);
         pane.getRowConstraints().addAll(title, options);
@@ -34,7 +38,7 @@ public class PauseView extends GenericView {
         // buttons
         final Label titleLabel = new Label(MsgStrings.PAUSE);
         titleLabel.setId("title");
-
+        info = new CoinScoreInfo();
         final VBox optionBtn = new VBox();
 
         final Button menuBtn = new MsgEventButton(this, MsgStrings.MENU).getButton();
@@ -45,7 +49,16 @@ public class PauseView extends GenericView {
 
         int i = 0;
         pane.add(titleLabel, 0, i++);
+        pane.add(info.getHBox(), 0, i++);
         pane.add(optionBtn, 0, i++);
+    }
+    
+    /**
+     * Method to get the instance with score and coin information.
+     * @return the coinScoreInfoView
+     */
+    public CoinScoreInfo getInfo() {
+        return info;
     }
 
 }
