@@ -16,6 +16,10 @@ public class GenericView {
     private final AnchorPane anchor;
     private final Controller controller;
 
+    /**
+     * Generates a view.
+     * @param c - the controller for this view
+     */
     public GenericView(final Controller c) {
         super();
         this.anchor = new AnchorPane();
@@ -25,18 +29,18 @@ public class GenericView {
     }
 
     /**
-     * Add node in the anchorPane. It must be call to create
+     * Add node in the anchorPane. It must be called to create it.
      * 
-     * @param node to add
+     * @param child - node to add
      */
     public void init(final Node child) {
         this.anchor.getChildren().add(child);
     }
 
     /**
-     * Add node in the anchorPane and set anchor offset between node and anchor
+     * Add node in the anchorPane and set anchor offset between node and anchor.
      * 
-     * @param node
+     * @param child  : to be added
      * @param top    : top offset
      * @param buttom : buttom offset
      * @param left   : left offset
@@ -61,7 +65,7 @@ public class GenericView {
     }
 
     /**
-     * Returns the dimension of the window
+     * Returns the dimension of the window.
      * 
      * @return the dimension of the window
      */

@@ -12,6 +12,9 @@ import javafx.scene.Scene;
 import model.GameModel;
 import view.GameView;
 
+/**
+ * Interface for the GameController.
+ */
 public interface GameControllerInterface extends Controller {
 
     /**
@@ -32,6 +35,9 @@ public interface GameControllerInterface extends Controller {
      */
     void pauseGame();
 
+    /**
+     * Stops the game and makes it ready for another game.
+     */
     void stopGame();
 
     /**
@@ -52,7 +58,7 @@ public interface GameControllerInterface extends Controller {
      * @return game model
      */
     GameModel getGameModel();
-    
+
     /**
      * Returns the game view.
      * @return game view

@@ -5,6 +5,11 @@ package controller;
  */
 public interface HUD {
 
+    /**
+     * Initializes the HUD for a new game.
+     * @param maxHeight - max height reached
+     * @param coins - player's coins
+     */
     void init(int maxHeight, int coins);
 
     /**
@@ -31,7 +36,7 @@ public interface HUD {
     /**
      * Sets the max height reached.
      * 
-     * @param currentY - height reached
+     * @param maxHeight - the max height the player has reached.
      */
     void setMaxHeight(int maxHeight);
 

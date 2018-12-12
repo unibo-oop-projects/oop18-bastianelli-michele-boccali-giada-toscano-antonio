@@ -11,29 +11,26 @@ import javafx.geometry.Point2D;
  */
 public class Camera extends EventBusConnection {
 
-    private static Point2D cameraPosition;
+    private Point2D cameraPosition;
 
     private static final double CAMERA_THRESHOLD = CommonStrings.WINDOW_HEIGHT / 2;
-
-    private double yDifference = 0;
-    private double lastY = 0;
-    private double lastMaxHeight = 0;
 
     /**
      * Constructor for the camera.
      */
     public Camera() {
         super();
-        Camera.cameraPosition = new Point2D(0, 0);
+        this.cameraPosition = new Point2D(0, 0);
     }
 
-	/**
-	 * Returns the position in the camera from the view position.
-	 * @param viewPoint - point in view
-	 * @return point in view
-	 */
-    public static Point2D viewPointToCamera(final Point2D viewPoint) {
-        return new Point2D(viewPoint.getX() + cameraPosition.getX(), viewPoint.getY() + cameraPosition.getY());
+    /**
+     * Returns the position in the camera from the view position.
+     * 
+     * @param viewPoint - point in view
+     * @return point in view
+     */
+    public Point2D viewPointToCamera(final Point2D viewPoint) {
+        return new Point2D(viewPoint.getX() + this.cameraPosition.getX(), viewPoint.getY() + this.cameraPosition.getY());
     }
 
     /**
@@ -42,19 +39,19 @@ public class Camera extends EventBusConnection {
      * @param cameraPoint - point in view
      * @return point in view
      */
-    public static Point2D cameraPointToView(final Point2D cameraPoint) {
-        return new Point2D(cameraPoint.getX() - cameraPosition.getX(), cameraPoint.getY() - cameraPosition.getY());
+    public Point2D cameraPointToView(final Point2D cameraPoint) {
+        return new Point2D(cameraPoint.getX() - this.cameraPosition.getX(), cameraPoint.getY() - this.cameraPosition.getY());
     }
 
     /**
-	 * Updates the camera.
-	 */
-	public void update() {
-		final double y = GameController.getInstance().getGameModel().getPlayer().getViewPosition().y;
-		if (y < CAMERA_THRESHOLD) {	
-			cameraPosition = cameraPosition.add(0, CAMERA_THRESHOLD - y);
-		}
-	}
+     * Updates the camera.
+     */
+    public void update() {
+        final double y = GameController.getInstance().getGameModel().getPlayer().getViewPosition().y;
+        if (y < CAMERA_THRESHOLD) {
+            this.cameraPosition = this.cameraPosition.add(0, CAMERA_THRESHOLD - y);
+        }
+    }
 
     /**
      * Returns the actual camera position.
@@ -72,8 +69,8 @@ public class Camera extends EventBusConnection {
      * @param y of the point
      * @return <code>true</code> if the Y is not showed yet on camera
      */
-    public static boolean isYNotShowingYet(final float y) {
-        return ((double) -y < (double) cameraPosition.getY());
+    public boolean isYNotShowingYet(final float y) {
+        return ((double) -y < (double) this.cameraPosition.getY());
     }
 
     /**
@@ -82,8 +79,8 @@ public class Camera extends EventBusConnection {
      * @param y of the point
      * @return <code>true</code> if the Y is past the screen and the player
      */
-    public static boolean isYPastPlayer(final float y) {
-        return ((double) -y < (double) cameraPosition.getY() - (double) CommonStrings.WINDOW_HEIGHT);
+    public boolean isYPastPlayer(final float y) {
+        return ((double) -y < (double) this.cameraPosition.getY() - (double) CommonStrings.WINDOW_HEIGHT);
     }
 
 }

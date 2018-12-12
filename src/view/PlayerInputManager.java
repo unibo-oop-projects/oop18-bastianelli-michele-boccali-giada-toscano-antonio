@@ -15,16 +15,15 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import utils.Box2DUtils;
 
+/**
+ * Handles the game input from keyboard.
+ */
 public class PlayerInputManager extends EventBusConnection {
 
     private final Set<KeyCode> pressedKeys = new HashSet<>();
     private static final KeyCode LEFT_KEY = KeyCode.A;
     private static final KeyCode RIGHT_KEY = KeyCode.D;
     private static final KeyCode ESC_KEY = KeyCode.ESCAPE;
-
-    public PlayerInputManager() {
-        super();
-    }
 
     private void keyPressed(final KeyEvent event) {
         if (event.getEventType().equals(KeyEvent.KEY_PRESSED)) {

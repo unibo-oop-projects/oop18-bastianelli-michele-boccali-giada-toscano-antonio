@@ -151,7 +151,7 @@ public final class GameController extends EventBusConnection implements GameCont
 
     private void checkVictory(final double currentY) {
         if (currentY >= VICTORY_HEIGHT && !victory) {
-            int unlockedLevel = CurrentUser.getInstance().getUser().getUserData().getLevel().ordinal();
+            final int unlockedLevel = CurrentUser.getInstance().getUser().getUserData().getLevel().ordinal();
             try {
                 CurrentUser.getInstance().getUser().getUserData().setLevel(Level.values()[unlockedLevel + 1]);
             } catch (ArrayIndexOutOfBoundsException ex) {
