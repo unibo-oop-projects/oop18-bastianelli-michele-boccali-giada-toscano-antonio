@@ -13,13 +13,13 @@ import javafx.scene.media.MediaPlayer;
  */
 public final class BackgroundMusic {
 
-    private final static BackgroundMusic INSTANCE = new BackgroundMusic();
+    private static final BackgroundMusic INSTANCE = new BackgroundMusic();
 
-    private Optional<MediaPlayer> mediaPlayer;
+    private Optional<MediaPlayer> mediaPlayer = Optional.empty();
     private boolean isMusicOn;
 
     /**
-     * Background music status: on or off
+     * Background music status: on or off.
      * 
      * @return true if music is on, false otherwise
      */
@@ -27,7 +27,8 @@ public final class BackgroundMusic {
         return isMusicOn;
     }
 
-    private BackgroundMusic() {
+    private BackgroundMusic() { 
+        isMusicOn = false;
     }
 
     /**
@@ -83,7 +84,7 @@ public final class BackgroundMusic {
     }
 
     /**
-     * Return a singleton instance of Music
+     * Return a singleton instance of Music.
      * 
      * @return a singleton instance of Music
      */
