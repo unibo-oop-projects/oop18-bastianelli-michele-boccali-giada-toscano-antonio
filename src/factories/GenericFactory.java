@@ -2,9 +2,11 @@ package factories;
 
 import org.jbox2d.common.Vec2;
 
+import controller.GameController;
 import controller.entities.Entity;
 import enumerators.SpecificType;
 import model.entities.EntityModel;
+import view.GameView;
 import view.entities.EntityView;
 import view.entities.EntityViewImpl;
 
@@ -22,7 +24,8 @@ abstract class GenericFactory {
      * @return the entity view
      */
     protected EntityView createView(final EntityModel eModel) {
-        final EntityView view = new EntityViewImpl(eModel);
+        final GameView gView = GameController.getInstance().getGameView();
+        final EntityView view = new EntityViewImpl(eModel, eModel.getSpecificType(), gView);
         view.fitViewToDimension(false);
         return view;
     }
