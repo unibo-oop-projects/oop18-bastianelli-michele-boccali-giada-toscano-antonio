@@ -16,7 +16,7 @@ import factories.AbstractFactory;
  */
 public class PlatformGenerator implements Generator {
 
-    private static final int MAX_PLATFORMS = 20;
+    private static final int MAX_PLATFORMS = 40;
     private static final int SPECIAL_PLATFORM_CHANCE = 5;
 
     private static final double PLATFORM_SPACING = 100.0;

@@ -8,7 +8,6 @@ import common.events.EscEvent;
 import controller.menu.Controller;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
-import javafx.scene.Scene;
 import model.GameModel;
 import view.GameView;
 
@@ -78,13 +77,6 @@ public interface GameControllerInterface extends Controller {
      * @param level : level to be setted
      */
     void setLevel(Level level);
-
-    /**
-     * Returns the game scene.
-     * 
-     * @return the game scene
-     */
-    Scene getScene();
 
     /**
      * Method to handle an esc event.

@@ -187,11 +187,6 @@ public final class GameController extends EventBusConnection implements GameCont
     }
 
     @Override
-    public Scene getScene() {
-        return view.getScene();
-    }
-
-    @Override
     public void sendMsg(final String msg) {
         switch (msg) {
         case MsgStrings.END_GAME:
@@ -221,5 +216,10 @@ public final class GameController extends EventBusConnection implements GameCont
     @Subscribe
     public void handleCoinEvent(final CoinEvent event) {
         this.hud.addCoins(event.getCoinValue());
+    }
+
+    @Override
+    public Scene getScene() {
+        return view.getScene();
     }
 }
