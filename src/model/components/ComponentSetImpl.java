@@ -3,7 +3,6 @@ package model.components;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 public class ComponentSetImpl<T> implements ComponentSet<T> {
@@ -22,7 +21,7 @@ public class ComponentSetImpl<T> implements ComponentSet<T> {
 
     @Override
     public final void add(final T component) {
-        if (componentSet.containsValue(component)) {
+        if (componentSet.containsKey(component.getClass())) {
             throw new IllegalArgumentException("Component already included: " + component.toString());
         } else {
             componentSet.put(component.getClass(), component);
@@ -57,11 +56,6 @@ public class ComponentSetImpl<T> implements ComponentSet<T> {
     public final <C extends T> Set<Class<C>> getAllComponents() {
         // TODO Auto-generated method stub
         return null;
-    }
-
-    @Override
-    public final void forEach(final Consumer<T> action) {
-        stream().forEach(action);
     }
 
 }

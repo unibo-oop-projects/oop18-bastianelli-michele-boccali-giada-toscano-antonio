@@ -6,8 +6,6 @@ import controller.entities.Coin;
 import controller.entities.Entity;
 import enumerators.CoinType;
 import enumerators.SpecificType;
-import model.components.CoinValueImpl;
-import model.components.LifeImpl;
 import model.entities.CoinModel;
 import model.entities.EntityModel;
 import model.physics.BodyBuilderImpl;
@@ -41,6 +39,9 @@ public class FactoryCoin extends GenericFactory {
         return null;
     }
 
+    /**
+     * Simple coin specialization of Coin model.
+     */
     private static final class SimpleCoin extends CoinModel {
 
         private static final CoinType C_TYPE = CoinType.SIMPLE;
@@ -54,8 +55,8 @@ public class FactoryCoin extends GenericFactory {
                             .restitution(0)
                             .gravity(0)
                             .build());
-            this.add(new LifeImpl(this, 1, 1, 1));
-            this.add(new CoinValueImpl(1));
+            this.addDefaultCoinValue();
+            this.addDefaultLife();
         }
     }
 
