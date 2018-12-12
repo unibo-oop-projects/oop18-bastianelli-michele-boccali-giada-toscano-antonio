@@ -12,18 +12,16 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
-import view.CoinScoreInfo;
-import view.GenericView;
+import view.ScoreView;
 
 /**
  * Create a concrete main menu view. Extends a GenericView.
  */
-public class MainMenuView extends GenericView {
+public class MainMenuView extends ScoreView {
 
     private static final String WELCOME = "Welcome ";
 
     private final Label title;
-    private final CoinScoreInfo info;
 
     /**
      * MainMenuView constructor.
@@ -39,8 +37,7 @@ public class MainMenuView extends GenericView {
         title = new Label();
         title.setId("title");
         final VBox titleBox = new VBox();
-        info = new CoinScoreInfo();
-        titleBox.getChildren().addAll(title, info.getHBox());
+        titleBox.getChildren().addAll(title, super.getHBox());
 
         borderPane.setTop(titleBox);
 
@@ -83,12 +80,4 @@ public class MainMenuView extends GenericView {
         this.title.setText(WELCOME + playerName);
     }
 
-    /**
-     * Method to get the instance with score and coin information.
-     * 
-     * @return the coinScoreInfoView
-     */
-    public CoinScoreInfo getInfo() {
-        return info;
-    }
 }

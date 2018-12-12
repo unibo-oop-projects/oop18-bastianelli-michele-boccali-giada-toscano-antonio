@@ -26,8 +26,7 @@ public class MainMenu extends EventBusConnection implements Controller {
         super();
         this.view = new MainMenuView(this, CurrentUser.getInstance().getUser().getUserData().getLevel().ordinal());
         this.view.setTitle(CurrentUser.getInstance().getUser().getUserProfile().getUsername());
-        this.view.getInfo().setCoin(String.valueOf(CurrentUser.getInstance().getUser().getUserData().getCoin()));
-        this.view.getInfo().setScore(String.valueOf(CurrentUser.getInstance().getUser().getUserData().getMaxHeight()));
+        this.view.setInfo(CurrentUser.getInstance().getUser().getUserData().getCoin(), CurrentUser.getInstance().getUser().getUserData().getMaxHeight());
     }
 
     @Override

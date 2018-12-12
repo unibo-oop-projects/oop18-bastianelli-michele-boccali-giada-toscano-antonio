@@ -13,12 +13,13 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
-import view.GenericView;
+import javafx.scene.layout.VBox;
+import view.ScoreView;
 
 /**
  * Create a concrete shop view. Extends a GenericView.
  */
-public class ShopView extends GenericView {
+public class ShopView extends ScoreView {
 
     private PlayerCharacter characterSelected;
     private final List<CharacterShopBorderPane> charactersList;
@@ -36,8 +37,9 @@ public class ShopView extends GenericView {
         // top
         final Label title = new Label(MsgStrings.SHOP);
         title.setId("title");
-        final HBox titleBox = new HBox();
+        final VBox titleBox = new VBox();
         titleBox.getChildren().add(title);
+        titleBox.getChildren().add(super.getHBox());
 
         // center
         final TilePane charactersBox = new TilePane();

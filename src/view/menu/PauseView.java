@@ -7,16 +7,14 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.VBox;
-import view.CoinScoreInfo;
-import view.GenericView;
+import view.ScoreView;
 
 /**
  * Create a concrete pause view. Extends a GenericView.
  */
-public class PauseView extends GenericView {
+public class PauseView extends ScoreView {
 
     private static final Double ROWS = 3.0;
-    private final CoinScoreInfo info;
 
     /**
      * PauseView constructor.
@@ -39,7 +37,6 @@ public class PauseView extends GenericView {
         // buttons
         final Label titleLabel = new Label(MsgStrings.PAUSE);
         titleLabel.setId("title");
-        info = new CoinScoreInfo();
         final VBox optionBtn = new VBox();
 
         final Button menuBtn = new MsgEventButton(this, MsgStrings.MENU).getButton();
@@ -50,17 +47,8 @@ public class PauseView extends GenericView {
 
         int i = 0;
         pane.add(titleLabel, 0, i++);
-        pane.add(info.getHBox(), 0, i++);
+        pane.add(super.getHBox(), 0, i++);
         pane.add(optionBtn, 0, i++);
     }
-
-    /**
-     * Method to get the instance with score and coin information.
-     * 
-     * @return the coinScoreInfoView
-     */
-    public CoinScoreInfo getInfo() {
-        return info;
-    }
-
+    
 }

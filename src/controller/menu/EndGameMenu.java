@@ -22,8 +22,7 @@ public class EndGameMenu extends EventBusConnection implements Controller {
     public EndGameMenu() {
         super();
         view = new EndGameView(this);
-        this.view.getInfo().setCoin(String.valueOf(CurrentUser.getInstance().getUser().getUserData().getCoin()));
-        this.view.getInfo().setScore(String.valueOf(CurrentUser.getInstance().getUser().getUserData().getMaxHeight()));
+        this.view.setInfo(CurrentUser.getInstance().getUser().getUserData().getCoin(), CurrentUser.getInstance().getUser().getUserData().getMaxHeight());
     }
 
     @Override

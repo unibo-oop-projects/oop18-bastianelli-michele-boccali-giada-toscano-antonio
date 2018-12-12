@@ -7,16 +7,14 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.VBox;
-import view.CoinScoreInfo;
-import view.GenericView;
+import view.ScoreView;
 
 /**
  * Create a concrete end game view. Extends a GenericView.
  */
-public class EndGameView extends GenericView {
+public class EndGameView extends ScoreView {
 
     private static final Double ROWS = 3.0;
-    private final CoinScoreInfo info;
 
     /**
      * EndGameView constructor.
@@ -39,7 +37,6 @@ public class EndGameView extends GenericView {
         final VBox optionBtn = new VBox();
         final Label endLabel = new Label(MsgStrings.END_GAME);
         endLabel.setId("title");
-        info = new CoinScoreInfo();
         final Button menuButton = new MsgEventButton(this, MsgStrings.MENU).getButton();
         final Button restartBtn = new MsgEventButton(this, MsgStrings.RESTART).getButton();
 
@@ -47,17 +44,8 @@ public class EndGameView extends GenericView {
 
         int i = 0;
         pane.add(endLabel, 0, i++);
-        pane.add(info.getHBox(), 0, i++);
+        pane.add(super.getHBox(), 0, i++);
         pane.add(optionBtn, 0, i++);
-    }
-
-    /**
-     * Method to get the instance with score and coin information.
-     * 
-     * @return the coinScoreInfoView
-     */
-    public CoinScoreInfo getInfo() {
-        return info;
     }
 
 }

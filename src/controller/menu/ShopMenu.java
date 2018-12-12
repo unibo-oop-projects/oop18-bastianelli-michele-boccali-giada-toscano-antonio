@@ -32,7 +32,6 @@ public class ShopMenu extends EventBusConnection implements Controller {
         case MsgStrings.BUY_CHARACTER:
             CurrentUser.getInstance().getUser().getUserData().addCharacter(view.getSelectedPlayer());
             CurrentUser.getInstance().getUser().getUserData().subtractCoin(view.getSelectedPlayer().getCost());
-            System.out.println(CurrentUser.getInstance().getUser().getUserData().getCharacters());
             this.updateView();
             break;
         case MsgStrings.SET_CHARACTER:
@@ -56,6 +55,8 @@ public class ShopMenu extends EventBusConnection implements Controller {
     private void updateView() {
         final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
         this.view.updateActivation(data.getCharacters(), data.getCurrentCharacter(), data.getCoin());
+
+        this.view.setInfo(CurrentUser.getInstance().getUser().getUserData().getCoin(), CurrentUser.getInstance().getUser().getUserData().getMaxHeight());
     }
 
 }
