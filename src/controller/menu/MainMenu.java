@@ -3,7 +3,6 @@ package controller.menu;
 import java.util.Arrays;
 
 import common.MsgStrings;
-import common.SceneEventBusConnection;
 import enumerators.Level;
 import enumerators.SceneType;
 import model.user.CurrentUser;
@@ -14,7 +13,7 @@ import view.menu.MainMenuView;
 /**
  * The main menu controller class. This class create the MainMenuView.
  */
-public class MainMenu extends SceneEventBusConnection implements Controller {
+public class MainMenu extends AbstractMenuController {
 
     private final MainMenuView view;
 
@@ -26,11 +25,6 @@ public class MainMenu extends SceneEventBusConnection implements Controller {
         this.view = new MainMenuView(this, CurrentUser.getInstance().getUser().getUserData().getLevel().ordinal());
         this.view.setTitle(CurrentUser.getInstance().getUser().getUserProfile().getUsername());
         this.view.setInfo(CurrentUser.getInstance().getUser().getUserData().getCoin(), CurrentUser.getInstance().getUser().getUserData().getMaxHeight());
-    }
-
-    @Override
-    public final GenericView getView() {
-        return view;
     }
 
     @Override
@@ -54,6 +48,11 @@ public class MainMenu extends SceneEventBusConnection implements Controller {
             });
             break;
         }
+    }
+
+    @Override
+    public final GenericView getView() {
+        return view;
     }
 
 }

@@ -1,7 +1,6 @@
 package controller.menu;
 
 import common.MsgStrings;
-import common.SceneEventBusConnection;
 import enumerators.SceneType;
 import model.user.CurrentUser;
 import model.user.UserDataInterface;
@@ -12,7 +11,7 @@ import view.menu.ShopView;
  * Shop controller. It extends Controller interface and is register in the
  * EventBus. Create and handle the ShopView
  */
-public class ShopMenu extends SceneEventBusConnection implements Controller {
+public class ShopMenu extends AbstractMenuController {
 
     private final ShopView view;
 

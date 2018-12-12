@@ -68,7 +68,7 @@ public class LoginView extends GenericView {
     }
 
     /**
-     * Returns the given input username
+     * Returns the given input username.
      * 
      * @return the username
      */
@@ -77,7 +77,7 @@ public class LoginView extends GenericView {
     }
 
     /**
-     * Returns the given input password
+     * Returns the given input password.
      * 
      * @return the password
      */
@@ -86,7 +86,7 @@ public class LoginView extends GenericView {
     }
 
     /**
-     * Set the error message and set it visible
+     * Set the error message and set it visible.
      * 
      * @param errorMsg : String with the error message
      */

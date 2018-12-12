@@ -6,7 +6,6 @@ import javax.crypto.Cipher;
 
 import common.CommonStrings;
 import common.MsgStrings;
-import common.SceneEventBusConnection;
 import controller.FileUserManager;
 import enumerators.SceneType;
 import model.user.CurrentUser;
@@ -21,7 +20,7 @@ import view.menu.LoginView;
  * The login menu controller class. This class create the LoginView and manage
  * MsgEvent.
  */
-public class LoginMenu extends SceneEventBusConnection implements Controller {
+public class LoginMenu extends AbstractMenuController {
 
     private final LoginView view;
 

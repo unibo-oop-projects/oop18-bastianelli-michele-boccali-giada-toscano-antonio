@@ -1,6 +1,5 @@
 package controller.menu;
 
-import common.EventBusConnection;
 import common.MsgStrings;
 import common.events.SceneEvent;
 import controller.GameController;
@@ -13,7 +12,7 @@ import view.menu.PauseView;
 /**
  * The pause menu controller. This class create and handle the PauseView.
  */
-public class PauseMenu extends EventBusConnection implements Controller {
+public class PauseMenu extends AbstractMenuController {
 
     private final PauseView view;
 

@@ -9,7 +9,6 @@ import org.jbox2d.common.Vec2;
 import com.google.common.eventbus.Subscribe;
 
 import common.CommonStrings;
-import common.EventBusConnection;
 import common.Log;
 import common.MsgStrings;
 import common.SceneEventBusConnection;

@@ -1,7 +1,6 @@
 package controller.menu;
 
 import common.MsgStrings;
-import common.SceneEventBusConnection;
 import enumerators.SceneType;
 import model.user.CurrentUser;
 import view.GenericView;
@@ -11,7 +10,7 @@ import view.menu.EndGameView;
  * EndGame controller. It extends Controller interface and is register in the
  * EventBus. Create and handle the EndGameView
  */
-public class EndGameMenu extends SceneEventBusConnection implements Controller {
+public class EndGameMenu extends AbstractMenuController {
 
     private final EndGameView view;
 
