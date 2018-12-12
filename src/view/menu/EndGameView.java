@@ -20,6 +20,7 @@ public class EndGameView extends GenericView {
 
     /**
      * EndGameView constructor.
+     * 
      * @param c : EndGame controller
      */
     public EndGameView(final Controller c) {
@@ -52,6 +53,7 @@ public class EndGameView extends GenericView {
 
     /**
      * Method to get the instance with score and coin information.
+     * 
      * @return the coinScoreInfoView
      */
     public CoinScoreInfo getInfo() {

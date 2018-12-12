@@ -52,9 +52,10 @@ public interface GameControllerInterface extends Controller {
      * @return game model
      */
     GameModel getGameModel();
-    
+
     /**
      * Returns the game view.
+     * 
      * @return game view
      */
     GameView getGameView();

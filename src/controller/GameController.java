@@ -199,7 +199,6 @@ public final class GameController extends EventBusConnection implements GameCont
     }
 
     @Override
-    @Subscribe
     public void handleKeyEvent(final EscEvent event) {
         Log.add("PAUSE");
         this.pauseGame();
@@ -208,6 +207,7 @@ public final class GameController extends EventBusConnection implements GameCont
 
     /**
      * Handle the coin event and adds the coin value to the score.
+     * 
      * @param event - the CoinEvent
      */
     @Subscribe

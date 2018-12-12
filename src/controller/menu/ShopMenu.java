@@ -10,8 +10,8 @@ import view.GenericView;
 import view.menu.ShopView;
 
 /**
- * Shop controller. It extends Controller interface and is register in the EventBus.
- * Create and handle the ShopView
+ * Shop controller. It extends Controller interface and is register in the
+ * EventBus. Create and handle the ShopView
  */
 public class ShopMenu extends EventBusConnection implements Controller {
 

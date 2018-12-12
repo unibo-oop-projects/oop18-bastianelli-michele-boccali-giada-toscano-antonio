@@ -25,6 +25,7 @@ public class ShopView extends GenericView {
 
     /**
      * MainMenuView constructor.
+     * 
      * @param c : MainManu controller
      */
     public ShopView(final Controller c) {
@@ -62,13 +63,15 @@ public class ShopView extends GenericView {
     }
 
     /**
-     * Set buttons enable or disable foreach player character. It must be call after creation to set button
-     * currectly.
+     * Set buttons enable or disable foreach player character. It must be call after
+     * creation to set button currectly.
+     * 
      * @param charactersSet : set of unlocked character
-     * @param current : the current character selected
-     * @param coin : actual coin owned
+     * @param current       : the current character selected
+     * @param coin          : actual coin owned
      */
-    public void updateActivation(final Set<PlayerCharacter> charactersSet, final PlayerCharacter current, final int coin) {
+    public void updateActivation(final Set<PlayerCharacter> charactersSet, final PlayerCharacter current,
+            final int coin) {
         for (final CharacterShopBorderPane characterShop : charactersList) {
             characterShop.setButtonActivation(charactersSet, current, coin);
         }

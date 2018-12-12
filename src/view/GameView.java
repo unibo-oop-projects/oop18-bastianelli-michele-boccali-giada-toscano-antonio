@@ -42,11 +42,10 @@ public final class GameView extends GenericView {
         super(c);
         this.fps = fps;
     }
-    
+
     public void init(final Level level) {
 
-        super.getAnchorPane().setStyle(
-                " -fx-background-image : url(" + level.getBackgroundPath() + ");");
+        super.getAnchorPane().setStyle(" -fx-background-image : url(" + level.getBackgroundPath() + ");");
 
         Scale scale = new Scale(CommonStrings.SCALING_FACTOR, CommonStrings.SCALING_FACTOR);
         scale.setPivotX(0);

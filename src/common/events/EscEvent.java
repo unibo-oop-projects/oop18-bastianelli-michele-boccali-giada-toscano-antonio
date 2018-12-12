@@ -2,6 +2,7 @@ package common.events;
 
 /**
  * Generate an Esc Event
+ * 
  * @author User
  *
  */

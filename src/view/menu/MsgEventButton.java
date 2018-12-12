@@ -11,7 +11,8 @@ public class MsgEventButton extends AbstractEventButton {
 
     /**
      * MsgEventButton constructor.
-     * @param view : the view
+     * 
+     * @param view      : the view
      * @param msgString : button message and text
      */
     public MsgEventButton(final GenericView view, final String msgString) {
@@ -20,6 +21,7 @@ public class MsgEventButton extends AbstractEventButton {
     }
 
     @Override
-    public void setAction() { }
+    public void setAction() {
+    }
 
 }

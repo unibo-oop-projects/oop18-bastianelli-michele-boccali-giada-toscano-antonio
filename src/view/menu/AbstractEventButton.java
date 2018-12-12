@@ -15,7 +15,8 @@ public abstract class AbstractEventButton {
 
     /**
      * AbstractEventButton constructor. It set button message and set button action.
-     * @param view : view who create the button
+     * 
+     * @param view      : view who create the button
      * @param msgString : message to be send
      */
     public AbstractEventButton(final GenericView view, final String msgString) {
@@ -28,12 +29,14 @@ public abstract class AbstractEventButton {
     }
 
     /**
-     * Action to do on button pression. It is called before sending the button message to the controller
+     * Action to do on button pression. It is called before sending the button
+     * message to the controller
      */
     public abstract void setAction();
 
     /**
      * Return the button intance.
+     * 
      * @return the button
      */
     public Button getButton() {
@@ -42,6 +45,7 @@ public abstract class AbstractEventButton {
 
     /**
      * Get the button message.
+     * 
      * @return button message
      */
     public String getMsg() {

@@ -12,6 +12,7 @@ public class SceneSwitcher {
 
     /**
      * Public constructor.
+     * 
      * @param stage : the main stage
      */
     public SceneSwitcher(final Stage stage) {
@@ -30,6 +31,7 @@ public class SceneSwitcher {
 
     /**
      * Set the given view scene as current scene.
+     * 
      * @param view : the view to set as current view
      */
     public void setScene(final GenericView view) {

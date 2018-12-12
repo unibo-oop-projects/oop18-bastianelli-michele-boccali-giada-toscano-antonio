@@ -36,12 +36,9 @@ public final class FileUserManager {
      */
     public static void update(final User user) {
         final Set<User> users = FileUserManager.load();
-        FileUserManager.searchUsername(users, user.getUserProfile().getUsername()).ifPresent(
-            e -> {System.out.println(users.remove(e));
-
-            System.out.println(users);
-            System.out.println(user);}
-        );
+        FileUserManager.searchUsername(users, user.getUserProfile().getUsername()).ifPresent(e -> {
+            users.remove(e);
+        });
         users.add(user);
         FileUserManager.save(users);
     }

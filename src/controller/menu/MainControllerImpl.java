@@ -10,8 +10,8 @@ import view.BackgroundMusic;
 import view.SceneSwitcher;
 
 /**
- * MainController implementation. This class handle SceneEvent.
- * Set the correct scene as Stage scene
+ * MainController implementation. This class handle SceneEvent. Set the correct
+ * scene as Stage scene
  */
 public class MainControllerImpl extends EventBusConnection implements MainController {
 
@@ -20,6 +20,7 @@ public class MainControllerImpl extends EventBusConnection implements MainContro
 
     /**
      * Create the mail controller and call EventBusConnection constructor.
+     * 
      * @param switcher : the application stage
      */
     public MainControllerImpl(final SceneSwitcher switcher) {

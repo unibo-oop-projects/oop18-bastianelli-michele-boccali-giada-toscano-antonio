@@ -27,7 +27,7 @@ public final class BackgroundMusic {
         return isMusicOn;
     }
 
-    private BackgroundMusic() { 
+    private BackgroundMusic() {
         isMusicOn = false;
     }
 

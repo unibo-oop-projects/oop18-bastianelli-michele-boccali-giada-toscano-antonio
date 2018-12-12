@@ -46,6 +46,7 @@ public final class User implements Serializable {
 
     /**
      * Return a list with info and descriprion about data and profile.
+     * 
      * @return a list of String
      */
     public List<String> getPublicInfo() {

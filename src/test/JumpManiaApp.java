@@ -12,6 +12,7 @@ public class JumpManiaApp extends Application {
 
     /**
      * Main.
+     * 
      * @param args : args passed to the main method
      */
     public static void main(final String[] args) {

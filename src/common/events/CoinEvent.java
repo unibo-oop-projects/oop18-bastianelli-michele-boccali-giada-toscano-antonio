@@ -5,7 +5,7 @@ package common.events;
  */
 public class CoinEvent implements Event {
 
-    private int coinValue;
+    private final int coinValue;
 
     public CoinEvent(final int coinValue) {
         this.coinValue = coinValue;
@@ -13,6 +13,7 @@ public class CoinEvent implements Event {
 
     /**
      * Get the coin value.
+     * 
      * @return the coin value
      */
     public final int getCoinValue() {

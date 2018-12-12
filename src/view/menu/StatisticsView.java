@@ -17,7 +17,8 @@ public class StatisticsView extends GenericView {
 
     /**
      * StatisticView constructor.
-     * @param c : Statistic controller.
+     * 
+     * @param c        : Statistic controller.
      * @param infoList : list with the info to display
      */
     public StatisticsView(final Controller c, final List<String> infoList) {

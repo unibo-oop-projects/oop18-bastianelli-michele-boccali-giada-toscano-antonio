@@ -27,11 +27,12 @@ public class Camera extends EventBusConnection {
         Camera.cameraPosition = new Point2D(0, 0);
     }
 
-	/**
-	 * Returns the position in the camera from the view position.
-	 * @param viewPoint - point in view
-	 * @return point in view
-	 */
+    /**
+     * Returns the position in the camera from the view position.
+     * 
+     * @param viewPoint - point in view
+     * @return point in view
+     */
     public static Point2D viewPointToCamera(final Point2D viewPoint) {
         return new Point2D(viewPoint.getX() + cameraPosition.getX(), viewPoint.getY() + cameraPosition.getY());
     }
@@ -47,14 +48,14 @@ public class Camera extends EventBusConnection {
     }
 
     /**
-	 * Updates the camera.
-	 */
-	public void update() {
-		final double y = GameController.getInstance().getGameModel().getPlayer().getViewPosition().y;
-		if (y < CAMERA_THRESHOLD) {	
-			cameraPosition = cameraPosition.add(0, CAMERA_THRESHOLD - y);
-		}
-	}
+     * Updates the camera.
+     */
+    public void update() {
+        final double y = GameController.getInstance().getGameModel().getPlayer().getViewPosition().y;
+        if (y < CAMERA_THRESHOLD) {
+            cameraPosition = cameraPosition.add(0, CAMERA_THRESHOLD - y);
+        }
+    }
 
     /**
      * Returns the actual camera position.

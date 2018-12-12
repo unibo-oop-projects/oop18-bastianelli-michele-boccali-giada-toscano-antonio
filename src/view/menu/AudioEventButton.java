@@ -18,6 +18,7 @@ public class AudioEventButton extends AbstractEventButton {
 
     /**
      * Audio Button contstructor.
+     * 
      * @param view : the view that create the concrete button
      */
     public AudioEventButton(final GenericView view) {

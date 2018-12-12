@@ -5,6 +5,12 @@ package controller;
  */
 public interface HUD {
 
+    /**
+     * HUD initialization method. It must be call to set HUD info.
+     * 
+     * @param maxHeight : initial max height reached
+     * @param coins     : initial coin catched
+     */
     void init(int maxHeight, int coins);
 
     /**
@@ -31,7 +37,7 @@ public interface HUD {
     /**
      * Sets the max height reached.
      * 
-     * @param currentY - height reached
+     * @param maxHeight : height reached
      */
     void setMaxHeight(int maxHeight);
 
@@ -41,6 +47,5 @@ public interface HUD {
      * @return the max height reached
      */
     int getMaxHeight();
-
 
 }

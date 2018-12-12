@@ -96,7 +96,7 @@ public final class GameModel {
         return entitiesMap.values().stream().filter(en -> en instanceof Enemy).map(en -> (Enemy) en)
                 .collect(Collectors.toSet());
     }
-    
+
     public Set<Coin> getCoinSet() {
         return entitiesMap.values().stream().filter(co -> co instanceof Coin).map(co -> (Coin) co)
                 .collect(Collectors.toSet());
@@ -198,6 +198,7 @@ public final class GameModel {
     public boolean isPlayerDead() {
         return playerDead;
     }
+
     /**
      * Create the player entity and put it into the entities set.
      * 
@@ -213,8 +214,8 @@ public final class GameModel {
     }
 
     /**
-     * Check the entities position and remove them. Also checks if the
-     * player is dead.
+     * Check the entities position and remove them. Also checks if the player is
+     * dead.
      */
     public void checkEntitiesToDelete() {
 //        final Iterator<Entity> entitiesIterator = GameController.getInstance().getGameModel().getAllEntities()
@@ -229,10 +230,8 @@ public final class GameModel {
 //            }
 //        }
 //    }
-        entitiesMap.values()
-                    .stream()
-                    .filter(e -> (!e.isAlive() || Camera.isYPastPlayer(e.getPhysicPosition().y)))
-                    .forEach(Entity::destroy);
+        entitiesMap.values().stream().filter(e -> (!e.isAlive() || Camera.isYPastPlayer(e.getPhysicPosition().y)))
+                .forEach(Entity::destroy);
         if (toBeDeletedMap.containsValue(player)) {
             playerDead = true;
         }
@@ -243,9 +242,7 @@ public final class GameModel {
      * Put all entities to the collection to be destroyed.
      */
     public void cleanAllEntities() {
-        entitiesMap.values()
-                    .stream()
-                    .forEach(Entity::destroy);
+        entitiesMap.values().stream().forEach(Entity::destroy);
         deleteEntities();
     }
 
@@ -264,14 +261,12 @@ public final class GameModel {
 //                }
 //                toBeDeletedMap.clear();
 
-                toBeDeletedMap.keySet()
-                                .stream()
-                                .forEach(b -> {
-                                    world.destroyBody(b);
-                                    if (entitiesMap.containsKey(b)) {
-                                        entitiesMap.remove(b);
-                                    }
-                                });
+                toBeDeletedMap.keySet().stream().forEach(b -> {
+                    world.destroyBody(b);
+                    if (entitiesMap.containsKey(b)) {
+                        entitiesMap.remove(b);
+                    }
+                });
                 toBeDeletedMap.clear();
             }
         } else {

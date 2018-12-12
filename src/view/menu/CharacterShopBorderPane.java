@@ -24,8 +24,9 @@ public abstract class CharacterShopBorderPane extends BorderPane {
 
     /**
      * CharacterShopBorderPane constructor.
+     * 
      * @param character : the character
-     * @param view : the view that create the concrete instance
+     * @param view      : the view that create the concrete instance
      */
     public CharacterShopBorderPane(final PlayerCharacter character, final GenericView view) {
         super();
@@ -51,11 +52,13 @@ public abstract class CharacterShopBorderPane extends BorderPane {
     /**
      * Disable set button of current or locked characters, enable other Disable buy
      * button if character is unlocked.
-     * @param data : set of unlocked character
+     * 
+     * @param data             : set of unlocked character
      * @param currentCharacter : the current character selected
-     * @param coin : actual coin owned
+     * @param coin             : actual coin owned
      */
-    public void setButtonActivation(final Set<PlayerCharacter> data, final PlayerCharacter currentCharacter, final int coin) {
+    public void setButtonActivation(final Set<PlayerCharacter> data, final PlayerCharacter currentCharacter,
+            final int coin) {
         if (data.contains(character)) {
             buyBtn.setDisable(true);
             if (character.equals(currentCharacter)) {
@@ -72,6 +75,7 @@ public abstract class CharacterShopBorderPane extends BorderPane {
 
     /**
      * Set buy button disable to active.
+     * 
      * @param active : true if button is disable, false otherwise
      */
     public void setBuyActivation(final Boolean active) {
@@ -80,6 +84,7 @@ public abstract class CharacterShopBorderPane extends BorderPane {
 
     /**
      * Set select button disable to active.
+     * 
      * @param active : true if button is disable, false otherwise
      */
     public void setSelectActivation(final Boolean active) {
@@ -88,6 +93,7 @@ public abstract class CharacterShopBorderPane extends BorderPane {
 
     /**
      * Set select button disable if there are enought coin.
+     * 
      * @param coin : actual coin owned
      */
     public void checkTooExpensive(final int coin) {
@@ -97,12 +103,14 @@ public abstract class CharacterShopBorderPane extends BorderPane {
     }
 
     /**
-     * Abstract method to be implemented to get character before button event is send to the EventBus.
+     * Abstract method to be implemented to get character before button event is
+     * send to the EventBus.
      */
     public abstract void selectCharacter();
 
     /**
      * Get the playerCharacter.
+     * 
      * @return the player
      */
     public PlayerCharacter getCharacter() {

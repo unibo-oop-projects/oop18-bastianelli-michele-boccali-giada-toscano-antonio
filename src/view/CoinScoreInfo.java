@@ -24,6 +24,7 @@ public class CoinScoreInfo {
 
     /**
      * Method to set player score.
+     * 
      * @param score : score to set
      */
     public void setScore(final String score) {
@@ -32,6 +33,7 @@ public class CoinScoreInfo {
 
     /**
      * Method to set player coin.
+     * 
      * @param coin : coin to set
      */
     public void setCoin(final String coin) {
@@ -40,6 +42,7 @@ public class CoinScoreInfo {
 
     /**
      * Return an HBox with the information.
+     * 
      * @return an HBox with the information.
      */
     public HBox getHBox() {

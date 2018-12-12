@@ -45,16 +45,15 @@ public class PlatformGenerator implements Generator {
                 .getDimension().y;
 
         while (fill < CommonStrings.WINDOW_WIDTH) {
-            final Vec2 position = new Vec2((float) fill,
-                    (float) (CommonStrings.WINDOW_HEIGHT - PLATFORM_SPACING));
+            final Vec2 position = new Vec2((float) fill, (float) (CommonStrings.WINDOW_HEIGHT - PLATFORM_SPACING));
             Log.add(position.y + " = y");
 
             createPlatform(PlatformType.SIMPLE, position);
-            final Platform topPlatform =  GameController.getInstance().getGameModel().getTopPlatform();
+            final Platform topPlatform = GameController.getInstance().getGameModel().getTopPlatform();
             fill += topPlatform.getDimension().x;
         }
         while (GameController.getInstance().getGameModel().getPlatformSet().size() < MAX_PLATFORMS) {
-            final Platform topPlatform =  GameController.getInstance().getGameModel().getTopPlatform();
+            final Platform topPlatform = GameController.getInstance().getGameModel().getTopPlatform();
             final Vec2 position = calculatePlatformPosition((PlatformType) topPlatform.getModel().getSpecificType());
             createPlatform(PlatformType.SIMPLE, position);
         }
@@ -66,7 +65,7 @@ public class PlatformGenerator implements Generator {
     public void update() {
         final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
         if (platforms.size() < MAX_PLATFORMS) {
-            final Platform topPlatform =  GameController.getInstance().getGameModel().getTopPlatform();
+            final Platform topPlatform = GameController.getInstance().getGameModel().getTopPlatform();
             final PlatformType topPlatformType = (PlatformType) topPlatform.getModel().getSpecificType();
             if (topPlatformType.equals(PlatformType.SIMPLE)) {
                 if (RANDOM.nextInt(SPECIAL_PLATFORM_CHANCE) == 0) {
@@ -95,21 +94,24 @@ public class PlatformGenerator implements Generator {
     }
 
     private Vec2 calculateOneJumpPlatformPosition(final Platform basePlatform) {
-        final double side = RANDOM.nextInt(2) == 0 ? 1 : -1; 
-        final float oneJumpPlatformX = (float) (basePlatform.getPhysicPosition().x + ((basePlatform.getDimension().x * 2) * side));
-        final double yDistanceFactor = MIN_DISTANCE_FACTOR + RANDOM.nextDouble() * (MAX_DISTANCE_FACTOR - MIN_DISTANCE_FACTOR);
+        final double side = RANDOM.nextInt(2) == 0 ? 1 : -1;
+        final float oneJumpPlatformX = (float) (basePlatform.getPhysicPosition().x
+                + ((basePlatform.getDimension().x * 2) * side));
+        final double yDistanceFactor = MIN_DISTANCE_FACTOR
+                + RANDOM.nextDouble() * (MAX_DISTANCE_FACTOR - MIN_DISTANCE_FACTOR);
         return new Vec2(oneJumpPlatformX, (float) (basePlatform.getPhysicPosition().y * yDistanceFactor));
     }
 
     /**
      * Calculates the new platform position based on the last platform PlatformType.
+     * 
      * @param previousPlatformType
      * @return the new platform position
      */
     private Vec2 calculatePlatformPosition(final PlatformType previousPlatformType) {
         final double maxHeight = GameController.getInstance().getGameModel().getMaxHeight();
         final double levelDifficulty = level.getDifficulty();
-        final double heightFactor = (maxHeight * levelDifficulty) / GameController.VICTORY_HEIGHT; 
+        final double heightFactor = (maxHeight * levelDifficulty) / GameController.VICTORY_HEIGHT;
         final Platform topPlatform = GameController.getInstance().getGameModel().getTopPlatform();
 
         double spacing = PLATFORM_SPACING * (1 + heightFactor);
@@ -121,7 +123,8 @@ public class PlatformGenerator implements Generator {
             spacing = spacing * 2;
         }
 
-        final double xDistanceFactor = MIN_DISTANCE_FACTOR + RANDOM.nextDouble() * (MAX_DISTANCE_FACTOR - MIN_DISTANCE_FACTOR);
+        final double xDistanceFactor = MIN_DISTANCE_FACTOR
+                + RANDOM.nextDouble() * (MAX_DISTANCE_FACTOR - MIN_DISTANCE_FACTOR);
         double platformX = topPlatform.getViewPosition().x * xDistanceFactor * levelDifficulty;
         platformX = recenterX(platformX, topPlatform.getDimension().x);
 

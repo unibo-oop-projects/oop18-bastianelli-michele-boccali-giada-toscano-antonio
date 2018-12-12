@@ -72,7 +72,8 @@ public class LoginMenu extends EventBusConnection implements Controller {
     }
 
     /**
-     * Check if fields in LoginView are filled. 
+     * Check if fields in LoginView are filled.
+     * 
      * @return true if username and password are present
      */
     private boolean isInputPresent() {

@@ -27,7 +27,8 @@ public class MainMenuView extends GenericView {
 
     /**
      * MainMenuView constructor.
-     * @param c : MainManu controller
+     * 
+     * @param c      : MainManu controller
      * @param levels : number of unlocked level
      */
     public MainMenuView(final Controller c, final int levels) {
@@ -38,7 +39,7 @@ public class MainMenuView extends GenericView {
         title = new Label();
         title.setId("title");
         final VBox titleBox = new VBox();
-         info = new CoinScoreInfo();
+        info = new CoinScoreInfo();
         titleBox.getChildren().addAll(title, info.getHBox());
 
         borderPane.setTop(titleBox);
@@ -75,6 +76,7 @@ public class MainMenuView extends GenericView {
 
     /**
      * Method to set the name of the player.
+     * 
      * @param playerName : title to add
      */
     public void setTitle(final String playerName) {
@@ -83,6 +85,7 @@ public class MainMenuView extends GenericView {
 
     /**
      * Method to get the instance with score and coin information.
+     * 
      * @return the coinScoreInfoView
      */
     public CoinScoreInfo getInfo() {

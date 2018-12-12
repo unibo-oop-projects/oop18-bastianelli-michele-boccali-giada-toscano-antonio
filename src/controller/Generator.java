@@ -9,6 +9,7 @@ public interface Generator {
 
     /**
      * Initializes the generator.
+     * 
      * @param level - the level to generate
      */
     void init(Level level);

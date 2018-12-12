@@ -10,6 +10,7 @@ public interface Controller {
     /**
      * Send a String to the controller. This message are used to implements
      * communication between view and controller
+     * 
      * @param msg : message to be handled
      */
     void sendMsg(String msg);

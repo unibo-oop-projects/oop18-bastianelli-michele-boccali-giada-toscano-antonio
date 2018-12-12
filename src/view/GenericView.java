@@ -18,6 +18,7 @@ public class GenericView {
 
     /**
      * GenericView constructor.
+     * 
      * @param c : view controller
      */
     public GenericView(final Controller c) {

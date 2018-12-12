@@ -22,6 +22,7 @@ public class LoginView extends GenericView {
 
     /**
      * LoginView constructor.
+     * 
      * @param c : Login controller
      */
     public LoginView(final Controller c) {

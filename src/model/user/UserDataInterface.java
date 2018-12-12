@@ -113,6 +113,7 @@ public interface UserDataInterface {
 
     /**
      * Return a list of Strings, containing the toString of pubblic data.
+     * 
      * @return a list of string of data
      */
     List<String> getDataList();

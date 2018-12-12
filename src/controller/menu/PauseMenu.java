@@ -25,7 +25,7 @@ public class PauseMenu extends EventBusConnection implements Controller {
         view = new PauseView(this);
         this.view.getInfo().setCoin(String.valueOf(CurrentUser.getInstance().getUser().getUserData().getCoin()));
         this.view.getInfo().setScore(String.valueOf(CurrentUser.getInstance().getUser().getUserData().getMaxHeight()));
-   
+
     }
 
     @Override

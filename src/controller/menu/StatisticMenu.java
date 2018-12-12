@@ -26,7 +26,7 @@ public class StatisticMenu extends EventBusConnection implements Controller {
 
     @Override
     public final void sendMsg(final String msg) {
-       if (msg.equals(MsgStrings.MENU)) {
+        if (msg.equals(MsgStrings.MENU)) {
             getBus().post(new SceneEvent(SceneType.MENU));
             getBus().unregister(this);
         }

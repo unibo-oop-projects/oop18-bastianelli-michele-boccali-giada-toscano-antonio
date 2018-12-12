@@ -64,9 +64,10 @@ public interface Entity {
      * @return the entity dimension
      */
     Size2D getDimension();
-    
+
     /**
      * Check if the entity is still alive.
+     * 
      * @return true if alive, false if dead
      */
     boolean isAlive();

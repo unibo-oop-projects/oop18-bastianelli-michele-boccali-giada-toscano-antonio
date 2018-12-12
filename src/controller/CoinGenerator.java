@@ -14,7 +14,8 @@ import factories.AbstractFactory;
 import utils.EntityCreationUtils;
 
 /**
- * Class that handles the coin generation, based on difficulty. Must be initialized first.
+ * Class that handles the coin generation, based on difficulty. Must be
+ * initialized first.
  */
 public class CoinGenerator implements Generator {
 
@@ -36,22 +37,21 @@ public class CoinGenerator implements Generator {
 
         final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
         if (coins.size() < MAX_COINS && !platforms.isEmpty()) {
-             final Platform platform = GameController.getInstance().getGameModel().getTopPlatform();
-             generateCoin(platform);
+            final Platform platform = GameController.getInstance().getGameModel().getTopPlatform();
+            generateCoin(platform);
         }
     }
-
 
     private void generateCoin(final Platform platform) {
         final int spawnRate = (int) (DEFAULT_COIN_SPAWN_RATE / level.getDifficulty());
         if (RANDOM.nextInt(spawnRate) == 0 && !platform.isBusy()) {
-            final Vec2 pos = EntityCreationUtils.getPositionOnPlatform(platform, coinType.getWidth(), coinType.getHeight());
+            final Vec2 pos = EntityCreationUtils.getPositionOnPlatform(platform, coinType.getWidth(),
+                    coinType.getHeight());
             final Coin coin = AbstractFactory.createCoin(this.coinType, pos);
             GameController.getInstance().getGameModel().addEntityToMap(coin, coin.getBody());
             Log.add("generated coin on " + pos.x + "-" + pos.y);
             platform.setBusy(true);
         }
     }
-
 
 }
