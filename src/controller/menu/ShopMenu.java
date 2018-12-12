@@ -54,7 +54,7 @@ public class ShopMenu extends EventBusConnection implements Controller {
     }
 
     private void updateView() {
-        UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
+        final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
         this.view.updateActivation(data.getCharacters(), data.getCurrentCharacter(), data.getCoin());
     }
 

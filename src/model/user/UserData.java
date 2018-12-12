@@ -1,7 +1,9 @@
 package model.user;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import enumerators.Level;
@@ -15,6 +17,12 @@ public class UserData implements Serializable, UserDataInterface {
 
     private static final transient long serialVersionUID = -884046000480293330L;
 
+    private static final String COIN = "Coin: ";
+    private static final String MAX_HEIGHT = "Max Height: ";
+    private static final String LEVELS = "Max level unlocked: ";
+    private static final String CHARACTERS = "Characters unlocked: ";
+    private static final String CURRENT_CHARACTERS = "Current character: ";
+    
     private Level level;
     private int maxHeight;
     private int coin;
@@ -104,7 +112,17 @@ public class UserData implements Serializable, UserDataInterface {
 
     @Override
     public String toString() {
+        //TODO con lambda da getDataList
         return "level=" + level + ", MaxHeight=" + maxHeight + ", coin=" + coin + ", sprites=" + characters;
     }
 
+    public List<String> getDataList() {
+        final List<String> list = new ArrayList<>();
+        list.add(COIN + coin);
+        list.add(MAX_HEIGHT + maxHeight);
+        list.add(LEVELS + level);
+        list.add(CHARACTERS + characters.toString());
+        list.add(CURRENT_CHARACTERS + currentCharacter.name());
+        return list;
+    }
 }

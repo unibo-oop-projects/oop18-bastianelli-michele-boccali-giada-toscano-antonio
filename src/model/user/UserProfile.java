@@ -6,6 +6,9 @@ public class UserProfile implements Serializable {
 
     private static final transient long serialVersionUID = 7059418592537089664L;
 
+    private static final String USERNAME = "Username: ";
+    private static final String PASSWORD = "Password: ";
+
     private String username;
     private String password;
 
@@ -32,6 +35,10 @@ public class UserProfile implements Serializable {
 
     @Override
     public String toString() {
-        return "username=" + username + ", password=" + password + "; ";
+        return usernameToString() + ", " + PASSWORD + password + "; ";
+    }
+
+    public String usernameToString() {
+        return USERNAME + username;
     }
 }

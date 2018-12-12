@@ -12,7 +12,6 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
-import model.user.CurrentUser;
 import view.CoinScoreInfo;
 import view.GenericView;
 
@@ -29,8 +28,9 @@ public class MainMenuView extends GenericView {
     /**
      * MainMenuView constructor.
      * @param c : MainManu controller
+     * @param levels : number of unlocked level
      */
-    public MainMenuView(final Controller c) {
+    public MainMenuView(final Controller c, final int levels) {
         super(c);
         final BorderPane borderPane = new BorderPane();
         super.init(borderPane, 80.0, 100.0, 0.0, 0.0);
@@ -44,8 +44,7 @@ public class MainMenuView extends GenericView {
         borderPane.setTop(titleBox);
 
         // center
-        final int levelUnlock = CurrentUser.getInstance().getUser().getUserData().getLevel().ordinal();
-        final List<Button> levelBtns = createLevelButtons(levelUnlock);
+        final List<Button> levelBtns = createLevelButtons(levels);
         final TilePane levelBox = new TilePane();
 
         final TilePane optionsPane = new TilePane();

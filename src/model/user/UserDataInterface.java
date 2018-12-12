@@ -1,5 +1,6 @@
 package model.user;
 
+import java.util.List;
 import java.util.Set;
 
 import enumerators.Level;
@@ -13,9 +14,9 @@ public interface UserDataInterface {
     Level getLevel();
 
     /**
-     * Set the number of levels unlocked by the user
+     * Set max level unlocked.
      * 
-     * @param level : the number of the level unlocked
+     * @param level : Max level unlocked
      */
     void setLevel(final Level level);
 
@@ -27,7 +28,7 @@ public interface UserDataInterface {
     /**
      * Set user max height reached
      * 
-     * @param score
+     * @param maxHeight : max height reached
      */
     void setMaxHeight(final int maxHeight);
 
@@ -74,31 +75,33 @@ public interface UserDataInterface {
     void addCoin(final int coin);
 
     /**
-     * Subtrat coin to the actual coin owned
+     * Subtrat coin to the actual coin owned.
      * 
      * @param coin : the new coin value, must be not negative
      */
     void subtractCoin(final int coin);
 
     /**
-     * Set PlayerCharacters
+     * Set PlayerCharacters.
      * 
      * @param character : Set of characters
      */
     void setCharacters(final Set<PlayerCharacter> character);
 
     /**
-     * Add PlayerCharacter to the actual PlayerCharacters unlocked
+     * Add PlayerCharacter to the actual PlayerCharacters unlocked.
      * 
      * @param character : the new PlayerCharacter
      */
     void addCharacter(final PlayerCharacter character);
 
     /**
-     * Delete a character from the actual PlayerCharacters unlocked
+     * Delete a character from the actual PlayerCharacters unlocked.
      * 
      * @param character : the character to be deleted
      */
     void deleteCharacter(final PlayerCharacter character);
+
+    List<String> getDataList();
 
 }

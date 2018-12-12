@@ -4,6 +4,7 @@ import common.EventBusConnection;
 import common.MsgStrings;
 import common.events.SceneEvent;
 import enumerators.SceneType;
+import model.user.CurrentUser;
 import view.GenericView;
 import view.menu.StatisticsView;
 
@@ -20,7 +21,7 @@ public class StatisticMenu extends EventBusConnection implements Controller {
      */
     public StatisticMenu() {
         super();
-        this.view = new StatisticsView(this);
+        this.view = new StatisticsView(this, CurrentUser.getInstance().getUser().getPublicInfo());
     }
 
     @Override

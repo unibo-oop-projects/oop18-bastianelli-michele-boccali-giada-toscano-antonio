@@ -17,9 +17,10 @@ public class PauseView extends GenericView {
 
     private static final Double ROWS = 3.0;
     private final CoinScoreInfo info;
-    
+
     /**
      * PauseView constructor.
+     * 
      * @param c : Pause controller
      */
     public PauseView(final Controller c) {
@@ -52,9 +53,10 @@ public class PauseView extends GenericView {
         pane.add(info.getHBox(), 0, i++);
         pane.add(optionBtn, 0, i++);
     }
-    
+
     /**
      * Method to get the instance with score and coin information.
+     * 
      * @return the coinScoreInfoView
      */
     public CoinScoreInfo getInfo() {
