@@ -20,6 +20,7 @@ import controller.entities.Player;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import factories.AbstractFactory;
+import utils.Box2DUtils;
 
 /**
  * Contains all the world entities and the JBox2D world and bodies. It handles
@@ -68,8 +69,9 @@ public final class GameModel {
      */
     public void updateWorld() {
         this.world.step(1.0f / fps, VELOCITY_ITERATION, POSITION_ITERATIONS);
-        if (Math.round(player.getPhysicPosition().y) > maxHeight) {
-            maxHeight = player.getPhysicPosition().y;
+        if (Box2DUtils.box2DYToJavaFX(Math.round(player.getPhysicPosition().y)) > maxHeight) {
+            //Log.add("max = " + Box2DUtils.box2DYToJavaFX(player.getPhysicPosition().y));
+            maxHeight = Box2DUtils.box2DYToJavaFX(player.getPhysicPosition().y);
         }
     }
 

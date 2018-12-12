@@ -2,6 +2,7 @@ package utils;
 
 import org.jbox2d.common.Vec2;
 
+import common.CommonStrings;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 
@@ -37,12 +38,21 @@ public final class Box2DUtils {
     }
 
     /**
-     * Convert a {@link Vec2} to a {@link Dimension2D}
+     * Convert a {@link Vec2} to a {@link Dimension2D}.
      * 
      * @param vector the vector to convert
      * @return the dimension
      */
     public static Dimension2D vecToDim(final Vec2 vector) {
         return new Dimension2D(vector.x, vector.y);
+    }
+
+    /**
+     * Convert a Box2D y to a JavaFX y.
+     * @param y - Box2D y
+     * @return JavaFX y
+     */
+    public static double box2DYToJavaFX(final double y) {
+        return -(y - CommonStrings.WINDOW_HEIGHT);
     }
 }

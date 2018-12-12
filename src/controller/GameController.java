@@ -38,7 +38,7 @@ public final class GameController extends EventBusConnection implements GameCont
     /**
      * Height the player has to reach to win.
      */
-    public static final double VICTORY_HEIGHT = 3000f;
+    public static final double VICTORY_HEIGHT = 5000f;
 
     private List<Generator> generators;
     private PlayerInputManager input;
@@ -84,7 +84,8 @@ public final class GameController extends EventBusConnection implements GameCont
             view.init(level);
             model.init(level);
             model.createPlayer(playerCharacter, PLAYER_POSITION);
-            hud.init(0, 0);
+            final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
+            hud.init(0, data.getCoin());
             input.addListeners(view.getScene());
             generators.forEach(g -> g.init(level));
             victory = false;
