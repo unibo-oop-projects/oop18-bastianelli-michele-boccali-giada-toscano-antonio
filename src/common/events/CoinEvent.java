@@ -7,6 +7,9 @@ public class CoinEvent implements Event {
 
     private final int coinValue;
 
+    /**
+     * @param coinValue the coin value to be added to the user score.
+     */
     public CoinEvent(final int coinValue) {
         this.coinValue = coinValue;
     }
