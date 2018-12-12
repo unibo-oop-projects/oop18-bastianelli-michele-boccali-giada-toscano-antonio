@@ -72,8 +72,10 @@ public abstract class AbstractEntityModel implements EntityModel {
 
     @Override
     public final void update() {
-        myComponents.stream().filter(c -> (c instanceof UpdableComponent)).map(UpdableComponent.class::cast)
-                .forEach(c -> update());
+        myComponents.stream()
+                    .filter(c -> (c instanceof UpdableComponent))
+                    .map(UpdableComponent.class::cast)
+                    .forEach(c -> update());
     }
 
     @Override

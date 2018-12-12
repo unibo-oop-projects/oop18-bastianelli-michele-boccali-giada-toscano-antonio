@@ -2,7 +2,7 @@ package view.entities;
 
 import org.jbox2d.common.Vec2;
 
-import controller.GameController;
+import enumerators.SpecificType;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.scene.CacheHint;
@@ -10,19 +10,23 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import model.entities.EntityModel;
 import utils.Box2DUtils;
+import view.GameView;
 
 public class EntityViewImpl implements EntityView {
+
+    private static final String IMAGE_PATH = "images/";
 
     private final EntityModel entityModel;
     private final ImageView image;
     private final Dimension2D dimension;
-    private static final String IMAGE_PATH = "images/";
+    private final GameView gView;
     private Point2D position;
 
-    public EntityViewImpl(final EntityModel entityModel) {
+    public EntityViewImpl(final EntityModel entityModel, final SpecificType type, final GameView gView) {
         this.entityModel = entityModel;
+        this.gView = gView;
         this.dimension = Box2DUtils.vecToDim(entityModel.getDimension());
-        this.image = new ImageView(new Image(IMAGE_PATH + entityModel.getSpecificType().getImageName()));
+        this.image = new ImageView(new Image(IMAGE_PATH + type.getImageName()));
         initView();
     }
 
@@ -37,25 +41,24 @@ public class EntityViewImpl implements EntityView {
         image.setCacheHint(CacheHint.SPEED);
         image.setX(position.getX());
         image.setY(position.getY());
-        GameController.getInstance().getGameView().getViewNodes().add(image);
+        gView.getViewNodes().add(image);
     }
 
     @Override
     public final void updateView() {
-        position = GameController.getInstance().getGameView().getCamera()
-                .viewPointToCamera(Box2DUtils.vecToPoint(entityModel.getPhysicPosition()));
+        position = gView.getCamera().viewPointToCamera(Box2DUtils.vecToPoint(entityModel.getPhysicPosition()));
         image.setX(position.getX());
         image.setY(position.getY());
     }
 
     @Override
     public final void remove() {
-        GameController.getInstance().getGameView().getViewNodes().remove(image);
+        gView.getViewNodes().remove(image);
     }
 
     @Override
     public final void show() {
-        GameController.getInstance().getGameView().getViewNodes().add(image);
+        gView.getViewNodes().add(image);
     }
 
     @Override
