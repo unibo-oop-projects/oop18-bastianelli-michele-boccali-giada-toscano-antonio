@@ -16,7 +16,7 @@ public interface Controller {
     void sendMsg(String msg);
 
     /**
-     * @return scene from the view
+     * @return the view
      */
     GenericView getView();
 }

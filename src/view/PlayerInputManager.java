@@ -7,7 +7,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 import common.EventBusConnection;
-import common.Log;
 import common.events.EscEvent;
 import common.events.MovementEvent;
 import javafx.geometry.Point2D;
@@ -16,16 +15,15 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import utils.Box2DUtils;
 
+/**
+ * Handles the game input from keyboard.
+ */
 public class PlayerInputManager extends EventBusConnection {
 
     private final Set<KeyCode> pressedKeys = new HashSet<>();
     private static final KeyCode LEFT_KEY = KeyCode.A;
     private static final KeyCode RIGHT_KEY = KeyCode.D;
     private static final KeyCode ESC_KEY = KeyCode.ESCAPE;
-
-    public PlayerInputManager() {
-        super();
-    }
 
     private void keyPressed(final KeyEvent event) {
         if (event.getEventType().equals(KeyEvent.KEY_PRESSED)) {
@@ -46,11 +44,11 @@ public class PlayerInputManager extends EventBusConnection {
         Point2D direction = Point2D.ZERO;
         if (pressedKeys.contains(RIGHT_KEY) || pressedKeys.contains(RIGHT)) {
             direction = direction.add(1, 0);
-            Log.add("dx");
+            // Log.add("dx");
         }
         if (pressedKeys.contains(LEFT_KEY) || pressedKeys.contains(LEFT)) {
             direction = direction.add(-1, 0);
-            Log.add("sx");
+            // Log.add("sx");
         }
         return direction;
     }

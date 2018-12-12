@@ -6,7 +6,6 @@ import java.util.Set;
 import org.jbox2d.common.Vec2;
 
 import common.CommonStrings;
-import common.Log;
 import controller.entities.Platform;
 import enumerators.Level;
 import enumerators.PlatformType;
@@ -17,7 +16,7 @@ import factories.AbstractFactory;
  */
 public class PlatformGenerator implements Generator {
 
-    private static final int MAX_PLATFORMS = 20;
+    private static final int MAX_PLATFORMS = 40;
     private static final int SPECIAL_PLATFORM_CHANCE = 5;
 
     private static final double PLATFORM_SPACING = 100.0;
@@ -46,7 +45,7 @@ public class PlatformGenerator implements Generator {
 
         while (fill < CommonStrings.WINDOW_WIDTH) {
             final Vec2 position = new Vec2((float) fill, (float) (CommonStrings.WINDOW_HEIGHT - PLATFORM_SPACING));
-            Log.add(position.y + " = y");
+            // Log.add(position.y + " = y");
 
             createPlatform(PlatformType.SIMPLE, position);
             final Platform topPlatform = GameController.getInstance().getGameModel().getTopPlatform();

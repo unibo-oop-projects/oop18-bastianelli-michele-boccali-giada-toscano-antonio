@@ -37,7 +37,7 @@ public interface HUD {
     /**
      * Sets the max height reached.
      * 
-     * @param maxHeight : height reached
+     * @param maxHeight - the max height the player has reached.
      */
     void setMaxHeight(int maxHeight);
 

@@ -17,7 +17,7 @@ public class GenericView {
     private final Controller controller;
 
     /**
-     * GenericView constructor.
+     * GenericView constructor. Generates a view
      * 
      * @param c : view controller
      */
@@ -30,9 +30,9 @@ public class GenericView {
     }
 
     /**
-     * Add node in the anchorPane. It must be call to create
+     * Add node in the anchorPane. It must be called to create it.
      * 
-     * @param child : node to add
+     * @param child : node to addì
      */
     public void init(final Node child) {
         this.anchor.getChildren().add(child);

@@ -1,7 +1,6 @@
 package view;
 
 import common.CommonStrings;
-import common.Log;
 import controller.GameController;
 import controller.menu.Controller;
 import enumerators.Level;
@@ -10,7 +9,6 @@ import javafx.collections.ObservableList;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Point2D;
 import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.transform.Scale;
 
 /**
@@ -18,12 +16,16 @@ import javafx.scene.transform.Scale;
  */
 public final class GameView extends GenericView {
 
-    private Camera camera;
-    private long fps;
+    /**
+     * A second in nanoseconds.
+     */
     public static final long ONE_SECOND_NS = 1000000000;
-    private int maxUpdates = 2;
-    private boolean endGame;
+    private static final int MAX_UPDATES = 8;
+    private final long fps;
     private long lastTime = System.nanoTime();
+
+    private boolean endGame;
+    private Camera camera;
 
     private final AnimationTimer animationTimer = new AnimationTimer() {
 
@@ -36,18 +38,24 @@ public final class GameView extends GenericView {
     /**
      * View constructor. Create camera
      * 
-     * @param c the controller
+     * @param c   the controller
+     * @param fps - game fps
      */
     public GameView(final long fps, final Controller c) {
         super(c);
         this.fps = fps;
     }
 
+    /**
+     * Initialized the GameView, sets the background based on the level.
+     * 
+     * @param level - the selected level.
+     */
     public void init(final Level level) {
 
         super.getAnchorPane().setStyle(" -fx-background-image : url(" + level.getBackgroundPath() + ");");
 
-        Scale scale = new Scale(CommonStrings.SCALING_FACTOR, CommonStrings.SCALING_FACTOR);
+        final Scale scale = new Scale(CommonStrings.SCALING_FACTOR, CommonStrings.SCALING_FACTOR);
         scale.setPivotX(0);
         scale.setPivotY(0);
         getScene().getRoot().getTransforms().setAll(scale);
@@ -82,15 +90,6 @@ public final class GameView extends GenericView {
     }
 
     /**
-     * Returns the game JavaFX Scene.
-     * 
-     * @return Scene
-     */
-    public Scene getScene() {
-        return super.getScene();
-    }
-
-    /**
      * Starts the animationTimer.
      */
     public void timerStart() {
@@ -115,26 +114,29 @@ public final class GameView extends GenericView {
         return camera.getCameraPosition();
     }
 
+    /**
+     * Renders an update. Used to fix FPS on different platforms.
+     * 
+     * @param time - execution time
+     */
     public void render(final long time) {
         long timeDelta = time - lastTime;
-//	float timeDeltaSeconds = timeDelta / (float) ONE_SECOND_NS;
         lastTime = time;
 
         GameController.getInstance().tick();
         int updateCount = 0;
-        while (timeDelta > 0 && (maxUpdates <= 0 || updateCount < maxUpdates && !endGame)) {
-            long updateTimeStep = Math.min(timeDelta, ONE_SECOND_NS / fps);
-//	    float updateTimeStepSeconds = updateTimeStep / (float) ONE_SECOND_NS;
+        while (timeDelta > 0 && (MAX_UPDATES <= 0 || updateCount < MAX_UPDATES && !endGame)) {
+            final long updateTimeStep = Math.min(timeDelta, ONE_SECOND_NS / fps);
 
             GameController.getInstance().tick();
             timeDelta -= updateTimeStep;
             updateCount++;
         }
-        long sleepTime = (ONE_SECOND_NS / fps) - (System.nanoTime() - lastTime);
+        final long sleepTime = (ONE_SECOND_NS / fps) - (System.nanoTime() - lastTime);
         if (sleepTime <= 0) {
             return;
         }
-        long prevTime = System.nanoTime();
+        final long prevTime = System.nanoTime();
         while (System.nanoTime() - prevTime <= sleepTime) {
             try {
                 Thread.sleep(1);

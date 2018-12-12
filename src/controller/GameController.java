@@ -208,10 +208,11 @@ public final class GameController extends EventBusConnection implements GameCont
     /**
      * Handle the coin event and adds the coin value to the score.
      * 
-     * @param event - the CoinEvent
+     * @param event : the CoinEvent
      */
     @Subscribe
     public void handleCoinEvent(final CoinEvent event) {
         this.hud.addCoins(event.getCoinValue());
     }
+
 }

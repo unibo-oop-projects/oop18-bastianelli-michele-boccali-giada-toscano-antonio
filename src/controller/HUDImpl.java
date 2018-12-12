@@ -3,7 +3,7 @@ package controller;
 import common.CommonStrings;
 
 /**
- * HUD implementation.
+ * HUD implementation. Must be initialized.
  */
 public class HUDImpl implements HUD {
 

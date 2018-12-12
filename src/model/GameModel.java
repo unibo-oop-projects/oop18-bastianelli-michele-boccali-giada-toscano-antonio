@@ -11,6 +11,7 @@ import org.jbox2d.dynamics.World;
 import com.google.common.collect.Maps;
 
 import common.Log;
+import controller.GameController;
 import controller.entities.Coin;
 import controller.entities.Enemy;
 import controller.entities.Entity;
@@ -19,7 +20,6 @@ import controller.entities.Player;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import factories.AbstractFactory;
-import view.Camera;
 
 /**
  * Contains all the world entities and the JBox2D world and bodies. It handles
@@ -29,11 +29,11 @@ public final class GameModel {
 
     private static final int VELOCITY_ITERATION = 10;
     private static final int POSITION_ITERATIONS = 3;
-    private float fps;
+    private final float fps;
 
-    private World world;
-    private Map<Body, Entity> entitiesMap;
-    private Map<Body, Entity> toBeDeletedMap;
+    private final World world;
+    private final Map<Body, Entity> entitiesMap;
+    private final Map<Body, Entity> toBeDeletedMap;
     private Player player;
     private Platform topPlatform;
     private boolean playerDead;
@@ -44,8 +44,7 @@ public final class GameModel {
     /**
      * Instantiates the game entities and the JBox2D world.
      * 
-     * @param fps   - the framerate the game should update
-     * @param level - the level to generate
+     * @param fps - the framerate the game should update
      */
     public GameModel(final long fps) {
         this.fps = (float) fps;
@@ -55,6 +54,11 @@ public final class GameModel {
         toBeDeletedMap = Maps.newConcurrentMap();
     }
 
+    /**
+     * Initializes the JBox2D world. Must be called first.
+     * 
+     * @param level - level to initialize the game on.
+     */
     public void init(final Level level) {
         this.world.setGravity(GRAVITY.mul((float) level.getDifficulty()));
     }
@@ -97,6 +101,11 @@ public final class GameModel {
                 .collect(Collectors.toSet());
     }
 
+    /**
+     * Returns the set with coins.
+     * 
+     * @return the coin set.
+     */
     public Set<Coin> getCoinSet() {
         return entitiesMap.values().stream().filter(co -> co instanceof Coin).map(co -> (Coin) co)
                 .collect(Collectors.toSet());
@@ -230,7 +239,8 @@ public final class GameModel {
 //            }
 //        }
 //    }
-        entitiesMap.values().stream().filter(e -> (!e.isAlive() || Camera.isYPastPlayer(e.getPhysicPosition().y)))
+        entitiesMap.values().stream().filter(e -> (!e.isAlive()
+                || GameController.getInstance().getGameView().getCamera().isYPastPlayer(e.getPhysicPosition().y)))
                 .forEach(Entity::destroy);
         if (toBeDeletedMap.containsValue(player)) {
             playerDead = true;
@@ -279,8 +289,8 @@ public final class GameModel {
      */
     public void resetWorld() {
         this.cleanAllEntities();
-        Log.add("ENTITIES MAP: " + String.valueOf(entitiesMap.size()));
-        Log.add("DELETE MAP: " + String.valueOf(toBeDeletedMap.size()));
+        // Log.add("ENTITIES MAP: " + String.valueOf(entitiesMap.size()));
+        // Log.add("DELETE MAP: " + String.valueOf(toBeDeletedMap.size()));
     }
 
     /**

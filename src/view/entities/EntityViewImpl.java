@@ -10,7 +10,6 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import model.entities.EntityModel;
 import utils.Box2DUtils;
-import view.Camera;
 
 public class EntityViewImpl implements EntityView {
 
@@ -43,7 +42,8 @@ public class EntityViewImpl implements EntityView {
 
     @Override
     public final void updateView() {
-        position = Camera.viewPointToCamera(Box2DUtils.vecToPoint(entityModel.getPhysicPosition()));
+        position = GameController.getInstance().getGameView().getCamera()
+                .viewPointToCamera(Box2DUtils.vecToPoint(entityModel.getPhysicPosition()));
         image.setX(position.getX());
         image.setY(position.getY());
     }

@@ -5,7 +5,6 @@ import java.util.Set;
 
 import org.jbox2d.common.Vec2;
 
-import common.Log;
 import controller.entities.Coin;
 import controller.entities.Platform;
 import enumerators.CoinType;
@@ -49,7 +48,7 @@ public class CoinGenerator implements Generator {
                     coinType.getHeight());
             final Coin coin = AbstractFactory.createCoin(this.coinType, pos);
             GameController.getInstance().getGameModel().addEntityToMap(coin, coin.getBody());
-            Log.add("generated coin on " + pos.x + "-" + pos.y);
+            // Log.add("generated coin on " + pos.x + "-" + pos.y);
             platform.setBusy(true);
         }
     }

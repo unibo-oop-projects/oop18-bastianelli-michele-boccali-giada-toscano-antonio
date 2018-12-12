@@ -1,7 +1,6 @@
 package model.components;
 
 import java.util.Set;
-import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 /**
@@ -64,12 +63,5 @@ public interface ComponentSet<T> {
      * @return the stream of components.
      */
     Stream<T> stream();
-
-    /**
-     * Execute a function on each components.
-     * 
-     * @param action the function to execute
-     */
-    void forEach(Consumer<T> action);
 
 }

@@ -1,21 +1,11 @@
 package model.entities;
 
-import controller.entities.Player;
 import enumerators.EntityType;
 import enumerators.PlayerCharacter;
-import model.components.Attack;
-import model.components.AttackImpl;
 import model.components.ComandableMovement;
-import model.components.Jump;
 import model.components.JumpImpl;
-import model.components.LifeImpl;
-import model.components.Movement;
 import model.physics.PhysicEntity;
 
-/**
- * PlayerModel to be used inside a {@link Player}. Contain a
- * {@link ComandableMovement} by default.
- */
 public class PlayerModel extends AbstractEntityModel {
 
     private static final EntityType TYPE = EntityType.PLAYER;
@@ -35,28 +25,31 @@ public class PlayerModel extends AbstractEntityModel {
     }
 
     /**
-     * Add the {@link Movement} component with the default movement speed.
+     * Add the movement component with the default movement speed for a player.
      */
-    protected void addDefaultMovement() {
+    protected void addDefaultPlayerMovement() {
         add(new ComandableMovement(this, DEFAULT_SPEED));
     }
 
     /**
-     * Add the {@link Jump} component with the default jump value.
+     * Add the jump component with the default jump value for a player.
      */
-    protected void addDefaultJump() {
+    protected void addDefaultPlayerJump() {
         add(new JumpImpl(this, DEFAULT_JUMP));
     }
 
     /**
-     * Add the {@link Attack} component with the default attack value
+     * Add the attack component with the default attack value for a player.
      */
-    protected void addDefaultAttack() {
-        this.add(new AttackImpl(DEFAULT_ATTACK));
+    protected void addDefaultPlayerAttack() {
+        this.addAttack(DEFAULT_ATTACK);
     }
 
-    protected void addDefaultLife() {
-        this.add(new LifeImpl(this, DEFAULT_LIFE, DEFAULT_LIFE, DEFAULT_LIFE));
+    /**
+     * Add the life component with the default life values for a player.
+     */
+    protected void addDefaultPlayerLife() {
+        this.addLife(DEFAULT_LIFE, DEFAULT_LIFE, DEFAULT_LIFE);
     }
 
 }
