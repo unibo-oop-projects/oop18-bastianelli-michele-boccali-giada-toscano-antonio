@@ -20,7 +20,6 @@ import enumerators.PlayerCharacter;
 import enumerators.SceneType;
 import model.GameModel;
 import model.user.CurrentUser;
-import model.user.UserDataInterface;
 import view.GameView;
 import view.GenericView;
 import view.PlayerInputManager;
@@ -85,8 +84,7 @@ public final class GameController extends EventBusConnection implements GameCont
             view.init(level);
             model.init(level);
             model.createPlayer(playerCharacter, PLAYER_POSITION);
-            final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
-            hud.init(data.getMaxHeight(), 0);
+            hud.init(0, 0);
             input.addListeners(view.getScene());
             generators.forEach(g -> g.init(level));
             victory = false;
@@ -151,12 +149,7 @@ public final class GameController extends EventBusConnection implements GameCont
 
     private void checkVictory(final double currentY) {
         if (currentY >= VICTORY_HEIGHT && !victory) {
-            int unlockedLevel = CurrentUser.getInstance().getUser().getUserData().getLevel().ordinal();
-            try {
-                CurrentUser.getInstance().getUser().getUserData().setLevel(Level.values()[unlockedLevel + 1]);
-            } catch (ArrayIndexOutOfBoundsException ex) {
-                Log.add("All levels are unlocked");
-            }
+            CurrentUser.getInstance().getUser().getUserData().addLevel();
             victory = true;
         }
     }
@@ -210,7 +203,6 @@ public final class GameController extends EventBusConnection implements GameCont
     public void handleKeyEvent(final EscEvent event) {
         Log.add("PAUSE");
         this.pauseGame();
-        // this.sendMsg(MsgStrings.PAUSE);
         getBus().post(new SceneEvent(SceneType.GAME_MENU));
     }
 
