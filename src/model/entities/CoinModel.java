@@ -2,6 +2,8 @@ package model.entities;
 
 import enumerators.EntityType;
 import enumerators.SpecificType;
+import model.components.CoinValueImpl;
+import model.components.LifeImpl;
 import model.physics.PhysicEntity;
 
 public class CoinModel extends AbstractEntityModel {
@@ -18,14 +20,14 @@ public class CoinModel extends AbstractEntityModel {
      * Add the default coin value for a coin.
      */
     protected void addDefaultCoinValue() {
-        this.addCoinValue(DEFAULT_COIN_VALUE);
+        this.add(new CoinValueImpl(DEFAULT_COIN_VALUE));
     }
 
     /**
      * Add the default life for a coin.
      */
     protected void addDefaultLife() {
-        this.addLife(DEFAULT_LIFE, DEFAULT_LIFE, DEFAULT_LIFE);
+        this.add(new LifeImpl(this, DEFAULT_LIFE, DEFAULT_LIFE, DEFAULT_LIFE));
     }
 
 }

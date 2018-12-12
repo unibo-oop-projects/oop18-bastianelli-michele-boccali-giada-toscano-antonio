@@ -13,7 +13,7 @@ import view.entities.EntityView;
 interface FactoryInterface {
 
     /**
-     * Create an {@link Entity} character
+     * Create an {@link Entity} character.
      * 
      * @param type     {@link SpecificType} of the character to create
      * @param position where to place the character
@@ -22,7 +22,7 @@ interface FactoryInterface {
     Entity createEntity(SpecificType type, Point2D position);
 
     /**
-     * Create the {@link EntityModel}
+     * Create the {@link EntityModel}.
      * 
      * @param type     {@link SpecificType} of the character to create
      * @param position where to place the character
@@ -31,7 +31,7 @@ interface FactoryInterface {
     EntityModel createModel(SpecificType type, Point2D position);
 
     /**
-     * Create the {@link EntityView}
+     * Create the {@link EntityView}.
      * 
      * @param eModel the {@link EntityModel} to get the data
      * @return the {@link EntityView}

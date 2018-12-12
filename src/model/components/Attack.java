@@ -1,6 +1,6 @@
 package model.components;
 
-import controller.entities.Entity;
+import model.entities.EntityModel;
 
 /**
  * Represents an attack damage to be applied on others entities.
@@ -8,10 +8,10 @@ import controller.entities.Entity;
 public interface Attack extends Component {
 
     /**
-     * Apply a damage to the given entity only if it contains a {@link Life}
+     * Apply a damage to the given entity only if it contains a {@link Life}.
      * component
      * 
      * @param entity the entity on which to apply the damage
      */
-    void applyDamage(Entity entity);
+    void applyDamage(EntityModel entity);
 }

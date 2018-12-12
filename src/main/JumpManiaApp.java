@@ -1,4 +1,4 @@
-package test;
+package main;
 
 import controller.menu.MainControllerImpl;
 import javafx.application.Application;

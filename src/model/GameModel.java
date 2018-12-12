@@ -32,9 +32,9 @@ public final class GameModel {
     private static final int POSITION_ITERATIONS = 3;
     private final float fps;
 
-    private final World world;
-    private final Map<Body, Entity> entitiesMap;
-    private final Map<Body, Entity> toBeDeletedMap;
+    private static World world;
+    private Map<Body, Entity> entitiesMap;
+    private Map<Body, Entity> toBeDeletedMap;
     private Player player;
     private Platform topPlatform;
     private boolean playerDead;
@@ -50,7 +50,7 @@ public final class GameModel {
     public GameModel(final long fps) {
         this.fps = (float) fps;
         world = new World(GRAVITY);
-        world.setContactListener(new CollisionHandler());
+        world.setContactListener(new CollisionHandler(this));
         entitiesMap = Maps.newConcurrentMap();
         toBeDeletedMap = Maps.newConcurrentMap();
     }
@@ -61,7 +61,7 @@ public final class GameModel {
      * @param level - level to initialize the game on.
      */
     public void init(final Level level) {
-        this.world.setGravity(GRAVITY.mul((float) level.getDifficulty()));
+        world.setGravity(GRAVITY.mul((float) level.getDifficulty()));
     }
 
     /**
@@ -89,7 +89,7 @@ public final class GameModel {
      * 
      * @return the JBox2D world.
      */
-    public World getWorld() {
+    public static World getWorld() {
         return world;
     }
 
@@ -241,9 +241,13 @@ public final class GameModel {
 //            }
 //        }
 //    }
-        entitiesMap.values().stream().filter(e -> (!e.isAlive()
-                || GameController.getInstance().getGameView().getCamera().isYPastPlayer(e.getPhysicPosition().y)))
-                .forEach(Entity::destroy);
+        entitiesMap.values()
+                    .stream()
+                    .filter(e -> (!e.getModel().isAlive() || GameController.getInstance().getGameView().getCamera().isYPastPlayer(e.getPhysicPosition().y)))
+                    .forEach(e -> {
+                        e.destroy();
+                        toBeDeletedMap.put(e.getBody(), e);
+                    });
         if (toBeDeletedMap.containsValue(player)) {
             playerDead = true;
         }
@@ -254,7 +258,12 @@ public final class GameModel {
      * Put all entities to the collection to be destroyed.
      */
     public void cleanAllEntities() {
-        entitiesMap.values().stream().forEach(Entity::destroy);
+        entitiesMap.values()
+                    .stream()
+                    .forEach(e -> {
+                        e.destroy();
+                        toBeDeletedMap.put(e.getBody(), e);
+                    });
         deleteEntities();
     }
 

@@ -12,5 +12,6 @@
 	<classpathentry kind="lib" path="lib/guava-27-sources.zip"/>
 	<classpathentry kind="lib" path="lib/jbox2d-javadoc.zip"/>
 	<classpathentry kind="lib" path="resources"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.junit.JUNIT_CONTAINER/4"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

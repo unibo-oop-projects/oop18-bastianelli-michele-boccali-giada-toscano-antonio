@@ -24,7 +24,7 @@ public interface EntityModel {
     PhysicEntity getPhysicEntity();
 
     /**
-     * Add a component (a behavior) to the entity
+     * Add a component (a behavior) to the entity.
      * 
      * @param component is the {@link Component} that must be contained into the
      *                  entity
