@@ -5,6 +5,7 @@ import common.MsgStrings;
 import common.events.SceneEvent;
 import enumerators.SceneType;
 import model.user.CurrentUser;
+import model.user.UserDataInterface;
 import view.GenericView;
 import view.menu.ShopView;
 
@@ -22,6 +23,7 @@ public class ShopMenu extends EventBusConnection implements Controller {
     public ShopMenu() {
         super();
         this.view = new ShopView(this);
+        this.updateView();
     }
 
     @Override
@@ -31,11 +33,11 @@ public class ShopMenu extends EventBusConnection implements Controller {
             CurrentUser.getInstance().getUser().getUserData().addCharacter(view.getSelectedPlayer());
             CurrentUser.getInstance().getUser().getUserData().subtractCoin(view.getSelectedPlayer().getCost());
             System.out.println(CurrentUser.getInstance().getUser().getUserData().getCharacters());
-            view.updateActivation();
+            this.updateView();
             break;
         case MsgStrings.SET_CHARACTER:
             CurrentUser.getInstance().getUser().getUserData().setCurrentCharacter(view.getSelectedPlayer());
-            view.updateActivation();
+            this.updateView();
             break;
         case MsgStrings.MENU:
             getBus().post(new SceneEvent(SceneType.MENU));
@@ -49,6 +51,11 @@ public class ShopMenu extends EventBusConnection implements Controller {
     @Override
     public final GenericView getView() {
         return view;
+    }
+
+    private void updateView() {
+        UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
+        this.view.updateActivation(data.getCharacters(), data.getCurrentCharacter(), data.getCoin());
     }
 
 }

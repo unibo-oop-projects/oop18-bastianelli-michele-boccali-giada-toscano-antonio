@@ -3,6 +3,7 @@ package view.menu;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 
 import common.MsgStrings;
 import controller.menu.Controller;
@@ -47,8 +48,6 @@ public class ShopView extends GenericView {
                     setCharacterSelected(player);
                 }
             });
-            charactersList.get(charactersList.size() - 1).setButtonActivation();
-            charactersList.get(charactersList.size() - 1).checkTooExpensive();
         });
         charactersBox.getChildren().addAll(charactersList);
 
@@ -63,12 +62,15 @@ public class ShopView extends GenericView {
     }
 
     /**
-     * Set buttons enable od disable foreach player character.
+     * Set buttons enable or disable foreach player character. It must be call after creation to set button
+     * currectly.
+     * @param charactersSet : set of unlocked character
+     * @param current : the current character selected
+     * @param coin : actual coin owned
      */
-    public void updateActivation() {
+    public void updateActivation(final Set<PlayerCharacter> charactersSet, final PlayerCharacter current, final int coin) {
         for (final CharacterShopBorderPane characterShop : charactersList) {
-            characterShop.setButtonActivation();
-            characterShop.checkTooExpensive();
+            characterShop.setButtonActivation(charactersSet, current, coin);
         }
         this.characterSelected = null;
     }

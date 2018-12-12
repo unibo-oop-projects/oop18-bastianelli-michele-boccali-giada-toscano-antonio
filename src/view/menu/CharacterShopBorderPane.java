@@ -1,5 +1,7 @@
 package view.menu;
 
+import java.util.Set;
+
 import common.MsgStrings;
 import enumerators.PlayerCharacter;
 import javafx.scene.control.Button;
@@ -8,8 +10,6 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
-import model.user.CurrentUser;
-import model.user.UserDataInterface;
 import view.GenericView;
 
 /**
@@ -38,7 +38,7 @@ public abstract class CharacterShopBorderPane extends BorderPane {
         final Label coinLabel = new Label(String.valueOf(character.getCost()));
 
         buyBtn = createButton(MsgStrings.BUY_CHARACTER);
-
+        buyBtn.setDisable(true);
         selectBtn = createButton(MsgStrings.SET_CHARACTER);
         selectBtn.setDisable(true);
 
@@ -51,12 +51,14 @@ public abstract class CharacterShopBorderPane extends BorderPane {
     /**
      * Disable set button of current or locked characters, enable other Disable buy
      * button if character is unlocked.
+     * @param data : set of unlocked character
+     * @param currentCharacter : the current character selected
+     * @param coin : actual coin owned
      */
-    public void setButtonActivation() {
-        final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
-        if (data.getCharacters().contains(character)) {
+    public void setButtonActivation(final Set<PlayerCharacter> data, final PlayerCharacter currentCharacter, final int coin) {
+        if (data.contains(character)) {
             buyBtn.setDisable(true);
-            if (character.equals(data.getCurrentCharacter())) {
+            if (character.equals(currentCharacter)) {
                 selectBtn.setDisable(true);
             } else {
                 selectBtn.setDisable(false);
@@ -65,7 +67,7 @@ public abstract class CharacterShopBorderPane extends BorderPane {
             buyBtn.setDisable(false);
             selectBtn.setDisable(true);
         }
-        this.checkTooExpensive();
+        this.checkTooExpensive(coin);
     }
 
     /**
@@ -86,9 +88,9 @@ public abstract class CharacterShopBorderPane extends BorderPane {
 
     /**
      * Set select button disable if there are enought coin.
+     * @param coin : actual coin owned
      */
-    public void checkTooExpensive() {
-        final int coin = CurrentUser.getInstance().getUser().getUserData().getCoin();
+    public void checkTooExpensive(final int coin) {
         if (coin < this.character.getCost()) {
             buyBtn.setDisable(true);
         }
