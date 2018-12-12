@@ -1,6 +1,5 @@
 package controller.entities;
 
-import common.Log;
 import common.events.CoinEvent;
 import common.events.CollisionEvent;
 import model.components.CoinValueImpl;
@@ -32,7 +31,6 @@ public class Coin extends AbstractEntity {
         super.updateEntity();
         // if dead send an event to add the coin value to the user score
         if (!isAlive() && this.getModel().contain(CoinValueImpl.class)) {
-            Log.add("COIN DEAD");
             final int value = this.getModel().getComponent(CoinValueImpl.class).getValue();
             this.getBus().post(new CoinEvent(value));
         }

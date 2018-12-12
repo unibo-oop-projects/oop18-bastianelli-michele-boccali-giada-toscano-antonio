@@ -37,9 +37,6 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
     @Override
     public void updateEntity() {
         model.update();
-//
-//        if (!model.isAlive()) {
-//        }
         view.updateView();
     }
 
