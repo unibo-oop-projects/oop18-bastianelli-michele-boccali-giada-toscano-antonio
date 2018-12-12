@@ -31,7 +31,7 @@ public final class GameModel {
     private static final int POSITION_ITERATIONS = 3;
     private float fps;
 
-    private World world;
+    private static World world;
     private Map<Body, Entity> entitiesMap;
     private Map<Body, Entity> toBeDeletedMap;
     private Player player;
@@ -83,7 +83,7 @@ public final class GameModel {
      * 
      * @return the JBox2D world.
      */
-    public World getWorld() {
+    public static World getWorld() {
         return world;
     }
 
