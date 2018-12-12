@@ -30,7 +30,7 @@ public class Coin extends AbstractEntity {
     public final void updateEntity() {
         super.updateEntity();
         // if dead send an event to add the coin value to the user score
-        if (!isAlive() && this.getModel().contain(CoinValueImpl.class)) {
+        if (!this.getModel().isAlive() && this.getModel().contain(CoinValueImpl.class)) {
             final int value = this.getModel().getComponent(CoinValueImpl.class).getValue();
             this.getBus().post(new CoinEvent(value));
         }

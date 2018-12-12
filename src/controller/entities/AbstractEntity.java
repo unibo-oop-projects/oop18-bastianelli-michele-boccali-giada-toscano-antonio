@@ -7,7 +7,6 @@ import com.google.common.eventbus.Subscribe;
 
 import common.EventBusConnection;
 import common.events.CollisionEvent;
-import controller.GameController;
 import enumerators.EntityType;
 import model.entities.EntityModel;
 import model.physics.Size2D;
@@ -22,6 +21,10 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
     private final EntityModel model;
     private final EntityView view;
 
+    /**
+     * @param model the entity model instance
+     * @param view the entity view instance 
+     */
     public AbstractEntity(final EntityModel model, final EntityView view) {
         super();
         this.model = model;
@@ -80,11 +83,5 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
         this.unregister();
         model.destroyModel();
         view.remove();
-        GameController.getInstance().getGameModel().addEntityToDestroy(this);
-    }
-
-    @Override
-    public final boolean isAlive() {
-        return model.isAlive();
     }
 }
