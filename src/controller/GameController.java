@@ -20,7 +20,6 @@ import enumerators.PlayerCharacter;
 import enumerators.SceneType;
 import model.GameModel;
 import model.user.CurrentUser;
-import model.user.UserDataInterface;
 import view.GameView;
 import view.GenericView;
 import view.PlayerInputManager;
@@ -85,8 +84,7 @@ public final class GameController extends SceneEventBusConnection implements Gam
             view.init(level);
             model.init(level);
             model.createPlayer(playerCharacter, PLAYER_POSITION);
-            final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
-            hud.init(0, data.getCoin());
+            hud.init(0, 0);
             input.addListeners(view.getScene());
             generators.forEach(g -> g.init(level));
             victory = false;
@@ -177,6 +175,7 @@ public final class GameController extends SceneEventBusConnection implements Gam
     }
 
     @Override
+    @Deprecated
     public void setLevel(final Level level) {
         this.level = level;
     }
