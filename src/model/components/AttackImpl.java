@@ -1,6 +1,6 @@
 package model.components;
 
-import controller.entities.Entity;
+import model.entities.EntityModel;
 
 public class AttackImpl implements Attack {
 
@@ -11,9 +11,9 @@ public class AttackImpl implements Attack {
     }
 
     @Override
-    public final void applyDamage(final Entity entity) {
-        if (entity.getModel().contain(LifeImpl.class)) {
-            entity.getModel().getComponent(LifeImpl.class).decreaseLife(attackValue);
+    public final void applyDamage(final EntityModel entity) {
+        if (entity.contain(LifeImpl.class)) {
+            entity.getComponent(LifeImpl.class).decreaseLife(attackValue);
         }
     }
 }

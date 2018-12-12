@@ -1,5 +1,7 @@
 package model.physics;
 
+import static org.junit.Assert.assertNotNull;
+
 import java.util.Optional;
 
 import org.jbox2d.collision.shapes.PolygonShape;
@@ -8,8 +10,9 @@ import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.BodyDef;
 import org.jbox2d.dynamics.BodyType;
 import org.jbox2d.dynamics.FixtureDef;
+import org.jbox2d.dynamics.World;
 
-import controller.GameController;
+import model.GameModel;
 
 /**
  * BodyBuilder implementation to create the physic entities.
@@ -18,6 +21,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
 
     private Optional<Vec2> pos;
     private Optional<Size2D> dimension;
+    private Optional<World> world;
     private float frictionValue;
     private float densityValue = 1;
     private float restitutionValue;
@@ -103,6 +107,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
 
     @Override
     public PhysicEntity build() {
+        world = Optional.ofNullable(GameModel.getWorld());
         checkDataValidity();
 
         final BodyDef bodyDef = new BodyDef();
@@ -112,7 +117,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
         bodyDef.setPosition(pos.get());
         bodyDef.setAllowSleep(isAllowedToSleep);
 
-        final Body body = GameController.getInstance().getGameModel().getWorld().createBody(bodyDef);
+        final Body body = world.get().createBody(bodyDef);
         body.setSleepingAllowed(isAllowedToSleep);
         final FixtureDef fixtureDef = new FixtureDef();
         fixtureDef.setFriction(frictionValue);
@@ -143,6 +148,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
     private void checkDataValidity() {
         assertPresent(pos, "Position");
         assertPresent(dimension, "Size");
+        assertNotNull("World is null", world);
     }
 
     private void assertPresent(final Optional<?> opt, final String varName) {
@@ -151,3 +157,4 @@ public final class BodyBuilderImpl implements BodyBuilder {
         }
     }
 }
+

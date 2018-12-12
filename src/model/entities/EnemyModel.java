@@ -6,6 +6,7 @@ import model.CollisionHandler.CollisionSide;
 import model.components.AttackImpl;
 import model.components.CollisionImpl;
 import model.components.JumpImpl;
+import model.components.LifeImpl;
 import model.physics.PhysicEntity;
 
 public class EnemyModel extends AbstractEntityModel {
@@ -23,7 +24,7 @@ public class EnemyModel extends AbstractEntityModel {
      * Add the default life value for an enemy.
      */
     protected void addDefaultEnemyLife() {
-        this.addLife(DEFAULT_LIFE, DEFAULT_LIFE, DEFAULT_LIFE);
+        this.add(new LifeImpl(this, DEFAULT_LIFE, DEFAULT_LIFE, DEFAULT_LIFE));
     }
 
     /**
@@ -33,8 +34,8 @@ public class EnemyModel extends AbstractEntityModel {
         this.add(new CollisionImpl((e, s) -> {
             if (e.getEntityType().equals(EntityType.PLAYER)) {
                 // if the player collided from his bottom side he gets a jump
-                if (s.equals(CollisionSide.BOTTOM) && e.getModel().contain(JumpImpl.class)) {
-                    e.getModel().getComponent(JumpImpl.class).jumpFromExternalForce(DEFAULT_BOUNCE);
+                if (s.equals(CollisionSide.BOTTOM) && e.contain(JumpImpl.class)) {
+                    e.getComponent(JumpImpl.class).jumpFromExternalForce(DEFAULT_BOUNCE);
                 } else {
                     // if the player collided from other sides he gets a damage
                     if (this.contain(AttackImpl.class)) {
@@ -49,7 +50,7 @@ public class EnemyModel extends AbstractEntityModel {
      * Add the default attack value for an enemy.
      */
     protected void addDefaultEnemyAttack() {
-        this.addAttack(DEFAULT_ATTACK);
+        this.add(new AttackImpl(DEFAULT_ATTACK));
     }
 
 }

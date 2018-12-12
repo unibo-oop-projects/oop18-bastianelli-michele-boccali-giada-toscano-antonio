@@ -5,8 +5,6 @@ import org.jbox2d.common.Vec2;
 
 import enumerators.EntityType;
 import enumerators.SpecificType;
-import model.components.AttackImpl;
-import model.components.CoinValueImpl;
 import model.components.Component;
 import model.components.ComponentSetImpl;
 import model.components.LifeImpl;
@@ -120,17 +118,4 @@ public abstract class AbstractEntityModel implements EntityModel {
             return true;
         }
     }
-    
-    void addLife(int min, int current, int max) {
-        this.add(new LifeImpl(this, min, max, current));
-    }
-    
-    void addAttack(int attackValue) {
-        this.add(new AttackImpl(attackValue));
-    }
-    
-    void addCoinValue(int coinValue) {
-        this.add(new CoinValueImpl(coinValue));
-    }
-    
 }

@@ -1,6 +1,6 @@
 package model.components;
 
-import controller.entities.Entity;
+import model.entities.EntityModel;
 
 /**
  * Represents an attack damage to be applied on others entities.
@@ -13,5 +13,5 @@ public interface Attack extends Component {
      * 
      * @param entity the entity on which to apply the damage
      */
-    void applyDamage(Entity entity);
+    void applyDamage(EntityModel entity);
 }

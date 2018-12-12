@@ -17,7 +17,7 @@ import model.physics.Size2D;
 import view.entities.EntityView;
 
 /**
- * Factory to enerate a new Platform.
+ * Factory to generate a new Platform.
  */
 public class FactoryPlatform extends GenericFactory {
 
@@ -29,7 +29,7 @@ public class FactoryPlatform extends GenericFactory {
     }
 
     @Override
-    protected final EntityModel createModel(final SpecificType type, final Vec2 position) {
+    public final EntityModel createModel(final SpecificType type, final Vec2 position) {
         if (type instanceof PlatformType) {
             final PlatformType c = PlatformType.class.cast(type);
             switch (c) {
@@ -65,7 +65,7 @@ public class FactoryPlatform extends GenericFactory {
                                 .restitution(0).build());
             this.add(new CollisionImpl((e, s) -> {
                 if (e.getEntityType().equals(EntityType.PLAYER)) {
-                    e.getModel().getComponent(JumpImpl.class).jump();
+                    e.getComponent(JumpImpl.class).jump();
                 }
             }));
         }
@@ -89,7 +89,7 @@ public class FactoryPlatform extends GenericFactory {
                             .build());
             this.add(new CollisionImpl((e, s) -> {
                 if (e.getEntityType().equals(EntityType.PLAYER)) {
-                    e.getModel().getComponent(JumpImpl.class).jumpFromExternalForce(100);
+                    e.getComponent(JumpImpl.class).jumpFromExternalForce(100);
                 }
             }));
         }
@@ -115,7 +115,7 @@ public class FactoryPlatform extends GenericFactory {
             this.add(new LifeImpl(this, LIFE, LIFE, LIFE));
             this.add(new CollisionImpl((e, s) -> {
                 if (e.getEntityType().equals(EntityType.PLAYER)) {
-                    e.getModel().getComponent(JumpImpl.class).jump();
+                    e.getComponent(JumpImpl.class).jump();
                     if (this.contain(LifeImpl.class)) {
                     //  make the platform disappears after one jump
                         this.getComponent(LifeImpl.class).setDead();
