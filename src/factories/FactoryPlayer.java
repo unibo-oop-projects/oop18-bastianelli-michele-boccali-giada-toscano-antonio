@@ -4,12 +4,9 @@ import org.jbox2d.common.Vec2;
 
 import controller.entities.Entity;
 import controller.entities.Player;
-import enumerators.EntityType;
 import enumerators.PlayerCharacter;
 import enumerators.SpecificType;
-import model.CollisionHandler.CollisionSide;
 import model.components.AttackImpl;
-import model.components.CollisionImpl;
 import model.components.ComandableMovement;
 import model.components.JumpImpl;
 import model.entities.EntityModel;
@@ -37,6 +34,8 @@ public class FactoryPlayer extends GenericFactory {
             switch (c) {
             case BIRD:
                 return new Bird(position);
+            case SHEEP:
+                return new Sheep(position);
             case TUX:
                 return new Tux(position);
             default:
@@ -69,11 +68,35 @@ public class FactoryPlayer extends GenericFactory {
             this.addDefaultPlayerMovement();
             this.addDefaultPlayerAttack();
             this.addDefaultPlayerLife();
-            this.add(new CollisionImpl((e, s) -> {
-                if ((s.equals(CollisionSide.BOTTOM) || e.getEntityType().equals(EntityType.COIN)) && this.contain(AttackImpl.class)) {
-                    this.getComponent(AttackImpl.class).applyDamage(e);
-                }
-            }));
+            this.addDefaultPlayerCollisionEffect();
+        }
+    }
+
+    /**
+     * Sheep player character.
+     */
+    private static final class Sheep extends PlayerModel {
+        private static final PlayerCharacter TYPE = PlayerCharacter.SHEEP;
+
+        private static final float JUMP = 80.0f;
+        private static final float SPEED = 2.1f;
+        private static final float GRAVITY = 0.9f;
+
+        Sheep(final Vec2 position) {
+            super(TYPE, BodyBuilderImpl.getInstance()
+                    .position(position)
+                    .size(new Size2D(TYPE.getWidth(), TYPE.getHeight()))
+                    .moveable(true)
+                    .density(1)
+                    .friction(0)
+                    .restitution(0)
+                    .gravity(GRAVITY)
+                    .build());
+            this.addDefaultPlayerAttack();
+            this.addDefaultPlayerLife();
+            this.add(new ComandableMovement(this, SPEED));
+            this.add(new JumpImpl(this, JUMP));
+            this.addDefaultPlayerCollisionEffect();
         }
     }
 
@@ -86,6 +109,7 @@ public class FactoryPlayer extends GenericFactory {
         private static final float JUMP = 85.0f;
         private static final float SPEED = 2.2f;
         private static final float GRAVITY = 0.8f;
+        private static final int ATTACK = 2;
 
         Tux(final Vec2 position) {
             super(TYPE, BodyBuilderImpl.getInstance()
@@ -97,15 +121,11 @@ public class FactoryPlayer extends GenericFactory {
                             .restitution(0)
                             .gravity(GRAVITY)
                             .build());
-            this.addDefaultPlayerAttack();
             this.addDefaultPlayerLife();
+            this.add(new AttackImpl(ATTACK));
             this.add(new ComandableMovement(this, SPEED));
             this.add(new JumpImpl(this, JUMP));
-            this.add(new CollisionImpl((e, s) -> {
-                if ((s.equals(CollisionSide.BOTTOM) || e.getEntityType().equals(EntityType.COIN)) && this.contain(AttackImpl.class)) {
-                    this.getComponent(AttackImpl.class).applyDamage(e);
-                }
-            }));
+            this.addDefaultPlayerCollisionEffect();
         }
     }
 

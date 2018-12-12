@@ -7,6 +7,7 @@ import controller.entities.Platform;
 import enumerators.EntityType;
 import enumerators.PlatformType;
 import enumerators.SpecificType;
+import model.CollisionHandler.CollisionSide;
 import model.components.CollisionImpl;
 import model.components.JumpImpl;
 import model.components.LifeImpl;
@@ -114,7 +115,7 @@ public class FactoryPlatform extends GenericFactory {
                             .build());
             this.add(new LifeImpl(this, LIFE, LIFE, LIFE));
             this.add(new CollisionImpl((e, s) -> {
-                if (e.getEntityType().equals(EntityType.PLAYER)) {
+                if (e.getEntityType().equals(EntityType.PLAYER) && s.equals(CollisionSide.BOTTOM)) {
                     e.getComponent(JumpImpl.class).jump();
                     if (this.contain(LifeImpl.class)) {
                     //  make the platform disappears after one jump
