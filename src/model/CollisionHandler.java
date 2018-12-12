@@ -11,8 +11,6 @@ import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.contacts.Contact;
 
 import common.EventBusConnection;
-import controller.GameController;
-import controller.entities.Entity;
 import enumerators.EntityType;
 import model.components.CollisionImpl;
 import model.entities.EntityModel;
@@ -24,9 +22,15 @@ import model.entities.PlayerModel;
 public class CollisionHandler extends EventBusConnection implements ContactListener {
 
     private boolean postSolveNeeded;
+    private GameModel gameModel;
+    
+    public CollisionHandler(GameModel gameModel) {
+        super();
+        this.gameModel = gameModel;
+    }
 
     // use to better calculate the collision side
-    private static final float DELTA_COLLISION = 10.0f;
+    //private static final float DELTA_COLLISION = 10.0f;
 
     /**
      * Represents the collision sides based on the player position.
@@ -126,17 +130,13 @@ public class CollisionHandler extends EventBusConnection implements ContactListe
      * @return true if the entity is colliding on bottom side, false otherwise
      */
     private boolean isCollidingBottom(final float collisionY, final EntityModel entity) {
-        return (collisionY <= entity.getBottomSide() && collisionY >= entity.getCenter().y);
 //        final float bottomSide = entity.getModel().getBottomSide();
 //        return (collisionY <= bottomSide && collisionY >= (bottomSide - DELTA_COLLISION));
-    }
-
-    private boolean isCollidingOverX(final float collisionX, final Entity entity) {
-        return collisionX <= entity.getModel().getRightSide();
+        return (collisionY <= entity.getBottomSide() && collisionY >= entity.getCenter().y);
     }
 
     private EntityModel getEntityModel(final Body body) {
-        return GameController.getInstance().getGameModel().getEntityFromBody(body).getModel();
+        return gameModel.getEntityFromBody(body).getModel();
     }
 
     private EntityModel recognizePlayer(final EntityModel entityA, final EntityModel entityB) {

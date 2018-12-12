@@ -29,7 +29,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
     private boolean isSubjectToForces = true;
     private boolean isSolid = true;
     private boolean isMoveable = true;
-    private boolean isAllowedToSleep = false;
+    private boolean isAllowedToSleep;
 
     private static final BodyBuilder BUILDER = new BodyBuilderImpl();
 

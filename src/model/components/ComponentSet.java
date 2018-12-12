@@ -1,10 +1,9 @@
 package model.components;
 
-import java.util.Set;
 import java.util.stream.Stream;
 
 /**
- * A collection of entity components
+ * A collection of entity components.
  * 
  * @param <T>
  */
@@ -51,13 +50,6 @@ public interface ComponentSet<T> {
      * @return true if the component class is contained, false otherwise
      */
     <C extends T> boolean isPresent(Class<C> type);
-
-    /**
-     * Get all the components.
-     * 
-     * @return all the components from the collection
-     */
-    <C extends T> Set<Class<C>> getAllComponents();
 
     /**
      * @return the stream of components.

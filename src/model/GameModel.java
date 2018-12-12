@@ -50,20 +50,20 @@ public final class GameModel {
     public GameModel(final long fps) {
         this.fps = (float) fps;
         world = new World(GRAVITY);
-        world.setContactListener(new CollisionHandler());
+        world.setContactListener(new CollisionHandler(this));
         entitiesMap = Maps.newConcurrentMap();
         toBeDeletedMap = Maps.newConcurrentMap();
     }
 
     public void init(final Level level) {
-        this.world.setGravity(GRAVITY.mul((float) level.getDifficulty()));
+        world.setGravity(GRAVITY.mul((float) level.getDifficulty()));
     }
 
     /**
      * Does a JBox2D step and updates the model.
      */
     public void updateWorld() {
-        this.world.step(1.0f / fps, VELOCITY_ITERATION, POSITION_ITERATIONS);
+        world.step(1.0f / fps, VELOCITY_ITERATION, POSITION_ITERATIONS);
         if (Math.round(player.getPhysicPosition().y) > maxHeight) {
             maxHeight = player.getPhysicPosition().y;
         }
@@ -231,8 +231,11 @@ public final class GameModel {
 //    }
         entitiesMap.values()
                     .stream()
-                    .filter(e -> (!e.isAlive() || Camera.isYPastPlayer(e.getPhysicPosition().y)))
-                    .forEach(Entity::destroy);
+                    .filter(e -> (!e.getModel().isAlive() || Camera.isYPastPlayer(e.getPhysicPosition().y)))
+                    .forEach(e -> {
+                        e.destroy();
+                        toBeDeletedMap.put(e.getBody(), e);
+                    });
         if (toBeDeletedMap.containsValue(player)) {
             playerDead = true;
         }
@@ -245,7 +248,10 @@ public final class GameModel {
     public void cleanAllEntities() {
         entitiesMap.values()
                     .stream()
-                    .forEach(Entity::destroy);
+                    .forEach(e -> {
+                        e.destroy();
+                        toBeDeletedMap.put(e.getBody(), e);
+                    });
         deleteEntities();
     }
 

@@ -5,6 +5,9 @@ import java.util.function.BiConsumer;
 import model.CollisionHandler.CollisionSide;
 import model.entities.EntityModel;
 
+/**
+ * Defines the behavior to apply when a collision occurs.
+ */
 public class CollisionImpl implements Collision {
 
     private final BiConsumer<EntityModel, CollisionSide> consumer;

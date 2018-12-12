@@ -41,7 +41,8 @@ public interface PhysicEntity {
     void applyImpulse(Vec2 impulse);
 
     /**
-     * @param force The force vector to be applied
+     * @param force the force vector to be applied
+     * @param point the point to move the entity.
      */
     void applyForce(Vec2 force, Vec2 point);
 
@@ -67,7 +68,7 @@ public interface PhysicEntity {
     boolean isSleeping();
 
     /**
-     * Remove the body from the physic world
+     * Remove the body from the physic world.
      * 
      * @param world
      */

@@ -2,10 +2,16 @@ package model.components;
 
 import model.entities.EntityModel;
 
+/**
+ * Allow the entity to attack.
+ */
 public class AttackImpl implements Attack {
 
     private final int attackValue;
 
+    /**
+     * @param attackValue the attack value of the component.
+     */
     public AttackImpl(final int attackValue) {
         this.attackValue = attackValue;
     }

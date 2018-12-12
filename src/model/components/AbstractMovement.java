@@ -2,6 +2,9 @@ package model.components;
 
 import model.entities.EntityModel;
 
+/**
+ * Allows the entity to move.
+ */
 public abstract class AbstractMovement extends AbstractComponent implements Movement {
 
     private float speed;
@@ -11,10 +14,16 @@ public abstract class AbstractMovement extends AbstractComponent implements Move
         this.speed = speed;
     }
 
+    /**
+     * @return the characteristic speed of the entity.
+     */
     protected final float getSpeed() {
         return speed;
     }
 
+    /**
+     * @param speed the custom speed
+     */
     protected final void setSpeed(final float speed) {
         this.speed = speed;
     }

@@ -77,7 +77,6 @@ public interface BodyBuilder {
     BodyBuilder allowedToSleep(boolean allowedToSleep);
 
     /**
-     * @param world the world where to create the entity
      * @return the built physic entity
      */
     PhysicEntity build();

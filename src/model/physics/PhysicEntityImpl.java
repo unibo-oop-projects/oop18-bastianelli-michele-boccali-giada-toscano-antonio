@@ -4,11 +4,18 @@ import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.World;
 
+/**
+ * PhysicEntity that contains the physic body.
+ */
 public final class PhysicEntityImpl implements PhysicEntity {
 
     private final Body body;
     private final Size2D dimension;
 
+    /**
+     * @param body the physic body form JBox2D
+     * @param dimension the entity physic dimension
+     */
     public PhysicEntityImpl(final Body body, final Size2D dimension) {
         this.body = body;
         this.dimension = dimension;
