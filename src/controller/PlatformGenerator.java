@@ -6,6 +6,7 @@ import java.util.Set;
 import org.jbox2d.common.Vec2;
 
 import common.CommonStrings;
+import common.Log;
 import controller.entities.Platform;
 import enumerators.Level;
 import enumerators.PlatformType;
@@ -16,7 +17,7 @@ import factories.AbstractFactory;
  */
 public class PlatformGenerator implements Generator {
 
-    private static final int MAX_PLATFORMS = 40;
+    private static final int MAX_PLATFORMS = 25;
     private static final int SPECIAL_PLATFORM_CHANCE = 5;
 
     private static final double PLATFORM_SPACING = 100.0;
@@ -71,18 +72,20 @@ public class PlatformGenerator implements Generator {
                 if (RANDOM.nextInt(SPECIAL_PLATFORM_CHANCE) == 0) {
                     final Vec2 position = calculatePlatformPosition(topPlatformType);
                     createPlatform(PlatformType.SUPERJUMP, position);
-                } else {
-                    final Vec2 position = calculatePlatformPosition(topPlatformType);
-                    createPlatform(PlatformType.SIMPLE, position);
-                }
-            } else {
-                if (RANDOM.nextInt(SPECIAL_PLATFORM_CHANCE) == 0) {
+                    Log.add("gen super " + position.y + "-" + position.x);
+                } else if (RANDOM.nextInt(SPECIAL_PLATFORM_CHANCE) == 0) {
                     final Vec2 oneJumpPosition = calculateOneJumpPlatformPosition(topPlatform);
                     createPlatform(PlatformType.ONEJUMP, oneJumpPosition);
+                    Log.add("gen onejump " + oneJumpPosition.y + "-" + oneJumpPosition.x);
                 } else {
                     final Vec2 position = calculatePlatformPosition(topPlatformType);
                     createPlatform(PlatformType.SIMPLE, position);
+                    Log.add("gen simple " + position.y + "-" + position.x);
                 }
+            } else {
+                final Vec2 position = calculatePlatformPosition(topPlatformType);
+                createPlatform(PlatformType.SIMPLE, position);
+                Log.add("gen simple " + position.y + "-" + position.x);
             }
         }
     }
@@ -97,7 +100,7 @@ public class PlatformGenerator implements Generator {
         final double side = RANDOM.nextInt(2) == 0 ? 1 : -1; 
         final float oneJumpPlatformX = (float) (basePlatform.getPhysicPosition().x + ((basePlatform.getDimension().x * 2) * side));
         final double yDistanceFactor = MIN_DISTANCE_FACTOR + RANDOM.nextDouble() * (MAX_DISTANCE_FACTOR - MIN_DISTANCE_FACTOR);
-        return new Vec2(oneJumpPlatformX, (float) (basePlatform.getPhysicPosition().y * yDistanceFactor));
+        return new Vec2(oneJumpPlatformX, (float) (basePlatform.getPhysicPosition().y + (yDistanceFactor * basePlatform.getDimension().y)));
     }
 
     /**
@@ -108,7 +111,10 @@ public class PlatformGenerator implements Generator {
     private Vec2 calculatePlatformPosition(final PlatformType previousPlatformType) {
         final double maxHeight = GameController.getInstance().getGameModel().getMaxHeight();
         final double levelDifficulty = level.getDifficulty();
-        final double heightFactor = (maxHeight * levelDifficulty) / GameController.VICTORY_HEIGHT; 
+        double heightFactor = (maxHeight * levelDifficulty) / GameController.VICTORY_HEIGHT; 
+        if (heightFactor > 1) {
+            heightFactor = 1;
+        }
         final Platform topPlatform = GameController.getInstance().getGameModel().getTopPlatform();
 
         double spacing = PLATFORM_SPACING * (1 + heightFactor);
@@ -118,6 +124,7 @@ public class PlatformGenerator implements Generator {
         }
         if (previousPlatformType.equals(PlatformType.SUPERJUMP)) {
             spacing = spacing * 2;
+            Log.add("double spacing");
         }
 
         final double xDistanceFactor = MIN_DISTANCE_FACTOR + RANDOM.nextDouble() * (MAX_DISTANCE_FACTOR - MIN_DISTANCE_FACTOR);
