@@ -12,7 +12,7 @@ public class UserProfile implements Serializable {
     private String username;
     private String password;
 
-    public UserProfile(String username, String password) {
+    public UserProfile(final String username, final String password) {
         this.username = username;
         this.password = password;
     }
@@ -21,7 +21,7 @@ public class UserProfile implements Serializable {
         return username;
     }
 
-    public void setUsername(String username) {
+    public void setUsername(final String username) {
         this.username = username;
     }
 
@@ -29,7 +29,7 @@ public class UserProfile implements Serializable {
         return password;
     }
 
-    public void setPassword(String password) {
+    public void setPassword(final String password) {
         this.password = password;
     }
 

@@ -4,38 +4,55 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represent che User logic. It is composed of a UserProfile and a UserData.
+ */
 public final class User implements Serializable {
 
     private static final transient long serialVersionUID = 1189272148450093523L;
 
-    private static final String COIN = "Coin: ";
-    private static final String MAX_HEIGHT = "Max Height: ";
-    private static final String LEVELS = "Max level unlocked: ";
-    private static final String USERNAME = "Username: ";
-    private static final String CHARACTERS = "Characters unlocked: ";
-    private static final String CURRENT_CHARACTERS = "Current character: ";
-
     private UserDataInterface userData;
     private UserProfile userProfile;
 
-    public User(UserProfile userProfile, UserDataInterface userData) {
+    /**
+     * Create a User with the given values.
+     * @param userProfile : an userProfile object
+     * @param userData : an userData object
+     */
+    public User(final UserProfile userProfile, final UserDataInterface userData) {
         this.setUserProfile(userProfile);
         this.setUserData(userData);
     }
 
+    /**
+     * Get the UserData of the user.
+     * @return the userData
+     */
     public UserDataInterface getUserData() {
         return userData;
     }
 
-    public void setUserData(UserDataInterface userData) {
+    /**
+     * Set the UserData of the user.
+     * @param userData : the userData
+     */
+    public void setUserData(final UserDataInterface userData) {
         this.userData = userData;
     }
 
+    /**
+     * Get the UserProfile of the user.
+     * @return the userProfile
+     */
     public UserProfile getUserProfile() {
         return userProfile;
     }
 
-    public void setUserProfile(UserProfile userProfile) {
+    /**
+     * Set the UserProfile of the user.
+     * @param userProfile : the userProfile
+     */
+    public void setUserProfile(final UserProfile userProfile) {
         this.userProfile = userProfile;
     }
 

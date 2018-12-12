@@ -14,7 +14,7 @@ import javafx.scene.transform.Scale;
 /**
  * View of the game.
  */
-public final class GameView extends GenericView {
+public final class GameView extends ScoreView {
 
     /**
      * A second in nanoseconds.
@@ -44,6 +44,8 @@ public final class GameView extends GenericView {
     public GameView(final long fps, final Controller c) {
         super(c);
         this.fps = fps;
+
+        super.init(super.getHBox());
     }
 
     /**

@@ -106,7 +106,7 @@ public final class GameController extends SceneEventBusConnection implements Gam
         checkVictory(currentPhyY);
 
         hud.setMaxHeight((int) Math.round(model.getMaxHeight()));
-
+        this.view.setInfo(hud.getCoins(), hud.getMaxHeight());
         model.checkEntitiesToDelete();
         if (model.isPlayerDead()) {
             gameOver();
