@@ -20,6 +20,7 @@ import enumerators.PlayerCharacter;
 import enumerators.SceneType;
 import model.GameModel;
 import model.user.CurrentUser;
+import model.user.UserDataInterface;
 import view.GameView;
 import view.GenericView;
 import view.PlayerInputManager;
