@@ -7,16 +7,17 @@ import controller.entities.Entity;
 import enumerators.EnemyCharacter;
 import enumerators.SpecificType;
 import model.components.AttackImpl;
+import model.components.CoinValueImpl;
 import model.entities.EnemyModel;
 import model.entities.EntityModel;
 import model.physics.BodyBuilderImpl;
 import model.physics.Size2D;
 import view.entities.EntityView;
 
+/**
+ * Factory to generate a new enemy.
+ */
 public class FactoryEnemy extends GenericFactory {
-
-    private static final float DEFAULT_ENEMY_GRAVITY = 0;
-    private static final float DEFAULT_ENEMY_RESTITUTION = 0;
 
     @Override
     protected final Entity createEntity(final SpecificType type, final Vec2 position) {
@@ -48,6 +49,29 @@ public class FactoryEnemy extends GenericFactory {
     }
 
     /**
+     * Parabeetle model class. Specialization of the EnemyModel class
+     */
+    private static final class Parabeetle extends EnemyModel {
+
+        private static final EnemyCharacter E_TYPE = EnemyCharacter.PARABEETLE;
+
+        Parabeetle(final Vec2 position) {
+            super(E_TYPE, BodyBuilderImpl.getInstance()
+                            .position(position)
+                            .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+                            .moveable(false)
+                            .solid(true)
+                            .restitution(0)
+                            .gravity(0)
+                            .build());
+            this.addDefaultEnemyLife();
+            this.addDefaultEnemyCollisionEffect();
+            this.addDefaultEnemyAttack();
+        }
+
+    }
+
+    /**
      * Goomba model class. Specialization of the EnemyModel class
      */
     private static final class Goomba extends EnemyModel {
@@ -55,14 +79,43 @@ public class FactoryEnemy extends GenericFactory {
         private static final EnemyCharacter E_TYPE = EnemyCharacter.GOOMBA;
 
         Goomba(final Vec2 position) {
-            super(E_TYPE,
-                    BodyBuilderImpl.getInstance().position(position)
-                            .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight())).gravity(DEFAULT_ENEMY_GRAVITY)
-                            .moveable(true).solid(true).build());
-            this.addDefaultLife();
-            this.addDefaultCollisionEffect();
-            this.add(new AttackImpl(1));
+            super(E_TYPE, BodyBuilderImpl.getInstance()
+                                .position(position)
+                                .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+                                .gravity(0)
+                                .moveable(false)
+                                .restitution(0)
+                                .solid(true)
+                                .build());
+            this.addDefaultEnemyLife();
+            this.addDefaultEnemyCollisionEffect();
+            this.addDefaultEnemyAttack();
         }
+    }
+
+    /**
+     * Bomb model class. Specialization of the EnemyModel class
+     */
+    private static final class Bomb extends EnemyModel {
+
+        private static final EnemyCharacter E_TYPE = EnemyCharacter.BOMB;
+        private static final int COIN_VALUE = 1;
+
+        Bomb(final Vec2 position) {
+            super(E_TYPE, BodyBuilderImpl.getInstance()
+                            .position(position)
+                            .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+                            .moveable(false)
+                            .solid(true)
+                            .restitution(0)
+                            .gravity(0)
+                            .build());
+            this.addDefaultEnemyLife();
+            this.addDefaultEnemyCollisionEffect();
+            this.addDefaultEnemyAttack();
+            this.add(new CoinValueImpl(COIN_VALUE));
+        }
+
     }
 
     /**
@@ -71,47 +124,23 @@ public class FactoryEnemy extends GenericFactory {
     private static final class Frosty extends EnemyModel {
 
         private static final EnemyCharacter E_TYPE = EnemyCharacter.FROSTY;
+        private static final int ATTACK_VALUE = 2;
+        private static final int COIN_VALUE = 2;
 
         Frosty(final Vec2 position) {
-            super(E_TYPE,
-                    BodyBuilderImpl.getInstance().position(position)
-                            .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight())).moveable(false).solid(true)
-                            .restitution(DEFAULT_ENEMY_RESTITUTION).gravity(DEFAULT_ENEMY_GRAVITY).build());
-            this.addDefaultLife();
-            this.addDefaultCollisionEffect();
-            this.add(new AttackImpl(2));
+            super(E_TYPE, BodyBuilderImpl.getInstance()
+                                .position(position)
+                                .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+                                .moveable(false)
+                                .solid(true)
+                                .restitution(0)
+                                .gravity(0)
+                                .build());
+            this.addDefaultEnemyLife();
+            this.addDefaultEnemyCollisionEffect();
+            this.add(new CoinValueImpl(COIN_VALUE));
+            this.add(new AttackImpl(ATTACK_VALUE));
         }
     }
 
-    private static final class Bomb extends EnemyModel {
-
-        private static final EnemyCharacter E_TYPE = EnemyCharacter.BOMB;
-
-        Bomb(final Vec2 position) {
-            super(E_TYPE,
-                    BodyBuilderImpl.getInstance().position(position)
-                            .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight())).moveable(false).solid(true)
-                            .restitution(DEFAULT_ENEMY_RESTITUTION).gravity(DEFAULT_ENEMY_GRAVITY).build());
-            this.addDefaultLife();
-            this.addDefaultCollisionEffect();
-            this.add(new AttackImpl(1));
-        }
-
-    }
-
-    private static final class Parabeetle extends EnemyModel {
-
-        private static final EnemyCharacter E_TYPE = EnemyCharacter.PARABEETLE;
-
-        Parabeetle(final Vec2 position) {
-            super(E_TYPE,
-                    BodyBuilderImpl.getInstance().position(position)
-                            .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight())).moveable(false).solid(true)
-                            .restitution(DEFAULT_ENEMY_RESTITUTION).gravity(DEFAULT_ENEMY_GRAVITY).build());
-            this.addDefaultLife();
-            this.addDefaultCollisionEffect();
-            this.add(new AttackImpl(1));
-        }
-
-    }
 }

@@ -4,6 +4,7 @@ import org.jbox2d.common.Vec2;
 
 import controller.entities.Entity;
 import controller.entities.Player;
+import enumerators.EntityType;
 import enumerators.PlayerCharacter;
 import enumerators.SpecificType;
 import model.CollisionHandler.CollisionSide;
@@ -47,6 +48,9 @@ public class FactoryPlayer extends GenericFactory {
         return null;
     }
 
+    /**
+     *  Bird player character.
+     */
     private static final class Bird extends PlayerModel {
         private static final PlayerCharacter TYPE = PlayerCharacter.BIRD;
 
@@ -61,23 +65,27 @@ public class FactoryPlayer extends GenericFactory {
                             .restitution(0)
                             .gravity(1)
                             .build());
-            this.addDefaultJump();
-            this.addDefaultMovement();
-            this.addDefaultAttack();
-            this.addDefaultLife();
+            this.addDefaultPlayerJump();
+            this.addDefaultPlayerMovement();
+            this.addDefaultPlayerAttack();
+            this.addDefaultPlayerLife();
             this.add(new CollisionImpl((e, s) -> {
-                if (s.equals(CollisionSide.BOTTOM) && this.contain(AttackImpl.class)) {
+                if ((s.equals(CollisionSide.BOTTOM) || e.getEntityType().equals(EntityType.COIN)) && this.contain(AttackImpl.class)) {
                     this.getComponent(AttackImpl.class).applyDamage(e);
                 }
             }));
         }
     }
 
+    /**
+     * Tux player character.
+     */
     private static final class Tux extends PlayerModel {
         private static final PlayerCharacter TYPE = PlayerCharacter.TUX;
 
-        private static final float JUMP = 80.0f;
+        private static final float JUMP = 85.0f;
         private static final float SPEED = 2.2f;
+        private static final float GRAVITY = 0.8f;
 
         Tux(final Vec2 position) {
             super(TYPE, BodyBuilderImpl.getInstance()
@@ -87,14 +95,14 @@ public class FactoryPlayer extends GenericFactory {
                             .density(1)
                             .friction(0)
                             .restitution(0)
-                            .gravity(1)
+                            .gravity(GRAVITY)
                             .build());
+            this.addDefaultPlayerAttack();
+            this.addDefaultPlayerLife();
             this.add(new ComandableMovement(this, SPEED));
             this.add(new JumpImpl(this, JUMP));
-            this.addDefaultAttack();
-            this.addDefaultLife();
             this.add(new CollisionImpl((e, s) -> {
-                if (s.equals(CollisionSide.BOTTOM) && this.contain(AttackImpl.class)) {
+                if ((s.equals(CollisionSide.BOTTOM) || e.getEntityType().equals(EntityType.COIN)) && this.contain(AttackImpl.class)) {
                     this.getComponent(AttackImpl.class).applyDamage(e);
                 }
             }));

@@ -37,4 +37,9 @@ public interface Life extends Component {
      * @return
      */
     boolean isAlive();
+    
+    /**
+     * Make the entity die.
+     */
+    void setDead();
 }

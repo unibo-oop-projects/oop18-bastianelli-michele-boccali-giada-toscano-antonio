@@ -54,4 +54,9 @@ public class LifeImpl extends AbstractComponent implements Life {
         return currentLife >= minLife;
     }
 
+    @Override
+    public void setDead() {
+        this.currentLife = minLife - 1; 
+    }
+
 }

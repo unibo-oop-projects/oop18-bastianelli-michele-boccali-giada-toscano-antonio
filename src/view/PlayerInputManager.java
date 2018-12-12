@@ -7,7 +7,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 import common.EventBusConnection;
-import common.Log;
 import common.events.EscEvent;
 import common.events.MovementEvent;
 import javafx.geometry.Point2D;
@@ -46,11 +45,11 @@ public class PlayerInputManager extends EventBusConnection {
         Point2D direction = Point2D.ZERO;
         if (pressedKeys.contains(RIGHT_KEY) || pressedKeys.contains(RIGHT)) {
             direction = direction.add(1, 0);
-            Log.add("dx");
+            //Log.add("dx");
         }
         if (pressedKeys.contains(LEFT_KEY) || pressedKeys.contains(LEFT)) {
             direction = direction.add(-1, 0);
-            Log.add("sx");
+            //Log.add("sx");
         }
         return direction;
     }

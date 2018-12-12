@@ -5,7 +5,6 @@ import java.util.Set;
 
 import org.jbox2d.common.Vec2;
 
-import common.Log;
 import controller.entities.Enemy;
 import controller.entities.Platform;
 import enumerators.EnemyCharacter;
@@ -47,7 +46,7 @@ public class EnemyGenerator implements Generator {
             final Vec2 pos = EntityCreationUtils.getPositionOnPlatform(platform, levelEnemy.getWidth(), levelEnemy.getHeight());
             final Enemy enemy = AbstractFactory.createEnemy(levelEnemy, pos);
             GameController.getInstance().getGameModel().addEntityToMap(enemy, enemy.getBody());
-            Log.add("generated enemy on " + pos.x + "-" + pos.y);
+            //Log.add("generated enemy on " + pos.x + "-" + pos.y);
             platform.setBusy(true);
         }
     }

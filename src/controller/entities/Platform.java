@@ -41,7 +41,7 @@ public class Platform extends AbstractEntity {
      * 
      * @param busy
      */
-    public void setBusy(boolean busy) {
+    public void setBusy(final boolean busy) {
         this.busy = busy;
     }
 
