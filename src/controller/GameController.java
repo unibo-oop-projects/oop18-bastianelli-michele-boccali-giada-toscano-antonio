@@ -39,7 +39,7 @@ public final class GameController extends EventBusConnection implements GameCont
     /**
      * Height the player has to reach to win.
      */
-    public static final double VICTORY_HEIGHT = 5000f;
+    public static final double VICTORY_HEIGHT = 50000f;
 
     private List<Generator> generators;
     private PlayerInputManager input;
@@ -151,7 +151,7 @@ public final class GameController extends EventBusConnection implements GameCont
 
     private void checkVictory(final double currentY) {
         if (currentY >= VICTORY_HEIGHT && !victory) {
-            CurrentUser.getInstance().getUser().getUserData().addLevel();
+            CurrentUser.getInstance().getUser().getUserData().unlockNewLevel(level);
             victory = true;
         }
     }

@@ -19,8 +19,9 @@ public interface UserDataInterface {
     /**
      * Change current level to next level if possible. Is not possible when all
      * levels are unlocked
+     * @param currentLevel TODO
      */
-    void addLevel();
+    void unlockNewLevel(Level currentLevel);
 
     /**
      * Set max level unlocked.

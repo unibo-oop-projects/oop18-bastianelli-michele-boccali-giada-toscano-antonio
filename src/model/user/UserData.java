@@ -134,8 +134,8 @@ public class UserData implements Serializable, UserDataInterface {
     }
 
     @Override
-    public final void addLevel() {
-        final int unlockedLevel = level.ordinal();
+    public final void unlockNewLevel(final Level currentLevel) {
+        final int unlockedLevel = currentLevel.ordinal();
         try {
             setLevel(Level.values()[unlockedLevel + 1]);
         } catch (ArrayIndexOutOfBoundsException ex) {
