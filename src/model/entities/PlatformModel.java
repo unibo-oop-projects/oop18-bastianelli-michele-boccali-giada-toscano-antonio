@@ -2,6 +2,7 @@ package model.entities;
 
 import enumerators.EntityType;
 import enumerators.PlatformType;
+import model.components.LifeImpl;
 import model.physics.PhysicEntity;
 
 public class PlatformModel extends AbstractEntityModel {
@@ -17,6 +18,6 @@ public class PlatformModel extends AbstractEntityModel {
      * Add the default life value for a platform.
      */
     protected void addDefaultPlatformLife() {
-        this.addLife(DEFAULT_LIFE, DEFAULT_LIFE, DEFAULT_LIFE);
+        this.add(new LifeImpl(this, DEFAULT_LIFE, DEFAULT_LIFE, DEFAULT_LIFE));
     }
 }

@@ -26,7 +26,6 @@ public interface BodyBuilder {
      * 
      * Defaults to true.
      * 
-     * @param opt Set to false to disable forces for this body.
      * @return The {@link BodyBuilder} instance.
      */
     BodyBuilder subjectToForces(boolean isSubjectToForces);
@@ -78,7 +77,7 @@ public interface BodyBuilder {
     BodyBuilder allowedToSleep(boolean allowedToSleep);
 
     /**
-     * @return The built {@link IPhysicEntity} instance.
+     * @return the built physic entity
      */
     PhysicEntity build();
 

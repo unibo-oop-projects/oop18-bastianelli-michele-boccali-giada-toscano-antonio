@@ -54,7 +54,8 @@ public interface Entity {
     EntityView getView();
 
     /**
-     * Destroy the entity.
+     * Destroy the entity by removing its view and it's model.
+     * The entity must be destroyed from the World in the next world step
      */
     void destroy();
 
@@ -64,12 +65,5 @@ public interface Entity {
      * @return the entity dimension
      */
     Size2D getDimension();
-
-    /**
-     * Check if the entity is still alive.
-     * 
-     * @return true if alive, false if dead
-     */
-    boolean isAlive();
 
 }

@@ -2,7 +2,6 @@ package model.components;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Set;
 import java.util.stream.Stream;
 
 public class ComponentSetImpl<T> implements ComponentSet<T> {
@@ -10,8 +9,8 @@ public class ComponentSetImpl<T> implements ComponentSet<T> {
     private final Map<Class<?>, T> componentSet = new LinkedHashMap<>();
 
     @Override
-    public <C extends T> void remove(final Class<C> type) {
-        // TODO Auto-generated method stub
+    public final <C extends T> void remove(final Class<C> type) {
+        componentSet.keySet().remove(type);
     }
 
     @Override
@@ -50,12 +49,6 @@ public class ComponentSetImpl<T> implements ComponentSet<T> {
     @Override
     public final <C extends T> boolean isPresent(final Class<C> type) {
         return componentSet.containsKey(type);
-    }
-
-    @Override
-    public final <C extends T> Set<Class<C>> getAllComponents() {
-        // TODO Auto-generated method stub
-        return null;
     }
 
 }

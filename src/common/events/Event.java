@@ -1,7 +1,7 @@
 package common.events;
 
 /**
- * Common event interface
+ * Common event interface.
  */
 public interface Event {
 

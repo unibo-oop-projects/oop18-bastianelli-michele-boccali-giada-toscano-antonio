@@ -28,7 +28,7 @@ public class Platform extends AbstractEntity {
     }
 
     /**
-     * Check if che platform is busy by another entity.
+     * Check if the platform is busy by another entity.
      * 
      * @return true if the platform is already busy by another entity
      */

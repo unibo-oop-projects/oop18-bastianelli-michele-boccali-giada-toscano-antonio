@@ -2,10 +2,17 @@ package model.entities;
 
 import enumerators.EntityType;
 import enumerators.PlayerCharacter;
+import model.CollisionHandler.CollisionSide;
+import model.components.AttackImpl;
+import model.components.CollisionImpl;
 import model.components.ComandableMovement;
 import model.components.JumpImpl;
+import model.components.LifeImpl;
 import model.physics.PhysicEntity;
 
+/**
+ * The player model.
+ */
 public class PlayerModel extends AbstractEntityModel {
 
     private static final EntityType TYPE = EntityType.PLAYER;
@@ -42,14 +49,24 @@ public class PlayerModel extends AbstractEntityModel {
      * Add the attack component with the default attack value for a player.
      */
     protected void addDefaultPlayerAttack() {
-        this.addAttack(DEFAULT_ATTACK);
+        this.add(new AttackImpl(DEFAULT_ATTACK));
     }
 
     /**
      * Add the life component with the default life values for a player.
      */
     protected void addDefaultPlayerLife() {
-        this.addLife(DEFAULT_LIFE, DEFAULT_LIFE, DEFAULT_LIFE);
+        this.add(new LifeImpl(this, DEFAULT_LIFE, DEFAULT_LIFE, DEFAULT_LIFE));
     }
 
+    /**
+     * Add the collision component with the default collision effect for a player.
+     */
+    protected void addDefaultPlayerCollisionEffect() {
+        this.add(new CollisionImpl((e, s) -> {
+            if ((s.equals(CollisionSide.BOTTOM) || e.getEntityType().equals(EntityType.COIN)) && this.contain(AttackImpl.class)) {
+                this.getComponent(AttackImpl.class).applyDamage(e);
+            }
+        }));
+    }
 }
