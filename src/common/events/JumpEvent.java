@@ -1,7 +1,7 @@
 package common.events;
 
 /**
- * Represent a JumpEvent.
+ * Generated when a jump event occurs.
  */
 public class JumpEvent implements Event {
 
