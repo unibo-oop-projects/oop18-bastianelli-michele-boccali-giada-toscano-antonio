@@ -1,8 +1,7 @@
 package controller.menu;
 
-import common.EventBusConnection;
 import common.MsgStrings;
-import common.events.SceneEvent;
+import common.SceneEventBusConnection;
 import enumerators.SceneType;
 import model.user.CurrentUser;
 import view.GenericView;
@@ -12,7 +11,7 @@ import view.menu.EndGameView;
  * EndGame controller. It extends Controller interface and is register in the
  * EventBus. Create and handle the EndGameView
  */
-public class EndGameMenu extends EventBusConnection implements Controller {
+public class EndGameMenu extends SceneEventBusConnection implements Controller {
 
     private final EndGameView view;
 
@@ -29,12 +28,10 @@ public class EndGameMenu extends EventBusConnection implements Controller {
     public final void sendMsg(final String msg) {
         switch (msg) {
         case MsgStrings.MENU:
-            getBus().post(new SceneEvent(SceneType.MENU));
-            getBus().unregister(this);
+            this.postSceneAndUnregister(SceneType.MENU);
             break;
         case MsgStrings.RESTART:
-            getBus().post(new SceneEvent(SceneType.NEW_GAME));
-            getBus().unregister(this);
+            this.postSceneAndUnregister(SceneType.NEW_GAME);
             break;
         default:
             break;

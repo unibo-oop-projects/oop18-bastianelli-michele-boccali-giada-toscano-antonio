@@ -1,8 +1,7 @@
 package controller.menu;
 
-import common.EventBusConnection;
 import common.MsgStrings;
-import common.events.SceneEvent;
+import common.SceneEventBusConnection;
 import enumerators.SceneType;
 import model.user.CurrentUser;
 import view.GenericView;
@@ -12,7 +11,7 @@ import view.menu.StatisticsView;
  * The statistic menu controller class. This class create a StatisticView and
  * manage the events.
  */
-public class StatisticMenu extends EventBusConnection implements Controller {
+public class StatisticMenu extends SceneEventBusConnection implements Controller {
 
     private final StatisticsView view;
 
@@ -27,8 +26,7 @@ public class StatisticMenu extends EventBusConnection implements Controller {
     @Override
     public final void sendMsg(final String msg) {
         if (msg.equals(MsgStrings.MENU)) {
-            getBus().post(new SceneEvent(SceneType.MENU));
-            getBus().unregister(this);
+            this.postSceneAndUnregister(SceneType.MENU);
         }
     }
 

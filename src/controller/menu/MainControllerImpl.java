@@ -1,6 +1,6 @@
 package controller.menu;
 
-import common.EventBusConnection;
+import common.SceneEventBusConnection;
 import common.events.SceneEvent;
 import controller.GameController;
 import enumerators.FileAudio;
@@ -13,7 +13,7 @@ import view.SceneSwitcher;
  * MainController implementation. This class handle SceneEvent. Set the correct
  * scene as Stage scene
  */
-public class MainControllerImpl extends EventBusConnection implements MainController {
+public class MainControllerImpl extends SceneEventBusConnection implements MainController {
 
     private final SceneSwitcher sceneSwitcher;
     private Controller menu;
@@ -69,7 +69,7 @@ public class MainControllerImpl extends EventBusConnection implements MainContro
     public final void start() {
         BackgroundMusic.getInstance().loadTune(FileAudio.TRACK_1.getPath());
         sceneSwitcher.init();
-        getBus().post(new SceneEvent(SceneType.LOGIN));
+        this.postScene(SceneType.LOGIN);
     }
 
     private Controller getMenu() {

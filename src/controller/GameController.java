@@ -12,6 +12,7 @@ import common.CommonStrings;
 import common.EventBusConnection;
 import common.Log;
 import common.MsgStrings;
+import common.SceneEventBusConnection;
 import common.events.CoinEvent;
 import common.events.EscEvent;
 import common.events.SceneEvent;
@@ -28,7 +29,7 @@ import view.PlayerInputManager;
 /**
  * The game main controller.
  */
-public final class GameController extends EventBusConnection implements GameControllerInterface {
+public final class GameController extends SceneEventBusConnection implements GameControllerInterface {
 
     private static final GameController INSTANCE = new GameController();
 
@@ -204,7 +205,7 @@ public final class GameController extends EventBusConnection implements GameCont
     public void handleKeyEvent(final EscEvent event) {
         Log.add("PAUSE");
         this.pauseGame();
-        getBus().post(new SceneEvent(SceneType.GAME_MENU));
+        this.postScene(SceneType.GAME_MENU);
     }
 
     /**

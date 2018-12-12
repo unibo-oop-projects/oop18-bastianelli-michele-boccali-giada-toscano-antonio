@@ -2,9 +2,8 @@ package controller.menu;
 
 import java.util.Arrays;
 
-import common.EventBusConnection;
 import common.MsgStrings;
-import common.events.SceneEvent;
+import common.SceneEventBusConnection;
 import enumerators.Level;
 import enumerators.SceneType;
 import model.user.CurrentUser;
@@ -15,7 +14,7 @@ import view.menu.MainMenuView;
 /**
  * The main menu controller class. This class create the MainMenuView.
  */
-public class MainMenu extends EventBusConnection implements Controller {
+public class MainMenu extends SceneEventBusConnection implements Controller {
 
     private final MainMenuView view;
 
@@ -41,19 +40,16 @@ public class MainMenu extends EventBusConnection implements Controller {
             BackgroundMusic.getInstance().switchAudioMode();
             break;
         case MsgStrings.STATISTICS:
-            getBus().post(new SceneEvent(SceneType.STATISTICS));
-            getBus().unregister(this);
+            this.postSceneAndUnregister(SceneType.STATISTICS);
             break;
         case MsgStrings.SHOP:
-            getBus().post(new SceneEvent(SceneType.SHOP));
-            getBus().unregister(this);
+            this.postSceneAndUnregister(SceneType.SHOP);
             break;
         default:
             Arrays.asList(Level.values()).forEach(e -> {
                 if (e.toString().equals(msg)) {
                     CurrentUser.getInstance().setCurrentLevel(e);
-                    getBus().post(new SceneEvent(SceneType.NEW_GAME));
-                    getBus().unregister(this);
+                    this.postSceneAndUnregister(SceneType.NEW_GAME);
                 }
             });
             break;

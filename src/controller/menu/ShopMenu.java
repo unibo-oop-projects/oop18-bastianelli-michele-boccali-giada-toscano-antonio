@@ -1,8 +1,7 @@
 package controller.menu;
 
-import common.EventBusConnection;
 import common.MsgStrings;
-import common.events.SceneEvent;
+import common.SceneEventBusConnection;
 import enumerators.SceneType;
 import model.user.CurrentUser;
 import model.user.UserDataInterface;
@@ -13,7 +12,7 @@ import view.menu.ShopView;
  * Shop controller. It extends Controller interface and is register in the
  * EventBus. Create and handle the ShopView
  */
-public class ShopMenu extends EventBusConnection implements Controller {
+public class ShopMenu extends SceneEventBusConnection implements Controller {
 
     private final ShopView view;
 
@@ -39,8 +38,7 @@ public class ShopMenu extends EventBusConnection implements Controller {
             this.updateView();
             break;
         case MsgStrings.MENU:
-            getBus().post(new SceneEvent(SceneType.MENU));
-            getBus().unregister(this);
+            this.postSceneAndUnregister(SceneType.MENU);
             break;
         default:
             break;

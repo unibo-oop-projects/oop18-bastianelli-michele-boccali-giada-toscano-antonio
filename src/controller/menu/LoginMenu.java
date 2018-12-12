@@ -5,9 +5,8 @@ import java.util.Set;
 import javax.crypto.Cipher;
 
 import common.CommonStrings;
-import common.EventBusConnection;
 import common.MsgStrings;
-import common.events.SceneEvent;
+import common.SceneEventBusConnection;
 import controller.FileUserManager;
 import enumerators.SceneType;
 import model.user.CurrentUser;
@@ -22,7 +21,7 @@ import view.menu.LoginView;
  * The login menu controller class. This class create the LoginView and manage
  * MsgEvent.
  */
-public class LoginMenu extends EventBusConnection implements Controller {
+public class LoginMenu extends SceneEventBusConnection implements Controller {
 
     private final LoginView view;
 
@@ -39,14 +38,12 @@ public class LoginMenu extends EventBusConnection implements Controller {
         switch (msg) {
         case MsgStrings.LOGIN:
             if (login()) {
-                getBus().post(new SceneEvent(SceneType.MENU));
-                getBus().unregister(this);
+                this.postSceneAndUnregister(SceneType.MENU);
             }
             break;
         case MsgStrings.REGISTER:
             if (newProfile()) {
-                getBus().post(new SceneEvent(SceneType.MENU));
-                getBus().unregister(this);
+                this.postSceneAndUnregister(SceneType.MENU);
             }
             break;
         default:
