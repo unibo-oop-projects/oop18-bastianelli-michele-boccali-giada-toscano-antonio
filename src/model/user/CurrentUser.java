@@ -2,6 +2,7 @@ package model.user;
 
 import java.util.Optional;
 
+import common.Log;
 import enumerators.Level;
 
 /**
@@ -17,12 +18,16 @@ public final class CurrentUser {
     private CurrentUser() {
     }
 
+    /**
+     * get the singleton instance of the current user.
+     * @return the singleton instance of the current user
+     */
     public static CurrentUser getInstance() {
         return instance;
     }
 
     /**
-     * Returns the persistent informations of the current User
+     * Returns the persistent informations of the current User.
      * 
      * @return the user persistent information
      */
@@ -31,7 +36,7 @@ public final class CurrentUser {
     }
 
     /**
-     * Set user's persistent informations in the current user
+     * Set user's persistent informations in the current user.
      * 
      * @param user : the user to set as Current User
      */
@@ -51,7 +56,7 @@ public final class CurrentUser {
     }
 
     /**
-     * Set the level to play
+     * Set the level to play.
      * 
      * @param currentLevel : the Level to play
      */
@@ -59,4 +64,15 @@ public final class CurrentUser {
         this.currentLevel = currentLevel;
     }
 
+    /**
+     * Set next current level if possible.
+     */
+    public void setNextCurrentLevel() {
+        final int unlockedLevel = this.currentLevel.ordinal();
+        try {
+            this.setCurrentLevel(Level.values()[unlockedLevel + 1]);
+        } catch (ArrayIndexOutOfBoundsException ex) {
+            Log.add("All levels are unlocked");
+        }
+    }
 }

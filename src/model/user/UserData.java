@@ -142,4 +142,5 @@ public class UserData implements Serializable, UserDataInterface {
             Log.add("All levels are unlocked");
         }
     }
+
 }

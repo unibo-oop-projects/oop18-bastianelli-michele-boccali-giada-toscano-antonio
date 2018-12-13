@@ -8,7 +8,7 @@ import controller.menu.Controller;
 import javafx.scene.control.Button;
 
 /**
- * Create a concrete pause view. Extends a GenericView.
+ * Create a concrete pause view. Extends a RowsView.
  */
 public class PauseView extends RowsView {
 

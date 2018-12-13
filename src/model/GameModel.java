@@ -219,7 +219,7 @@ public final class GameModel {
     public void createPlayer(final PlayerCharacter character, final Vec2 position) {
         player = AbstractFactory.createPlayer(character, position);
         addEntityToMap(player, player.getBody());
-        this.maxHeight = position.y;
+        this.maxHeight = Box2DUtils.box2DYToJavaFX(position.y);
         this.playerDead = false;
 
     }

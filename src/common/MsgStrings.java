@@ -57,7 +57,14 @@ public final class MsgStrings {
      * Shop menu "set character" string.
      */
     public static final String SET_CHARACTER = "Set";
+    /**
+     * Win menu "next level" string.
+     */
+    public static final String NEXT_LEVEL = "Next level";
+    /**
+     * Win menu "next level" string.
+     */
+    public static final String WIN = "Level win";
 
-    private MsgStrings() {
-    }
+    private MsgStrings() { }
 }

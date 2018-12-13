@@ -1,7 +1,5 @@
 package controller;
 
-import common.CommonStrings;
-
 /**
  * HUD implementation. Must be initialized.
  */
@@ -38,8 +36,8 @@ public class HUDImpl implements HUD {
 
     @Override
     public final void setMaxHeight(final int maxHeight) {
-        if (maxHeight + CommonStrings.WINDOW_HEIGHT > this.maxHeight) {
-            this.maxHeight = maxHeight + CommonStrings.WINDOW_HEIGHT;
+        if (maxHeight > this.maxHeight) {
+            this.maxHeight = maxHeight;
         }
     }
 

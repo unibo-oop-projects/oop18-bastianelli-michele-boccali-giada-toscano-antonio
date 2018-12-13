@@ -3,6 +3,7 @@ package controller.menu;
 import common.MsgStrings;
 import enumerators.SceneType;
 import model.user.CurrentUser;
+import view.BackgroundMusic;
 import view.GenericView;
 import view.menu.EndGameView;
 
@@ -31,6 +32,9 @@ public class EndGameMenu extends AbstractMenuController {
             break;
         case MsgStrings.RESTART:
             this.postSceneAndUnregister(SceneType.NEW_GAME);
+            break;
+        case MsgStrings.SWITCH_AUDIO_MODE:
+            BackgroundMusic.getInstance().switchAudioMode();
             break;
         default:
             break;

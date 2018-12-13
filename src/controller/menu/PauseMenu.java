@@ -1,7 +1,6 @@
 package controller.menu;
 
 import common.MsgStrings;
-import common.events.SceneEvent;
 import controller.GameController;
 import enumerators.SceneType;
 import model.user.CurrentUser;
@@ -29,16 +28,14 @@ public class PauseMenu extends AbstractMenuController {
     public final void sendMsg(final String msg) {
         switch (msg) {
         case MsgStrings.RESUME:
-            getBus().post(new SceneEvent(SceneType.RESUME_GAME));
-            getBus().unregister(this);
+            this.postSceneAndUnregister(SceneType.RESUME_GAME);
             break;
         case MsgStrings.SWITCH_AUDIO_MODE:
             BackgroundMusic.getInstance().switchAudioMode();
             break;
         case MsgStrings.MENU:
             GameController.getInstance().gameOver();
-            getBus().post(new SceneEvent(SceneType.MENU));
-            getBus().unregister(this);
+            this.postSceneAndUnregister(SceneType.MENU);
             break;
         default:
             break;

@@ -36,11 +36,6 @@ public interface GameControllerInterface extends Controller {
     void pauseGame();
 
     /**
-     * Stops the game and makes it ready for another game.
-     */
-    void stopGame();
-
-    /**
      * Does a game tick, updates model, platform generator, and manages events.
      */
     void tick();

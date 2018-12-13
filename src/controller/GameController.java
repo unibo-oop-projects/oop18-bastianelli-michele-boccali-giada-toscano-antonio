@@ -14,12 +14,12 @@ import common.MsgStrings;
 import common.SceneEventBusConnection;
 import common.events.CoinEvent;
 import common.events.EscEvent;
-import common.events.SceneEvent;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import enumerators.SceneType;
 import model.GameModel;
 import model.user.CurrentUser;
+import utils.Box2DUtils;
 import view.GameView;
 import view.GenericView;
 import view.PlayerInputManager;
@@ -38,7 +38,7 @@ public final class GameController extends SceneEventBusConnection implements Gam
     /**
      * Height the player has to reach to win.
      */
-    public static final double VICTORY_HEIGHT = 50000f;
+    public static final double VICTORY_HEIGHT = 15000f;
 
     private List<Generator> generators;
     private PlayerInputManager input;
@@ -102,15 +102,15 @@ public final class GameController extends SceneEventBusConnection implements Gam
         model.updateEntities();
         generators.forEach(g -> g.update());
 
-        final double currentPhyY = model.getPlayer().getPhysicPosition().y;
+        final double currentPhyY = Box2DUtils.box2DYToJavaFX(model.getPlayer().getPhysicPosition().y);
         checkVictory(currentPhyY);
 
-        hud.setMaxHeight((int) Math.round(model.getMaxHeight()));
+        hud.setMaxHeight((int) Math.round(currentPhyY));
         this.view.setInfo(hud.getCoins(), hud.getMaxHeight());
         model.checkEntitiesToDelete();
         if (model.isPlayerDead()) {
             gameOver();
-            getBus().post(new SceneEvent(SceneType.END_GAME));
+           this.postScene(SceneType.END_GAME);
         }
     }
 
@@ -118,10 +118,6 @@ public final class GameController extends SceneEventBusConnection implements Gam
     public void resumeGame() {
         view.timerStart();
         input.addListeners(view.getScene());
-    }
-
-    @Override
-    public void stopGame() {
     }
 
     /**
@@ -151,6 +147,8 @@ public final class GameController extends SceneEventBusConnection implements Gam
         if (currentY >= VICTORY_HEIGHT && !victory) {
             CurrentUser.getInstance().getUser().getUserData().unlockNewLevel(level);
             victory = true;
+            this.pauseGame();
+            this.postScene(SceneType.WIN);
         }
     }
 
@@ -190,7 +188,7 @@ public final class GameController extends SceneEventBusConnection implements Gam
         switch (msg) {
         case MsgStrings.END_GAME:
             gameOver();
-            getBus().post(new SceneEvent(SceneType.END_GAME));
+            this.postScene(SceneType.END_GAME);
             break;
         case MsgStrings.PAUSE:
             break;
