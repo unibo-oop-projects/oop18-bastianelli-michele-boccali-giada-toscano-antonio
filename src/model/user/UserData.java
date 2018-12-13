@@ -59,7 +59,7 @@ public class UserData implements Serializable, UserDataInterface {
 
     @Override
     public final void setMaxHeight(final int maxHeight) {
-        this.maxHeight = maxHeight;
+        this.maxHeight = Math.max(this.maxHeight, maxHeight);
     }
 
     @Override
