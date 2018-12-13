@@ -86,7 +86,7 @@ public final class GameController extends SceneEventBusConnection implements Gam
             model.createPlayer(playerCharacter, PLAYER_POSITION);
             hud.init(0, 0);
             input.addListeners(view.getScene());
-            generators.forEach(g -> g.init(level));
+            generators.forEach(g -> g.init(level, model));
             victory = false;
             view.timerStart();
         } else {
@@ -172,6 +172,14 @@ public final class GameController extends SceneEventBusConnection implements Gam
     @Override
     public Level getLevel() {
         return level;
+    }
+
+    /**
+     * Returns if the player has won.
+     * @return <code>true</code> if the player has won
+     */
+    public boolean isLevelPassed() {
+        return victory;
     }
 
     @Override

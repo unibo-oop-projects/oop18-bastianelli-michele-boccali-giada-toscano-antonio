@@ -10,6 +10,7 @@ import controller.entities.Platform;
 import enumerators.EnemyCharacter;
 import enumerators.Level;
 import factories.AbstractFactory;
+import model.GameModel;
 import utils.EntityCreationUtils;
 
 /**
@@ -23,20 +24,22 @@ public class EnemyGenerator implements Generator {
     private static final Random RANDOM = new Random();
     private Level level;
     private EnemyCharacter levelEnemy;
+    private GameModel model;
 
     @Override
-    public final void init(final Level level) {
+    public final void init(final Level level, final GameModel model) {
         this.level = level;
+        this.model = model;
         this.levelEnemy = this.level.getEnemyCharacter();
     }
 
     @Override
     public final void update() {
-        final Set<Enemy> enemies = GameController.getInstance().getGameModel().getEnemiesSet();
+        final Set<Enemy> enemies = model.getEnemiesSet();
 
-        final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
+        final Set<Platform> platforms = model.getPlatformSet();
         if (enemies.size() < MAX_ENEMIES && !platforms.isEmpty()) {
-            final Platform platform = GameController.getInstance().getGameModel().getTopPlatform();
+            final Platform platform = model.getTopPlatform();
             generateEnemy(platform);
         }
     }
@@ -47,7 +50,7 @@ public class EnemyGenerator implements Generator {
             final Vec2 pos = EntityCreationUtils.getPositionOnPlatform(platform, levelEnemy.getWidth(),
                     levelEnemy.getHeight());
             final Enemy enemy = AbstractFactory.createEnemy(levelEnemy, pos);
-            GameController.getInstance().getGameModel().addEntityToMap(enemy, enemy.getBody());
+            model.addEntityToMap(enemy, enemy.getBody());
             // Log.add("generated enemy on " + pos.x + "-" + pos.y);
             platform.setBusy(true);
         }

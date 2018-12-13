@@ -11,6 +11,7 @@ import controller.entities.Platform;
 import enumerators.Level;
 import enumerators.PlatformType;
 import factories.AbstractFactory;
+import model.GameModel;
 
 /**
  * Generates platforms based on player height and difficulty level.
@@ -29,14 +30,16 @@ public class PlatformGenerator implements Generator {
     private static final Random RANDOM = new Random();
 
     private Level level;
+    private GameModel model;
 
     /**
-     * Generates the starting platforms.
-     * 
-     * @param level to generate
+     * Initializes the game and generates some starting platforms.
+     * @param level - the level to generate
+     * @param model - the model of the level
      */
-    public void init(final Level level) {
+    public void init(final Level level, final GameModel model) {
         this.level = level;
+        this.model = model;
         double fill = 0;
         // stub platform to get height
         @SuppressWarnings("unused")
@@ -49,11 +52,11 @@ public class PlatformGenerator implements Generator {
             // Log.add(position.y + " = y");
 
             createPlatform(PlatformType.SIMPLE, position);
-            final Platform topPlatform = GameController.getInstance().getGameModel().getTopPlatform();
+            final Platform topPlatform = model.getTopPlatform();
             fill += topPlatform.getDimension().x;
         }
-        while (GameController.getInstance().getGameModel().getPlatformSet().size() < MAX_PLATFORMS) {
-            final Platform topPlatform = GameController.getInstance().getGameModel().getTopPlatform();
+        while (model.getPlatformSet().size() < MAX_PLATFORMS) {
+            final Platform topPlatform = model.getTopPlatform();
             final Vec2 position = calculatePlatformPosition((PlatformType) topPlatform.getModel().getSpecificType());
             createPlatform(PlatformType.SIMPLE, position);
         }
@@ -63,9 +66,9 @@ public class PlatformGenerator implements Generator {
      * Checks if new platforms are needed, and in that case it generates some.
      */
     public void update() {
-        final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
+        final Set<Platform> platforms = model.getPlatformSet();
         if (platforms.size() < MAX_PLATFORMS) {
-            final Platform topPlatform = GameController.getInstance().getGameModel().getTopPlatform();
+            final Platform topPlatform = model.getTopPlatform();
             final PlatformType topPlatformType = (PlatformType) topPlatform.getModel().getSpecificType();
             if (topPlatformType.equals(PlatformType.SIMPLE)) {
                 if (RANDOM.nextInt(SPECIAL_PLATFORM_CHANCE) == 0) {
@@ -91,8 +94,8 @@ public class PlatformGenerator implements Generator {
 
     private void createPlatform(final PlatformType platformType, final Vec2 position) {
         final Platform newPlatform = AbstractFactory.createPlatform(platformType, position);
-        GameController.getInstance().getGameModel().addEntityToMap(newPlatform, newPlatform.getBody());
-        GameController.getInstance().getGameModel().setTopPlatform(newPlatform);
+        model.addEntityToMap(newPlatform, newPlatform.getBody());
+        model.setTopPlatform(newPlatform);
     }
 
     private Vec2 calculateOneJumpPlatformPosition(final Platform basePlatform) {
@@ -109,13 +112,13 @@ public class PlatformGenerator implements Generator {
      * @return the new platform position
      */
     private Vec2 calculatePlatformPosition(final PlatformType previousPlatformType) {
-        final double maxHeight = GameController.getInstance().getGameModel().getMaxHeight();
+        final double maxHeight = model.getMaxHeight();
         final double levelDifficulty = level.getDifficulty();
         double heightFactor = (maxHeight * levelDifficulty) / GameController.VICTORY_HEIGHT; 
         if (heightFactor > 1) {
             heightFactor = 1;
         }
-        final Platform topPlatform = GameController.getInstance().getGameModel().getTopPlatform();
+        final Platform topPlatform = model.getTopPlatform();
 
         double spacing = PLATFORM_SPACING * (1 + heightFactor);
 
