@@ -21,7 +21,7 @@ public class WinMenu extends AbstractMenuController {
     public WinMenu() {
         super();
         view = new WinView(this);
-        this.view.setInfo(CurrentUser.getInstance().getUser().getUserData().getCoin(), CurrentUser.getInstance().getUser().getUserData().getMaxHeight());
+        this.view.setInfo(CurrentUser.getInstance().getUser().getCoin(), CurrentUser.getInstance().getUser().getMaxHeight());
    }
 
     @Override

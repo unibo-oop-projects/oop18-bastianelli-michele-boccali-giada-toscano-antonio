@@ -39,7 +39,7 @@ public class MainControllerImpl extends SceneEventBusConnection implements MainC
             break;
         case NEW_GAME:
             GameController.getInstance().initNewGame(
-                    CurrentUser.getInstance().getUser().getUserData().getCurrentCharacter(),
+                    CurrentUser.getInstance().getUser().getCurrentCharacter(),
                     CurrentUser.getInstance().getCurrentLevel());
             this.setMenu(GameController.getInstance());
             break;

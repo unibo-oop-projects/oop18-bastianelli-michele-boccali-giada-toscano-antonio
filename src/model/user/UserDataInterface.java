@@ -7,7 +7,7 @@ import enumerators.Level;
 import enumerators.PlayerCharacter;
 
 /**
- * Class with User persistent data.
+ * Interface to access to User persistent data.
  */
 public interface UserDataInterface {
 

@@ -28,12 +28,12 @@ public class ShopMenu extends AbstractMenuController {
     public final void sendMsg(final String msg) {
         switch (msg) {
         case MsgStrings.BUY_CHARACTER:
-            CurrentUser.getInstance().getUser().getUserData().addCharacter(view.getSelectedPlayer());
-            CurrentUser.getInstance().getUser().getUserData().subtractCoin(view.getSelectedPlayer().getCost());
+            CurrentUser.getInstance().getUser().addCharacter(view.getSelectedPlayer());
+            CurrentUser.getInstance().getUser().subtractCoin(view.getSelectedPlayer().getCost());
             this.updateView();
             break;
         case MsgStrings.SET_CHARACTER:
-            CurrentUser.getInstance().getUser().getUserData().setCurrentCharacter(view.getSelectedPlayer());
+            CurrentUser.getInstance().getUser().setCurrentCharacter(view.getSelectedPlayer());
             this.updateView();
             break;
         case MsgStrings.MENU:
@@ -50,10 +50,10 @@ public class ShopMenu extends AbstractMenuController {
     }
 
     private void updateView() {
-        final UserDataInterface data = CurrentUser.getInstance().getUser().getUserData();
+        final UserDataInterface data = CurrentUser.getInstance().getUser();
         this.view.updateActivation(data.getCharacters(), data.getCurrentCharacter(), data.getCoin());
 
-        this.view.setInfo(CurrentUser.getInstance().getUser().getUserData().getCoin(), CurrentUser.getInstance().getUser().getUserData().getMaxHeight());
+        this.view.setInfo(CurrentUser.getInstance().getUser().getCoin(), CurrentUser.getInstance().getUser().getMaxHeight());
     }
 
 }

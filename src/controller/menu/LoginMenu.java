@@ -10,7 +10,6 @@ import controller.FileUserManager;
 import enumerators.SceneType;
 import model.user.CurrentUser;
 import model.user.User;
-import model.user.UserData;
 import model.user.UserProfile;
 import utils.CryptDecryptString;
 import view.GenericView;
@@ -102,7 +101,7 @@ public class LoginMenu extends AbstractMenuController {
             final Set<User> s = FileUserManager.load();
 
             if (s.isEmpty() || !FileUserManager.searchUsername(s, profile.getUsername()).isPresent()) {
-                CurrentUser.getInstance().setUser(new User(profile, new UserData()));
+                CurrentUser.getInstance().setUser(new User(profile));
                 FileUserManager.update(CurrentUser.getInstance().getUser());
                 return true;
             } else if (FileUserManager.searchUsername(s, profile.getUsername()).isPresent()) {

@@ -22,9 +22,9 @@ public class MainMenu extends AbstractMenuController {
      */
     public MainMenu() {
         super();
-        this.view = new MainMenuView(this, CurrentUser.getInstance().getUser().getUserData().getLevel().ordinal());
+        this.view = new MainMenuView(this, CurrentUser.getInstance().getUser().getLevel().ordinal());
         this.view.setTitle(CurrentUser.getInstance().getUser().getUserProfile().getUsername());
-        this.view.setInfo(CurrentUser.getInstance().getUser().getUserData().getCoin(), CurrentUser.getInstance().getUser().getUserData().getMaxHeight());
+        this.view.setInfo(CurrentUser.getInstance().getUser().getCoin(), CurrentUser.getInstance().getUser().getMaxHeight());
     }
 
     @Override

@@ -136,8 +136,8 @@ public final class GameController extends SceneEventBusConnection implements Gam
         view.timerStop();
         model.resetWorld();
         input.removeListeners(view.getScene());
-        CurrentUser.getInstance().getUser().getUserData().addCoin(hud.getCoins());
-        CurrentUser.getInstance().getUser().getUserData().setMaxHeight(hud.getMaxHeight());
+        CurrentUser.getInstance().getUser().addCoin(hud.getCoins());
+        CurrentUser.getInstance().getUser().setMaxHeight(hud.getMaxHeight());
         Log.add("Max = " + hud.getMaxHeight());
         FileUserManager.update(CurrentUser.getInstance().getUser());
         Log.add("Game over");
@@ -145,7 +145,7 @@ public final class GameController extends SceneEventBusConnection implements Gam
 
     private void checkVictory(final double currentY) {
         if (currentY >= VICTORY_HEIGHT && !victory) {
-            CurrentUser.getInstance().getUser().getUserData().unlockNewLevel(level);
+            CurrentUser.getInstance().getUser().unlockNewLevel(level);
             victory = true;
             this.pauseGame();
             this.postScene(SceneType.WIN);

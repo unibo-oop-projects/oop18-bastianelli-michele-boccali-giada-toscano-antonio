@@ -21,7 +21,7 @@ public class EndGameMenu extends AbstractMenuController {
     public EndGameMenu() {
         super();
         view = new EndGameView(this);
-        this.view.setInfo(CurrentUser.getInstance().getUser().getUserData().getCoin(), CurrentUser.getInstance().getUser().getUserData().getMaxHeight());
+        this.view.setInfo(CurrentUser.getInstance().getUser().getCoin(), CurrentUser.getInstance().getUser().getMaxHeight());
     }
 
     @Override
