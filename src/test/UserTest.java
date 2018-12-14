@@ -1,7 +1,7 @@
 package test;
 
 import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import java.util.HashSet;
@@ -10,7 +10,6 @@ import java.util.Set;
 import org.junit.Test;
 
 import controller.FileUserManager;
-import controller.menu.LoginMenu;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import model.user.CurrentUser;
@@ -34,10 +33,9 @@ public class UserTest {
         assertTrue("Password don't match", CurrentUser.getInstance().getUser().getUserProfile().getPassword().equals(userProfile.getPassword()));
         CurrentUser.getInstance().setNextCurrentLevel();
 
-        assertTrue("Wrong init height", CurrentUser.getInstance().getUser().getMaxHeight() == 0);
+        assertSame("Wrong init height", CurrentUser.getInstance().getUser().getMaxHeight(), 0);
         assertTrue("Wrong init Level", CurrentUser.getInstance().getUser().getLevel().equals(Level.LEVEL_1));
         assertTrue("Wrong init character", CurrentUser.getInstance().getUser().getCurrentCharacter().equals(PlayerCharacter.values()[0]));
-        
     }
 
     /**

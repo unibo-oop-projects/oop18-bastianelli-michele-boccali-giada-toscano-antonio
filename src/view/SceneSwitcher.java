@@ -18,12 +18,6 @@ public class SceneSwitcher {
     public SceneSwitcher(final Stage stage) {
         super();
         this.stage = stage;
-    }
-
-    /**
-     * Stage initialization.
-     */
-    public void init() {
         stage.setResizable(false);
         this.stage.setWidth(CommonStrings.WINDOW_WIDTH);
         this.stage.setHeight(CommonStrings.WINDOW_HEIGHT);

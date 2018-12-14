@@ -71,7 +71,6 @@ public class MainControllerImpl extends SceneEventBusConnection implements MainC
     @Override
     public final void start() {
         BackgroundMusic.getInstance().loadTune(FileAudio.TRACK_1.getPath());
-        sceneSwitcher.init();
         this.postScene(SceneType.LOGIN);
     }
 
