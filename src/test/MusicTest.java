@@ -15,11 +15,12 @@ public class MusicTest {
      * 
      */
     @Test
-    public void testSearchingProfile() {
-        BackgroundMusic.getInstance().loadTune(null);
+    public void testMusic() {
+        BackgroundMusic.getInstance().loadTune("aaa");
         assertFalse("Music is on", BackgroundMusic.getInstance().isOn());
         BackgroundMusic.getInstance().switchAudioMode();
         BackgroundMusic.getInstance().stop();
         BackgroundMusic.getInstance().start();
+        assertFalse("Music is on", BackgroundMusic.getInstance().isOn());
     }
 }
