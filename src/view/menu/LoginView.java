@@ -9,12 +9,12 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import view.GenericView;
+import view.GenericViewImpl;
 
 /**
  * Create a concrete login view. Extends a GenericView.
  */
-public class LoginView extends GenericView {
+public class LoginView extends GenericViewImpl {
 
     private final TextField usernameField;
     private final PasswordField passwordField;

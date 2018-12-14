@@ -8,12 +8,12 @@ import controller.menu.Controller;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.TilePane;
-import view.GenericView;
+import view.GenericViewImpl;
 
 /**
  * Create a concrete statistic view. Extends a GenericView.
  */
-public class StatisticsView extends GenericView {
+public class StatisticsView extends GenericViewImpl {
 
     /**
      * StatisticView constructor.

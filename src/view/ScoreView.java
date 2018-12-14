@@ -7,7 +7,7 @@ import javafx.scene.layout.HBox;
 /**
  * Create a generic view with method to handle a CoinScoreInfo instance.
  */
-public class ScoreView extends GenericView {
+public class ScoreView extends GenericViewImpl {
 
     private static final String SCORE = "Score: ";
     private static final String COIN = "Coin: ";
