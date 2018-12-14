@@ -49,9 +49,8 @@ public final class GameView extends ScoreView {
     }
 
     /**
-     * Initialized the GameView, sets the background based on the level.
-     * 
-     * @param level - the selected level.
+     * Initializes the level and sets the background based on it.
+     * @param level - the selected level
      */
     public void init(final Level level) {
 
@@ -84,15 +83,14 @@ public final class GameView extends ScoreView {
 
     /**
      * Returns the game camera.
-     * 
-     * @return the game camera.
+     * @return the camera
      */
     public Camera getCamera() {
         return camera;
     }
 
     /**
-     * Starts the animationTimer.
+     * Starts the view timer.
      */
     public void timerStart() {
         endGame = false;
@@ -100,7 +98,7 @@ public final class GameView extends ScoreView {
     }
 
     /**
-     * Stops the animationTimer.
+     * Stops the view timer.
      */
     public void timerStop() {
         endGame = true;

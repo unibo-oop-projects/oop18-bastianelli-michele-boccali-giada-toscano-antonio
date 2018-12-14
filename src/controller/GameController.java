@@ -18,6 +18,7 @@ import enumerators.Level;
 import enumerators.PlayerCharacter;
 import enumerators.SceneType;
 import model.GameModel;
+import model.GameModelImpl;
 import model.user.CurrentUser;
 import utils.Box2DUtils;
 import view.GameView;
@@ -72,7 +73,7 @@ public final class GameController extends SceneEventBusConnection implements Gam
             if (firstTime) {
                 Log.add("FIRST TIME LEVEL");
                 view = new GameView(FPS, this);
-                model = new GameModel(FPS);
+                model = new GameModelImpl(FPS);
                 hud = new HUDImpl();
                 input = new PlayerInputManager();
                 generators = new ArrayList<>();
@@ -106,7 +107,7 @@ public final class GameController extends SceneEventBusConnection implements Gam
         checkVictory(currentPhyY);
 
         hud.setMaxHeight((int) Math.round(currentPhyY));
-        this.view.setInfo(hud.getCoins(), hud.getMaxHeight());
+        this.view.setInfo(hud.getTotalCoins(), hud.getMaxHeight());
         model.checkEntitiesToDelete();
         if (model.isPlayerDead()) {
             gameOver();
@@ -125,6 +126,10 @@ public final class GameController extends SceneEventBusConnection implements Gam
      */
     public void pauseGame() {
         view.timerStop();
+        CurrentUser.getInstance().getUser().setCoin(hud.getCoins());
+        CurrentUser.getInstance().getUser().setMaxHeight(hud.getMaxHeight());
+        this.hud.resetTempCoins();
+        FileUserManager.update(CurrentUser.getInstance().getUser());
         input.removeListeners(view.getScene());
     }
 
@@ -139,7 +144,7 @@ public final class GameController extends SceneEventBusConnection implements Gam
         CurrentUser.getInstance().getUser().addCoin(hud.getCoins());
         CurrentUser.getInstance().getUser().setMaxHeight(hud.getMaxHeight());
         Log.add("Max = " + hud.getMaxHeight());
-        FileUserManager.update(CurrentUser.getInstance().getUser());
+
         Log.add("Game over");
     }
 

@@ -22,11 +22,11 @@ import model.entities.PlayerModel;
 public class CollisionHandler extends EventBusConnection implements ContactListener {
 
     private boolean postSolveNeeded;
-    private final GameModel gameModel;
+    private final GameModel gameModelImpl;
     
-    public CollisionHandler(GameModel gameModel) {
+    public CollisionHandler(GameModel gameModelImpl) {
         super();
-        this.gameModel = gameModel;
+        this.gameModelImpl = gameModelImpl;
     }
 
     // use to better calculate the collision side
@@ -136,7 +136,7 @@ public class CollisionHandler extends EventBusConnection implements ContactListe
     }
 
     private EntityModel getEntityModel(final Body body) {
-        return gameModel.getEntityFromBody(body).getModel();
+        return gameModelImpl.getEntityFromBody(body).getModel();
     }
 
     private EntityModel recognizePlayer(final EntityModel entityA, final EntityModel entityB) {

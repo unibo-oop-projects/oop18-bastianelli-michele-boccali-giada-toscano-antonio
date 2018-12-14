@@ -27,7 +27,7 @@ import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
 import javafx.stage.Stage;
 import main.JumpManiaApp;
-import model.GameModel;
+import model.GameModelImpl;
 
 /**
  *
