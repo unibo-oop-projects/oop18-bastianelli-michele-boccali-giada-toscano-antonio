@@ -68,11 +68,12 @@ public final class CurrentUser {
      * Set next current level if possible.
      */
     public void setNextCurrentLevel() {
-        final int unlockedLevel = this.currentLevel.ordinal();
-        try {
-            this.setCurrentLevel(Level.values()[unlockedLevel + 1]);
-        } catch (ArrayIndexOutOfBoundsException ex) {
-            Log.add("All levels are unlocked");
-        }
+        Optional.ofNullable(currentLevel).ifPresent(e -> {
+            try {
+                this.setCurrentLevel(Level.values()[e.ordinal() + 1]);
+            } catch (ArrayIndexOutOfBoundsException ex) {
+                Log.add("All levels are unlocked");
+            }
+        });
     }
 }

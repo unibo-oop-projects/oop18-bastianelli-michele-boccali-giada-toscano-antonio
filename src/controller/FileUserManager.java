@@ -4,7 +4,6 @@ import java.util.Optional;
 import java.util.Set;
 
 import common.CommonStrings;
-import model.user.CurrentUser;
 import model.user.User;
 import model.user.UserProfile;
 import utils.FileManager;
@@ -60,15 +59,14 @@ public final class FileUserManager {
      * @param profile : profile to be search
      * @return true if username and password match
      */
-    public static boolean searchUserProfile(final Set<User> users, final UserProfile profile) {
+    public static Optional<User> searchUserProfile(final Set<User> users, final UserProfile profile) {
         for (final User user : users) {
             if (user.getUserProfile().getUsername().equals(profile.getUsername())
                     && (user.getUserProfile().getPassword().equals(profile.getPassword()))) {
-                CurrentUser.getInstance().setUser(user);
-                return true;
+                return Optional.of(user);
             }
         }
-        return false;
+        return Optional.empty();
     }
 
     /**
