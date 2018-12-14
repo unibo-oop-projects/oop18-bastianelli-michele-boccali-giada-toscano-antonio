@@ -28,7 +28,7 @@ public interface HUD {
     void removeCoins(int coins);
 
     /**
-     * Returns the coins the player already got.
+     * Returns the coins the player already got and not saved.
      * 
      * @return coins available
      */
@@ -47,5 +47,16 @@ public interface HUD {
      * @return the max height reached
      */
     int getMaxHeight();
+
+    /**
+     * Returns the total coins the player has got.
+     * @return total coins
+     */
+    int getTotalCoins();
+
+    /**
+     * Reset the temporary coin value to zero.
+     */
+    void resetTempCoins();
 
 }

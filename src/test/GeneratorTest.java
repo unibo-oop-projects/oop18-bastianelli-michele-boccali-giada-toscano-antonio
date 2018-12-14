@@ -21,6 +21,7 @@ import javafx.embed.swing.JFXPanel;
 import javafx.stage.Stage;
 import main.JumpManiaApp;
 
+
 /**
  *
  */
