@@ -2,6 +2,7 @@ package controller.menu;
 
 import common.MsgStrings;
 import controller.GameControllerImpl;
+import enumerators.Level;
 import enumerators.SceneType;
 import model.user.CurrentUser;
 import view.BackgroundMusic;
@@ -22,7 +23,10 @@ public class WinMenu extends AbstractMenuController {
         super();
         view = new WinView(this);
         this.view.setInfo(CurrentUser.getInstance().getUser().getCoin(), CurrentUser.getInstance().getUser().getMaxHeight());
-   }
+        if (Level.values()[Level.values().length - 1 ].equals(CurrentUser.getInstance().getCurrentLevel().get())) {
+            this.view.disableNextLevel();
+        }
+    }
 
     @Override
     public final void sendMsg(final String msg) {

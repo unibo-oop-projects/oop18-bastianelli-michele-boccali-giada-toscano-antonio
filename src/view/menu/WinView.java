@@ -12,6 +12,8 @@ import javafx.scene.control.Button;
  */
 public class WinView extends RowsView {
 
+    private Button nextLevel;
+    
     /**
      * Win menu.
      * @param c : win controller
@@ -27,12 +29,21 @@ public class WinView extends RowsView {
 
     @Override
     public final List<Button> setButtons() {
+        nextLevel = new MsgEventButton(this, MsgStrings.NEXT_LEVEL).getButton();
+
         final List<Button> list = new ArrayList<Button>();
         list.add(new MsgEventButton(this, MsgStrings.RESUME).getButton());
-        list.add(new MsgEventButton(this, MsgStrings.NEXT_LEVEL).getButton());
+        list.add(nextLevel);
         list.add(new MsgEventButton(this, MsgStrings.MENU).getButton());
         list.add(new AudioEventButton(this).getButton());
         return list;
+    }
+
+    /**
+     * Disable next level button.
+     */
+    public void disableNextLevel() {
+        this.nextLevel.setDisable(true);
     }
 
 }

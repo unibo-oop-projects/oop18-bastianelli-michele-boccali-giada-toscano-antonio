@@ -38,7 +38,7 @@ public final class GameControllerImpl extends SceneEventBusConnection implements
     /**
      * Height the player has to reach to win.
      */
-    public static final double VICTORY_HEIGHT = 15000f;
+    public static final double VICTORY_HEIGHT = 800f;
 
     private List<Generator> generators;
     private PlayerInputManager input;
