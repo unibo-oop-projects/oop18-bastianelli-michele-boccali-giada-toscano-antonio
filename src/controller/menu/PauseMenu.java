@@ -1,7 +1,7 @@
 package controller.menu;
 
 import common.MsgStrings;
-import controller.GameController;
+import controller.GameControllerImpl;
 import enumerators.SceneType;
 import model.user.CurrentUser;
 import view.BackgroundMusic;
@@ -34,7 +34,7 @@ public class PauseMenu extends AbstractMenuController {
             BackgroundMusic.getInstance().switchAudioMode();
             break;
         case MsgStrings.MENU:
-            GameController.getInstance().gameOver();
+            GameControllerImpl.getInstance().gameOver();
             this.postSceneAndUnregister(SceneType.MENU);
             break;
         default:

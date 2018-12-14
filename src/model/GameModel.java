@@ -11,7 +11,7 @@ import org.jbox2d.dynamics.World;
 import com.google.common.collect.Maps;
 
 import common.Log;
-import controller.GameController;
+import controller.GameControllerImpl;
 import controller.entities.Coin;
 import controller.entities.Enemy;
 import controller.entities.Entity;
@@ -243,7 +243,7 @@ public final class GameModel {
 //    }
         entitiesMap.values()
                     .stream()
-                    .filter(e -> (!e.getModel().isAlive() || GameController.getInstance().getGameView().getCamera().isYPastPlayer(e.getPhysicPosition().y)))
+                    .filter(e -> (!e.getModel().isAlive() || GameControllerImpl.getInstance().getGameView().getCamera().isYPastPlayer(e.getPhysicPosition().y)))
                     .forEach(e -> {
                         e.destroy();
                         toBeDeletedMap.put(e.getBody(), e);

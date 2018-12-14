@@ -114,7 +114,7 @@ public class PlatformGenerator implements Generator {
     private Vec2 calculatePlatformPosition(final PlatformType previousPlatformType) {
         final double maxHeight = model.getMaxHeight();
         final double levelDifficulty = level.getDifficulty();
-        double heightFactor = (maxHeight * levelDifficulty) / GameController.VICTORY_HEIGHT; 
+        double heightFactor = (maxHeight * levelDifficulty) / GameControllerImpl.VICTORY_HEIGHT; 
         if (heightFactor > 1) {
             heightFactor = 1;
         }

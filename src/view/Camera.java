@@ -2,7 +2,7 @@ package view;
 
 import common.CommonStrings;
 import common.EventBusConnection;
-import controller.GameController;
+import controller.GameControllerImpl;
 import javafx.geometry.Point2D;
 
 /**
@@ -49,7 +49,7 @@ public class Camera extends EventBusConnection {
      * Updates the camera.
      */
     public void update() {
-        final double y = GameController.getInstance().getGameModel().getPlayer().getViewPosition().y;
+        final double y = GameControllerImpl.getInstance().getGameModel().getPlayer().getViewPosition().y;
         if (y < CAMERA_THRESHOLD) {
             this.cameraPosition = this.cameraPosition.add(0, CAMERA_THRESHOLD - y);
         }

@@ -2,7 +2,7 @@ package controller.menu;
 
 import common.SceneEventBusConnection;
 import common.events.SceneEvent;
-import controller.GameController;
+import controller.GameControllerImpl;
 import enumerators.FileAudio;
 import enumerators.SceneType;
 import model.user.CurrentUser;
@@ -38,14 +38,14 @@ public class MainControllerImpl extends SceneEventBusConnection implements MainC
             this.setMenu(new MainMenu());
             break;
         case NEW_GAME:
-            GameController.getInstance().initNewGame(
+            GameControllerImpl.getInstance().initNewGame(
                     CurrentUser.getInstance().getUser().getCurrentCharacter(),
                     CurrentUser.getInstance().getCurrentLevel());
-            this.setMenu(GameController.getInstance());
+            this.setMenu(GameControllerImpl.getInstance());
             break;
         case RESUME_GAME:
-            this.setMenu(GameController.getInstance());
-            GameController.getInstance().resumeGame();
+            this.setMenu(GameControllerImpl.getInstance());
+            GameControllerImpl.getInstance().resumeGame();
             break;
         case GAME_MENU:
             this.setMenu(new PauseMenu());

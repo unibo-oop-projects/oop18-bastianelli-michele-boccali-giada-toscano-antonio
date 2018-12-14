@@ -3,7 +3,7 @@ package model.components;
 /**
  * Money interface to create a money component.
  */
-public interface CoinValue {
+public interface CoinValue extends Component {
 
     /**
      * Get the money value of the component.

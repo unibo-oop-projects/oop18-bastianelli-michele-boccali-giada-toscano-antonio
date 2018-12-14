@@ -3,7 +3,7 @@ package model.components;
 /**
  * Give to the entity the possibility to jump.
  */
-public interface Jump {
+public interface Jump extends Component {
 
     /**
      * Do a jump.

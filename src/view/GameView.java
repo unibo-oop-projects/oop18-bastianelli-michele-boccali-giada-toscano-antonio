@@ -1,7 +1,7 @@
 package view;
 
 import common.CommonStrings;
-import controller.GameController;
+import controller.GameControllerImpl;
 import controller.menu.Controller;
 import enumerators.Level;
 import javafx.animation.AnimationTimer;
@@ -125,12 +125,12 @@ public final class GameView extends ScoreView {
         long timeDelta = time - lastTime;
         lastTime = time;
 
-        GameController.getInstance().tick();
+        GameControllerImpl.getInstance().tick();
         int updateCount = 0;
         while (timeDelta > 0 && (MAX_UPDATES <= 0 || updateCount < MAX_UPDATES && !endGame)) {
             final long updateTimeStep = Math.min(timeDelta, ONE_SECOND_NS / fps);
 
-            GameController.getInstance().tick();
+            GameControllerImpl.getInstance().tick();
             timeDelta -= updateTimeStep;
             updateCount++;
         }

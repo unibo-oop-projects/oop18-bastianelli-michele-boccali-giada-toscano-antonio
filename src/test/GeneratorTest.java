@@ -17,7 +17,7 @@ import com.google.common.collect.Iterators;
 
 import common.CommonStrings;
 import common.Log;
-import controller.GameController;
+import controller.GameControllerImpl;
 import controller.entities.Coin;
 import controller.entities.Enemy;
 import controller.menu.Controller;
@@ -60,7 +60,7 @@ public class GeneratorTest {
             }
         });
         thread.start();
-        GameController.getInstance().initNewGame(PlayerCharacter.BIRD, Optional.of(Level.LEVEL_1));
+        GameControllerImpl.getInstance().initNewGame(PlayerCharacter.BIRD, Optional.of(Level.LEVEL_1));
 
     }
 
@@ -69,8 +69,8 @@ public class GeneratorTest {
      */
     @Test
     public void testNotNull() {
-        assertNotNull(GameController.getInstance());
-        assertNotNull(GameController.getInstance().getGameModel());
+        assertNotNull(GameControllerImpl.getInstance());
+        assertNotNull(GameControllerImpl.getInstance().getGameModel());
     }
 
     /**
@@ -78,7 +78,7 @@ public class GeneratorTest {
      */
     @Test
     public void testScreenPosition() {
-        Iterator<controller.entities.Platform> pIterator = GameController.getInstance().getGameModel().getPlatformSet().iterator();
+        Iterator<controller.entities.Platform> pIterator = GameControllerImpl.getInstance().getGameModel().getPlatformSet().iterator();
         while (pIterator.hasNext()) {
             controller.entities.Platform platform = pIterator.next();
             assertTrue(platform.getViewPosition().x >= 0);
@@ -91,10 +91,10 @@ public class GeneratorTest {
      */
     @Test
     public void testGenerationOnSamePlatform() {
-        Iterator<Enemy> eIterator = GameController.getInstance().getGameModel().getEnemiesSet().iterator();
+        Iterator<Enemy> eIterator = GameControllerImpl.getInstance().getGameModel().getEnemiesSet().iterator();
         while (eIterator.hasNext()) {
             Enemy enemy = eIterator.next();
-            Iterator<Coin> cIterator = GameController.getInstance().getGameModel().getCoinSet().iterator();
+            Iterator<Coin> cIterator = GameControllerImpl.getInstance().getGameModel().getCoinSet().iterator();
             while (cIterator.hasNext()) {
                 Coin coin = cIterator.next();
                 assertNotEquals(coin.getPhysicPosition().x, enemy.getPhysicPosition().x);

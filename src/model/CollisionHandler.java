@@ -23,7 +23,7 @@ public class CollisionHandler extends EventBusConnection implements ContactListe
 
     private boolean postSolveNeeded;
     private final GameModel gameModel;
-    
+
     public CollisionHandler(GameModel gameModel) {
         super();
         this.gameModel = gameModel;
