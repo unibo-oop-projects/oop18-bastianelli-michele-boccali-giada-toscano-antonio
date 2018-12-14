@@ -10,6 +10,7 @@ import controller.entities.Platform;
 import enumerators.CoinType;
 import enumerators.Level;
 import factories.AbstractFactory;
+import model.GameModel;
 import utils.EntityCreationUtils;
 
 /**
@@ -23,20 +24,22 @@ public class CoinGenerator implements Generator {
     private static final Random RANDOM = new Random();
     private Level level;
     private CoinType coinType;
+    private GameModel model;
 
     @Override
-    public final void init(final Level level) {
+    public final void init(final Level level, final GameModel model) {
         this.level = level;
+        this.model = model;
         this.coinType = this.level.getCoinType();
     }
 
     @Override
     public final void update() {
-        final Set<Coin> coins = GameController.getInstance().getGameModel().getCoinSet();
+        final Set<Coin> coins = model.getCoinSet();
 
-        final Set<Platform> platforms = GameController.getInstance().getGameModel().getPlatformSet();
+        final Set<Platform> platforms = model.getPlatformSet();
         if (coins.size() < MAX_COINS && !platforms.isEmpty()) {
-            final Platform platform = GameController.getInstance().getGameModel().getTopPlatform();
+            final Platform platform = model.getTopPlatform();
             generateCoin(platform);
         }
     }
@@ -47,8 +50,7 @@ public class CoinGenerator implements Generator {
             final Vec2 pos = EntityCreationUtils.getPositionOnPlatform(platform, coinType.getWidth(),
                     coinType.getHeight());
             final Coin coin = AbstractFactory.createCoin(this.coinType, pos);
-            GameController.getInstance().getGameModel().addEntityToMap(coin, coin.getBody());
-            // Log.add("generated coin on " + pos.x + "-" + pos.y);
+            model.addEntityToMap(coin, coin.getBody());
             platform.setBusy(true);
         }
     }
