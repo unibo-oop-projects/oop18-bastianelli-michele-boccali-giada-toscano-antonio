@@ -12,7 +12,7 @@ import org.jbox2d.dynamics.BodyType;
 import org.jbox2d.dynamics.FixtureDef;
 import org.jbox2d.dynamics.World;
 
-import model.GameModel;
+import model.GameModelImpl;
 
 /**
  * BodyBuilder implementation to create the physic entities.
@@ -107,7 +107,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
 
     @Override
     public PhysicEntity build() {
-        world = Optional.ofNullable(GameModel.getWorld());
+        world = Optional.ofNullable(GameModelImpl.getWorld());
         checkDataValidity();
 
         final BodyDef bodyDef = new BodyDef();

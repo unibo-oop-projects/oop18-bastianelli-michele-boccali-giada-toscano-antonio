@@ -18,6 +18,7 @@ import enumerators.Level;
 import enumerators.PlayerCharacter;
 import enumerators.SceneType;
 import model.GameModel;
+import model.GameModelImpl;
 import model.user.CurrentUser;
 import utils.Box2DUtils;
 import view.GameView;
@@ -72,7 +73,7 @@ public final class GameControllerImpl extends SceneEventBusConnection implements
             if (firstTime) {
                 Log.add("FIRST TIME LEVEL");
                 view = new GameView(FPS, this);
-                model = new GameModel(FPS);
+                model = new GameModelImpl(FPS);
                 hud = new HUDImpl();
                 input = new PlayerInputManager();
                 generators = new ArrayList<>();

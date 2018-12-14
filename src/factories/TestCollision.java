@@ -14,6 +14,7 @@ import enumerators.PlatformType;
 import enumerators.PlayerCharacter;
 import model.CollisionHandler.CollisionSide;
 import model.GameModel;
+import model.GameModelImpl;
 import model.components.CollisionImpl;
 import model.entities.EnemyModel;
 import model.entities.PlatformModel;
@@ -22,7 +23,7 @@ import model.entities.PlayerModel;
 public class TestCollision {
 
     private static final long FPS = 60;
-    private GameModel gameModel = new GameModel(FPS);
+    private GameModel gameModel = new GameModelImpl(FPS);
     private final FactoryPlayer fp = new FactoryPlayer();
     private final FactoryPlatform fpp = new FactoryPlatform();
     private final FactoryEnemy fEnemy = new FactoryEnemy();
