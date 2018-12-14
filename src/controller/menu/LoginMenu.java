@@ -1,5 +1,6 @@
 package controller.menu;
 
+import java.util.Optional;
 import java.util.Set;
 
 import javax.crypto.Cipher;
@@ -77,11 +78,13 @@ public class LoginMenu extends AbstractMenuController {
 
     private boolean login() {
         if (isInputPresent()) {
-            final UserProfile user = getInputFromView();
+            final UserProfile userProfile = getInputFromView();
             final Set<User> s = FileUserManager.load();
 
             if (!s.isEmpty()) {
-                if (FileUserManager.searchUserProfile(s, user)) {
+                final Optional<User> user = FileUserManager.searchUserProfile(s, userProfile);
+                if (user.isPresent()) {
+                    CurrentUser.getInstance().setUser(user.get());
                     return true;
                 } else {
                     view.setErrorMsg("Wrong username and/or password");

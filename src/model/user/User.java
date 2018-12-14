@@ -42,8 +42,8 @@ public final class User implements Serializable, UserDataInterface {
         this.maxHeight = 0;
         this.coin = 0;
         this.characters = new HashSet<PlayerCharacter>();
-        characters.add(PlayerCharacter.BIRD);
-        currentCharacter = PlayerCharacter.BIRD;
+        characters.add(PlayerCharacter.values()[0]);
+        currentCharacter = PlayerCharacter.values()[0];
     }
 
     @Override

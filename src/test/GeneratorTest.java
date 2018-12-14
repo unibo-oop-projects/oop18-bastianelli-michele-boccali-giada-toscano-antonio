@@ -1,33 +1,25 @@
-/**
- * 
- */
 package test;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
-import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.List;
 import java.util.Optional;
 
 import org.junit.Before;
 import org.junit.Test;
 
-import com.google.common.collect.Iterators;
-
 import common.CommonStrings;
-import common.Log;
 import controller.GameControllerImpl;
 import controller.entities.Coin;
 import controller.entities.Enemy;
-import controller.menu.Controller;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
 import javafx.stage.Stage;
 import main.JumpManiaApp;
-import model.GameModel;
 
 /**
  *

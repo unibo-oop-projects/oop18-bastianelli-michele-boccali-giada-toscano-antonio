@@ -38,6 +38,9 @@ public final class BackgroundMusic {
      * @param path : file path in String format
      */
     public void loadTune(final String path) {
+        isMusicOn = false;
+        mediaPlayer = Optional.empty();
+        System.out.println(isMusicOn);
         try {
             mediaPlayer = Optional.ofNullable(
                     new MediaPlayer(new Media(getClass().getClassLoader().getResource(path).toExternalForm())));

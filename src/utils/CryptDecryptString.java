@@ -16,9 +16,9 @@ public final class CryptDecryptString {
     /**
      * Method to crypt or decript a string.
      * 
-     * @param cipherMode - used to initialize Chiper Mode.
-     * @param key        - the key material of the secret key
-     * @param input      - the string to be crypted/decrypted
+     * @param cipherMode : used to initialize Chiper Mode.
+     * @param key        : the key material of the secret key
+     * @param input      : the string to be crypted/decrypted
      * @return the crypted/decrypted string
      */
     public static String execCryptDecrypt(final int cipherMode, final String key, final String input) {
