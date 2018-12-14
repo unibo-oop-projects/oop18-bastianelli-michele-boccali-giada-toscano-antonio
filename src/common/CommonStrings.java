@@ -6,17 +6,18 @@ package common;
 public final class CommonStrings {
 
     /**
+     * The scaling factor for the window.
+     */
+    public static final double SCALING_FACTOR = 1.2;
+    /**
      * The window width.
      */
-    public static final int WINDOW_WIDTH = 600;
+    public static final int WINDOW_WIDTH = (int) (600 * SCALING_FACTOR);
     /**
      * The window height.
      */
-    public static final int WINDOW_HEIGHT = 800;
-    /**
-     * The scaling factor for the window.
-     */
-    public static final double SCALING_FACTOR = 1.0;
+    public static final int WINDOW_HEIGHT = (int) (800 * SCALING_FACTOR);
+    
 
     /**
      * Field separator, used for file reading.
