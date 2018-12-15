@@ -11,7 +11,6 @@ import org.jbox2d.dynamics.World;
 import com.google.common.collect.Maps;
 
 import common.Log;
-import controller.GameController;
 import controller.GameControllerImpl;
 import controller.entities.Coin;
 import controller.entities.Enemy;

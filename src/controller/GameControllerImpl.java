@@ -107,7 +107,7 @@ public final class GameControllerImpl extends SceneEventBusConnection implements
         checkVictory(currentPhyY);
 
         hud.setMaxHeight((int) Math.round(currentPhyY));
-        this.view.setInfo(hud.getCoins(), hud.getMaxHeight());
+        this.view.setInfo(hud.getTotalCoins(), hud.getMaxHeight());
         model.checkEntitiesToDelete();
         if (model.isPlayerDead()) {
             gameOver();
@@ -127,6 +127,9 @@ public final class GameControllerImpl extends SceneEventBusConnection implements
     public void pauseGame() {
         view.timerStop();
         input.removeListeners(view.getScene());
+        CurrentUser.getInstance().getUser().addCoin(hud.getCoins());
+        CurrentUser.getInstance().getUser().setMaxHeight(hud.getMaxHeight());
+        hud.resetTempCoins();
     }
 
     /**
@@ -149,7 +152,7 @@ public final class GameControllerImpl extends SceneEventBusConnection implements
             CurrentUser.getInstance().getUser().unlockNewLevel(level);
             victory = true;
             this.pauseGame();
-            this.postScene(SceneType.WIN);
+            this.postScene(SceneType.WIN_GAME);
         }
     }
 

@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
+import common.CommonStrings;
 import common.MsgStrings;
 import controller.menu.Controller;
 import enumerators.PlayerCharacter;
@@ -21,6 +22,10 @@ import view.ScoreView;
  */
 public class ShopView extends ScoreView {
 
+    private static final Double TOP = CommonStrings.WINDOW_WIDTH / 100.0 * 10;
+    private static final Double BOTTOM = CommonStrings.WINDOW_WIDTH / 100.0 * 20;
+    private static final Double LATERAL = 0.0;
+
     private PlayerCharacter characterSelected;
     private final List<CharacterShopBorderPane> charactersList;
 
@@ -32,7 +37,7 @@ public class ShopView extends ScoreView {
     public ShopView(final Controller c) {
         super(c);
         final BorderPane box = new BorderPane();
-        super.init(box, 20.0, 40.0, 20.0, 20.0);
+        super.init(box, TOP, BOTTOM, LATERAL, LATERAL);
 
         // top
         final Label title = new Label(MsgStrings.SHOP);

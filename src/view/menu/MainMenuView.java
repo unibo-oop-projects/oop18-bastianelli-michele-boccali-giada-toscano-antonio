@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import common.CommonStrings;
 import common.MsgStrings;
 import controller.menu.Controller;
 import enumerators.Level;
@@ -19,6 +20,9 @@ import view.ScoreView;
  */
 public class MainMenuView extends ScoreView {
 
+    private static final Double TOP = CommonStrings.WINDOW_WIDTH / 100.0 * 15;
+    private static final Double BOTTOM = CommonStrings.WINDOW_WIDTH / 100.0 * 20;
+    private static final Double LATERAL = 0.0;
     private static final String WELCOME = "Welcome ";
 
     private final Label title;
@@ -32,7 +36,7 @@ public class MainMenuView extends ScoreView {
     public MainMenuView(final Controller c, final int levels) {
         super(c);
         final BorderPane borderPane = new BorderPane();
-        super.init(borderPane, 80.0, 100.0, 0.0, 0.0);
+        super.init(borderPane, TOP, BOTTOM, LATERAL, LATERAL);
 
         title = new Label();
         title.setId("title");
