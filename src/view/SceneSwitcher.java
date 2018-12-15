@@ -1,5 +1,8 @@
 package view;
 
+/**
+ * Scene switcher interface. This class set the actual view.
+ */
 public interface SceneSwitcher {
 
     /**
