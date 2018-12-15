@@ -31,9 +31,14 @@ public final class BodyBuilderImpl implements BodyBuilder {
     private boolean isMoveable = true;
     private boolean isAllowedToSleep;
 
-    private static final BodyBuilder BUILDER = new BodyBuilderImpl();
-
     private BodyBuilderImpl() {
+    }
+
+    /**
+     * Private class not loaded at the start up will create the instance when required.
+     */
+    private static class SingletonLazy {
+        private static final BodyBuilderImpl INSTANCE = new BodyBuilderImpl();
     }
 
     /**
@@ -42,7 +47,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
      * @return the body builder
      */
     public static BodyBuilder getInstance() {
-        return BUILDER;
+        return SingletonLazy.INSTANCE;
     }
 
     @Override
