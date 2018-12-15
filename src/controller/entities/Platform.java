@@ -42,7 +42,7 @@ public class Platform extends AbstractEntity {
     /**
      * Set the platform busy.
      * 
-     * @param busy describes if the platform has an entity on it.
+     * @param busy describes if the platform has an entity on the upside.
      */
     public void setBusy(final boolean busy) {
         this.busy = busy;
