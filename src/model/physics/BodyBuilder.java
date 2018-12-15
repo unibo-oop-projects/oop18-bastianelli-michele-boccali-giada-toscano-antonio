@@ -22,11 +22,9 @@ public interface BodyBuilder {
      * A body not subject to forces will not respond to forces nor impulses and
      * won't be pushed by other bodies. This includes the normal force so the body
      * will be able to pass through others and it's especially true for collisions
-     * with other bodies of the same type and / or unmoveable ones.
-     * 
-     * Defaults to true.
-     * 
-     * @return The {@link BodyBuilder} instance.
+     * with other bodies of the same type.
+     * @param isSubjectToForces true if subject to forces, false if static
+     * @return the {@link BodyBuilder} instance
      */
     BodyBuilder subjectToForces(boolean isSubjectToForces);
 
@@ -80,5 +78,4 @@ public interface BodyBuilder {
      * @return the built physic entity
      */
     PhysicEntity build();
-
 }

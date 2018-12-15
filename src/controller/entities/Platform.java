@@ -8,6 +8,9 @@ import common.events.CollisionEvent;
 import model.entities.EntityModel;
 import view.entities.EntityView;
 
+/**
+ * The platform controller.
+ */
 public class Platform extends AbstractEntity {
 
     private boolean busy;
@@ -39,7 +42,7 @@ public class Platform extends AbstractEntity {
     /**
      * Set the platform busy.
      * 
-     * @param busy
+     * @param busy describes if the platform has an entity on it.
      */
     public void setBusy(final boolean busy) {
         this.busy = busy;

@@ -14,7 +14,7 @@ import javafx.scene.transform.Scale;
 /**
  * View of the game.
  */
-public final class GameViewImpl extends ScoreView implements GameView, GenericView {
+public final class GameViewImpl extends ScoreView implements GameView {
 
     /**
      * A second in nanoseconds.

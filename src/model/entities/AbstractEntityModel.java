@@ -23,6 +23,11 @@ public abstract class AbstractEntityModel implements EntityModel {
     private final PhysicEntity physicEntity;
     private final ComponentSetImpl<Component> myComponents;
 
+    /**
+     * @param entityType the entity type
+     * @param type the entity specific type
+     * @param physicEntity the physic model of the entity
+     */
     public AbstractEntityModel(final EntityType entityType, final SpecificType type, final PhysicEntity physicEntity) {
         this.physicEntity = physicEntity;
         this.entityType = entityType;

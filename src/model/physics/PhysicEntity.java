@@ -5,7 +5,7 @@ import org.jbox2d.dynamics.Body;
 import org.jbox2d.dynamics.World;
 
 /**
- * Models the entity model
+ * The physic model that works inside the physic world.
  */
 public interface PhysicEntity {
 
@@ -70,7 +70,7 @@ public interface PhysicEntity {
     /**
      * Remove the body from the physic world.
      * 
-     * @param world
+     * @param world the physic world
      */
     void removeBodyFromWorld(World world);
 }

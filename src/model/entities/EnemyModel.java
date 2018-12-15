@@ -9,6 +9,9 @@ import model.components.JumpImpl;
 import model.components.LifeImpl;
 import model.physics.PhysicEntity;
 
+/**
+ * Model implementation of enemy.
+ */
 public class EnemyModel extends AbstractEntityModel {
 
     private static final EntityType TYPE = EntityType.ENEMY;
@@ -16,6 +19,10 @@ public class EnemyModel extends AbstractEntityModel {
     private static final int DEFAULT_LIFE = 1;
     private static final int DEFAULT_ATTACK = 1;
 
+    /**
+     * @param character the enemy character
+     * @param physicEntity the physic model of the entity
+     */
     public EnemyModel(final EnemyCharacter character, final PhysicEntity physicEntity) {
         super(TYPE, character, physicEntity);
     }
