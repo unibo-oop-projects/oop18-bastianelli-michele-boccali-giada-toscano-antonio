@@ -12,6 +12,9 @@ import model.entities.EntityModel;
 import utils.Box2DUtils;
 import view.GameView;
 
+/**
+ * Implementation of the entity view.
+ */
 public class EntityViewImpl implements EntityView {
 
     private static final String IMAGE_PATH = "images/";
@@ -22,6 +25,12 @@ public class EntityViewImpl implements EntityView {
     private final GameView gView;
     private Point2D position;
 
+    /**
+     * Create an entity view implementation.
+     * @param entityModel the model of the entity
+     * @param type the specific type of the entity
+     * @param gView the game view
+     */
     public EntityViewImpl(final EntityModel entityModel, final SpecificType type, final GameView gView) {
         this.entityModel = entityModel;
         this.gView = gView;

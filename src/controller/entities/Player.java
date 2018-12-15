@@ -9,8 +9,16 @@ import model.components.ComandableMovement;
 import model.entities.EntityModel;
 import view.entities.EntityView;
 
+/**
+ * The player controller.
+ */
 public class Player extends AbstractEntity implements Comandable, Jumper {
 
+    /**
+     * Create a new player.
+     * @param model the entity model
+     * @param view the entity view
+     */
     public Player(final EntityModel model, final EntityView view) {
         super(model, view);
     }

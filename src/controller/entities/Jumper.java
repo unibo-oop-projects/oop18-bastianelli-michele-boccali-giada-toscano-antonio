@@ -7,5 +7,8 @@ import common.events.JumpEvent;
  */
 public interface Jumper {
 
+    /**
+     * @param event the event received when the entity has to jump.
+     */
     void handleJumpEvent(JumpEvent event);
 }
