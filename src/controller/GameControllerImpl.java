@@ -22,6 +22,7 @@ import model.GameModelImpl;
 import model.user.CurrentUser;
 import utils.Box2DUtils;
 import view.GameView;
+import view.GameViewImpl;
 import view.GenericView;
 import view.PlayerInputManager;
 
@@ -72,7 +73,7 @@ public final class GameControllerImpl extends SceneEventBusConnection implements
             this.level = optionalLevel.get();
             if (firstTime) {
                 Log.add("FIRST TIME LEVEL");
-                view = new GameView(FPS, this);
+                view = new GameViewImpl(FPS, this);
                 model = new GameModelImpl(FPS);
                 hud = new HUDImpl();
                 input = new PlayerInputManager();
