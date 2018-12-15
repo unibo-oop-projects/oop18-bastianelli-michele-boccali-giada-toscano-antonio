@@ -13,7 +13,7 @@ import javafx.scene.control.Button;
 public class WinView extends RowsView {
 
     private Button nextLevel;
-    
+
     /**
      * Win menu.
      * @param c : win controller

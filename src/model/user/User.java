@@ -120,14 +120,14 @@ public final class User implements Serializable, UserData {
         this.characters.remove(character);
     }
 
-
     @Override
     public List<String> getDataList() {
         final List<String> list = new ArrayList<>();
         list.add(COIN + coin);
         list.add(MAX_HEIGHT + maxHeight);
         list.add(LEVELS + level);
-        list.add(CHARACTERS + characters.toString());
+        list.add(CHARACTERS);
+        characters.stream().forEach(e -> list.add(e.toString()));
         list.add(CURRENT_CHARACTERS + currentCharacter.name());
         return list;
     }

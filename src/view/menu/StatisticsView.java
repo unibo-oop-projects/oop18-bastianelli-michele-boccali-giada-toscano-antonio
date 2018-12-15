@@ -8,7 +8,6 @@ import common.MsgStrings;
 import controller.menu.Controller;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
 import javafx.scene.layout.TilePane;
 import view.GenericViewImpl;
 
@@ -18,7 +17,7 @@ import view.GenericViewImpl;
 public class StatisticsView extends GenericViewImpl {
 
     private static final Double TOP = CommonStrings.WINDOW_WIDTH / 100.0 * 10;
-    private static final Double BOTTOM = CommonStrings.WINDOW_WIDTH / 100.0 * 20;
+    private static final Double BOTTOM = CommonStrings.WINDOW_WIDTH / 100.0 * 10;
     private static final Double LATERAL = 0.0;
 
     /**
@@ -32,7 +31,7 @@ public class StatisticsView extends GenericViewImpl {
         final TilePane box = new TilePane();
         super.init(box, TOP, BOTTOM, LATERAL, LATERAL);
 
-        final List<TextArea> listStat = new ArrayList<TextArea>(getStat(infoList));
+        final List<Label> listStat = new ArrayList<Label>(getStat(infoList));
 
         final Button menuBtn = new MsgEventButton(this, MsgStrings.MENU).getButton();
 
@@ -40,11 +39,10 @@ public class StatisticsView extends GenericViewImpl {
         box.getChildren().add(menuBtn);
     }
 
-    private List<TextArea> getStat(final List<String> infoList) {
-        final List<TextArea> list = new ArrayList<>();
+    private List<Label> getStat(final List<String> infoList) {
+        final List<Label> list = new ArrayList<>();
         infoList.forEach(e -> {
-            final TextArea l = new TextArea(e);
-            l.setPrefRowCount(1);
+            final Label l = new Label(e);
             list.add(l);
         });
         return list;

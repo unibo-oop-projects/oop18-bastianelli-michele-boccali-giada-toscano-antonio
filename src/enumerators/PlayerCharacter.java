@@ -6,8 +6,18 @@ package enumerators;
  * at least its with, height, image name and money cost to be unlocked.
  */
 public enum PlayerCharacter implements SpecificType {
-
-    BIRD(60, 44, "bird.png", 0), SHEEP(58, 60, "sheep.png", 50), TUX(49, 63, "tux.png", 100);
+    /**
+     * Bird character.
+     */
+    BIRD(60, 44, "bird.png", 0),
+    /**
+     * Sheep character.
+     */
+    SHEEP(58, 60, "sheep.png", 50),
+    /**
+     * Tux character.
+     */
+    TUX(49, 63, "tux.png", 100);
 
     private String imageName;
     private int cost;
@@ -49,4 +59,8 @@ public enum PlayerCharacter implements SpecificType {
         return height;
     }
 
+    @Override
+    public String toString() {
+        return this.name();
+    }
 }
