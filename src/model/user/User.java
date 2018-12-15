@@ -14,7 +14,7 @@ import enumerators.PlayerCharacter;
  * Represent che User logic. It is composed of a UserProfile and user data.
  * This class use Flyweight pattern.
  */
-public final class User implements Serializable, UserDataInterface {
+public final class User implements Serializable, UserData {
 
     private static final transient long serialVersionUID = 1189272148450093523L;
 

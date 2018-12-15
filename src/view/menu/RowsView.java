@@ -2,6 +2,7 @@ package view.menu;
 
 import java.util.List;
 
+import common.CommonStrings;
 import controller.menu.Controller;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -17,6 +18,10 @@ public abstract class RowsView extends ScoreView {
 
     private static final Double ROWS = 2.0;
 
+    private static final Double TOP = CommonStrings.WINDOW_WIDTH / 100.0 * 10;
+    private static final Double BOTTOM = CommonStrings.WINDOW_WIDTH / 100.0 * 30;
+    private static final Double LATERAL = 0.0;
+
     /**
      * RowsView constructor.
      * @param c : the constroller
@@ -24,7 +29,7 @@ public abstract class RowsView extends ScoreView {
     public RowsView(final Controller c) {
         super(c);
         final GridPane pane = new GridPane();
-        super.init(pane, 80.0, 180.0, 0.0, 0.0);
+        super.init(pane, TOP, BOTTOM, LATERAL, LATERAL);
 
         final RowConstraints titleRow = new RowConstraints();
         titleRow.setPercentHeight(super.getDimension().getHeight() / ROWS);

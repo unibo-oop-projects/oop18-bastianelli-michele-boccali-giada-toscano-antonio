@@ -3,7 +3,7 @@
     -fx-background-repeat : no-repeat;
     -fx-background-size : cover;
     -fx-background-alignment : bottom;
-	-fx-font : bold 14pt "Monospace", Courire New ;
+	-fx-font : bold 15pt "Monospace", Courire New ;
 	-fx-text-fill: black;
 }
 
@@ -33,16 +33,24 @@ Textbox{
 }
 
 Label{
-	-fx-font-size: 120%;
+	-fx-font-size: 130%;
+}
+
+TextArea {
+	-fx-background-color: Chartreuse;
+}
+
+TextArea *.text {
+    -fx-text-alignment: center;
 }
 
 #title {
-	-fx-font-size: 200%;
+	-fx-font-size: 220%;
 	-fx-effect: dropshadow(two-pass-box , white, 7, 0.0 , 0.0, 0.0);
 }
 
 #error-label {
-	-fx-font-size: 80%;
+	-fx-font-size: 85%;
 	-fx-text-fill: brown;
 	-fx-background-color: transparent;
 }

@@ -59,7 +59,7 @@ public class MainControllerImpl extends SceneEventBusConnection implements MainC
         case END_GAME:
             this.setMenu(new EndGameMenu());
             break;
-        case WIN:
+        case WIN_GAME:
             this.setMenu(new WinMenu());
             break;
         default:

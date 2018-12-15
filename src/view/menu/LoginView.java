@@ -1,5 +1,6 @@
 package view.menu;
 
+import common.CommonStrings;
 import common.MsgStrings;
 import controller.menu.Controller;
 import javafx.scene.control.Button;
@@ -16,6 +17,9 @@ import view.GenericViewImpl;
  */
 public class LoginView extends GenericViewImpl {
 
+    private static final Double TOP = CommonStrings.WINDOW_WIDTH / 100.0 * 15;
+    private static final Double BOTTOM = CommonStrings.WINDOW_WIDTH / 100.0 * 20;
+    private static final Double LATERAL = CommonStrings.WINDOW_WIDTH / 100.0 * 10;
     private final TextField usernameField;
     private final PasswordField passwordField;
     private final Label error;
@@ -28,7 +32,7 @@ public class LoginView extends GenericViewImpl {
     public LoginView(final Controller c) {
         super(c);
         final BorderPane borderPane = new BorderPane();
-        super.init(borderPane, 90.0, 150.0, 40.0, 40.0);
+        super.init(borderPane, TOP, BOTTOM, LATERAL, LATERAL);
 
         // title
         final Label title = new Label("Jump Mania");

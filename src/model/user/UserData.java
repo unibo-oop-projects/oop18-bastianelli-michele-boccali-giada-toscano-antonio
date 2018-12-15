@@ -9,7 +9,7 @@ import enumerators.PlayerCharacter;
 /**
  * Interface to access to User persistent data.
  */
-public interface UserDataInterface {
+public interface UserData {
 
     /**
      * @return number of level unlocked by the user

@@ -1,6 +1,43 @@
 package enumerators;
 
+/**
+ * Enumeration of scene type.
+ */
 public enum SceneType {
-
-    LOGIN, MENU, NEW_GAME, GAME_MENU, STATISTICS, SHOP, END_GAME, RESUME_GAME, WIN;
+    /**
+     * Login scene.
+     */
+    LOGIN, 
+    /**
+     * Menu scene.
+     */
+    MENU, 
+    /**
+     * New Game scene.
+     */
+    NEW_GAME,
+    /**
+     * Game menu scene.
+     */
+    GAME_MENU,
+    /**
+     * Statistic scene.
+     */
+    STATISTICS,
+    /**
+     * Shop scene.
+     */
+    SHOP,
+    /**
+     * End Game scene.
+     */
+    END_GAME,
+    /**
+     * Resume scene.
+     */
+    RESUME_GAME,
+    /**
+     * Win game scene.
+     */
+    WIN_GAME;
 }

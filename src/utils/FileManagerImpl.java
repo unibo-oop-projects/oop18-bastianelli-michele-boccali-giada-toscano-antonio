@@ -11,10 +11,15 @@ import java.util.Set;
 
 import common.Log;
 
+/**
+ * File Manager class to handle file. It handle Set of T object.
+ *
+ * @param <T> generic class
+ */
 public class FileManagerImpl<T> implements FileManager<T> {
 
     @Override
-    public Set<T> load(final String fileName) {
+    public final Set<T> load(final String fileName) {
 
         try {
             final FileInputStream fis = new FileInputStream(fileName);
@@ -35,7 +40,7 @@ public class FileManagerImpl<T> implements FileManager<T> {
     }
 
     @Override
-    public void save(final String fileName, final Set<T> set) {
+    public final void save(final String fileName, final Set<T> set) {
         try {
             final FileOutputStream fos = new FileOutputStream(fileName);
             final ObjectOutputStream oos = new ObjectOutputStream(fos);

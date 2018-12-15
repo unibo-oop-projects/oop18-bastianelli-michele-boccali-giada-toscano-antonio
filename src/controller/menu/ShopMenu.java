@@ -3,7 +3,7 @@ package controller.menu;
 import common.MsgStrings;
 import enumerators.SceneType;
 import model.user.CurrentUser;
-import model.user.UserDataInterface;
+import model.user.UserData;
 import view.GenericView;
 import view.menu.ShopView;
 
@@ -50,7 +50,7 @@ public class ShopMenu extends AbstractMenuController {
     }
 
     private void updateView() {
-        final UserDataInterface data = CurrentUser.getInstance().getUser();
+        final UserData data = CurrentUser.getInstance().getUser();
         this.view.updateActivation(data.getCharacters(), data.getCurrentCharacter(), data.getCoin());
 
         this.view.setInfo(CurrentUser.getInstance().getUser().getCoin(), CurrentUser.getInstance().getUser().getMaxHeight());
