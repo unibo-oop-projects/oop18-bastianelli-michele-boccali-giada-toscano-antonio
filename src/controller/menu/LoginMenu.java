@@ -7,12 +7,12 @@ import javax.crypto.Cipher;
 
 import common.CommonStrings;
 import common.MsgStrings;
-import controller.FileUserManager;
 import enumerators.SceneType;
 import model.user.CurrentUser;
 import model.user.User;
 import model.user.UserProfile;
 import utils.CryptDecryptString;
+import utils.FileUserManager;
 import view.GenericView;
 import view.menu.LoginView;
 

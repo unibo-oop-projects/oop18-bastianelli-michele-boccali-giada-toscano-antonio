@@ -21,6 +21,7 @@ import model.GameModel;
 import model.GameModelImpl;
 import model.user.CurrentUser;
 import utils.Box2DUtils;
+import utils.FileUserManager;
 import view.GameView;
 import view.GameViewImpl;
 import view.GenericView;
