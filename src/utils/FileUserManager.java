@@ -3,7 +3,7 @@ package utils;
 import java.util.Optional;
 import java.util.Set;
 import common.CommonStrings;
-import model.user.User;
+import model.user.UserImpl;
 import model.user.UserProfile;
 
 /**
@@ -19,8 +19,8 @@ public final class FileUserManager {
      * 
      * @return a set of users or an empty set if no user is present
      */
-    public static Set<User> load() {
-        final FileManagerImpl<User> fm = new FileManagerImpl<User>();
+    public static Set<UserImpl> load() {
+        final FileManagerImpl<UserImpl> fm = new FileManagerImpl<UserImpl>();
         return fm.load(CommonStrings.LOGIN_FILE);
     }
 
@@ -30,8 +30,8 @@ public final class FileUserManager {
      * 
      * @param user : the user to be update or add into the file
      */
-    public static void update(final User user) {
-        final Set<User> users = FileUserManager.load();
+    public static void update(final UserImpl user) {
+        final Set<UserImpl> users = FileUserManager.load();
         FileUserManager.searchUsername(users, user.getUserProfile().getUsername()).ifPresent(e -> {
             users.remove(e);
         });
@@ -44,8 +44,8 @@ public final class FileUserManager {
      * 
      * @param users : the users set to be saved into the file
      */
-    public static void save(final Set<User> users) {
-        final FileManager<User> fm = new FileManagerImpl<>();
+    public static void save(final Set<UserImpl> users) {
+        final FileManager<UserImpl> fm = new FileManagerImpl<>();
         fm.save(CommonStrings.LOGIN_FILE, users);
     }
 
@@ -56,8 +56,8 @@ public final class FileUserManager {
      * @param profile : profile to be search
      * @return true if username and password match
      */
-    public static Optional<User> searchUserProfile(final Set<User> users, final UserProfile profile) {
-        for (final User user : users) {
+    public static Optional<UserImpl> searchUserProfile(final Set<UserImpl> users, final UserProfile profile) {
+        for (final UserImpl user : users) {
             if (user.getUserProfile().getUsername().equals(profile.getUsername())
                     && (user.getUserProfile().getPassword().equals(profile.getPassword()))) {
                 return Optional.of(user);
@@ -73,8 +73,8 @@ public final class FileUserManager {
      * @param username : username to be search
      * @return true if the username is already present
      */
-    public static Optional<User> searchUsername(final Set<User> users, final String username) {
-        for (final User user : users) {
+    public static Optional<UserImpl> searchUsername(final Set<UserImpl> users, final String username) {
+        for (final UserImpl user : users) {
             if (user.getUserProfile().getUsername().equals(username)) {
                 return Optional.of(user);
             }

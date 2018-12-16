@@ -19,7 +19,7 @@ import enumerators.PlayerCharacter;
 import enumerators.SceneType;
 import model.GameModel;
 import model.GameModelImpl;
-import model.user.CurrentUser;
+import model.user.UserModel;
 import utils.Box2DUtils;
 import utils.FileUserManager;
 import view.GameView;
@@ -37,6 +37,7 @@ public final class GameControllerImpl extends SceneEventBusConnection implements
     private static final Vec2 PLAYER_POSITION = new Vec2(CommonStrings.WINDOW_WIDTH / 2,
             (float) (CommonStrings.WINDOW_HEIGHT * 0.1));
     private static final long FPS = 60;
+    private final UserModel userModel = new UserModel();
 
     /**
      * Height the player has to reach to win.
@@ -129,8 +130,8 @@ public final class GameControllerImpl extends SceneEventBusConnection implements
     public void pauseGame() {
         view.timerStop();
         input.removeListeners(view.getScene());
-        CurrentUser.getInstance().getUser().addCoin(hud.getCoins());
-        CurrentUser.getInstance().getUser().setMaxHeight(hud.getMaxHeight());
+        userModel.addCoin(hud.getCoins());
+        userModel.setMaxHeight(hud.getMaxHeight());
         hud.resetTempCoins();
     }
 
@@ -142,16 +143,16 @@ public final class GameControllerImpl extends SceneEventBusConnection implements
         view.timerStop();
         model.resetWorld();
         input.removeListeners(view.getScene());
-        CurrentUser.getInstance().getUser().addCoin(hud.getCoins());
-        CurrentUser.getInstance().getUser().setMaxHeight(hud.getMaxHeight());
+        userModel.addCoin(hud.getCoins());
+        userModel.setMaxHeight(hud.getMaxHeight());
         Log.add("Max = " + hud.getMaxHeight());
-        FileUserManager.update(CurrentUser.getInstance().getUser());
+        FileUserManager.update(userModel.getUser());
         Log.add("Game over");
     }
 
     private void checkVictory(final double currentY) {
         if (currentY >= VICTORY_HEIGHT && !victory) {
-            CurrentUser.getInstance().getUser().unlockNewLevel(level);
+            userModel.unlockNewLevel(level);
             victory = true;
             this.pauseGame();
             this.postScene(SceneType.WIN_GAME);

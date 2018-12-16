@@ -2,7 +2,6 @@ package controller.menu;
 
 import common.MsgStrings;
 import enumerators.SceneType;
-import model.user.CurrentUser;
 import view.BackgroundMusic;
 import view.GenericView;
 import view.menu.EndGameView;
@@ -21,7 +20,7 @@ public class EndGameMenu extends AbstractMenuController {
     public EndGameMenu() {
         super();
         view = new EndGameView(this);
-        this.view.setInfo(CurrentUser.getInstance().getUser().getCoin(), CurrentUser.getInstance().getUser().getMaxHeight());
+        this.view.setInfo(getModel().getCoin(), getModel().getMaxHeight());
     }
 
     @Override

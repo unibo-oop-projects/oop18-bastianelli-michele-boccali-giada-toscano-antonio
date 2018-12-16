@@ -2,7 +2,7 @@ package controller.menu;
 
 import common.MsgStrings;
 import enumerators.SceneType;
-import model.user.CurrentUser;
+import model.user.CurrentUserImpl;
 import view.GenericView;
 import view.menu.StatisticsView;
 
@@ -19,7 +19,7 @@ public class StatisticMenu extends AbstractMenuController {
      */
     public StatisticMenu() {
         super();
-        this.view = new StatisticsView(this, CurrentUser.getInstance().getUser().getPublicInfo());
+        this.view = new StatisticsView(this, CurrentUserImpl.getInstance().getUser().getPublicInfo());
     }
 
     @Override

@@ -2,7 +2,7 @@ package controller.menu;
 
 import common.MsgStrings;
 import enumerators.SceneType;
-import model.user.Login;
+import model.user.LoginModel;
 import view.GenericView;
 import view.menu.LoginView;
 
@@ -13,7 +13,7 @@ import view.menu.LoginView;
 public class LoginMenu extends AbstractMenuController {
 
     private final LoginView view;
-    private Login log;
+    private LoginModel log;
 
     /**
      * LoginMenu constructor. Create the LoginView view
@@ -53,7 +53,7 @@ public class LoginMenu extends AbstractMenuController {
      * @return The UserProfile created.
      */
     private void getInputFromView() {
-        log = new Login(view.getUsername(), view.getPassword());
+        log = new LoginModel(view.getUsername(), view.getPassword());
     }
 
     /**

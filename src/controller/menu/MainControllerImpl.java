@@ -5,7 +5,7 @@ import common.events.SceneEvent;
 import controller.GameControllerImpl;
 import enumerators.FileAudio;
 import enumerators.SceneType;
-import model.user.CurrentUser;
+import model.user.UserModel;
 import view.BackgroundMusic;
 import view.SceneSwitcher;
 
@@ -17,6 +17,7 @@ public class MainControllerImpl extends SceneEventBusConnection implements MainC
 
     private final SceneSwitcher sceneSwitcher;
     private Controller menu;
+    private final UserModel userModel;
 
     /**
      * Create the mail controller and call EventBusConnection constructor.
@@ -26,6 +27,7 @@ public class MainControllerImpl extends SceneEventBusConnection implements MainC
     public MainControllerImpl(final SceneSwitcher switcher) {
         super();
         this.sceneSwitcher = switcher;
+        userModel = new UserModel();
     }
 
     @Override
@@ -39,8 +41,8 @@ public class MainControllerImpl extends SceneEventBusConnection implements MainC
             break;
         case NEW_GAME:
             GameControllerImpl.getInstance().initNewGame(
-                    CurrentUser.getInstance().getUser().getCurrentCharacter(),
-                    CurrentUser.getInstance().getCurrentLevel());
+                    userModel.getUser().getCurrentCharacter(),
+                    userModel.getCurrentLevel());
             this.setMenu(GameControllerImpl.getInstance());
             break;
         case RESUME_GAME:

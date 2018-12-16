@@ -14,7 +14,7 @@ public interface UserData {
     /**
      * @return number of level unlocked by the user
      */
-    Level getLevel();
+    Level getMaxLevel();
 
     /**
      * Change current level to next level if possible. Is not possible when all
@@ -28,7 +28,7 @@ public interface UserData {
      * 
      * @param level : Max level unlocked
      */
-    void setLevel(Level level);
+    void setMaxLevel(Level level);
 
     /**
      * @return max height reached by the user

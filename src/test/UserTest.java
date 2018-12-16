@@ -12,9 +12,10 @@ import org.junit.Test;
 
 import enumerators.Level;
 import enumerators.PlayerCharacter;
-import model.user.CurrentUser;
-import model.user.User;
+import model.user.CurrentUserImpl;
+import model.user.UserImpl;
 import model.user.UserProfile;
+import model.user.UserProfileImpl;
 import utils.FileUserManager;
 
 /**
@@ -23,17 +24,17 @@ import utils.FileUserManager;
 public class UserTest {
 
     private UserProfile userProfile;
-    private Set<User> set;
+    private Set<UserImpl> set;
 
     /**
      * Creation of an user profile.
      */
     @Before
     public void init() {
-        userProfile = new UserProfile("Admin", "1234");
-        CurrentUser.getInstance().setUser(new User(userProfile));
+        userProfile = new UserProfileImpl("Admin", "1234");
+        CurrentUserImpl.getInstance().setUser(new UserImpl(userProfile));
         set = new HashSet<>();
-        set.add(new User(userProfile));
+        set.add(new UserImpl(userProfile));
     }
 
     /**
@@ -41,13 +42,13 @@ public class UserTest {
      */
     @Test
     public void testCurrentUserCreation() {
-        assertNotNull("User not initializate", CurrentUser.getInstance().getUser());
-        assertTrue("Username don't match", CurrentUser.getInstance().getUser().getUserProfile().getUsername().equals(userProfile.getUsername()));
-        assertTrue("Password don't match", CurrentUser.getInstance().getUser().getUserProfile().getPassword().equals(userProfile.getPassword()));
-        assertSame("Wrong init height", CurrentUser.getInstance().getUser().getMaxHeight(), 0);
-        CurrentUser.getInstance().setNextCurrentLevel();
-        assertTrue("Wrong init Level", CurrentUser.getInstance().getUser().getLevel().equals(Level.LEVEL_1));
-        assertTrue("Wrong init character", CurrentUser.getInstance().getUser().getCurrentCharacter().equals(PlayerCharacter.values()[0]));
+        assertNotNull("User not initializate", CurrentUserImpl.getInstance().getUser());
+        assertTrue("Username don't match", CurrentUserImpl.getInstance().getUser().getUserProfile().getUsername().equals(userProfile.getUsername()));
+        assertTrue("Password don't match", CurrentUserImpl.getInstance().getUser().getUserProfile().getPassword().equals(userProfile.getPassword()));
+        assertSame("Wrong init height", CurrentUserImpl.getInstance().getUser().getMaxHeight(), 0);
+        CurrentUserImpl.getInstance().setNextCurrentLevel();
+        assertTrue("Wrong init Level", CurrentUserImpl.getInstance().getUser().getMaxLevel().equals(Level.LEVEL_1));
+        assertTrue("Wrong init character", CurrentUserImpl.getInstance().getUser().getCurrentCharacter().equals(PlayerCharacter.values()[0]));
     }
 
     /**

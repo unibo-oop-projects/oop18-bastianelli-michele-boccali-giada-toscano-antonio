@@ -4,7 +4,6 @@ import common.MsgStrings;
 import controller.GameControllerImpl;
 import enumerators.Level;
 import enumerators.SceneType;
-import model.user.CurrentUser;
 import view.BackgroundMusic;
 import view.GenericView;
 import view.menu.WinView;
@@ -22,8 +21,8 @@ public class WinMenu extends AbstractMenuController {
     public WinMenu() {
         super();
         view = new WinView(this);
-        this.view.setInfo(CurrentUser.getInstance().getUser().getCoin(), CurrentUser.getInstance().getUser().getMaxHeight());
-        if (Level.values()[Level.values().length - 1 ].equals(CurrentUser.getInstance().getCurrentLevel().get())) {
+        this.view.setInfo(getModel().getCoin(), getModel().getMaxHeight());
+        if (Level.values()[Level.values().length - 1 ].equals(getModel().getCurrentLevel().get())) {
             this.view.disableNextLevel();
         }
     }
@@ -42,7 +41,7 @@ public class WinMenu extends AbstractMenuController {
             this.postSceneAndUnregister(SceneType.MENU);
             break;
         case MsgStrings.NEXT_LEVEL:
-            CurrentUser.getInstance().setNextCurrentLevel();
+            getModel().setNextCurrentLevel();
             GameControllerImpl.getInstance().gameOver();
             this.postSceneAndUnregister(SceneType.NEW_GAME);
             break;

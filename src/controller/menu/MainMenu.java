@@ -5,7 +5,6 @@ import java.util.Arrays;
 import common.MsgStrings;
 import enumerators.Level;
 import enumerators.SceneType;
-import model.user.CurrentUser;
 import view.BackgroundMusic;
 import view.GenericView;
 import view.menu.MainMenuView;
@@ -22,9 +21,9 @@ public class MainMenu extends AbstractMenuController {
      */
     public MainMenu() {
         super();
-        this.view = new MainMenuView(this, CurrentUser.getInstance().getUser().getLevel().ordinal());
-        this.view.setTitle(CurrentUser.getInstance().getUser().getUserProfile().getUsername());
-        this.view.setInfo(CurrentUser.getInstance().getUser().getCoin(), CurrentUser.getInstance().getUser().getMaxHeight());
+        this.view = new MainMenuView(this, getModel().getMaxLevel().ordinal());
+        this.view.setTitle(getModel().getUsername());
+        this.view.setInfo(getModel().getCoin(), getModel().getMaxHeight());
     }
 
     @Override
@@ -42,7 +41,7 @@ public class MainMenu extends AbstractMenuController {
         default:
             Arrays.asList(Level.values()).forEach(e -> {
                 if (e.toString().equals(msg)) {
-                    CurrentUser.getInstance().setCurrentLevel(e);
+                    getModel().setCurrentLevel(e);
                     this.postSceneAndUnregister(SceneType.NEW_GAME);
                 }
             });

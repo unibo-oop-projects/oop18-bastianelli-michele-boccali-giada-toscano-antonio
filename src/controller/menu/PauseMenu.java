@@ -3,7 +3,6 @@ package controller.menu;
 import common.MsgStrings;
 import controller.GameControllerImpl;
 import enumerators.SceneType;
-import model.user.CurrentUser;
 import view.BackgroundMusic;
 import view.GenericView;
 import view.menu.PauseView;
@@ -21,7 +20,7 @@ public class PauseMenu extends AbstractMenuController {
     public PauseMenu() {
         super();
         view = new PauseView(this);
-        this.view.setInfo(CurrentUser.getInstance().getUser().getCoin(), CurrentUser.getInstance().getUser().getMaxHeight());
+        this.view.setInfo(getModel().getCoin(), getModel().getMaxHeight());
    }
 
     @Override
