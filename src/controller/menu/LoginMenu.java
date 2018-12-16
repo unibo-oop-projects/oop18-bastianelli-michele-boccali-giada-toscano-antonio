@@ -76,7 +76,6 @@ public class LoginMenu extends AbstractMenuController {
         } else {
             view.setErrorMsg("Username and Password can't be empty");
         }
-        System.out.println(log.isError());
         return false;
     }
 
@@ -91,8 +90,6 @@ public class LoginMenu extends AbstractMenuController {
         } else {
             view.setErrorMsg("Username and Password can't be empty");
         }
-
-        System.out.println(log.isError());
         return false;
     }
 

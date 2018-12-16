@@ -15,7 +15,6 @@ import utils.FileUserManager;
 public class Login {
 
     private final UserProfile profile;
-    private boolean error;
     private Optional<String> errorMsg;
 
     /**
@@ -67,14 +66,6 @@ public class Login {
             this.errorMsg = Optional.of("Profile already exist!");
         }
         return false;
-    }
-
-    /**
-     * Return if there was an error during login.
-     * @return if there was an error during login
-     */
-    public boolean isError() {
-        return error;
     }
 
     /**
