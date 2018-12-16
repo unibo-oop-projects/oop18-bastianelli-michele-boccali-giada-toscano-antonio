@@ -27,7 +27,6 @@ public class FileManagerImpl<T> implements FileManager<T> {
 
             @SuppressWarnings("unchecked")
             final Set<T> set = (Set<T>) ois.readObject();
-
             ois.close();
             return set;
         } catch (FileNotFoundException ex) {

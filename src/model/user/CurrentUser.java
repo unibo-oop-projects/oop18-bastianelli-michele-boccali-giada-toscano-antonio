@@ -2,8 +2,12 @@ package model.user;
 
 import java.util.Optional;
 
+import javax.crypto.Cipher;
+
+import common.CommonStrings;
 import common.Log;
 import enumerators.Level;
+import utils.CryptDecryptString;
 
 /**
  * Class that describe the User currently connected in the application. This
@@ -11,11 +15,16 @@ import enumerators.Level;
  */
 
 public final class CurrentUser {
+
+    private static final User HOST_ACCOUNT = new User(new UserProfile("host",
+            CryptDecryptString.execCryptDecrypt(Cipher.ENCRYPT_MODE, CommonStrings.KEY, "host")));
+
     private static CurrentUser instance = new CurrentUser();
     private User user;
     private Level currentLevel;
 
     private CurrentUser() {
+        user = HOST_ACCOUNT;
     }
 
     /**

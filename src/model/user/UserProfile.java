@@ -59,7 +59,7 @@ public class UserProfile implements Serializable {
 
     @Override
     public final String toString() {
-        return usernameToString() + ", " + passwordToString() + "; ";
+        return usernameToString() + ", " + passwordToString() + ", ";
     }
 
     /**
