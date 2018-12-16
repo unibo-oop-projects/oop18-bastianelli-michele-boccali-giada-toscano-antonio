@@ -1,18 +1,8 @@
 package controller.menu;
 
-import java.util.Optional;
-import java.util.Set;
-
-import javax.crypto.Cipher;
-
-import common.CommonStrings;
 import common.MsgStrings;
 import enumerators.SceneType;
-import model.user.CurrentUser;
-import model.user.User;
-import model.user.UserProfile;
-import utils.CryptDecryptString;
-import utils.FileUserManager;
+import model.user.Login;
 import view.GenericView;
 import view.menu.LoginView;
 
@@ -23,6 +13,7 @@ import view.menu.LoginView;
 public class LoginMenu extends AbstractMenuController {
 
     private final LoginView view;
+    private Login log;
 
     /**
      * LoginMenu constructor. Create the LoginView view
@@ -61,10 +52,8 @@ public class LoginMenu extends AbstractMenuController {
      * 
      * @return The UserProfile created.
      */
-    private UserProfile getInputFromView() {
-        final String key = CommonStrings.KEY;
-        final String pass = CryptDecryptString.execCryptDecrypt(Cipher.ENCRYPT_MODE, key, view.getPassword());
-        return new UserProfile(view.getUsername(), pass);
+    private void getInputFromView() {
+        log = new Login(view.getUsername(), view.getPassword());
     }
 
     /**
@@ -78,42 +67,36 @@ public class LoginMenu extends AbstractMenuController {
 
     private boolean login() {
         if (isInputPresent()) {
-            final UserProfile userProfile = getInputFromView();
-            final Set<User> s = FileUserManager.load();
-
-            if (!s.isEmpty()) {
-                final Optional<User> user = FileUserManager.searchUserProfile(s, userProfile);
-                if (user.isPresent()) {
-                    CurrentUser.getInstance().setUser(user.get());
-                    return true;
-                } else {
-                    view.setErrorMsg("Wrong username and/or password");
-                }
+            getInputFromView();
+            if (log.loginAndSetUser()) {
+                return true;
             } else {
-                view.setErrorMsg("Create a profile before login!");
+                setErrorView();
             }
         } else {
             view.setErrorMsg("Username and Password can't be empty");
         }
+        System.out.println(log.isError());
         return false;
     }
 
     private boolean newProfile() {
         if (isInputPresent()) {
-            final UserProfile profile = getInputFromView();
-            final Set<User> s = FileUserManager.load();
-
-            if (s.isEmpty() || !FileUserManager.searchUsername(s, profile.getUsername()).isPresent()) {
-                CurrentUser.getInstance().setUser(new User(profile));
-                FileUserManager.update(CurrentUser.getInstance().getUser());
-                return true;
-            } else if (FileUserManager.searchUsername(s, profile.getUsername()).isPresent()) {
-                view.setErrorMsg("Profile already exist!");
-            }
+            getInputFromView();
+           if (log.registerAndSetUser()) {
+               return true;
+           } else {
+               setErrorView();
+           }
         } else {
             view.setErrorMsg("Username and Password can't be empty");
         }
+
+        System.out.println(log.isError());
         return false;
     }
 
+    private void setErrorView() {
+        log.getErrorMsg().ifPresent(e -> view.setErrorMsg(e));
+    }
 }
