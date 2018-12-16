@@ -65,17 +65,13 @@ public class MainControllerImpl extends SceneEventBusConnection implements MainC
         default:
             throw new IllegalAccessError("Scene not present");
         }
-        sceneSwitcher.setScene(this.getMenu().getView());
+        sceneSwitcher.setScene(this.menu.getView());
     }
 
     @Override
     public final void start() {
         BackgroundMusic.getInstance().loadTune(FileAudio.TRACK_1.getPath());
         this.postScene(SceneType.LOGIN);
-    }
-
-    private Controller getMenu() {
-        return menu;
     }
 
     private void setMenu(final Controller menu) {

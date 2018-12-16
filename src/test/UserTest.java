@@ -9,12 +9,12 @@ import java.util.Set;
 
 import org.junit.Test;
 
-import controller.FileUserManager;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 import model.user.CurrentUser;
 import model.user.User;
 import model.user.UserProfile;
+import utils.FileUserManager;
 
 /**
  *

@@ -1,13 +1,10 @@
-package controller;
+package utils;
 
 import java.util.Optional;
 import java.util.Set;
-
 import common.CommonStrings;
 import model.user.User;
 import model.user.UserProfile;
-import utils.FileManager;
-import utils.FileManagerImpl;
 
 /**
  * Class with static method to handle a FileManager of Users.
