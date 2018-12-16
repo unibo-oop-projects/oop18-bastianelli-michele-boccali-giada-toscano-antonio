@@ -22,7 +22,7 @@ public interface Life extends Component {
     /**
      * Increase the entity's life (not more than the max life allowed).
      * 
-     * @param lifeToAdd
+     * @param lifeToAdd life value to add
      */
     void increaseLife(int lifeToAdd);
 
@@ -34,7 +34,7 @@ public interface Life extends Component {
     void decreaseLife(int lifeToRemove);
 
     /**
-     * @return
+     * @return true if the entity owner is alive, false otherwise
      */
     boolean isAlive();
 
