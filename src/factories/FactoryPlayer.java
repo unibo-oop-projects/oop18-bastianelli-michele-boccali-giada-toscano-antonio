@@ -2,14 +2,11 @@ package factories;
 
 import org.jbox2d.common.Vec2;
 
-import controller.entities.Entity;
 import controller.entities.Player;
 import enumerators.PlayerCharacter;
-import enumerators.SpecificType;
 import model.components.AttackImpl;
 import model.components.ComandableMovement;
 import model.components.JumpImpl;
-import model.entities.EntityModel;
 import model.entities.PlayerModel;
 import model.physics.BodyBuilderImpl;
 import model.physics.Size2D;
@@ -20,29 +17,34 @@ import view.entities.EntityView;
  */
 public class FactoryPlayer extends GenericFactory {
 
-    @Override
-    protected final Entity createEntity(final SpecificType type, final Vec2 position) {
-        final PlayerModel model = (PlayerModel) createModel(type, position);
+    /**
+     * Create a player.
+     * @param type the player type
+     * @param position the position where to place
+     * @return the player controller
+     */
+    protected final Player createPlayer(final PlayerCharacter type, final Vec2 position) {
+        final PlayerModel model = createPlayerModel(type, position);
         final EntityView view = createView(model);
         return new Player(model, view);
     }
 
-    @Override
-    protected final EntityModel createModel(final SpecificType type, final Vec2 position) {
-        if (type instanceof PlayerCharacter) {
-            final PlayerCharacter c = PlayerCharacter.class.cast(type);
-            switch (c) {
-            case BIRD:
-                return new Bird(position);
-            case SHEEP:
-                return new Sheep(position);
-            case TUX:
-                return new Tux(position);
-            default:
-                throwErrorBadCharacter(c.toString());
-            }
-        } else {
-            throwErrorBadClass(type.getClass());
+    /**
+     * Create a player model.
+     * @param type the player character
+     * @param position the position where to place
+     * @return the player model
+     */
+    protected final PlayerModel createPlayerModel(final PlayerCharacter type, final Vec2 position) {
+        switch (type) {
+        case BIRD:
+            return new Bird(position);
+        case SHEEP:
+            return new Sheep(position);
+        case TUX:
+            return new Tux(position);
+        default:
+            throwErrorBadCharacter(type.toString());
         }
         return null;
     }

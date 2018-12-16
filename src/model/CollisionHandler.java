@@ -40,7 +40,14 @@ public class CollisionHandler extends EventBusConnection implements ContactListe
      * Represents the collision sides based on the player position.
      */
     public enum CollisionSide {
-        BOTTOM, OTHERS;
+        /**
+         * Bottom side of the player.
+         */
+        BOTTOM,
+        /**
+         * Other sides of the player except bottom.
+         */
+        OTHERS;
     }
 
     @Override

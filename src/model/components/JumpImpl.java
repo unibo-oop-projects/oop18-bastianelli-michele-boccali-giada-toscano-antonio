@@ -4,11 +4,18 @@ import org.jbox2d.common.Vec2;
 
 import model.entities.EntityModel;
 
+/**
+ * Allow and entity to jump.
+ */
 public class JumpImpl extends AbstractComponent implements Jump {
 
     private final float jumpHeight;
     private static final float X_VALUE = 0;
 
+    /**
+     * @param owner the entity that owns the component
+     * @param jumpHeight the height jump
+     */
     public JumpImpl(final EntityModel owner, final float jumpHeight) {
         super(owner);
         this.jumpHeight = jumpHeight;

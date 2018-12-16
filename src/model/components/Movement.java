@@ -10,7 +10,7 @@ public interface Movement extends Component {
     /**
      * Move the entity to the desired direction.
      * 
-     * @param direction the direction of the movement to be applied.
+     * @param movementValue the value to move to.
      */
     void move(Vec2 movementValue);
 }

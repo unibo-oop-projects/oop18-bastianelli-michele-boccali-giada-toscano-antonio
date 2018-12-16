@@ -37,7 +37,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
     /**
      * Private class not loaded at the start up will create the instance when required.
      */
-    private static class SingletonLazy {
+    private static class SingletonLazyHolder {
         private static final BodyBuilderImpl INSTANCE = new BodyBuilderImpl();
     }
 
@@ -47,7 +47,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
      * @return the body builder
      */
     public static BodyBuilder getInstance() {
-        return SingletonLazy.INSTANCE;
+        return SingletonLazyHolder.INSTANCE;
     }
 
     @Override

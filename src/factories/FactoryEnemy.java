@@ -3,13 +3,12 @@ package factories;
 import org.jbox2d.common.Vec2;
 
 import controller.entities.Enemy;
-import controller.entities.Entity;
 import enumerators.EnemyCharacter;
-import enumerators.SpecificType;
+import enumerators.EntityType;
 import model.components.AttackImpl;
 import model.components.CoinValueImpl;
+import model.components.CollisionImpl;
 import model.entities.EnemyModel;
-import model.entities.EntityModel;
 import model.physics.BodyBuilderImpl;
 import model.physics.Size2D;
 import view.entities.EntityView;
@@ -19,31 +18,36 @@ import view.entities.EntityView;
  */
 public class FactoryEnemy extends GenericFactory {
 
-    @Override
-    protected final Entity createEntity(final SpecificType type, final Vec2 position) {
-        final EnemyModel model = (EnemyModel) createModel(type, position);
+    /**
+     * Create an enemy.
+     * @param type the enemy type
+     * @param position the position where to place
+     * @return the enemy controller
+     */
+    protected final Enemy createEnemy(final EnemyCharacter type, final Vec2 position) {
+        final EnemyModel model = createEnemyModel(type, position);
         final EntityView view = createView(model);
         return new Enemy(model, view);
     }
 
-    @Override
-    protected final EntityModel createModel(final SpecificType type, final Vec2 position) {
-        if (type instanceof EnemyCharacter) {
-            final EnemyCharacter c = EnemyCharacter.class.cast(type);
-            switch (c) {
-            case GOOMBA:
-                return new Goomba(position);
-            case FROSTY:
-                return new Frosty(position);
-            case BOMB:
-                return new Bomb(position);
-            case PARABEETLE:
-                return new Parabeetle(position);
-            default:
-                throwErrorBadCharacter(c.toString());
-            }
-        } else {
-            throwErrorBadClass(type.getClass());
+    /**
+     * Create a enemy model.
+     * @param type the enemy character
+     * @param position the position where to place
+     * @return the enemy model
+     */
+    protected final EnemyModel createEnemyModel(final EnemyCharacter type, final Vec2 position) {
+        switch (type) {
+        case GOOMBA:
+            return new Goomba(position);
+        case FROSTY:
+            return new Frosty(position);
+        case BOMB:
+            return new Bomb(position);
+        case PARABEETLE:
+            return new Parabeetle(position);
+        default:
+            throwErrorBadCharacter(type.toString());
         }
         return null;
     }
@@ -56,10 +60,14 @@ public class FactoryEnemy extends GenericFactory {
         private static final EnemyCharacter E_TYPE = EnemyCharacter.PARABEETLE;
 
         Parabeetle(final Vec2 position) {
-            super(E_TYPE,
-                    BodyBuilderImpl.getInstance().position(position)
-                            .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight())).moveable(false).solid(true)
-                            .restitution(0).gravity(0).build());
+            super(E_TYPE, BodyBuilderImpl.getInstance()
+                            .position(position)
+                            .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+                            .moveable(false)
+                            .solid(true)
+                            .restitution(0)
+                            .gravity(0)
+                            .build());
             this.addDefaultEnemyLife();
             this.addDefaultEnemyCollisionEffect();
             this.addDefaultEnemyAttack();
@@ -75,10 +83,14 @@ public class FactoryEnemy extends GenericFactory {
         private static final EnemyCharacter E_TYPE = EnemyCharacter.GOOMBA;
 
         Goomba(final Vec2 position) {
-            super(E_TYPE,
-                    BodyBuilderImpl.getInstance().position(position)
-                            .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight())).gravity(0).moveable(false)
-                            .restitution(0).solid(true).build());
+            super(E_TYPE, BodyBuilderImpl.getInstance()
+                            .position(position)
+                            .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+                            .moveable(false)
+                            .solid(true)
+                            .restitution(0)
+                            .gravity(0)
+                            .build());
             this.addDefaultEnemyLife();
             this.addDefaultEnemyCollisionEffect();
             this.addDefaultEnemyAttack();
@@ -94,14 +106,22 @@ public class FactoryEnemy extends GenericFactory {
         private static final int COIN_VALUE = 1;
 
         Bomb(final Vec2 position) {
-            super(E_TYPE,
-                    BodyBuilderImpl.getInstance().position(position)
-                            .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight())).moveable(false).solid(true)
-                            .restitution(0).gravity(0).build());
+            super(E_TYPE, BodyBuilderImpl.getInstance()
+                            .position(position)
+                            .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+                            .moveable(false)
+                            .solid(true)
+                            .restitution(0)
+                            .gravity(0)
+                            .build());
             this.addDefaultEnemyLife();
-            this.addDefaultEnemyCollisionEffect();
             this.addDefaultEnemyAttack();
             this.add(new CoinValueImpl(COIN_VALUE));
+            this.add(new CollisionImpl((e, s) -> {
+                if (e.getEntityType().equals(EntityType.PLAYER) && this.contain(AttackImpl.class)) {
+                    this.getComponent(AttackImpl.class).applyDamage(e);
+                }
+            }));
         }
 
     }
@@ -117,9 +137,14 @@ public class FactoryEnemy extends GenericFactory {
 
         Frosty(final Vec2 position) {
             super(E_TYPE,
-                    BodyBuilderImpl.getInstance().position(position)
-                            .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight())).moveable(false).solid(true)
-                            .restitution(0).gravity(0).build());
+                    BodyBuilderImpl.getInstance()
+                            .position(position)
+                            .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+                            .moveable(false)
+                            .solid(true)
+                            .restitution(0)
+                            .gravity(0)
+                            .build());
             this.addDefaultEnemyLife();
             this.addDefaultEnemyCollisionEffect();
             this.add(new CoinValueImpl(COIN_VALUE));

@@ -32,13 +32,13 @@ public class TestCollision {
     @Before
     public void setUp() {
         gameModel.init(Level.LEVEL_1);
-        tux = (PlayerModel) fp.createModel(PlayerCharacter.TUX, new Vec2(100, 100));
+        tux = fp.createPlayerModel(PlayerCharacter.TUX, new Vec2(100, 100));
     }
 
     @Test
     public void test1() {
         assertNotNull(tux);
-        PlatformModel plat = (PlatformModel) fpp.createModel(PlatformType.ONEJUMP, new Vec2(150, 250));
+        PlatformModel plat = fpp.createPlatformModel(PlatformType.ONEJUMP, new Vec2(150, 250));
         assertNotNull(plat);
 
         tux.getComponent(CollisionImpl.class).applyCollisionEffect(plat, CollisionSide.BOTTOM);
@@ -51,7 +51,7 @@ public class TestCollision {
 
     @Test
     public void test2() {
-        PlatformModel plat = (PlatformModel) fpp.createModel(PlatformType.ONEJUMP, new Vec2(150, 250));
+        PlatformModel plat = fpp.createPlatformModel(PlatformType.ONEJUMP, new Vec2(150, 250));
         assertNotNull(plat);
 
         tux.getComponent(CollisionImpl.class).applyCollisionEffect(plat, CollisionSide.OTHERS);
@@ -63,7 +63,7 @@ public class TestCollision {
 
     @Test
     public void test3() {
-        EnemyModel enemy = (EnemyModel) fEnemy.createModel(EnemyCharacter.FROSTY, new Vec2(100, 100));
+        EnemyModel enemy = fEnemy.createEnemyModel(EnemyCharacter.FROSTY, new Vec2(100, 100));
         assertNotNull(enemy);
         tux.getComponent(CollisionImpl.class).applyCollisionEffect(enemy, CollisionSide.BOTTOM);
         enemy.getComponent(CollisionImpl.class).applyCollisionEffect(tux, CollisionSide.BOTTOM);
@@ -73,11 +73,33 @@ public class TestCollision {
 
     @Test
     public void test4() {
-        EnemyModel enemy = (EnemyModel) fEnemy.createModel(EnemyCharacter.FROSTY, new Vec2(100, 100));
+        EnemyModel enemy = fEnemy.createEnemyModel(EnemyCharacter.FROSTY, new Vec2(100, 100));
         assertNotNull(enemy);
         tux.getComponent(CollisionImpl.class).applyCollisionEffect(enemy, CollisionSide.OTHERS);
         enemy.getComponent(CollisionImpl.class).applyCollisionEffect(tux, CollisionSide.OTHERS);
         assertTrue(enemy.isAlive());
+        assertFalse(tux.isAlive());
+    }
+
+    @Test
+    public void test5() {
+        EnemyModel enemy1 = fEnemy.createEnemyModel(EnemyCharacter.FROSTY, new Vec2(100, 100));
+        EnemyModel enemy2 = fEnemy.createEnemyModel(EnemyCharacter.FROSTY, new Vec2(100, 100));
+
+        enemy1.getComponent(CollisionImpl.class).applyCollisionEffect(enemy2, CollisionSide.BOTTOM);
+        enemy2.getComponent(CollisionImpl.class).applyCollisionEffect(enemy1, CollisionSide.OTHERS);
+        assertTrue(enemy1.isAlive());
+        assertTrue(enemy2.isAlive());
+    }
+
+    @Test
+    public void test6() {
+        EnemyModel bomb = fEnemy.createEnemyModel(EnemyCharacter.BOMB, new Vec2(100, 100));
+        tux.getComponent(CollisionImpl.class).applyCollisionEffect(bomb, CollisionSide.BOTTOM);
+        assertTrue(tux.isAlive());
+        assertFalse(bomb.isAlive());
+
+        bomb.getComponent(CollisionImpl.class).applyCollisionEffect(tux, CollisionSide.BOTTOM);
         assertFalse(tux.isAlive());
     }
 }

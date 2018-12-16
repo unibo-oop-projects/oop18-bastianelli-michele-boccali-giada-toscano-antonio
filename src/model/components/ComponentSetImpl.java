@@ -4,6 +4,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.stream.Stream;
 
+/**
+ * Implementation of the component set.
+ */
 public class ComponentSetImpl<T> implements ComponentSet<T> {
 
     private final Map<Class<?>, T> componentSet = new LinkedHashMap<>();

@@ -10,7 +10,7 @@ public abstract class AbstractComponent implements AdvancedComponent {
     private EntityModel owner;
 
     /**
-     * @param owner the entity model that owns the component.
+     * @param owner the entity that owns the component
      */
     public AbstractComponent(final EntityModel owner) {
         this.owner = owner;

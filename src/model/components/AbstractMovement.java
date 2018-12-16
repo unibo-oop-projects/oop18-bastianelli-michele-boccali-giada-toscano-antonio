@@ -9,6 +9,10 @@ public abstract class AbstractMovement extends AbstractComponent implements Move
 
     private float speed;
 
+    /**
+     * @param owner the entity that owns the component
+     * @param speed the characteristic speed
+     */
     public AbstractMovement(final EntityModel owner, final float speed) {
         super(owner);
         this.speed = speed;
