@@ -28,7 +28,7 @@ public final class AbstractFactory {
      */
     public static Player createPlayer(final PlayerCharacter playerCharacter, final Vec2 position) {
         final FactoryPlayer fPlayer = new FactoryPlayer();
-        return (Player) fPlayer.createEntity(playerCharacter, position);
+        return fPlayer.createPlayer(playerCharacter, position);
     }
 
     /**
@@ -40,7 +40,7 @@ public final class AbstractFactory {
      */
     public static Enemy createEnemy(final EnemyCharacter enemyCharacter, final Vec2 position) {
         final FactoryEnemy fEnemy = new FactoryEnemy();
-        return (Enemy) fEnemy.createEntity(enemyCharacter, position);
+        return fEnemy.createEnemy(enemyCharacter, position);
     }
 
     /**
@@ -52,7 +52,7 @@ public final class AbstractFactory {
      */
     public static Platform createPlatform(final PlatformType platformType, final Vec2 position) {
         final FactoryPlatform fPlatform = new FactoryPlatform();
-        return (Platform) fPlatform.createEntity(platformType, position);
+        return fPlatform.createPlatform(platformType, position);
     }
 
     /**
@@ -64,6 +64,6 @@ public final class AbstractFactory {
      */
     public static Coin createCoin(final CoinType coinType, final Vec2 position) {
         final FactoryCoin factoryCoin = new FactoryCoin();
-        return (Coin) factoryCoin.createEntity(coinType, position);
+        return (Coin) factoryCoin.createCoin(coinType, position);
     }
 }

@@ -2,16 +2,13 @@ package factories;
 
 import org.jbox2d.common.Vec2;
 
-import controller.entities.Entity;
 import controller.entities.Platform;
 import enumerators.EntityType;
 import enumerators.PlatformType;
-import enumerators.SpecificType;
 import model.CollisionHandler.CollisionSide;
 import model.components.CollisionImpl;
 import model.components.JumpImpl;
 import model.components.LifeImpl;
-import model.entities.EntityModel;
 import model.entities.PlatformModel;
 import model.physics.BodyBuilderImpl;
 import model.physics.Size2D;
@@ -22,29 +19,34 @@ import view.entities.EntityView;
  */
 public class FactoryPlatform extends GenericFactory {
 
-    @Override
-    protected final Entity createEntity(final SpecificType type, final Vec2 position) {
-        final PlatformModel model = (PlatformModel) createModel(type, position);
+    /**
+     * Create a platform.
+     * @param type the platform type
+     * @param position the position where to place
+     * @return the platform controller
+     */
+    protected final Platform createPlatform(final PlatformType type, final Vec2 position) {
+        final PlatformModel model = createPlatformModel(type, position);
         final EntityView view = createView(model);
         return new Platform(model, view);
     }
 
-    @Override
-    public final EntityModel createModel(final SpecificType type, final Vec2 position) {
-        if (type instanceof PlatformType) {
-            final PlatformType c = PlatformType.class.cast(type);
-            switch (c) {
-            case SIMPLE:
-                return new SimplePlatform(position);
-            case SUPERJUMP:
-                return new SuperJumpPlatform(position);
-            case ONEJUMP:
-                return new OneJumpPlatform(position);
-            default:
-                throwErrorBadCharacter(c.toString());
-            }
-        } else {
-            throwErrorBadClass(type.getClass());
+    /**
+     * Create a platform model.
+     * @param type the platform character
+     * @param position the position where to place
+     * @return the platform model
+     */
+    public final PlatformModel createPlatformModel(final PlatformType type, final Vec2 position) {
+        switch (type) {
+        case SIMPLE:
+            return new SimplePlatform(position);
+        case SUPERJUMP:
+            return new SuperJumpPlatform(position);
+        case ONEJUMP:
+            return new OneJumpPlatform(position);
+        default:
+            throwErrorBadCharacter(type.toString());
         }
         return null;
     }

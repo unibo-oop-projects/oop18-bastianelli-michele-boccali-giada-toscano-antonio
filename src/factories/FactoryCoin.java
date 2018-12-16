@@ -3,11 +3,8 @@ package factories;
 import org.jbox2d.common.Vec2;
 
 import controller.entities.Coin;
-import controller.entities.Entity;
 import enumerators.CoinType;
-import enumerators.SpecificType;
 import model.entities.CoinModel;
-import model.entities.EntityModel;
 import model.physics.BodyBuilderImpl;
 import model.physics.Size2D;
 import view.entities.EntityView;
@@ -17,24 +14,29 @@ import view.entities.EntityView;
  */
 public class FactoryCoin extends GenericFactory {
 
-    @Override
-    protected final Entity createEntity(final SpecificType type, final Vec2 position) {
-        final CoinModel model = (CoinModel) createModel(type, position);
+    /**
+     * Create a coin.
+     * @param type the coin type
+     * @param position the position where to place
+     * @return the coin controller
+     */
+    protected final Coin createCoin(final CoinType type, final Vec2 position) {
+        final CoinModel model = createCoinModel(type, position);
         final EntityView view = createView(model);
         return new Coin(model, view);
     }
 
-    @Override
-    protected final EntityModel createModel(final SpecificType type, final Vec2 position) {
-        if (type instanceof CoinType) {
-            final CoinType c = CoinType.class.cast(type);
-            if (c.equals(CoinType.SIMPLE)) {
-                return new SimpleCoin(position);
-            } else {
-                throwErrorBadCharacter(c.toString());
-            }
+    /**
+     * Create a coin model.
+     * @param type the coin character
+     * @param position the position where to place
+     * @return the coin model
+     */
+    protected final CoinModel createCoinModel(final CoinType type, final Vec2 position) {
+        if (type.equals(CoinType.SIMPLE)) {
+            return new SimpleCoin(position);
         } else {
-            throwErrorBadClass(type.getClass());
+            throwErrorBadCharacter(type.toString());
         }
         return null;
     }

@@ -10,4 +10,14 @@ public interface SpecificType {
      */
     String getImageName();
 
+    /**
+     * @return the character's width
+     */
+    int getWidth();
+
+    /**
+     * @return the character's height
+     */
+    int getHeight();
+
 }
