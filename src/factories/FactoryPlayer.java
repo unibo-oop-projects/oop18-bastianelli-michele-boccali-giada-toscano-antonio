@@ -21,12 +21,11 @@ import view.entities.EntityView;
  */
 public final class FactoryPlayer extends GenericFactory<PlayerCharacter, PlayerModel> {
 
-    private static Vec2 pos;
     private static final Map<PlayerCharacter, Supplier<PlayerModel>> PLAYER_MAP = new HashMap<>();
     static {
-        PLAYER_MAP.put(PlayerCharacter.BIRD, () -> new Bird(pos));
-        PLAYER_MAP.put(PlayerCharacter.SHEEP, () -> new Sheep(pos));
-        PLAYER_MAP.put(PlayerCharacter.TUX, () -> new Tux(pos));
+        PLAYER_MAP.put(PlayerCharacter.BIRD, () -> new Bird(getPos()));
+        PLAYER_MAP.put(PlayerCharacter.SHEEP, () -> new Sheep(getPos()));
+        PLAYER_MAP.put(PlayerCharacter.TUX, () -> new Tux(getPos()));
     }
 
     /**
@@ -50,8 +49,7 @@ public final class FactoryPlayer extends GenericFactory<PlayerCharacter, PlayerM
      * @return the player model
      */
     protected PlayerModel createPlayerModel(final PlayerCharacter type, final Vec2 position) {
-        FactoryPlayer.pos = position;
-        return createEntityModel(type, PLAYER_MAP);
+        return createEntityModel(type, position, PLAYER_MAP);
     }
 
     /**

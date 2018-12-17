@@ -1,8 +1,5 @@
 package factories;
 
-import static org.junit.Assert.assertNotNull;
-
-import org.jbox2d.common.Vec2;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -51,15 +48,9 @@ public class TestEntityCreation {
         fPlayer = new FactoryPlayer();
     }
     
-    @Test
+    @Test(expected = IllegalArgumentException.class)
     public void test3() {
-        PlayerModel pModel = fPlayer.createPlayerModel(PlayerCharacter.BIRD, new Vec2(100, 100));
-        PlayerModel pModel2 = fPlayer.createPlayerModel(PlayerCharacter.SHEEP, new Vec2(100, 100));
-        PlayerModel pModel3 = fPlayer.createPlayerModel(PlayerCharacter.TUX, new Vec2(100, 100));
-        
-        assertNotNull(pModel);
-        assertNotNull(pModel2);
-        assertNotNull(pModel3);
+        PlayerModel pModel = fPlayer.createPlayerModel(PlayerCharacter.BIRD, null);
     }
     
     // Dopo aver visto il pericolo dell'eccezione le classi interessate sono state modificate

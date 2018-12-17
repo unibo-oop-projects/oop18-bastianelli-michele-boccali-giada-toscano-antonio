@@ -1,5 +1,9 @@
 package factories;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Supplier;
+
 import org.jbox2d.common.Vec2;
 
 import controller.entities.Coin;
@@ -12,8 +16,13 @@ import view.entities.EntityView;
 /**
  * Factory to generate all the coins.
  */
-public class FactoryCoin extends GenericFactory {
+public class FactoryCoin extends GenericFactory<CoinType, CoinModel> {
 
+    private static final Map<CoinType, Supplier<CoinModel>> COIN_MAP = new HashMap<>();
+    static {
+        COIN_MAP.put(CoinType.SIMPLE, () -> new SimpleCoin(getPos()));
+    }
+    
     /**
      * Create a coin.
      * @param type the coin type
@@ -33,12 +42,7 @@ public class FactoryCoin extends GenericFactory {
      * @return the coin model
      */
     protected final CoinModel createCoinModel(final CoinType type, final Vec2 position) {
-        if (type.equals(CoinType.SIMPLE)) {
-            return new SimpleCoin(position);
-        } else {
-            throwErrorBadCharacter(type.toString());
-        }
-        return null;
+        return createEntityModel(type, position, COIN_MAP);
     }
 
     /**

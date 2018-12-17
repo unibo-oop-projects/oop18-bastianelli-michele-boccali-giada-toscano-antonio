@@ -1,5 +1,9 @@
 package factories;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Supplier;
+
 import org.jbox2d.common.Vec2;
 
 import controller.entities.Enemy;
@@ -16,8 +20,19 @@ import view.entities.EntityView;
 /**
  * Factory to generate a new enemy.
  */
-public class FactoryEnemy extends GenericFactory {
-
+public class FactoryEnemy extends GenericFactory<EnemyCharacter, EnemyModel> {
+    
+    /**
+     * Contain all the enemy models.
+     */
+    private static final Map<EnemyCharacter, Supplier<EnemyModel>> ENEMY_MAP = new HashMap<>();
+    static {
+        ENEMY_MAP.put(EnemyCharacter.PARABEETLE, () -> new Parabeetle(getPos()));
+        ENEMY_MAP.put(EnemyCharacter.GOOMBA, () -> new Goomba(getPos()));
+        ENEMY_MAP.put(EnemyCharacter.BOMB, () -> new Bomb(getPos()));
+        ENEMY_MAP.put(EnemyCharacter.FROSTY, () -> new Frosty(getPos()));
+    }
+    
     /**
      * Create an enemy.
      * @param type the enemy type
@@ -37,19 +52,7 @@ public class FactoryEnemy extends GenericFactory {
      * @return the enemy model
      */
     protected final EnemyModel createEnemyModel(final EnemyCharacter type, final Vec2 position) {
-        switch (type) {
-        case GOOMBA:
-            return new Goomba(position);
-        case FROSTY:
-            return new Frosty(position);
-        case BOMB:
-            return new Bomb(position);
-        case PARABEETLE:
-            return new Parabeetle(position);
-        default:
-            throwErrorBadCharacter(type.toString());
-        }
-        return null;
+        return createEntityModel(type, position, ENEMY_MAP);
     }
 
     /**

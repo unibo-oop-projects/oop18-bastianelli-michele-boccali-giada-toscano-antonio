@@ -1,7 +1,10 @@
 package factories;
 
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Supplier;
+
+import org.jbox2d.common.Vec2;
 
 import controller.GameControllerImpl;
 import enumerators.SpecificType;
@@ -15,9 +18,39 @@ import view.entities.EntityViewImpl;
  */
 abstract class GenericFactory<K extends SpecificType, V extends EntityModel> {
 
-    protected V createEntityModel(final K type, final Map<K, Supplier<V>> map) {
-        if (map.containsKey(type)) {
+    private static Optional<Vec2> pos;
+
+    /**
+     * @return the position where to create the entity
+     */
+    protected static Vec2 getPos() {
+        return pos.get();
+    }
+
+    /**
+     * @param pos the position where to create the entity. Must be not null.
+     */
+    protected static void setPos(final Vec2 pos) {
+        GenericFactory.pos = Optional.ofNullable(pos);
+    }
+
+    /**
+     * Create a new entity model.
+     * 
+     * @param K        the entity specific type
+     * @param V        the entity model constructor
+     * @param type     the entity specific type
+     * @param position the position where to create the entity
+     * @param map      the map where K is the entity specific type and Supplier<V>
+     *                 is the supplier that create the new entity model
+     * @return
+     */
+    protected V createEntityModel(final K type, final Vec2 position, final Map<K, Supplier<V>> map) {
+        pos = Optional.ofNullable(position);
+        if (pos.isPresent() && map.containsKey(type)) {
             return (V) map.get(type).get();
+        } else if (!pos.isPresent()) {
+            throw new IllegalArgumentException("Position to create the entity is not valid!");
         } else {
             throw new IllegalArgumentException("Character not found: " + type.toString());
         }
