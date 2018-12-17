@@ -5,6 +5,7 @@ import common.events.SceneEvent;
 import controller.GameControllerImpl;
 import enumerators.FileAudio;
 import enumerators.SceneType;
+import model.user.CurrentUser;
 import model.user.UserModel;
 import view.BackgroundMusic;
 import view.SceneSwitcher;
@@ -17,7 +18,7 @@ public class MainControllerImpl extends SceneEventBusConnection implements MainC
 
     private final SceneSwitcher sceneSwitcher;
     private Controller menu;
-    private final UserModel userModel;
+    private final CurrentUser userModel;
 
     /**
      * Create the mail controller and call EventBusConnection constructor.

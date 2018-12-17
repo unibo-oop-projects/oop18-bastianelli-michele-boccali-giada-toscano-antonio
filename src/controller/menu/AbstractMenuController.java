@@ -1,6 +1,7 @@
 package controller.menu;
 
 import common.SceneEventBusConnection;
+import model.user.CurrentUser;
 import model.user.UserModel;
 
 /**
@@ -9,7 +10,7 @@ import model.user.UserModel;
  */
 public abstract class AbstractMenuController extends SceneEventBusConnection implements Controller {
 
-    private final UserModel model;
+    private final CurrentUser model;
 
     /**
      * ControllerImpl constructor. Call SceneEventBusConnection constructor
@@ -23,7 +24,7 @@ public abstract class AbstractMenuController extends SceneEventBusConnection imp
      * Get the UserModel instance.
      * @return the UserModel instance
      */
-    public UserModel getModel() {
+    public CurrentUser getModel() {
         return model;
     }
 }
