@@ -2,7 +2,6 @@ package controller.entities;
 
 import org.jbox2d.common.Vec2;
 import org.jbox2d.dynamics.Body;
-import org.jbox2d.dynamics.World;
 
 import enumerators.EntityType;
 import model.entities.EntityModel;
@@ -15,7 +14,7 @@ import view.entities.EntityView;
 public interface Entity {
 
     /**
-     * @return the physic position of the entity got by the {@link World}.
+     * @return the physic position of the entity got by the physic body.
      */
     Vec2 getPhysicPosition();
 
@@ -40,6 +39,7 @@ public interface Entity {
 
     /**
      * Update the entity when a tick occurs.
+     * If you override this method be sure you call the super() implementation.
      */
     void updateEntity();
 

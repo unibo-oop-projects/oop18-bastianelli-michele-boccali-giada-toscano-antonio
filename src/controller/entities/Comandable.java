@@ -11,6 +11,7 @@ import common.events.MovementEvent;
 public interface Comandable extends EventListener {
 
     /**
+     * Subscribe to the MovementEvent.
      * @param event the movement event received
      */
     void handleInputEvent(MovementEvent event);

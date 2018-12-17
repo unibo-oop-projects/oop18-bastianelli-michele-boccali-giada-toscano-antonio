@@ -28,11 +28,17 @@ public class Player extends AbstractEntity<PlayerModel> implements Comandable, J
 
     }
 
+    /* (non-Javadoc)
+     * @see controller.entities.Comandable#handleInputEvent(common.events.MovementEvent)
+     */
     @Subscribe
     public final void handleInputEvent(final MovementEvent event) {
         this.getModel().getComponent(ComandableMovement.class).move(event.getMovementValue());
     }
 
+    /* (non-Javadoc)
+     * @see controller.entities.Jumper#handleJumpEvent(common.events.JumpEvent)
+     */
     @Subscribe
     public final void handleJumpEvent(final JumpEvent event) {
 

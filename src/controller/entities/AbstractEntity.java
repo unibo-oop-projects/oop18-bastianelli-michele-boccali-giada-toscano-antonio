@@ -15,8 +15,9 @@ import view.entities.EntityView;
 /**
  * This Entity can handle multiple type of events. Call the super() constructor
  * to register on the bus.
+ * @param <M> extends EntityModel. It is the characteristic entity model to contain.
  */
-public abstract class AbstractEntity <M extends EntityModel> extends EventBusConnection implements Entity {
+public abstract class AbstractEntity<M extends EntityModel> extends EventBusConnection implements Entity {
 
     private final M model;
     private final EntityView view;
@@ -37,6 +38,10 @@ public abstract class AbstractEntity <M extends EntityModel> extends EventBusCon
     @Subscribe
     protected abstract void handleCollisionEvent(CollisionEvent collisionEvent);
 
+    /*
+     * (non-Javadoc)
+     * @see controller.entities.Entity#updateEntity()
+     */
     @Override
     public void updateEntity() {
         model.update();
