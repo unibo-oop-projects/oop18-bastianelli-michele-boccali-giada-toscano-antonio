@@ -6,20 +6,20 @@ import common.events.CollisionEvent;
 import common.events.JumpEvent;
 import common.events.MovementEvent;
 import model.components.ComandableMovement;
-import model.entities.EntityModel;
+import model.entities.PlayerModel;
 import view.entities.EntityView;
 
 /**
  * The player controller.
  */
-public class Player extends AbstractEntity implements Comandable, Jumper {
+public class Player extends AbstractEntity<PlayerModel> implements Comandable, Jumper {
 
     /**
      * Create a new player.
      * @param model the entity model
      * @param view the entity view
      */
-    public Player(final EntityModel model, final EntityView view) {
+    public Player(final PlayerModel model, final EntityView view) {
         super(model, view);
     }
 

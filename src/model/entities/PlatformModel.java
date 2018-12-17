@@ -10,6 +10,7 @@ import model.physics.PhysicEntity;
 public class PlatformModel extends AbstractEntityModel {
 
     private static final EntityType TYPE = EntityType.PLATFORM;
+    private boolean busy;
 
     /**
      * @param character the platform character
@@ -17,6 +18,25 @@ public class PlatformModel extends AbstractEntityModel {
      */
     public PlatformModel(final PlatformType character, final PhysicEntity physicEntity) {
         super(TYPE, character, physicEntity);
+        this.busy = false;
+    }
+    
+    /**
+     * Check if the platform is busy by another entity.
+     * 
+     * @return true if the platform is already busy by another entity
+     */
+    public boolean isBusy() {
+        return busy;
+    }
+
+    /**
+     * Set the platform busy.
+     * 
+     * @param busy describes if the platform has an entity on the upside.
+     */
+    public void setBusy(final boolean busy) {
+        this.busy = busy;
     }
 
 }

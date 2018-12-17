@@ -1,7 +1,5 @@
 package model.physics;
 
-import static org.junit.Assert.assertNotNull;
-
 import java.util.Optional;
 
 import org.jbox2d.collision.shapes.PolygonShape;
@@ -153,7 +151,7 @@ public final class BodyBuilderImpl implements BodyBuilder {
     private void checkDataValidity() {
         assertPresent(pos, "Position");
         assertPresent(dimension, "Size");
-        assertNotNull("World is null", world);
+        assertPresent(world, "World");
     }
 
     private void assertPresent(final Optional<?> opt, final String varName) {
