@@ -7,21 +7,41 @@ package enumerators;
  * dimension.
  */
 public enum EnemyCharacter implements SpecificType {
-    GOOMBA("goomba.png", 40, 40), FROSTY("frosty.png", 30, 30), BOMB("bomb.png", 30, 30),
+    /**
+     * The goomba character.
+     */
+    GOOMBA("goomba.png", 40, 40), 
+    /**
+     * The frosty character.
+     */
+    FROSTY("frosty.png", 30, 30), 
+    /**
+     * The bomb character.
+     */
+    BOMB("bomb.png", 30, 30),
+    /**
+     * The parabeetle character.
+     */
     PARABEETLE("parabeetle.png", 52, 32);
 
     private int width;
     private int height;
     private String imageName;
 
-    private EnemyCharacter(final String imageName, final int width, final int height) {
+    /**
+     * 
+     * @param imageName
+     * @param width
+     * @param height
+     */
+    EnemyCharacter(final String imageName, final int width, final int height) {
         this.imageName = imageName;
         this.width = width;
         this.height = height;
     }
 
     /**
-     * Return the character width
+     * Return the character width.
      * 
      * @return the width of the character
      */
@@ -30,7 +50,7 @@ public enum EnemyCharacter implements SpecificType {
     }
 
     /**
-     * Return the character height
+     * Return the character height.
      * 
      * @return the height of the character
      */
