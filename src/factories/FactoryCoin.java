@@ -22,10 +22,11 @@ public class FactoryCoin extends GenericFactory<CoinType, CoinModel> {
     static {
         COIN_MAP.put(CoinType.SIMPLE, () -> new SimpleCoin(getPos()));
     }
-    
+
     /**
      * Create a coin.
-     * @param type the coin type
+     * 
+     * @param type     the coin type
      * @param position the position where to place
      * @return the coin controller
      */
@@ -54,9 +55,15 @@ public class FactoryCoin extends GenericFactory<CoinType, CoinModel> {
 
         SimpleCoin(final Vec2 position) {
             super(C_TYPE,
-                    BodyBuilderImpl.getInstance().allowedToSleep(true)
-                            .size(new Size2D(C_TYPE.getWidth(), C_TYPE.getHeight())).position(position).moveable(false)
-                            .solid(true).restitution(0).gravity(0).build());
+                    BodyBuilderImpl.getInstance()
+                                    .allowedToSleep(true)
+                                    .size(new Size2D(C_TYPE.getWidth(), C_TYPE.getHeight()))
+                                    .position(position)
+                                    .moveable(false)
+                                    .solid(true)
+                                    .restitution(0)
+                                    .gravity(0)
+                                    .build());
             this.addDefaultCoinValue();
             this.addDefaultLife();
         }

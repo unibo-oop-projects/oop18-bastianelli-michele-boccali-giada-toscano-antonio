@@ -21,7 +21,7 @@ import view.entities.EntityView;
  * Factory to generate a new enemy.
  */
 public class FactoryEnemy extends GenericFactory<EnemyCharacter, EnemyModel> {
-    
+
     /**
      * Contain all the enemy models.
      */
@@ -32,7 +32,7 @@ public class FactoryEnemy extends GenericFactory<EnemyCharacter, EnemyModel> {
         ENEMY_MAP.put(EnemyCharacter.BOMB, () -> new Bomb(getPos()));
         ENEMY_MAP.put(EnemyCharacter.FROSTY, () -> new Frosty(getPos()));
     }
-    
+
     /**
      * Create an enemy.
      * @param type the enemy type
