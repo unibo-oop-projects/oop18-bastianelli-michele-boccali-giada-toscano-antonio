@@ -1,5 +1,9 @@
 package factories;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Supplier;
+
 import org.jbox2d.common.Vec2;
 
 import controller.entities.Player;
@@ -15,15 +19,23 @@ import view.entities.EntityView;
 /**
  * Factory to generate the {@link Player}.
  */
-public class FactoryPlayer extends GenericFactory {
+public final class FactoryPlayer extends GenericFactory<PlayerCharacter, PlayerModel> {
+
+    private static final Map<PlayerCharacter, Supplier<PlayerModel>> PLAYER_MAP = new HashMap<>();
+    static {
+        PLAYER_MAP.put(PlayerCharacter.BIRD, () -> new Bird(getPos()));
+        PLAYER_MAP.put(PlayerCharacter.SHEEP, () -> new Sheep(getPos()));
+        PLAYER_MAP.put(PlayerCharacter.TUX, () -> new Tux(getPos()));
+    }
 
     /**
      * Create a player.
-     * @param type the player type
+     * 
+     * @param type     the player type
      * @param position the position where to place
      * @return the player controller
      */
-    protected final Player createPlayer(final PlayerCharacter type, final Vec2 position) {
+    protected Player createPlayer(final PlayerCharacter type, final Vec2 position) {
         final PlayerModel model = createPlayerModel(type, position);
         final EntityView view = createView(model);
         return new Player(model, view);
@@ -31,22 +43,13 @@ public class FactoryPlayer extends GenericFactory {
 
     /**
      * Create a player model.
+     * 
      * @param type the player character
      * @param position the position where to place
      * @return the player model
      */
-    protected final PlayerModel createPlayerModel(final PlayerCharacter type, final Vec2 position) {
-        switch (type) {
-        case BIRD:
-            return new Bird(position);
-        case SHEEP:
-            return new Sheep(position);
-        case TUX:
-            return new Tux(position);
-        default:
-            throwErrorBadCharacter(type.toString());
-        }
-        return null;
+    protected PlayerModel createPlayerModel(final PlayerCharacter type, final Vec2 position) {
+        return createEntityModel(type, position, PLAYER_MAP);
     }
 
     /**
@@ -56,9 +59,17 @@ public class FactoryPlayer extends GenericFactory {
         private static final PlayerCharacter TYPE = PlayerCharacter.BIRD;
 
         Bird(final Vec2 position) {
-            super(TYPE,
-                    BodyBuilderImpl.getInstance().position(position).size(new Size2D(TYPE.getWidth(), TYPE.getHeight()))
-                            .moveable(true).solid(true).friction(0).density(1).restitution(0).gravity(1).build());
+            super(TYPE, BodyBuilderImpl.getInstance()
+                            .position(position)
+                            .size(new Size2D(TYPE.getWidth(), TYPE.getHeight()))
+                            .moveable(true)
+                            .solid(true)
+                            .allowedToSleep(false)
+                            .friction(0)
+                            .density(1)
+                            .restitution(0)
+                            .gravity(1)
+                            .build());
             this.addDefaultPlayerJump();
             this.addDefaultPlayerMovement();
             this.addDefaultPlayerAttack();
@@ -79,14 +90,15 @@ public class FactoryPlayer extends GenericFactory {
 
         Sheep(final Vec2 position) {
             super(TYPE, BodyBuilderImpl.getInstance()
-                    .position(position)
-                    .size(new Size2D(TYPE.getWidth(), TYPE.getHeight()))
-                    .moveable(true)
-                    .density(1)
-                    .friction(0)
-                    .restitution(0)
-                    .gravity(GRAVITY)
-                    .build());
+                            .position(position)
+                            .size(new Size2D(TYPE.getWidth(), TYPE.getHeight()))
+                            .moveable(true)
+                            .density(1)
+                            .allowedToSleep(false)
+                            .friction(0)
+                            .restitution(0)
+                            .gravity(GRAVITY)
+                            .build());
             this.addDefaultPlayerAttack();
             this.addDefaultPlayerLife();
             this.add(new ComandableMovement(this, SPEED));
@@ -112,6 +124,7 @@ public class FactoryPlayer extends GenericFactory {
                             .size(new Size2D(TYPE.getWidth(), TYPE.getHeight()))
                             .moveable(true)
                             .density(1)
+                            .allowedToSleep(false)
                             .friction(0)
                             .restitution(0)
                             .gravity(GRAVITY)

@@ -1,7 +1,6 @@
 /bin/
 .eclipse-pmd
 /PlayersData.txt
-<<<<<<< HEAD
-PlayersData.txt
-=======
->>>>>>> fix_fps
+/.settings/edu.umd.cs.findbugs.core.prefs
+/src/controller/entities/Entities.ucls
+/*.ucls

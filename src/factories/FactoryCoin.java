@@ -1,5 +1,9 @@
 package factories;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Supplier;
+
 import org.jbox2d.common.Vec2;
 
 import controller.entities.Coin;
@@ -12,11 +16,17 @@ import view.entities.EntityView;
 /**
  * Factory to generate all the coins.
  */
-public class FactoryCoin extends GenericFactory {
+public class FactoryCoin extends GenericFactory<CoinType, CoinModel> {
+
+    private static final Map<CoinType, Supplier<CoinModel>> COIN_MAP = new HashMap<>();
+    static {
+        COIN_MAP.put(CoinType.SIMPLE, () -> new SimpleCoin(getPos()));
+    }
 
     /**
      * Create a coin.
-     * @param type the coin type
+     * 
+     * @param type     the coin type
      * @param position the position where to place
      * @return the coin controller
      */
@@ -33,12 +43,7 @@ public class FactoryCoin extends GenericFactory {
      * @return the coin model
      */
     protected final CoinModel createCoinModel(final CoinType type, final Vec2 position) {
-        if (type.equals(CoinType.SIMPLE)) {
-            return new SimpleCoin(position);
-        } else {
-            throwErrorBadCharacter(type.toString());
-        }
-        return null;
+        return createEntityModel(type, position, COIN_MAP);
     }
 
     /**
@@ -50,9 +55,15 @@ public class FactoryCoin extends GenericFactory {
 
         SimpleCoin(final Vec2 position) {
             super(C_TYPE,
-                    BodyBuilderImpl.getInstance().allowedToSleep(true)
-                            .size(new Size2D(C_TYPE.getWidth(), C_TYPE.getHeight())).position(position).moveable(false)
-                            .solid(true).restitution(0).gravity(0).build());
+                    BodyBuilderImpl.getInstance()
+                                    .allowedToSleep(true)
+                                    .size(new Size2D(C_TYPE.getWidth(), C_TYPE.getHeight()))
+                                    .position(position)
+                                    .moveable(false)
+                                    .solid(true)
+                                    .restitution(0)
+                                    .gravity(0)
+                                    .build());
             this.addDefaultCoinValue();
             this.addDefaultLife();
         }

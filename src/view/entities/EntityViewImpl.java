@@ -1,5 +1,7 @@
 package view.entities;
 
+import java.util.Optional;
+
 import org.jbox2d.common.Vec2;
 
 import enumerators.SpecificType;
@@ -35,8 +37,13 @@ public class EntityViewImpl implements EntityView {
         this.entityModel = entityModel;
         this.gView = gView;
         this.dimension = Box2DUtils.vecToDim(entityModel.getDimension());
-        this.image = new ImageView(new Image(IMAGE_PATH + type.getImageName()));
-        initView();
+        final Optional<Image> tmpImage = Optional.ofNullable(new Image(IMAGE_PATH + type.getImageName()));
+        if (tmpImage.isPresent()) {
+            this.image = new ImageView(tmpImage.get());
+            initView();
+        } else {
+            throw new IllegalArgumentException("Image not found for type" + type.toString());
+        }
     }
 
     @Override

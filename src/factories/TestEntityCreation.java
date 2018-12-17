@@ -1,8 +1,11 @@
 package factories;
 
 import org.junit.Before;
+import org.junit.Test;
 
+import enumerators.PlayerCharacter;
 import enumerators.SpecificType;
+import model.entities.PlayerModel;
 
 public class TestEntityCreation {
 
@@ -37,10 +40,17 @@ public class TestEntityCreation {
     }
 
     private FactoryEnemy fEnemy;
+    private FactoryPlayer fPlayer;
 
     @Before
     public void setUp() {
         fEnemy = new FactoryEnemy();
+        fPlayer = new FactoryPlayer();
+    }
+    
+    @Test(expected = IllegalArgumentException.class)
+    public void test3() {
+        PlayerModel pModel = fPlayer.createPlayerModel(PlayerCharacter.BIRD, null);
     }
     
     // Dopo aver visto il pericolo dell'eccezione le classi interessate sono state modificate

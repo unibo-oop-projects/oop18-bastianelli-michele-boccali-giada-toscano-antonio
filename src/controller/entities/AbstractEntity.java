@@ -16,16 +16,16 @@ import view.entities.EntityView;
  * This Entity can handle multiple type of events. Call the super() constructor
  * to register on the bus.
  */
-public abstract class AbstractEntity extends EventBusConnection implements Entity {
+public abstract class AbstractEntity <M extends EntityModel> extends EventBusConnection implements Entity {
 
-    private final EntityModel model;
+    private final M model;
     private final EntityView view;
 
     /**
      * @param model the entity model instance
      * @param view the entity view instance 
      */
-    public AbstractEntity(final EntityModel model, final EntityView view) {
+    public AbstractEntity(final M model, final EntityView view) {
         super();
         this.model = model;
         this.view = view;
@@ -44,7 +44,7 @@ public abstract class AbstractEntity extends EventBusConnection implements Entit
     }
 
     @Override
-    public final EntityModel getModel() {
+    public final M getModel() {
         return model;
     }
 

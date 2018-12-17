@@ -1,5 +1,9 @@
 package factories;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Supplier;
+
 import org.jbox2d.common.Vec2;
 
 import controller.entities.Platform;
@@ -17,7 +21,14 @@ import view.entities.EntityView;
 /**
  * Factory to generate a new Platform.
  */
-public class FactoryPlatform extends GenericFactory {
+public class FactoryPlatform extends GenericFactory<PlatformType, PlatformModel> {
+
+    private static final Map<PlatformType, Supplier<PlatformModel>> PLATFORM_MAP = new HashMap<>();
+    static {
+        PLATFORM_MAP.put(PlatformType.SIMPLE, () -> new SimplePlatform(getPos()));
+        PLATFORM_MAP.put(PlatformType.SUPERJUMP, () -> new SuperJumpPlatform(getPos()));
+        PLATFORM_MAP.put(PlatformType.ONEJUMP, () -> new OneJumpPlatform(getPos()));
+    }
 
     /**
      * Create a platform.
@@ -38,17 +49,7 @@ public class FactoryPlatform extends GenericFactory {
      * @return the platform model
      */
     public final PlatformModel createPlatformModel(final PlatformType type, final Vec2 position) {
-        switch (type) {
-        case SIMPLE:
-            return new SimplePlatform(position);
-        case SUPERJUMP:
-            return new SuperJumpPlatform(position);
-        case ONEJUMP:
-            return new OneJumpPlatform(position);
-        default:
-            throwErrorBadCharacter(type.toString());
-        }
-        return null;
+        return createEntityModel(type, position, PLATFORM_MAP);
     }
 
     /**
@@ -60,9 +61,15 @@ public class FactoryPlatform extends GenericFactory {
 
         SimplePlatform(final Vec2 position) {
             super(P_TYPE,
-                    BodyBuilderImpl.getInstance().size(new Size2D(P_TYPE.getWidth(), P_TYPE.getHeight()))
-                            .position(position).allowedToSleep(true).friction(0).solid(true).moveable(false)
-                            .restitution(0).build());
+                    BodyBuilderImpl.getInstance()
+                                    .size(new Size2D(P_TYPE.getWidth(), P_TYPE.getHeight()))
+                                    .position(position)
+                                    .allowedToSleep(true)
+                                    .friction(0)
+                                    .solid(true)
+                                    .moveable(false)
+                                    .restitution(0)
+                                    .build());
             this.add(new CollisionImpl((e, s) -> {
                 if (e.getEntityType().equals(EntityType.PLAYER)) {
                     e.getComponent(JumpImpl.class).jump();
@@ -79,8 +86,15 @@ public class FactoryPlatform extends GenericFactory {
         private static final PlatformType P_TYPE = PlatformType.SUPERJUMP;
 
         SuperJumpPlatform(final Vec2 position) {
-            super(P_TYPE, BodyBuilderImpl.getInstance().size(new Size2D(P_TYPE.getWidth(), P_TYPE.getHeight()))
-                    .position(position).allowedToSleep(true).solid(true).moveable(false).restitution(0).build());
+            super(P_TYPE, BodyBuilderImpl.getInstance()
+                                    .size(new Size2D(P_TYPE.getWidth(), P_TYPE.getHeight()))
+                                    .position(position)
+                                    .allowedToSleep(true)
+                                    .friction(0)
+                                    .solid(true)
+                                    .moveable(false)
+                                    .restitution(0)
+                                    .build());
             this.add(new CollisionImpl((e, s) -> {
                 if (e.getEntityType().equals(EntityType.PLAYER)) {
                     e.getComponent(JumpImpl.class).jumpFromExternalForce(100);
@@ -98,8 +112,15 @@ public class FactoryPlatform extends GenericFactory {
         private static final int LIFE = 1;
 
         OneJumpPlatform(final Vec2 position) {
-            super(P_TYPE, BodyBuilderImpl.getInstance().size(new Size2D(P_TYPE.getWidth(), P_TYPE.getHeight()))
-                    .position(position).allowedToSleep(true).solid(true).moveable(false).restitution(0).build());
+            super(P_TYPE, BodyBuilderImpl.getInstance()
+                    .size(new Size2D(P_TYPE.getWidth(), P_TYPE.getHeight()))
+                    .position(position)
+                    .allowedToSleep(true)
+                    .friction(0)
+                    .solid(true)
+                    .moveable(false)
+                    .restitution(0)
+                    .build());
             this.add(new LifeImpl(this, LIFE, LIFE, LIFE));
             this.add(new CollisionImpl((e, s) -> {
                 if (e.getEntityType().equals(EntityType.PLAYER) && s.equals(CollisionSide.BOTTOM)) {

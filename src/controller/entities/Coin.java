@@ -3,13 +3,13 @@ package controller.entities;
 import common.events.CoinEvent;
 import common.events.CollisionEvent;
 import model.components.CoinValueImpl;
-import model.entities.EntityModel;
+import model.entities.CoinModel;
 import view.entities.EntityView;
 
 /**
  * A new entity of Coin type.
  */
-public class Coin extends AbstractEntity {
+public class Coin extends AbstractEntity<CoinModel> {
 
     /**
      * Creates a new coin and adds it to the view.
@@ -17,7 +17,7 @@ public class Coin extends AbstractEntity {
      * @param model the coin model
      * @param view  the coin view
      */
-    public Coin(final EntityModel model, final EntityView view) {
+    public Coin(final CoinModel model, final EntityView view) {
         super(model, view);
     }
 

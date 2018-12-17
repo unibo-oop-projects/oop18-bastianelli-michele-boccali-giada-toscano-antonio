@@ -1,20 +1,20 @@
 package controller.entities;
 
 import common.events.CollisionEvent;
-import model.entities.EntityModel;
+import model.entities.EnemyModel;
 import view.entities.EntityView;
 
 /**
  * Enemy controller.
  */
-public class Enemy extends AbstractEntity {
+public class Enemy extends AbstractEntity<EnemyModel> {
 
     /**
      * Create a enemy.
      * @param model the entity model
      * @param view the entity view
      */
-    public Enemy(final EntityModel model, final EntityView view) {
+    public Enemy(final EnemyModel model, final EntityView view) {
         super(model, view);
     }
 
