@@ -46,7 +46,6 @@ public final class BackgroundMusic {
             mediaPlayer.ifPresent(e -> e.setCycleCount(MediaPlayer.INDEFINITE));
             this.start();
         } catch (Exception e) {
-            Log.add("Music not supported!  " + e.getMessage());
         }
 
     }

@@ -6,7 +6,6 @@ import java.util.Set;
 import org.jbox2d.common.Vec2;
 
 import common.CommonStrings;
-import common.Log;
 import controller.entities.Platform;
 import enumerators.Level;
 import enumerators.PlatformType;
@@ -74,20 +73,16 @@ public class PlatformGenerator implements Generator {
                 if (RANDOM.nextInt(SPECIAL_PLATFORM_CHANCE) == 0) {
                     final Vec2 position = calculatePlatformPosition(topPlatformType);
                     createPlatform(PlatformType.SUPERJUMP, position);
-                    Log.add("gen super " + position.y + "-" + position.x);
                 } else if (RANDOM.nextInt(SPECIAL_PLATFORM_CHANCE) == 0) {
                     final Vec2 oneJumpPosition = calculateOneJumpPlatformPosition(topPlatform);
                     createPlatform(PlatformType.ONEJUMP, oneJumpPosition);
-                    Log.add("gen onejump " + oneJumpPosition.y + "-" + oneJumpPosition.x);
                 } else {
                     final Vec2 position = calculatePlatformPosition(topPlatformType);
                     createPlatform(PlatformType.SIMPLE, position);
-                    Log.add("gen simple " + position.y + "-" + position.x);
                 }
             } else {
                 final Vec2 position = calculatePlatformPosition(topPlatformType);
                 createPlatform(PlatformType.SIMPLE, position);
-                Log.add("gen simple " + position.y + "-" + position.x);
             }
         }
     }
@@ -127,7 +122,6 @@ public class PlatformGenerator implements Generator {
         }
         if (previousPlatformType.equals(PlatformType.SUPERJUMP)) {
             spacing = spacing * 2;
-            Log.add("double spacing");
         }
 
         final double xDistanceFactor = MIN_DISTANCE_FACTOR

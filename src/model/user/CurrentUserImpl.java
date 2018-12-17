@@ -5,7 +5,6 @@ import java.util.Optional;
 import javax.crypto.Cipher;
 
 import common.CommonStrings;
-import common.Log;
 import enumerators.Level;
 import utils.CryptDecryptString;
 
@@ -61,7 +60,6 @@ public final class CurrentUserImpl implements CurrentUser {
             try {
                 this.setCurrentLevel(Level.values()[e.ordinal() + 1]);
             } catch (ArrayIndexOutOfBoundsException ex) {
-                Log.add("All levels are unlocked");
             }
         });
     }

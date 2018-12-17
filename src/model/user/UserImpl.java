@@ -6,7 +6,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import common.Log;
 import enumerators.Level;
 import enumerators.PlayerCharacter;
 
@@ -138,7 +137,6 @@ public final class UserImpl implements Serializable, UserData, User {
         try {
             setMaxLevel(Level.values()[unlockedLevel + 1]);
         } catch (ArrayIndexOutOfBoundsException ex) {
-            Log.add("All levels are unlocked");
         }
     }
 

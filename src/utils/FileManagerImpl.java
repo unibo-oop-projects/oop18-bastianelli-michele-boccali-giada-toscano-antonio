@@ -30,7 +30,6 @@ public class FileManagerImpl<T> implements FileManager<T> {
             ois.close();
             return set;
         } catch (FileNotFoundException ex) {
-            Log.add(ex.getMessage());
         } catch (IOException | ClassNotFoundException e) {
             e.printStackTrace();
         }

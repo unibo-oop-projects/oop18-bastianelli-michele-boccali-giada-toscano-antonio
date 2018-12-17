@@ -10,7 +10,6 @@ import org.jbox2d.dynamics.World;
 
 import com.google.common.collect.Maps;
 
-import common.Log;
 import controller.GameControllerImpl;
 import controller.entities.Coin;
 import controller.entities.Enemy;
@@ -207,7 +206,6 @@ public final class GameModelImpl implements GameModel {
                 toBeDeletedMap.clear();
             }
         } else {
-            Log.add("World is locked");
         }
     }
 

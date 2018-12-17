@@ -9,7 +9,6 @@ import org.jbox2d.common.Vec2;
 import com.google.common.eventbus.Subscribe;
 
 import common.CommonStrings;
-import common.Log;
 import common.MsgStrings;
 import common.SceneEventBusConnection;
 import common.events.CoinEvent;
@@ -74,7 +73,6 @@ public final class GameControllerImpl extends SceneEventBusConnection implements
         if (optionalLevel.isPresent()) {
             this.level = optionalLevel.get();
             if (firstTime) {
-                Log.add("FIRST TIME LEVEL");
                 view = new GameViewImpl(FPS, this);
                 model = new GameModelImpl(FPS);
                 hud = new HUDImpl();
@@ -145,9 +143,7 @@ public final class GameControllerImpl extends SceneEventBusConnection implements
         input.removeListeners(view.getScene());
         userModel.addCoin(hud.getCoins());
         userModel.setMaxHeight(hud.getMaxHeight());
-        Log.add("Max = " + hud.getMaxHeight());
         FileUserManager.update(userModel.getUser());
-        Log.add("Game over");
     }
 
     private void checkVictory(final double currentY) {
@@ -214,7 +210,6 @@ public final class GameControllerImpl extends SceneEventBusConnection implements
 
     @Override
     public void handleKeyEvent(final EscEvent event) {
-        Log.add("PAUSE");
         this.pauseGame();
         this.postScene(SceneType.GAME_MENU);
     }
