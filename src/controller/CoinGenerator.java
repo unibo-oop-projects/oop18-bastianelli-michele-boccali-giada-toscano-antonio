@@ -46,12 +46,12 @@ public class CoinGenerator implements Generator {
 
     private void generateCoin(final Platform platform) {
         final int spawnRate = (int) (DEFAULT_COIN_SPAWN_RATE / level.getDifficulty());
-        if (RANDOM.nextInt(spawnRate) == 0 && !platform.isBusy()) {
+        if (RANDOM.nextInt(spawnRate) == 0 && !platform.getModel().isBusy()) {
             final Vec2 pos = EntityCreationUtils.getPositionOnPlatform(platform, coinType.getWidth(),
                     coinType.getHeight());
             final Coin coin = AbstractFactory.createCoin(this.coinType, pos);
             model.addEntityToMap(coin, coin.getBody());
-            platform.setBusy(true);
+            platform.getModel().setBusy(true);
         }
     }
 

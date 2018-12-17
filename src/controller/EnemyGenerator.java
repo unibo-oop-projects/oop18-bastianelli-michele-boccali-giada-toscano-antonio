@@ -46,13 +46,13 @@ public class EnemyGenerator implements Generator {
 
     private void generateEnemy(final Platform platform) {
         final int spawnRate = (int) (DEFAULT_ENEMY_SPAWN_RATE / level.getDifficulty());
-        if (RANDOM.nextInt(spawnRate) == 0 && !platform.isBusy()) {
+        if (RANDOM.nextInt(spawnRate) == 0 && !platform.getModel().isBusy()) {
             final Vec2 pos = EntityCreationUtils.getPositionOnPlatform(platform, levelEnemy.getWidth(),
                     levelEnemy.getHeight());
             final Enemy enemy = AbstractFactory.createEnemy(levelEnemy, pos);
             model.addEntityToMap(enemy, enemy.getBody());
             // Log.add("generated enemy on " + pos.x + "-" + pos.y);
-            platform.setBusy(true);
+            platform.getModel().setBusy(true);
         }
     }
 }
