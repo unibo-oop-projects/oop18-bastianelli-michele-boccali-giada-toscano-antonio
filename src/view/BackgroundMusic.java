@@ -45,6 +45,7 @@ public final class BackgroundMusic {
             mediaPlayer.ifPresent(e -> e.setCycleCount(MediaPlayer.INDEFINITE));
             this.start();
         } catch (Exception e) {
+            System.out.println("Music won't be played");
         }
 
     }

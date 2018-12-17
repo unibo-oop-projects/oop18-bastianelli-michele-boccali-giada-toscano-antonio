@@ -21,9 +21,9 @@ public class MainMenu extends AbstractMenuController {
      */
     public MainMenu() {
         super();
-        this.view = new MainMenuView(this, getModel().getMaxLevel().ordinal());
-        this.view.setTitle(getModel().getUsername());
-        this.view.setInfo(getModel().getCoin(), getModel().getMaxHeight());
+        this.view = new MainMenuView(this, getModel().getUser().getMaxLevel().ordinal());
+        this.view.setTitle(getModel().getUser().getUserProfile().getUsername());
+        this.view.setInfo(getModel().getUser().getCoin(), getModel().getUser().getMaxHeight());
     }
 
     @Override

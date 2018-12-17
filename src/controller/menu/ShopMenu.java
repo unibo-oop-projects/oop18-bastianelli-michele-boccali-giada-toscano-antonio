@@ -27,12 +27,12 @@ public class ShopMenu extends AbstractMenuController {
     public final void sendMsg(final String msg) {
         switch (msg) {
         case MsgStrings.BUY_CHARACTER:
-            getModel().addCharacter(view.getSelectedPlayer());
-            getModel().subtractCoin(view.getSelectedPlayer().getCost());
+            getModel().getUser().addCharacter(view.getSelectedPlayer());
+            getModel().getUser().subtractCoin(view.getSelectedPlayer().getCost());
             this.updateView();
             break;
         case MsgStrings.SET_CHARACTER:
-            getModel().setCurrentCharacter(view.getSelectedPlayer());
+            getModel().getUser().setCurrentCharacter(view.getSelectedPlayer());
             this.updateView();
             break;
         case MsgStrings.MENU:
@@ -52,7 +52,7 @@ public class ShopMenu extends AbstractMenuController {
         final UserData data = getModel().getUser();
         this.view.updateActivation(data.getCharacters(), data.getCurrentCharacter(), data.getCoin());
 
-        this.view.setInfo(getModel().getCoin(), getModel().getMaxHeight());
+        this.view.setInfo(getModel().getUser().getCoin(), getModel().getUser().getMaxHeight());
     }
 
 }

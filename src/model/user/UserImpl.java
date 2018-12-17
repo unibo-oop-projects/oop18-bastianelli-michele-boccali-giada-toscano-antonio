@@ -137,6 +137,7 @@ public final class UserImpl implements Serializable, UserData, User {
         try {
             setMaxLevel(Level.values()[unlockedLevel + 1]);
         } catch (ArrayIndexOutOfBoundsException ex) {
+            System.out.println("Max game Level already unlocked");
         }
     }
 

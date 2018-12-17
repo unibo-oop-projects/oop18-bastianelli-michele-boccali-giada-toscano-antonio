@@ -60,6 +60,7 @@ public final class CurrentUserImpl implements CurrentUser {
             try {
                 this.setCurrentLevel(Level.values()[e.ordinal() + 1]);
             } catch (ArrayIndexOutOfBoundsException ex) {
+                System.out.println("You are already in the max game Level");
             }
         });
     }

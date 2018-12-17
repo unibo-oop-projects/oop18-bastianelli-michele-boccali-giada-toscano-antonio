@@ -128,8 +128,8 @@ public final class GameControllerImpl extends SceneEventBusConnection implements
     public void pauseGame() {
         view.timerStop();
         input.removeListeners(view.getScene());
-        userModel.addCoin(hud.getCoins());
-        userModel.setMaxHeight(hud.getMaxHeight());
+        userModel.getUser().addCoin(hud.getCoins());
+        userModel.getUser().setMaxHeight(hud.getMaxHeight());
         hud.resetTempCoins();
     }
 
@@ -141,14 +141,14 @@ public final class GameControllerImpl extends SceneEventBusConnection implements
         view.timerStop();
         model.resetWorld();
         input.removeListeners(view.getScene());
-        userModel.addCoin(hud.getCoins());
-        userModel.setMaxHeight(hud.getMaxHeight());
+        userModel.getUser().addCoin(hud.getCoins());
+        userModel.getUser().setMaxHeight(hud.getMaxHeight());
         FileUserManager.update(userModel.getUser());
     }
 
     private void checkVictory(final double currentY) {
         if (currentY >= VICTORY_HEIGHT && !victory) {
-            userModel.unlockNewLevel(level);
+            userModel.getUser().unlockNewLevel(level);
             victory = true;
             this.pauseGame();
             this.postScene(SceneType.WIN_GAME);

@@ -20,7 +20,7 @@ public class PauseMenu extends AbstractMenuController {
     public PauseMenu() {
         super();
         view = new PauseView(this);
-        this.view.setInfo(getModel().getCoin(), getModel().getMaxHeight());
+        this.view.setInfo(getModel().getUser().getCoin(), getModel().getUser().getMaxHeight());
    }
 
     @Override

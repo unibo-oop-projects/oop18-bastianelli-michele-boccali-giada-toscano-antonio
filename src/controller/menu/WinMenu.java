@@ -21,7 +21,7 @@ public class WinMenu extends AbstractMenuController {
     public WinMenu() {
         super();
         view = new WinView(this);
-        this.view.setInfo(getModel().getCoin(), getModel().getMaxHeight());
+        this.view.setInfo(getModel().getUser().getCoin(), getModel().getUser().getMaxHeight());
         if (Level.values()[Level.values().length - 1 ].equals(getModel().getCurrentLevel().get())) {
             this.view.disableNextLevel();
         }

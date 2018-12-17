@@ -33,6 +33,6 @@ public class ComponentsTest {
         player.add(new LifeImpl(player, 1, 1, 1));
         player.getComponent(LifeImpl.class).setDead();
 
-        assertFalse(player.getComponent(LifeImpl.class).isAlive());
+        assertFalse("Dead", player.getComponent(LifeImpl.class).isAlive());
     }
 }
