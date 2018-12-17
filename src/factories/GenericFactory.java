@@ -48,7 +48,7 @@ abstract class GenericFactory<K extends SpecificType, V extends EntityModel> {
     protected V createEntityModel(final K type, final Vec2 position, final Map<K, Supplier<V>> map) {
         pos = Optional.ofNullable(position);
         if (pos.isPresent() && map.containsKey(type)) {
-            return (V) map.get(type).get();
+            return map.get(type).get();
         } else if (!pos.isPresent()) {
             throw new IllegalArgumentException("Position to create the entity is not valid!");
         } else {
