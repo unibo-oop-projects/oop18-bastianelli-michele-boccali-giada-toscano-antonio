@@ -1,5 +1,6 @@
 package utils;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -9,8 +10,6 @@ import java.io.ObjectOutputStream;
 import java.util.HashSet;
 import java.util.Set;
 
-import common.Log;
-
 /**
  * File Manager class to handle file. It handle Set of T object.
  *
@@ -18,23 +17,33 @@ import common.Log;
  */
 public class FileManagerImpl<T> implements FileManager<T> {
 
+    @SuppressWarnings({ "unchecked", "resource" })
     @Override
     public final Set<T> load(final String fileName) {
-
+        Set<T> set = new HashSet<>();
         try {
-            final FileInputStream fis = new FileInputStream(fileName);
+            final File file = new File(fileName);
+            FileInputStream fis = new FileInputStream(file);
             final ObjectInputStream ois = new ObjectInputStream(fis);
 
-            @SuppressWarnings("unchecked")
-            final Set<T> set = (Set<T>) ois.readObject();
+            try {
+                set = set.getClass().cast(ois.readObject());
+            } catch (ClassCastException e1) {
+                file.delete();
+                fis = new FileInputStream(fileName);
+                System.out.println("ClassCastException" + e1.getMessage());
+            }
             ois.close();
             return set;
-        } catch (FileNotFoundException ex) {
-        } catch (IOException | ClassNotFoundException e) {
-            e.printStackTrace();
+        } catch (FileNotFoundException e2) {
+            System.out.println("FileNotFoundException" + e2.getMessage());
+        } catch (IOException e3) {
+            System.out.println("FileNotFoundException" + e3.getMessage());
+        } catch (ClassNotFoundException e4) {
+            System.out.println("FileNotFoundException" + e4.getMessage());
         }
 
-        return new HashSet<>();
+        return set;
     }
 
     @Override

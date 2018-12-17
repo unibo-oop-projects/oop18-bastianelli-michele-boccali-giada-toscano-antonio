@@ -2,7 +2,6 @@ package view;
 
 import java.util.Optional;
 
-import common.Log;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 

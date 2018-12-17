@@ -9,13 +9,12 @@ import controller.GameControllerImpl;
 import controller.menu.MainControllerImpl;
 
 /**
- * 
- *
+ * Test the correct event bus connection.
  */
 public class EventBusTest {
 
     /**
-     * 
+     * Check the correct registration of the MainController.
      */
     @Test
     public void checkRegistration() {

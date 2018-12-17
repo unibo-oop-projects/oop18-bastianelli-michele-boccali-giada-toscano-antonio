@@ -19,7 +19,7 @@ import model.user.UserProfileImpl;
 import utils.FileUserManager;
 
 /**
- *
+ * Check CurrentUser values.
  */
 public class UserTest {
 
@@ -38,7 +38,7 @@ public class UserTest {
     }
 
     /**
-     * 
+     * Test methods of the current user.
      */
     @Test
     public void testCurrentUserCreation() {
@@ -52,7 +52,7 @@ public class UserTest {
     }
 
     /**
-     * 
+     * Test some FileUserManager methods.
      */
     @Test
     public void testSearching() {
