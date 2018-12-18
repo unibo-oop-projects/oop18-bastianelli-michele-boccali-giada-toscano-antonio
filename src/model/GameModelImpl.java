@@ -195,16 +195,14 @@ public final class GameModelImpl implements GameModel {
 
     @Override
     public void deleteEntities() {
-        if (!WORLD.isLocked()) {
-            if (!toBeDeletedMap.isEmpty()) {
-                toBeDeletedMap.keySet().stream().forEach(b -> {
-                    WORLD.destroyBody(b);
-                    if (entitiesMap.containsKey(b)) {
-                        entitiesMap.remove(b);
-                    }
-                });
-                toBeDeletedMap.clear();
-            }
+        if (!WORLD.isLocked() && !toBeDeletedMap.isEmpty()) {
+            toBeDeletedMap.keySet().stream().forEach(b -> {
+                WORLD.destroyBody(b);
+                if (entitiesMap.containsKey(b)) {
+                    entitiesMap.remove(b);
+                }
+            });
+            toBeDeletedMap.clear();
         }
     }
 

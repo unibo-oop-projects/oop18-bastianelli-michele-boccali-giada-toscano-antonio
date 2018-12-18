@@ -34,12 +34,10 @@ public class GeneratorTest {
     @Before
     public void setUp() throws Exception {
         final Thread thread = new Thread(new Runnable() {
-
             @Override
             public void run() {
                 new JFXPanel(); // Initializes the JavaFx Platform
                 Platform.runLater(new Runnable() {
-
                     @Override
                     public void run() {
                         try {
@@ -47,12 +45,12 @@ public class GeneratorTest {
                         } catch (Exception e) {
                             e.printStackTrace();
                         } 
-
                     }
                 });
             }
         });
         thread.start();
+        Thread.setDefaultUncaughtExceptionHandler(GeneratorTest::handleOldJavaFXThread);
         GameControllerImpl.getInstance().initNewGame(PlayerCharacter.BIRD, Optional.of(Level.LEVEL_1));
 
     }
@@ -93,5 +91,9 @@ public class GeneratorTest {
                 assertNotEquals("Two entities on the same platform", coin.getPhysicPosition().x, enemy.getPhysicPosition().x);
             }
         }
+    }
+
+    private static void handleOldJavaFXThread(final Thread t, final Throwable throwable) {
+        //empty method to ignore the exception for the old JavaFX thread not yet terminated.
     }
 }
