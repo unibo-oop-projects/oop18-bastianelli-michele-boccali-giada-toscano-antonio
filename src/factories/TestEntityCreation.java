@@ -1,5 +1,7 @@
 package factories;
 
+import static org.junit.Assert.assertNull;
+
 import org.junit.Before;
 import org.junit.Test;
 
@@ -39,32 +41,30 @@ public class TestEntityCreation {
 
     }
 
-    private FactoryEnemy fEnemy;
     private FactoryPlayer fPlayer;
 
     @Before
     public void setUp() {
-        fEnemy = new FactoryEnemy();
         fPlayer = new FactoryPlayer();
     }
-    
+
     @Test(expected = IllegalArgumentException.class)
     public void test3() {
-        PlayerModel pModel = fPlayer.createPlayerModel(PlayerCharacter.BIRD, null);
+        final PlayerModel pModel = fPlayer.createPlayerModel(PlayerCharacter.BIRD, null);
+        assertNull(pModel);
     }
-    
-    // Dopo aver visto il pericolo dell'eccezione le classi interessate sono state modificate
-    /*
-    @Test(expected = IllegalArgumentException.class)
-    public void test1() {
-        EnemyModel enemyModel = (EnemyModel) fEnemy.createModel(BadType.BAD, new Vec2(100, 100));
-    }
-    /*
 
+    // Dopo aver visto il pericolo dell'eccezione le classi interessate sono state
+    // modificate
     /*
-    @Test(expected = ClassCastException.class)
-    public void test2() {
-        CoinModel coinModel = (CoinModel) fEnemy.createModel(EnemyCharacter.GOOMBA, new Vec2(100, 100));
-    }
-    */
+     * @Test(expected = IllegalArgumentException.class) public void test1() {
+     * EnemyModel enemyModel = (EnemyModel) fEnemy.createModel(BadType.BAD, new
+     * Vec2(100, 100)); } /*
+     * 
+     * /*
+     * 
+     * @Test(expected = ClassCastException.class) public void test2() { CoinModel
+     * coinModel = (CoinModel) fEnemy.createModel(EnemyCharacter.GOOMBA, new
+     * Vec2(100, 100)); }
+     */
 }
