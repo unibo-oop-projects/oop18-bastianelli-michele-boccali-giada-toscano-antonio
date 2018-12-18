@@ -205,7 +205,6 @@ public final class GameModelImpl implements GameModel {
                 });
                 toBeDeletedMap.clear();
             }
-        } else {
         }
     }
 
