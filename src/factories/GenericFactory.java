@@ -28,13 +28,6 @@ abstract class GenericFactory<K extends SpecificType, V extends EntityModel> {
     }
 
     /**
-     * @param pos the position where to create the entity. Must be not null.
-     */
-    protected static void setPos(final Vec2 pos) {
-        GenericFactory.pos = Optional.ofNullable(pos);
-    }
-
-    /**
      * Create a new entity model.
      * 
      * @param K        the entity specific type

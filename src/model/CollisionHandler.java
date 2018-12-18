@@ -21,21 +21,6 @@ import model.entities.PlayerModel;
  */
 public class CollisionHandler extends EventBusConnection implements ContactListener {
 
-    private boolean postSolveNeeded;
-    private final GameModel gameModel;
-
-    /**
-     * Create a collision handler.
-     * @param gameModel the model of the game
-     */
-    public CollisionHandler(final GameModel gameModel) {
-        super();
-        this.gameModel = gameModel;
-    }
-
-    // use to better calculate the collision side
-    //private static final float DELTA_COLLISION = 10.0f;
-
     /**
      * Represents the collision sides based on the player position.
      */
@@ -48,6 +33,18 @@ public class CollisionHandler extends EventBusConnection implements ContactListe
          * Other sides of the player except bottom.
          */
         OTHERS;
+    }
+
+    private boolean postSolveNeeded;
+    private final GameModel gameModel;
+
+    /**
+     * Create a collision handler.
+     * @param gameModel the model of the game
+     */
+    public CollisionHandler(final GameModel gameModel) {
+        super();
+        this.gameModel = gameModel;
     }
 
     @Override
@@ -90,7 +87,6 @@ public class CollisionHandler extends EventBusConnection implements ContactListe
         } else {
             contact.setEnabled(false);
         }
-        // postSolveNeeded = true;
     }
 
     /**
@@ -135,14 +131,7 @@ public class CollisionHandler extends EventBusConnection implements ContactListe
         }
     }
 
-    /**
-     * @param collisionY
-     * @param entity
-     * @return true if the entity is colliding on bottom side, false otherwise
-     */
     private boolean isCollidingBottom(final float collisionY, final EntityModel entity) {
-//        final float bottomSide = entity.getModel().getBottomSide();
-//        return (collisionY <= bottomSide && collisionY >= (bottomSide - DELTA_COLLISION));
         return (collisionY <= entity.getBottomSide() && collisionY >= entity.getCenter().y);
     }
 
