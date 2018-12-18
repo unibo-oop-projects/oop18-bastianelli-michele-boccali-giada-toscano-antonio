@@ -1,38 +1,47 @@
 package model.user;
 
 import java.util.Optional;
+
 import enumerators.Level;
 
 /**
- * User model. It access to the currentUser singleton instance.
- *
+ * Current user interface.
  */
-public class UserModel implements CurrentUser {
+public interface UserModel {
 
+    /**
+     * Returns the persistent informations of the current User.
+     * 
+     * @return the user persistent information
+     */
+    UserImpl getUser();
 
-    @Override
-    public final UserImpl getUser() {
-        return CurrentUserImpl.getInstance().getUser();
-    }
+    /**
+     * Set user's persistent informations in the current user.
+     * 
+     * @param user : the user to set as Current User
+     */
+    void setUser(UserImpl user);
 
-    @Override
-    public final void setUser(final UserImpl user) {
-        CurrentUserImpl.getInstance().setUser(user);
-    }
+    /**
+     * Returns an optional describing the level to play, if not-null. Otherwise
+     * return an empty Optional
+     * 
+     * @return an optional describing the level to play, if not-null. Otherwise
+     *         return an empty Optional.
+     */
+    Optional<Level> getCurrentLevel();
 
-    @Override
-    public final Optional<Level> getCurrentLevel() {
-        return CurrentUserImpl.getInstance().getCurrentLevel();
-    }
+    /**
+     * Set the level to play.
+     * 
+     * @param currentLevel : the Level to play
+     */
+    void setCurrentLevel(Level currentLevel);
 
-    @Override
-    public final void setCurrentLevel(final Level currentLevel) {
-        CurrentUserImpl.getInstance().setCurrentLevel(currentLevel);
-    }
-
-    @Override
-    public final void setNextCurrentLevel() {
-        CurrentUserImpl.getInstance().setNextCurrentLevel();
-    }
+    /**
+     * Set next current level if possible.
+     */
+    void setNextCurrentLevel();
 
 }

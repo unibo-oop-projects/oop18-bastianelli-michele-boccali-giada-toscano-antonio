@@ -18,7 +18,7 @@ import enumerators.PlayerCharacter;
 import enumerators.SceneType;
 import model.GameModel;
 import model.GameModelImpl;
-import model.user.UserModel;
+import model.user.UserModelImpl;
 import utils.Box2DUtils;
 import utils.FileUserManager;
 import view.GameView;
@@ -36,7 +36,7 @@ public final class GameControllerImpl extends SceneEventBusConnection implements
     private static final Vec2 PLAYER_POSITION = new Vec2(CommonStrings.WINDOW_WIDTH / 2,
             (float) (CommonStrings.WINDOW_HEIGHT * 0.1));
     private static final long FPS = 60;
-    private final UserModel userModel = new UserModel();
+    private final UserModelImpl userModel = new UserModelImpl();
 
     /**
      * Height the player has to reach to win.

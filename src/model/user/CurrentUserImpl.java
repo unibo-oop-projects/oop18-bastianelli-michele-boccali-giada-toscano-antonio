@@ -13,12 +13,12 @@ import utils.CryptDecryptString;
  * class is singleton.
  */
 
-public final class CurrentUserImpl implements CurrentUser {
+public final class CurrentUserImpl implements UserModel {
 
     private static final UserImpl HOST_ACCOUNT = new UserImpl(new UserProfileImpl("host",
             CryptDecryptString.execCryptDecrypt(Cipher.ENCRYPT_MODE, CommonStrings.KEY, "host")));
 
-    private static CurrentUser instance = new CurrentUserImpl();
+    private static UserModel instance = new CurrentUserImpl();
     private UserImpl user;
     private Level currentLevel;
 
@@ -30,7 +30,7 @@ public final class CurrentUserImpl implements CurrentUser {
      * get the singleton instance of the current user.
      * @return the singleton instance of the current user
      */
-    public static CurrentUser getInstance() {
+    public static UserModel getInstance() {
         return instance;
     }
 

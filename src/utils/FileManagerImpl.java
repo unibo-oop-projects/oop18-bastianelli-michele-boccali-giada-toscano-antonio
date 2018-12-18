@@ -38,9 +38,9 @@ public class FileManagerImpl<T> implements FileManager<T> {
         } catch (FileNotFoundException e2) {
             System.out.println("FileNotFoundException" + e2.getMessage());
         } catch (IOException e3) {
-            System.out.println("FileNotFoundException" + e3.getMessage());
+            System.out.println("IOException" + e3.getMessage());
         } catch (ClassNotFoundException e4) {
-            System.out.println("FileNotFoundException" + e4.getMessage());
+            System.out.println("ClassNotFoundException" + e4.getMessage());
         }
 
         return set;
