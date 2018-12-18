@@ -27,7 +27,6 @@ import utils.FileUserManager;
 public class UserTest {
 
     private UserProfile userProfile;
-    private Set<UserImpl> set;
     private UserModelImpl model;
 
     /**
@@ -36,9 +35,6 @@ public class UserTest {
     @Before
     public void init() {
         userProfile = new UserProfileImpl("Admin", "1234");
-        CurrentUserImpl.getInstance().setUser(new UserImpl(userProfile));
-        set = new HashSet<>();
-        set.add(new UserImpl(userProfile));
         model = new UserModelImpl();
     }
 
@@ -47,9 +43,16 @@ public class UserTest {
      */
     @Test
     public void testCurrentUserCreation() {
-        assertNotNull("User not initializate", CurrentUserImpl.getInstance().getUser());
+        assertNotNull("not initialized user", CurrentUserImpl.getInstance().getUser());
         assertEquals("Reference error", model.getUser(), CurrentUserImpl.getInstance().getUser());
+    }
 
+    /**
+     * Creation User and initial values test.
+     */
+    @Test
+    public void testNewProfile() {
+        CurrentUserImpl.getInstance().setUser(new UserImpl(userProfile));
         assertTrue("Username don't match", model.getUser().getUserProfile().getUsername().equals(userProfile.getUsername()));
         assertTrue("Password don't match", model.getUser().getUserProfile().getPassword().equals(userProfile.getPassword()));
         assertSame("Wrong init height", model.getUser().getMaxHeight(), 0);
@@ -63,6 +66,8 @@ public class UserTest {
      */
     @Test
     public void testSearching() {
+        final Set<UserImpl> set = new HashSet<>();
+        set.add(new UserImpl(userProfile));
         assertTrue("Username not present", FileUserManager.searchUsername(set, userProfile.getUsername()).isPresent());
         assertTrue("UserProfile not present", FileUserManager.searchUserProfile(set, userProfile).isPresent());
         final Set<UserImpl> emptySet = new HashSet<>();
