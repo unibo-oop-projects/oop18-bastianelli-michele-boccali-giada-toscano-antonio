@@ -1,0 +1,207 @@
+Found a 14 line (108 tokens) duplication in the following files: 
+Starting at line 62 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/factories/FactoryPlatform.java
+Starting at line 88 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/factories/FactoryPlatform.java
+
+        SimplePlatform(final Vec2 position) {
+            super(P_TYPE,
+                    BodyBuilderImpl.getInstance()
+                                    .size(new Size2D(P_TYPE.getWidth(), P_TYPE.getHeight()))
+                                    .position(position)
+                                    .allowedToSleep(true)
+                                    .friction(0)
+                                    .solid(true)
+                                    .moveable(false)
+                                    .restitution(0)
+                                    .build());
+            this.add(new CollisionImpl((e, s) -> {
+                if (e.getEntityType().equals(EntityType.PLAYER)) {
+                    e.getComponent(JumpImpl.class).jump();
+=====================================================================
+Found a 20 line (85 tokens) duplication in the following files: 
+Starting at line 65 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/factories/FactoryEnemy.java
+Starting at line 88 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/factories/FactoryEnemy.java
+
+        Parabeetle(final Vec2 position) {
+            super(E_TYPE, BodyBuilderImpl.getInstance()
+                            .position(position)
+                            .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+                            .moveable(false)
+                            .solid(true)
+                            .restitution(0)
+                            .gravity(0)
+                            .build());
+            this.addDefaultEnemyLife();
+            this.addDefaultEnemyCollisionEffect();
+            this.addDefaultEnemyAttack();
+        }
+
+    }
+
+    /**
+     * Goomba model class. Specialization of the EnemyModel class
+     */
+    private static final class Goomba extends EnemyModel {
+=====================================================================
+Found a 12 line (76 tokens) duplication in the following files: 
+Starting at line 65 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/factories/FactoryEnemy.java
+Starting at line 88 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/factories/FactoryEnemy.java
+Starting at line 141 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/factories/FactoryEnemy.java
+
+        Parabeetle(final Vec2 position) {
+            super(E_TYPE, BodyBuilderImpl.getInstance()
+                            .position(position)
+                            .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+                            .moveable(false)
+                            .solid(true)
+                            .restitution(0)
+                            .gravity(0)
+                            .build());
+            this.addDefaultEnemyLife();
+            this.addDefaultEnemyCollisionEffect();
+            this.addDefaultEnemyAttack();
+=====================================================================
+Found a 12 line (76 tokens) duplication in the following files: 
+Starting at line 91 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/factories/FactoryPlayer.java
+Starting at line 121 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/factories/FactoryPlayer.java
+
+        Sheep(final Vec2 position) {
+            super(TYPE, BodyBuilderImpl.getInstance()
+                            .position(position)
+                            .size(new Size2D(TYPE.getWidth(), TYPE.getHeight()))
+                            .moveable(true)
+                            .density(1)
+                            .allowedToSleep(false)
+                            .friction(0)
+                            .restitution(0)
+                            .gravity(GRAVITY)
+                            .build());
+            this.addDefaultPlayerAttack();
+=====================================================================
+Found a 12 line (74 tokens) duplication in the following files: 
+Starting at line 62 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/factories/FactoryPlatform.java
+Starting at line 88 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/factories/FactoryPlatform.java
+Starting at line 114 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/factories/FactoryPlatform.java
+
+        SimplePlatform(final Vec2 position) {
+            super(P_TYPE,
+                    BodyBuilderImpl.getInstance()
+                                    .size(new Size2D(P_TYPE.getWidth(), P_TYPE.getHeight()))
+                                    .position(position)
+                                    .allowedToSleep(true)
+                                    .friction(0)
+                                    .solid(true)
+                                    .moveable(false)
+                                    .restitution(0)
+                                    .build());
+            this.add(new CollisionImpl((e, s) -> {
+=====================================================================
+Found a 11 line (71 tokens) duplication in the following files: 
+Starting at line 65 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/factories/FactoryEnemy.java
+Starting at line 88 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/factories/FactoryEnemy.java
+Starting at line 111 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/factories/FactoryEnemy.java
+Starting at line 141 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/factories/FactoryEnemy.java
+
+        Parabeetle(final Vec2 position) {
+            super(E_TYPE, BodyBuilderImpl.getInstance()
+                            .position(position)
+                            .size(new Size2D(E_TYPE.getWidth(), E_TYPE.getHeight()))
+                            .moveable(false)
+                            .solid(true)
+                            .restitution(0)
+                            .gravity(0)
+                            .build());
+            this.addDefaultEnemyLife();
+            this.addDefaultEnemyCollisionEffect();
+=====================================================================
+Found a 15 line (70 tokens) duplication in the following files: 
+Starting at line 24 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/controller/menu/PauseMenu.java
+Starting at line 28 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/controller/menu/WinMenu.java
+
+   }
+
+    @Override
+    public final void sendMsg(final String msg) {
+        switch (msg) {
+        case MsgStrings.RESUME:
+            this.postSceneAndUnregister(SceneType.RESUME_GAME);
+            break;
+        case MsgStrings.SWITCH_AUDIO_MODE:
+            BackgroundMusic.getInstance().switchAudioMode();
+            break;
+        case MsgStrings.MENU:
+            GameControllerImpl.getInstance().gameOver();
+            this.postSceneAndUnregister(SceneType.MENU);
+            break;
+=====================================================================
+Found a 29 line (60 tokens) duplication in the following files: 
+Starting at line 37 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/enumerators/EnemyCharacter.java
+Starting at line 25 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/enumerators/PlatformType.java
+
+    EnemyCharacter(final String imageName, final int width, final int height) {
+        this.imageName = imageName;
+        this.width = width;
+        this.height = height;
+    }
+
+    /**
+     * Return the character width.
+     * 
+     * @return the width of the character
+     */
+    public int getWidth() {
+        return width;
+    }
+
+    /**
+     * Return the character height.
+     * 
+     * @return the height of the character
+     */
+    public int getHeight() {
+        return height;
+    }
+
+    @Override
+    public String getImageName() {
+        return imageName;
+    }
+}
+=====================================================================
+Found a 7 line (56 tokens) duplication in the following files: 
+Starting at line 28 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/view/menu/EndGameView.java
+Starting at line 27 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/view/menu/PauseView.java
+
+    }
+
+    @Override
+    public final List<Button> setButtons() {
+        final List<Button> list = new ArrayList<Button>();
+        list.add(new MsgEventButton(this, MsgStrings.MENU).getButton());
+        list.add(new MsgEventButton(this, MsgStrings.RESTART).getButton());
+=====================================================================
+Found a 8 line (54 tokens) duplication in the following files: 
+Starting at line 22 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/controller/menu/EndGameMenu.java
+Starting at line 22 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/controller/menu/PauseMenu.java
+
+        view = new EndGameView(this);
+        this.view.setInfo(getModel().getUser().getCoin(), getModel().getUser().getMaxHeight());
+    }
+
+    @Override
+    public final void sendMsg(final String msg) {
+        switch (msg) {
+        case MsgStrings.MENU:
+=====================================================================
+Found a 8 line (52 tokens) duplication in the following files: 
+Starting at line 22 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/controller/menu/EndGameMenu.java
+Starting at line 25 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/controller/menu/MainMenu.java
+Starting at line 22 of /home/danysk/git/oop18-bastianelli-michele-boccali-giada-toscano-antonio/src/controller/menu/PauseMenu.java
+
+        view = new EndGameView(this);
+        this.view.setInfo(getModel().getUser().getCoin(), getModel().getUser().getMaxHeight());
+    }
+
+    @Override
+    public final void sendMsg(final String msg) {
+        switch (msg) {
+        case MsgStrings.MENU:

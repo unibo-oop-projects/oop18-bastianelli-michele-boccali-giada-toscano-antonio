@@ -1,0 +1,8 @@
+src/factories/GenericFactory.java:19:	This abstract class does not have any abstract methods
+src/factories/TestCollision.java:68:	Local variable 'plat' could be declared final
+src/factories/TestEntityCreation.java:21:	Parameter 'height' is not assigned and could be declared final
+src/factories/TestEntityCreation.java:21:	Parameter 'imageName' is not assigned and could be declared final
+src/factories/TestEntityCreation.java:21:	Parameter 'width' is not assigned and could be declared final
+src/model/physics/BodyBuilderImpl.java:39:	Avoid instantiation through private constructors from outside of the constructors class.
+src/test/GeneratorTest.java:96:	Avoid unused method parameters such as 't'.
+src/test/GeneratorTest.java:96:	Avoid unused method parameters such as 'throwable'.
